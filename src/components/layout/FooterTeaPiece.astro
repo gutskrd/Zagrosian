@@ -1,0 +1,111 @@
+---
+/**
+ * One part of the footer's tea scene (FooterTea.astro): a finger, the back of a hand, the teapot's
+ * body. Drawn as Hevalo's tea glass is: a flat colour with its shadow and light, the deq and other
+ * marks on it, under a fine brown line that is a little heavier on the side away from the light.
+ * The outline itself is a path in the scene's <defs>, by id.
+ */
+interface Props {
+  id: string;
+  kind: 'skin' | 'porcelain';
+  piece: Partial<Record<'shadow' | 'light' | 'creases' | 'deq' | 'dots' | 'nail' | 'ring' | 'bangle', string>>;
+}
+
+const { id, kind, piece } = Astro.props;
+const href = `#${id}`;
+---
+
+<g class={`tea-piece tea-piece--${kind}`}>
+  <use href={href} class="tea-piece__heavy" transform="translate(0.6 0.8)" />
+  <use href={href} class="tea-piece__fill" />
+  {piece.shadow && <path class="tea-piece__shadow" d={piece.shadow} />}
+  {piece.light && <path class="tea-piece__light" d={piece.light} />}
+  {piece.creases && <path class="tea-piece__creases" d={piece.creases} />}
+  {piece.bangle && <path class="tea-piece__bangle" d={piece.bangle} />}
+  {piece.deq && <path class="tea-piece__deq" d={piece.deq} />}
+  {piece.dots && <path class="tea-piece__dots" d={piece.dots} />}
+  {piece.ring && <path class="tea-piece__ring" d={piece.ring} />}
+  {piece.nail && <path class="tea-piece__nail" d={piece.nail} />}
+  <slot />
+  <use href={href} class="tea-piece__line" />
+</g>
+
+<style is:global>
+  .tea .tea-piece--skin {
+    --fill: var(--tea-skin);
+    --shadow: var(--tea-skin-shadow);
+    --light: var(--tea-skin-light);
+  }
+
+  .tea .tea-piece--porcelain {
+    --fill: var(--tea-porcelain);
+    --shadow: var(--tea-porcelain-shadow);
+    --light: var(--tea-porcelain-light);
+  }
+
+  .tea .tea-piece__fill {
+    fill: var(--fill);
+  }
+
+  .tea .tea-piece__shadow {
+    fill: var(--shadow);
+  }
+
+  .tea .tea-piece__light {
+    fill: var(--light);
+  }
+
+  .tea .tea-piece__heavy,
+  .tea .tea-piece__line {
+    fill: none;
+    stroke: var(--tea-line);
+    stroke-linejoin: round;
+  }
+
+  .tea .tea-piece__heavy {
+    stroke-width: 2;
+  }
+
+  .tea .tea-piece__line {
+    stroke-width: 1.8;
+  }
+
+  .tea .tea-piece__creases {
+    fill: none;
+    stroke: var(--tea-crease);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+  }
+
+  /* Deq, in the blue-grey of tattoo ink under the skin. */
+  .tea .tea-piece__deq {
+    fill: none;
+    stroke: var(--tea-deq);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .tea .tea-piece__dots {
+    fill: var(--tea-deq);
+  }
+
+  /* Nails, stained with henna. */
+  .tea .tea-piece__nail {
+    fill: var(--tea-henna);
+    stroke: var(--tea-line);
+    stroke-width: 0.9;
+  }
+
+  .tea .tea-piece__ring {
+    fill: var(--tea-gold);
+    stroke: var(--tea-gold-edge);
+    stroke-width: 0.9;
+  }
+
+  .tea .tea-piece__bangle {
+    fill: var(--tea-silver);
+    stroke: var(--tea-line);
+    stroke-width: 1;
+  }
+</style>
