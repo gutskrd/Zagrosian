@@ -3,6 +3,7 @@ import { i18n, navigation } from '../../i18n';
 import { hevalo, kurdish, registration, site, socialProfiles } from '../../site';
 import Arrow from '../ui/Arrow.astro';
 import SocialIcon from '../ui/SocialIcon.astro';
+import FooterLandscape from './FooterLandscape.astro';
 import ThemeSwitch from './ThemeSwitch.astro';
 
 const { locale, t } = i18n(Astro.url);
@@ -62,12 +63,15 @@ const registered = !!(address || kvk || vat || phone);
       </div>
     </div>
 
-    <div class="site-footer__mark" aria-hidden="true" data-rise data-footer-mark dir="ltr">
-      <span>
-        <span>{site.name}</span>
-        {/* Late sunlight through a window, falling across the letters. */}
-        <span class="site-footer__sun">{site.name}</span>
-      </span>
+    <div class="site-footer__stage">
+      <FooterLandscape />
+      <div class="site-footer__mark" aria-hidden="true" data-rise data-footer-mark dir="ltr">
+        <span>
+          <span>{site.name}</span>
+          {/* Late sunlight through a window, falling across the letters. */}
+          <span class="site-footer__sun">{site.name}</span>
+        </span>
+      </div>
     </div>
 
     <div class="site-footer__bottom">
@@ -199,11 +203,19 @@ const registered = !!(address || kvk || vat || phone);
     color: var(--color-muted);
   }
 
-  /* The wordmark spans the full content width at every breakpoint. */
+  /* The wordmark spans the full content width at every breakpoint, in front of the mountain range
+     (FooterLandscape.astro). */
+  .site-footer__stage {
+    position: relative;
+    isolation: isolate;
+    container-type: inline-size;
+    /* Room above the letters for the mountain peaks, proportional to the wordmark. */
+    margin-top: max(7.5rem, calc(12 * var(--cq)));
+  }
+
   .site-footer__mark {
     container-type: inline-size;
     overflow: hidden;
-    margin-top: clamp(3.5rem, 2rem + 5vw, 7rem);
     user-select: none;
   }
 
@@ -277,7 +289,8 @@ const registered = !!(address || kvk || vat || phone);
   /* Where CSS scroll-driven animations are supported, the compositor stands the wordmark up in sync
      with scroll; elsewhere motion/index.ts does it in JS. It goes from lying back on its baseline
      to upright as it enters view (ease-out). */
-  .site-footer__mark {
+  /* On the stage, so the landscape behind the wordmark can follow the same timeline. */
+  .site-footer__stage {
     view-timeline-name: --wordmark;
   }
 

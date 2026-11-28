@@ -116,12 +116,12 @@ const { t, localize } = i18n(Astro.url);
       translate 0.35s var(--ease-out);
   }
 
-  .site-header[data-scrolled][data-footer-visible] .site-header__home :global(.site-header__wordmark) {
+  :global(:root[data-footer-visible]) .site-header[data-scrolled] .site-header__home :global(.site-header__wordmark) {
     opacity: 0;
     translate: -0.375rem 0;
   }
 
-  :global(:root[dir='rtl']) .site-header[data-scrolled][data-footer-visible] .site-header__home :global(.site-header__wordmark) {
+  :global(:root[dir='rtl'][data-footer-visible]) .site-header[data-scrolled] .site-header__home :global(.site-header__wordmark) {
     translate: 0.375rem 0;
   }
 

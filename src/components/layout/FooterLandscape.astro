@@ -1,0 +1,360 @@
+---
+/**
+ * The footer's mountain range: four ridges after the Zagros behind the wordmark. They rise into
+ * place at different speeds as the footer scrolls in (Footer.astro's view timeline), and low mist
+ * drifts between them while the footer is on screen. Decorative, and still with reduced motion.
+ */
+import { VIEW, ridges } from '../../lib/landscape';
+
+const viewBox = `0 0 ${VIEW.width} ${VIEW.height}`;
+---
+
+<div class="landscape" aria-hidden="true">
+  <div class="landscape__glow"></div>
+  {ridges.map((d, index) => (
+    <Fragment>
+      <svg
+        class={`landscape__ridge landscape__ridge--${index + 1}`}
+        viewBox={viewBox}
+        preserveAspectRatio="xMidYMax slice"
+        focusable="false"
+      >
+        <defs>
+          <linearGradient id={`landscape-fog-${index + 1}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" class="landscape__crest" />
+            <stop offset="1" class="landscape__fog" />
+          </linearGradient>
+        </defs>
+        <path d={d} fill={`url(#landscape-fog-${index + 1})`} />
+      </svg>
+      {index === 0 && (
+        <Fragment>
+          <div class="landscape__mist landscape__mist--far" />
+          <div class="landscape__flock">
+            {[1, 2, 3].map((bird) => (
+              <svg class={`landscape__bird landscape__bird--${bird}`} viewBox="-13 -9 26 12" focusable="false">
+                <path d="M-12 -1Q-6-8 0 0Q6-8 12-1" />
+              </svg>
+            ))}
+          </div>
+        </Fragment>
+      )}
+      {index === 2 && <div class="landscape__mist landscape__mist--near" />}
+    </Fragment>
+  ))}
+</div>
+
+<style>
+  .landscape {
+    position: absolute;
+    z-index: -1;
+    inset-inline: 0;
+    bottom: 0;
+    /* In proportion to the wordmark; on narrow screens taller, showing the middle of the range at a
+       larger scale. `--cq` first, for browsers without container query units (global.css). */
+    height: max(12rem, calc(34 * var(--cq)));
+    height: max(12rem, 34cqi);
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    /* Dissolves into the page: soft at the sides and top, and into the ground toward the hairline. */
+    -webkit-mask-image:
+      linear-gradient(to right, transparent, #000 14%, #000 86%, transparent),
+      linear-gradient(transparent, #000 12%, #000 45%, transparent 98%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent, #000 14%, #000 86%, transparent),
+      linear-gradient(transparent, #000 12%, #000 45%, transparent 98%);
+    mask-composite: intersect;
+  }
+
+  .landscape > * {
+    position: absolute;
+    inset: 0;
+  }
+
+  .landscape__ridge {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Late sun behind the far ridges, where the light falls on the letters. */
+  .landscape__glow {
+    background: radial-gradient(55% 80% at 66% 78%, rgb(var(--sun) / 0.2), rgb(var(--sun) / 0) 70%);
+  }
+
+  :global(:root[data-theme='dark']) .landscape__glow {
+    background: radial-gradient(55% 55% at 66% 82%, rgb(var(--sun) / 0.11), rgb(var(--sun) / 0) 70%);
+  }
+
+  /* Ridges fade into valley fog below their crests: far ridges pale, near ones darker. */
+  .landscape__ridge--1 .landscape__crest {
+    stop-color: #dedad3;
+  }
+  .landscape__ridge--1 .landscape__fog {
+    stop-color: #f6f4f1;
+  }
+  .landscape__ridge--2 .landscape__crest {
+    stop-color: #d2ccc3;
+  }
+  .landscape__ridge--2 .landscape__fog {
+    stop-color: #f0ede8;
+  }
+  .landscape__ridge--3 .landscape__crest {
+    stop-color: #c6bfb4;
+  }
+  .landscape__ridge--3 .landscape__fog {
+    stop-color: #e9e5df;
+  }
+  .landscape__ridge--4 .landscape__crest {
+    stop-color: #b9b1a5;
+  }
+  .landscape__ridge--4 .landscape__fog {
+    stop-color: #e2ddd5;
+  }
+
+  :global(:root[data-theme='dark']) .landscape__ridge--1 .landscape__crest {
+    stop-color: #2d3036;
+  }
+  :global(:root[data-theme='dark']) .landscape__ridge--1 .landscape__fog {
+    stop-color: #101113;
+  }
+  :global(:root[data-theme='dark']) .landscape__ridge--2 .landscape__crest {
+    stop-color: #24272c;
+  }
+  :global(:root[data-theme='dark']) .landscape__ridge--2 .landscape__fog {
+    stop-color: #0e0f11;
+  }
+  :global(:root[data-theme='dark']) .landscape__ridge--3 .landscape__crest {
+    stop-color: #1c1e22;
+  }
+  :global(:root[data-theme='dark']) .landscape__ridge--3 .landscape__fog {
+    stop-color: #0d0d0f;
+  }
+  :global(:root[data-theme='dark']) .landscape__ridge--4 .landscape__crest {
+    stop-color: #15171a;
+  }
+  :global(:root[data-theme='dark']) .landscape__ridge--4 .landscape__fog {
+    stop-color: #0c0c0d;
+  }
+
+  /* Mist: soft bands, twice the width, drifting one full width per cycle so the loop is seamless
+     (each band's period divides the width). */
+  .landscape__mist {
+    --mist: 255 255 255;
+    inset: auto auto auto 0;
+    width: 200%;
+    background:
+      radial-gradient(closest-side, rgb(var(--mist) / 0.85), rgb(var(--mist) / 0)) 0 60% / 12.5% 70% repeat-x,
+      radial-gradient(closest-side, rgb(var(--mist) / 0.6), rgb(var(--mist) / 0)) 6% 30% / 25% 100% repeat-x;
+  }
+
+  .landscape__mist--far {
+    top: 52%;
+    height: 18%;
+  }
+
+  .landscape__mist--near {
+    top: 70%;
+    height: 24%;
+  }
+
+  :global(:root[data-theme='dark']) .landscape__mist {
+    --mist: 150 156 168;
+    opacity: 0.1;
+  }
+
+  /* Night: a faint moonlit line along each crest. The rest of each outline is masked away. */
+  :global(:root[data-theme='dark']) .landscape__ridge path {
+    stroke: rgb(255 255 255 / 0.1);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  :global(:root[data-theme='dark']) .landscape__ridge--1 path {
+    stroke: rgb(255 255 255 / 0.16);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .landscape__mist {
+      animation: mist-drift 160s linear infinite;
+    }
+
+    .landscape__mist--near {
+      animation-duration: 110s;
+    }
+
+    /* Only while the footer is on screen (navigation.ts). */
+    :global(:root:not([data-footer-visible])) .landscape__mist {
+      /* The drift only; the rise, where supported, follows scrolling. */
+      animation-play-state: paused, running;
+    }
+  }
+
+  /* Birds: a small flock glides across the sky once every 32 seconds, wings beating slowly. Each
+     beat flattens and lifts the bird's shape. */
+  .landscape__flock {
+    inset: 14% auto auto 0;
+    width: 100%;
+    height: 24%;
+    visibility: hidden;
+  }
+
+  .landscape__bird {
+    position: absolute;
+    width: max(0.875rem, calc(1.6 * var(--cq)));
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.55;
+  }
+
+  .landscape__bird--1 {
+    top: 30%;
+    left: 0;
+  }
+
+  .landscape__bird--2 {
+    top: 0;
+    left: 3.5%;
+    scale: 0.85;
+  }
+
+  .landscape__bird--3 {
+    top: 62%;
+    left: 6%;
+    scale: 0.75;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .landscape__flock {
+      visibility: visible;
+      animation: flock-cross 32s linear infinite;
+    }
+
+    .landscape__bird {
+      animation: wing-beat 0.9s ease-in-out infinite alternate;
+    }
+
+    .landscape__bird--2 {
+      animation-delay: -0.3s;
+    }
+
+    .landscape__bird--3 {
+      animation-delay: -0.55s;
+    }
+
+    :global(:root:not([data-footer-visible])) .landscape__flock,
+    :global(:root:not([data-footer-visible])) .landscape__bird {
+      animation-play-state: paused;
+    }
+  }
+
+  /* Enters from the right, crosses in about half the cycle, then waits off stage. */
+  @keyframes flock-cross {
+    from {
+      transform: translate3d(105%, 0, 0);
+    }
+
+    55% {
+      transform: translate3d(-12%, -18%, 0);
+    }
+
+    to {
+      transform: translate3d(-12%, -18%, 0);
+    }
+  }
+
+  @keyframes wing-beat {
+    from {
+      transform: scaleY(1);
+    }
+
+    to {
+      transform: scaleY(0.35) translateY(12%);
+    }
+  }
+
+  /* The range rises into place as the footer scrolls in, near ridges further than far ones, on the
+     wordmark's timeline (Footer.astro). Where scroll-driven animations aren't supported it's simply
+     in place. */
+  .landscape__glow {
+    --rise: 4%;
+  }
+
+  .landscape__ridge--1 {
+    --rise: 8%;
+  }
+
+  .landscape__mist--far {
+    --rise: 14%;
+  }
+
+  .landscape__ridge--2 {
+    --rise: 16%;
+  }
+
+  .landscape__ridge--3 {
+    --rise: 26%;
+  }
+
+  .landscape__mist--near {
+    --rise: 32%;
+  }
+
+  .landscape__ridge--4 {
+    --rise: 38%;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      /* Longhand properties, so the minifier can't fold the timeline into the `animation`
+         shorthand (which browsers reject). */
+      .landscape__glow,
+      .landscape__ridge {
+        animation-name: landscape-rise;
+        animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
+        animation-fill-mode: both;
+        animation-timeline: --wordmark;
+        animation-range: entry 0% entry 100%;
+      }
+
+      .landscape__mist {
+        animation-name: mist-drift, landscape-rise;
+        animation-duration: 160s, auto;
+        animation-timing-function: linear, cubic-bezier(0.33, 1, 0.68, 1);
+        animation-iteration-count: infinite, 1;
+        animation-fill-mode: none, both;
+        animation-timeline: auto, --wordmark;
+        animation-range:
+          normal,
+          entry 0% entry 100%;
+      }
+
+      .landscape__mist--near {
+        animation-duration: 110s, auto;
+      }
+    }
+  }
+
+  @keyframes landscape-rise {
+    from {
+      translate: 0 var(--rise);
+    }
+  }
+
+  @keyframes mist-drift {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (forced-colors: active), print {
+    .landscape {
+      display: none;
+    }
+  }
+</style>

@@ -103,6 +103,12 @@ reverse.
   - Autoplay rules allow audio only after a user gesture. Chrome and Edge carry activation across
     same-site navigations, so the score resumes on load there. Other browsers resume on the first
     interaction.
+- **Footer landscape** ([`FooterLandscape.astro`](../src/components/layout/FooterLandscape.astro))
+  - Four ridgelines after the Zagros, generated at build time from seeded noise
+    ([`src/lib/landscape.ts`](../src/lib/landscape.ts)) and inlined as SVG, about 3 KB.
+  - They rise into place on the wordmark's scroll timeline. Mist drifts and a small flock crosses
+    on CSS animations, paused while the footer is off screen.
+  - The scene is still with reduced motion, and hidden in forced colors and print.
 - **Command menu** (Ctrl/⌘ K or `/`)
   - Its entries are rendered at build time, and the script only filters them.
   - Follows the ARIA combobox pattern and matches English names in every locale.
