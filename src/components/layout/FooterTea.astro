@@ -1,11 +1,11 @@
 ---
 /**
- * The footer's tea scene, above the wordmark: the two hands of the logo, tattooed with deq, posed as
- * in the Creation of Adam. One offers Hevalo's tea glass on its saucer, the other reaches for it
- * (src/lib/tea.ts).
+ * The footer's tea scene, above the wordmark: the two hands of the logo, palms down as in the
+ * Creation of Adam, reaching for Hevalo's tea glass between them (src/lib/tea.ts). The backs of the
+ * hands carry deq, the traditional Kurdish hand tattoos.
  *
  * The hands draw together as the footer scrolls in, on the wordmark's timeline. The first time the
- * scene comes into view the glass is set down on the open hand and the tattoos ink in
+ * scene comes into view the glass settles between them and the tattoos ink in
  * (scripts/motion/tea.ts); steam rises while the footer is on screen. Decorative, and still with
  * reduced motion.
  */
@@ -13,49 +13,57 @@ import teaGlass from '../../assets/brand/hevalo-tea-384.webp';
 import { VIEW, tea } from '../../lib/tea';
 
 const viewBox = `0 0 ${VIEW.width} ${VIEW.height}`;
-const { left, right, cup, steam } = tea;
+const { cup, steam } = tea;
+const hands = [
+  { side: 'right', ...tea.right },
+  { side: 'left', ...tea.left },
+] as const;
 ---
 
 <div class="tea" aria-hidden="true" data-tea>
-  {/* One layer per hand, so each moves on the compositor; both share the viewBox and its crop. */}
-  <svg class="tea__layer tea__layer--right" viewBox={viewBox} preserveAspectRatio="xMidYMax slice" focusable="false">
-    <defs>
-      <linearGradient id="tea-arm-right" gradientUnits="userSpaceOnUse" {...right.fade}>
-        <stop offset="0" class="tea__ink" />
-        <stop offset="1" class="tea__ink tea__ink--out" />
-      </linearGradient>
-    </defs>
-    <path class="tea__hand" d={right.hand} stroke="url(#tea-arm-right)" />
-    <g class="tea__deq tea__deq--right">
-      <path d={right.deq.lines} />
-      {right.deq.dots.map(([cx, cy]) => (
-        <circle cx={cx} cy={cy} r="1.3" />
-      ))}
-    </g>
-  </svg>
-
-  <svg class="tea__layer tea__layer--left" viewBox={viewBox} preserveAspectRatio="xMidYMax slice" focusable="false">
-    <defs>
-      <linearGradient id="tea-arm-left" gradientUnits="userSpaceOnUse" {...left.fade}>
-        <stop offset="0" class="tea__ink" />
-        <stop offset="1" class="tea__ink tea__ink--out" />
-      </linearGradient>
-    </defs>
-    <path class="tea__hand" d={left.hand} stroke="url(#tea-arm-left)" />
-    <g class="tea__deq tea__deq--left">
-      <path d={left.deq.lines} />
-      {left.deq.dots.map(([cx, cy]) => (
-        <circle cx={cx} cy={cy} r="1.3" />
-      ))}
-    </g>
-    {/* Hevalo's tea glass, from the shop on hevalo.app, resting on the open hand. */}
-    <image class="tea__glass" href={teaGlass.src} x={cup.x} y={cup.y} width={cup.size} height={cup.size} />
-    <g class="tea__steam">
-      {steam.map((d) => (
-        <path d={d} />
-      ))}
-    </g>
-  </svg>
+  {/* One layer per hand, so each moves on the compositor; both share the viewBox and its crop. The
+      glass rides with the left hand. */}
+  {hands.map((hand) => (
+    <svg class={`tea__layer tea__layer--${hand.side}`} viewBox={viewBox} preserveAspectRatio="xMidYMax slice" focusable="false">
+      <defs>
+        {/* Lit from above, and fading out along the forearm. */}
+        <linearGradient id={`tea-skin-${hand.side}`} gradientUnits="userSpaceOnUse" {...hand.shade}>
+          <stop offset="0" class="tea__skin" />
+          <stop offset="1" class="tea__skin tea__skin--shade" />
+        </linearGradient>
+        <linearGradient id={`tea-fade-${hand.side}`} gradientUnits="userSpaceOnUse" {...hand.fade}>
+          <stop offset="0" stop-color="#fff" />
+          <stop offset="1" stop-color="#000" />
+        </linearGradient>
+        <mask id={`tea-arm-${hand.side}`} maskUnits="userSpaceOnUse" x="0" y="0" width={VIEW.width} height={VIEW.height}>
+          <rect width={VIEW.width} height={VIEW.height} fill={`url(#tea-fade-${hand.side})`} />
+        </mask>
+      </defs>
+      <g mask={`url(#tea-arm-${hand.side})`}>
+        <path class="tea__hand" d={hand.outline} fill={`url(#tea-skin-${hand.side})`} />
+        <path class="tea__creases" d={hand.creases} />
+        <path class="tea__nails" d={hand.nails} />
+        {hand.ring && <path class="tea__ring" d={hand.ring} />}
+        <g class={`tea__deq tea__deq--${hand.side}`}>
+          <path d={hand.deq.lines} />
+          {hand.deq.dots.map(([cx, cy]) => (
+            <circle cx={cx} cy={cy} r="1.9" />
+          ))}
+        </g>
+      </g>
+      {hand.side === 'left' && (
+        <Fragment>
+          {/* Hevalo's tea glass, from the shop on hevalo.app. */}
+          <image class="tea__glass" href={teaGlass.src} x={cup.x} y={cup.y} width={cup.size} height={cup.size} />
+          <g class="tea__steam">
+            {steam.map((d) => (
+              <path d={d} />
+            ))}
+          </g>
+        </Fragment>
+      )}
+    </svg>
+  ))}
 </div>
 
 <style>
@@ -75,14 +83,19 @@ const { left, right, cup, steam } = tea;
     -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
     mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
 
-    --tea-line: var(--color-ink);
-    --tea-deq: #34516e;
+    /* Drawn as Hevalo draws: warm skin under a fine brown line. */
+    --tea-skin: #ecbf9c;
+    --tea-skin-shade: #c98a63;
+    --tea-line: #6b4331;
+    --tea-crease: rgb(132 78 52 / 0.55);
+    --tea-nail: #f7ddcd;
+    --tea-ring: #d6a53e;
+    --tea-deq: #2f4c5e;
     --tea-steam: #ffffff;
     --tea-steam-edge: rgb(120 104 92 / 0.45);
   }
 
   :global(:root[data-theme='dark']) .tea {
-    --tea-deq: #93a8be;
     --tea-steam: rgb(255 255 255 / 0.82);
     --tea-steam-edge: rgb(255 255 255 / 0.25);
   }
@@ -94,30 +107,56 @@ const { left, right, cup, steam } = tea;
     height: 100%;
   }
 
-  /* Hands in a fine outline; the forearms fade out along their length (their strokes' gradients). */
-  .tea__hand {
-    fill: none;
-    stroke-width: 1.35;
+  .tea__skin {
+    stop-color: var(--tea-skin);
+  }
+
+  .tea__skin--shade {
+    stop-color: var(--tea-skin-shade);
+  }
+
+  .tea__hand,
+  .tea__nails,
+  .tea__ring,
+  .tea__creases,
+  .tea__deq {
     stroke-linecap: round;
     stroke-linejoin: round;
+  }
+
+  .tea__hand {
+    stroke: var(--tea-line);
+    stroke-width: 1.3;
     vector-effect: non-scaling-stroke;
   }
 
-  .tea__ink {
-    stop-color: var(--tea-line);
+  .tea__creases {
+    fill: none;
+    stroke: var(--tea-crease);
+    stroke-width: 0.9;
+    vector-effect: non-scaling-stroke;
   }
 
-  .tea__ink--out {
-    stop-opacity: 0;
+  .tea__nails {
+    fill: var(--tea-nail);
+    stroke: var(--tea-crease);
+    stroke-width: 0.8;
+    vector-effect: non-scaling-stroke;
   }
 
-  /* Deq, in the blue-green of tattoo ink. */
+  .tea__ring {
+    fill: var(--tea-ring);
+    stroke: rgb(120 82 20 / 0.7);
+    stroke-width: 0.8;
+    vector-effect: non-scaling-stroke;
+  }
+
+  /* Deq, in the blue-green of tattoo ink, on the backs of the hands. */
   .tea__deq {
     fill: var(--tea-deq);
     stroke: var(--tea-deq);
-    stroke-width: 1.15;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    stroke-width: 1.5;
+    opacity: 0.88;
   }
 
   .tea__deq path {
@@ -145,7 +184,7 @@ const { left, right, cup, steam } = tea;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    /* The first time the scene is seen (motion/tea.ts): the glass is set down on the open hand, the
+    /* The first time the scene is seen (motion/tea.ts): the glass settles between the hands, the
        tattoos ink in, and the steam starts. */
     .tea[data-state] .tea__glass {
       transition:

@@ -1,8 +1,8 @@
 import { isBelowFold, prefersReducedMotion } from './utils';
 
 /**
- * The footer's tea scene (FooterTea.astro): the first time it comes into view, the glass is set
- * down on the open hand and the tattoos ink in. Already on screen when the page loads, it is simply
+ * The footer's tea scene (FooterTea.astro): the first time it comes into view, the glass settles
+ * between the hands and the tattoos ink in. Already on screen when the page loads, it is simply
  * there.
  */
 export function initTea() {

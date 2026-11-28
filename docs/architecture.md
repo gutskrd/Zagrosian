@@ -104,14 +104,15 @@ reverse.
     same-site navigations, so the score resumes on load there. Other browsers resume on the first
     interaction.
 - **Footer tea scene** ([`FooterTea.astro`](../src/components/layout/FooterTea.astro))
-  - The two hands of the logo, tattooed with deq (traditional Kurdish hand tattoos), posed as in the
-    Creation of Adam: one offers Hevalo's tea glass on its saucer, the other reaches for it.
+  - The two hands of the logo, palms down as in the Creation of Adam, reaching for Hevalo's tea glass
+    between them. Their backs carry deq (traditional Kurdish hand tattoos).
   - The hands are cut from the logo's outline by
     [`scripts/footer-hands.mjs`](../scripts/footer-hands.mjs) and posed at build time
-    ([`src/lib/tea.ts`](../src/lib/tea.ts)), which also places the tattoos from their fingertips and
-    the webs between the fingers, and draws the steam.
+    ([`src/lib/tea.ts`](../src/lib/tea.ts)), which finds their fingertips and the webs between the
+    fingers, and places the nails, knuckle creases, tattoos and a ring from them. It also draws the
+    steam.
   - Each hand is its own layer, drawn together on the wordmark's scroll timeline. The first time the
-    scene is seen the glass is set down and the tattoos ink in
+    scene is seen the glass settles and the tattoos ink in
     ([`motion/tea.ts`](../src/scripts/motion/tea.ts)); steam rises while the footer is on screen.
   - The scene is still with reduced motion, and hidden in forced colors and print.
 - **Command menu** (Ctrl/⌘ K or `/`)
