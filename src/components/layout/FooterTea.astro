@@ -1,0 +1,261 @@
+---
+/**
+ * The footer's tea scene, above the wordmark: the two hands of the logo, tattooed with deq, posed as
+ * in the Creation of Adam. One offers an istikan of tea, the other reaches for it (src/lib/tea.ts).
+ *
+ * The hands draw together as the footer scrolls in, on the wordmark's timeline. The first time the
+ * scene comes into view the glass fills with tea (scripts/motion/tea.ts), and steam rises while
+ * the footer is on screen. Decorative, and still with reduced motion.
+ */
+import { VIEW, tea } from '../../lib/tea';
+
+const viewBox = `0 0 ${VIEW.width} ${VIEW.height}`;
+const { left, right, glass } = tea;
+---
+
+<div class="tea" aria-hidden="true" data-tea>
+  {/* One layer per hand, so each moves on the compositor; both share the viewBox and its crop. */}
+  <svg class="tea__layer tea__layer--right" viewBox={viewBox} preserveAspectRatio="xMidYMax slice" focusable="false">
+    <defs>
+      <linearGradient id="tea-arm-right" gradientUnits="userSpaceOnUse" {...right.fade}>
+        <stop offset="0" class="tea__ink" />
+        <stop offset="1" class="tea__ink tea__ink--out" />
+      </linearGradient>
+    </defs>
+    <path class="tea__hand" d={right.hand} stroke="url(#tea-arm-right)" />
+    <path class="tea__deq" d={right.deq.lines} />
+    {right.deq.dots.map(([cx, cy]) => (
+      <circle class="tea__dot" cx={cx} cy={cy} r="1.3" />
+    ))}
+  </svg>
+
+  <svg class="tea__layer tea__layer--left" viewBox={viewBox} preserveAspectRatio="xMidYMax slice" focusable="false">
+    <defs>
+      <linearGradient id="tea-arm-left" gradientUnits="userSpaceOnUse" {...left.fade}>
+        <stop offset="0" class="tea__ink" />
+        <stop offset="1" class="tea__ink tea__ink--out" />
+      </linearGradient>
+      <clipPath id="tea-inside">
+        <path d={glass.inside} />
+      </clipPath>
+    </defs>
+    <path class="tea__hand" d={left.hand} stroke="url(#tea-arm-left)" />
+    <path class="tea__deq" d={left.deq.lines} />
+    {left.deq.dots.map(([cx, cy]) => (
+      <circle class="tea__dot" cx={cx} cy={cy} r="1.3" />
+    ))}
+    <path class="tea__glass" d={glass.body} />
+    <g clip-path="url(#tea-inside)">
+      <rect class="tea__tea" x={glass.tea.x} y={glass.tea.y} width={glass.tea.width} height={glass.tea.height} />
+    </g>
+    <ellipse class="tea__rim" cx={glass.rim.cx} cy={glass.rim.cy} rx={glass.rim.rx} ry={glass.rim.ry} />
+    {/* The thumb holds the glass from the front. */}
+    <path class="tea__thumb" d={left.thumb} />
+    <g class="tea__steam">
+      {glass.steam.map((d) => (
+        <path d={d} />
+      ))}
+    </g>
+  </svg>
+</div>
+
+<style>
+  .tea {
+    position: absolute;
+    z-index: -1;
+    inset-inline: 0;
+    bottom: 0;
+    /* In proportion to the wordmark; on narrow screens taller, showing the middle of the scene at a
+       larger scale. `--cq` first, for browsers without container query units (global.css). */
+    height: max(12rem, calc(34 * var(--cq)));
+    height: max(12rem, 34cqi);
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    /* The forearms fade out toward the sides. */
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+
+    --tea-line: var(--color-ink);
+    --tea-deq: #34516e;
+  }
+
+  :global(:root[data-theme='dark']) .tea {
+    --tea-deq: #93a8be;
+  }
+
+  .tea__layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .tea__hand,
+  .tea__thumb,
+  .tea__glass,
+  .tea__rim {
+    stroke-width: 1.35;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  /* Hands in outline only; the forearms fade out along their length (their strokes' gradients). */
+  .tea__hand {
+    fill: none;
+  }
+
+  .tea__ink {
+    stop-color: var(--tea-line);
+  }
+
+  .tea__ink--out {
+    stop-opacity: 0;
+  }
+
+  /* The thumb is in front of the glass. */
+  .tea__thumb {
+    fill: var(--color-paper);
+    stroke: var(--tea-line);
+  }
+
+  .tea__glass,
+  .tea__rim {
+    stroke: var(--tea-line);
+  }
+
+  /* Deq, in the blue-green of tattoo ink. */
+  .tea__deq {
+    fill: none;
+    stroke: var(--tea-deq);
+    stroke-width: 1.15;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .tea__dot {
+    fill: var(--tea-deq);
+  }
+
+  /* Glass: clear, with the hand seen faintly through it. */
+  .tea__glass {
+    fill: color-mix(in srgb, var(--color-paper) 55%, transparent);
+  }
+
+  .tea__rim {
+    fill: none;
+  }
+
+  /* Tea in the site's one accent, the late sun. */
+  .tea__tea {
+    fill: rgb(var(--sun));
+    fill-opacity: 0.92;
+    /* Percentages in its own box: it rises by its height. */
+    transform-box: fill-box;
+  }
+
+  .tea__steam {
+    fill: none;
+    stroke: var(--tea-line);
+    stroke-opacity: 0.3;
+    stroke-width: 1.1;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .tea__steam path {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* The tea pours the first time the scene is seen (motion/tea.ts); then the steam starts. */
+    .tea[data-state] .tea__tea {
+      transition: transform 1.8s cubic-bezier(0.45, 0, 0.2, 1) 0.4s;
+    }
+
+    .tea[data-state='waiting'] .tea__tea {
+      transform: translateY(100%);
+    }
+
+    .tea[data-state='waiting'] .tea__steam {
+      opacity: 0;
+    }
+
+    .tea[data-state] .tea__steam {
+      transition: opacity 1s ease 1.8s;
+    }
+
+    /* Wisps rise and fade in turn, only while the footer is on screen (`data-footer-visible`,
+       navigation.ts). */
+    .tea__steam path {
+      animation: steam 3.6s ease-in-out infinite;
+    }
+
+    .tea__steam path:nth-child(2) {
+      animation-delay: -1.2s;
+    }
+
+    .tea__steam path:nth-child(3) {
+      animation-delay: -2.4s;
+    }
+
+    :global(:root:not([data-footer-visible])) .tea__steam path {
+      animation-play-state: paused;
+    }
+  }
+
+  @keyframes steam {
+    0% {
+      opacity: 0;
+      transform: translateY(6px) scaleY(0.8);
+    }
+
+    35% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
+      transform: translateY(-14px) scaleY(1.1);
+    }
+  }
+
+  /* As the footer scrolls in, the hands draw together, on the wordmark's timeline (Footer.astro).
+     Where scroll-driven animations aren't supported they're simply in place. */
+  .tea__layer--left {
+    --reach: -9% 5%;
+  }
+
+  .tea__layer--right {
+    --reach: 9% -7%;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      /* Longhand properties, so the minifier can't fold the timeline into the `animation`
+         shorthand (which browsers reject). */
+      .tea__layer {
+        animation-name: tea-reach;
+        animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
+        animation-fill-mode: both;
+        animation-timeline: --wordmark;
+        animation-range: entry 0% entry 100%;
+      }
+    }
+  }
+
+  @keyframes tea-reach {
+    from {
+      translate: var(--reach);
+    }
+  }
+
+  @media (forced-colors: active), print {
+    .tea {
+      display: none;
+    }
+  }
+</style>
