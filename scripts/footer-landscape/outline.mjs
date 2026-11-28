@@ -168,6 +168,35 @@ const paths = (loops, tolerance, minimum = 8) =>
 export const simplify = (points, tolerance) => reduce(points, tolerance);
 
 /**
+ * Smooth outlines of the regions where a sampled field is negative: `field` holds (nx + 1) by
+ * (ny + 1) values, `step` apart from (x0, y0). Loops enclosing less than `smallest` square units
+ * are dropped.
+ */
+export function contours(field, { nx, ny, x0 = 0, y0 = 0, step = 1, tolerance = 0.4, smallest = 0 }) {
+  const area = (loop) =>
+    Math.abs(loop.reduce((sum, [x, y], i) => sum + x * loop[(i + 1) % loop.length][1] - loop[(i + 1) % loop.length][0] * y, 0)) / 2;
+  return paths(
+    trace(field, nx, ny, x0, y0, step).filter((loop) => area(loop) >= smallest),
+    tolerance,
+    4,
+  );
+}
+
+/**
+ * Contours of a field that repeats across a tile: `value(column, row)` on a grid of `columns` by
+ * `rows` points `step` apart, from (0, y0). They run a little past each end of the tile, so copies
+ * side by side overlap.
+ */
+export function tiled(value, { columns, rows, y0 = 0, step = 1, tolerance = 0.35, smallest = 0 }) {
+  const pad = 8;
+  const nx = columns + 2 * pad - 1;
+  const ny = rows - 1;
+  const field = new Float64Array((nx + 1) * (ny + 1));
+  for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) field[j * (nx + 1) + i] = value((i - pad + columns) % columns, j);
+  return contours(field, { nx, ny, x0: -pad * step, y0, step, tolerance, smallest });
+}
+
+/**
  * Outline of shapes blended over `blend` units, with its shadow and light (unless `shading` is
  * false): offsets in view units, multiples of the grid's step.
  */
@@ -179,12 +208,19 @@ export function outline(shapes, { blend = 0, step = 0.25, tolerance = 0.4, shadi
   const nx = Math.ceil((box[2] + margin - x0) / step);
   const ny = Math.ceil((box[3] + margin - y0) / step);
   const field = new Float64Array((nx + 1) * (ny + 1));
+  // A shape whose box is further than the nearest shape so far, plus the blend, can't change the
+  // field there: skip it.
+  const boxes = shapes.map((s) => bounds([s]));
   for (let j = 0; j <= ny; j++) {
     for (let i = 0; i <= nx; i++) {
       const x = x0 + i * step;
       const y = y0 + j * step;
       let d = Infinity;
-      for (const s of shapes) d = blend > 0 ? smin(d, distance(s, x, y), blend) : Math.min(d, distance(s, x, y));
+      shapes.forEach((s, k) => {
+        const [bx0, by0, bx1, by1] = boxes[k];
+        if (Math.hypot(Math.max(bx0 - x, 0, x - bx1), Math.max(by0 - y, 0, y - by1)) >= d + blend) return;
+        d = blend > 0 ? smin(d, distance(s, x, y), blend) : Math.min(d, distance(s, x, y));
+      });
       field[j * (nx + 1) + i] = d;
     }
   }

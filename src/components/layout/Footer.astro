@@ -209,8 +209,8 @@ const registered = !!(address || kvk || vat || phone);
     position: relative;
     isolation: isolate;
     container-type: inline-size;
-    /* Room above the letters for the scene, proportional to the wordmark. */
-    margin-top: max(10.5rem, calc(25 * var(--cq)));
+    /* Room above the letters for the scene (FooterLandscape.astro), proportional to the wordmark. */
+    margin-top: max(11.75rem, calc(25 * var(--cq)));
   }
 
   .site-footer__mark {
@@ -221,16 +221,19 @@ const registered = !!(address || kvk || vat || phone);
 
   .site-footer__mark > span {
     display: grid;
-    /* `--cq` first, for browsers without container query units (global.css). */
-    font-size: calc(24.2 * var(--cq));
-    font-size: 24.2cqi;
+    /* Playfair Display (global.css), sized so the word spans the column exactly: its ink is 4.27em
+       wide. `--cq` first, for browsers without container query units (global.css). */
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: calc(23.41 * var(--cq));
+    font-size: 23.41cqi;
     font-weight: 600;
     line-height: 0.8;
-    letter-spacing: -0.05em;
+    letter-spacing: -0.03em;
     white-space: nowrap;
-    /* Optical alignment with the text column. */
-    margin-left: -0.04em;
-    padding-bottom: 0.2em;
+    /* The Z's side bearing, so the ink lines up with the text column. */
+    margin-left: -0.031em;
+    /* Room for the descender of the g. */
+    padding-bottom: 0.24em;
     /* Stands up from its baseline as the footer scrolls in (motion/index.ts). */
     transform-origin: 50% 100%;
   }

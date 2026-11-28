@@ -1,57 +1,241 @@
 // A galloping horse, in silhouette, for the footer's landscape: one outline per frame of the cycle.
 //
 // The horse is drawn side on, facing right, in units of a hundredth of its height at the withers,
-// y down from the ground. Its body is a few blended shapes; its legs follow the hooves, which are
-// planted and swept back along the ground while they bear weight, then lifted, folded and carried
-// forward. A transverse gallop leading with the right leg: left hind, right hind, left fore, right
-// fore, then all four gathered under the body in the air.
+// y down from the ground. Its body and its neck and head are drawn outlines, which pitch, rise and
+// nod with the stride. Its legs are bones with the thickness of a horse's legs, posed from where
+// the hooves are: each hoof is planted and swept back along the ground while it bears weight, then
+// lifted, folded and carried forward to land again. The mane and tail stream back in the wind. A
+// transverse gallop on the right lead: left hind, right hind, left fore, right fore, then a moment
+// in the air with all four gathered under the body.
 import { outline } from './outline.mjs';
 
-/** Share of the cycle each hoof is on the ground. */
-const STANCE = 0.3;
-/** When each hoof lands, as a fraction of the cycle. */
-const LANDS = { hindLeft: 0.0, hindRight: 0.08, foreLeft: 0.3, foreRight: 0.4 };
-
-/** Each leg's top joint (elbow, stifle), bones to the fetlock, thickness, and hoof travel. */
-const FORE = { top: [30, -62], bones: [33, 21], radii: [6, 3.6, 2.6], reach: [-20, 24], lift: 32, bend: 1 };
-const HIND = { top: [-30, -66], bones: [36, 24], radii: [8.2, 3.8, 2.8], reach: [-30, 14], lift: 24, bend: -1 };
-const PASTERN = 7;
-
-/** How far the ground moves under the horse in one cycle, so planted hooves don't slide. */
-export const STRIDE = (FORE.reach[1] - FORE.reach[0]) / STANCE;
+/** How far the ground moves under the horse in one cycle. */
+export const STRIDE = 220;
 
 const tau = 2 * Math.PI;
 const lerp = (a, b, t) => a + (b - a) * t;
-const ease = (t) => t * t * (3 - 2 * t);
-const turn = ([x, y], deg) => {
+const add = ([ax, ay], [bx, by]) => [ax + bx, ay + by];
+const scale = ([x, y], k) => [x * k, y * k];
+const rotate = ([x, y], [cx, cy], deg) => {
   const a = (deg * Math.PI) / 180;
-  return [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)];
-};
-const cubic = (p0, p1, p2, p3, t) => {
-  const u = 1 - t;
-  return [0, 1].map((k) => u * u * u * p0[k] + 3 * u * u * t * p1[k] + 3 * u * t * t * p2[k] + t * t * t * p3[k]);
+  const [dx, dy] = [x - cx, y - cy];
+  return [cx + dx * Math.cos(a) - dy * Math.sin(a), cy + dx * Math.sin(a) + dy * Math.cos(a)];
 };
 
-/** The hoof on or over the ground, and the pastern's angle from straight down (forward positive). */
-function hoof(leg, lands, p) {
-  const s = (((p - lands) % 1) + 1) % 1;
-  const [back, front] = leg.reach.map((r) => leg.top[0] + r);
-  if (s < STANCE) {
-    const t = s / STANCE;
-    return { at: [lerp(front, back, t), 0], pastern: lerp(30, 52, t) };
+/** A closed or open Catmull-Rom curve through points, sampled `per` times between each pair. */
+function curve(points, { closed = false, per = 6 } = {}) {
+  const n = points.length;
+  const at = (i) => (closed ? points[(i + n) % n] : points[Math.max(0, Math.min(n - 1, i))]);
+  const out = [];
+  for (let i = 0; i < (closed ? n : n - 1); i++) {
+    const [p0, p1, p2, p3] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
+    for (let k = 0; k < per; k++) {
+      const t = k / per;
+      const [t2, t3] = [t * t, t * t * t];
+      out.push(
+        [0, 1].map(
+          (c) =>
+            0.5 *
+            (2 * p1[c] +
+              (-p0[c] + p2[c]) * t +
+              (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * t2 +
+              (-p0[c] + 3 * p1[c] - 3 * p2[c] + p3[c]) * t3),
+        ),
+      );
+    }
   }
-  const t = ease((s - STANCE) / (1 - STANCE));
+  if (!closed) out.push(points[n - 1]);
+  return out;
+}
+
+/** A value that runs smoothly round the cycle through keys of [phase, value]. */
+function loop(keys) {
+  return (p) => {
+    const n = keys.length;
+    let i = keys.findIndex(([q], k) => p >= q && p < (keys[k + 1]?.[0] ?? 1 + keys[0][0]));
+    if (i < 0) i = n - 1;
+    const at = (k) => {
+      const [q, v] = keys[((k % n) + n) % n];
+      return [q + Math.floor(k / n), v];
+    };
+    const [[q1, v1], [q2, v2]] = [at(i), at(i + 1)];
+    const [, v0] = at(i - 1);
+    const [, v3] = at(i + 2);
+    const t = ((((p - q1) % 1) + 1) % 1) / (q2 - q1);
+    return 0.5 * (2 * v1 + (-v0 + v2) * t + (2 * v0 - 5 * v1 + 4 * v2 - v3) * t * t + (-v0 + 3 * v1 - 3 * v2 + v3) * t * t * t);
+  };
+}
+
+/** A strip along a line of points, `widths` wide at each, as a polygon. */
+function strip(points, widths) {
+  const left = [];
+  const right = [];
+  points.forEach((p, i) => {
+    const a = points[Math.max(0, i - 1)];
+    const b = points[Math.min(points.length - 1, i + 1)];
+    const length = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    const normal = [-(b[1] - a[1]) / length, (b[0] - a[0]) / length];
+    left.push(add(p, scale(normal, widths[i] / 2)));
+    right.push(add(p, scale(normal, -widths[i] / 2)));
+  });
+  return [...left, ...right.reverse()];
+}
+
+/** A line of points with widths, smoothed, as a polygon tapering along it. */
+function limb(points, widths, per = 4) {
+  const line = curve(points, { per });
+  const w = curve(
+    widths.map((v, i) => [i, v]),
+    { per },
+  ).map(([, v]) => v);
+  return strip(line, w);
+}
+
+// The body without legs, neck or head: withers, back, croup, buttock, thigh, the flank tucked up
+// behind a deep chest, girth, brisket, point of shoulder.
+const TORSO = [
+  [24, -101],
+  [12, -97],
+  [-4, -94],
+  [-20, -95],
+  [-34, -98],
+  [-46, -97],
+  [-55, -92],
+  [-60, -83],
+  [-59, -72],
+  [-53, -62],
+  [-42, -60],
+  [-32, -66],
+  [-20, -68],
+  [-6, -62],
+  [8, -56],
+  [22, -53],
+  [34, -55],
+  [44, -59],
+  [52, -66],
+  [55, -77],
+  [51, -89],
+  [40, -99],
+];
+// The neck, arched along its crest, and the head: forehead, face, muzzle, chin, jaw, throat.
+const NECK = [
+  [16, -102],
+  [30, -109],
+  [44, -118],
+  [56, -127],
+  [66, -134],
+  [73, -138],
+  [80, -136],
+  [86, -128],
+  [91, -119],
+  [95, -111],
+  [96.5, -106],
+  [94, -102],
+  [88.5, -101.5],
+  [83, -105],
+  [77, -110],
+  [71, -112.5],
+  [66, -112],
+  [61, -106],
+  [56, -97],
+  [53, -87],
+  [38, -86],
+  [26, -98],
+];
+/** The body pitches about its middle, and the neck and head nod about the nape. */
+const CENTRE = [-4, -80];
+const NAPE = [40, -96];
+/** The mane's locks, from the poll back: where on the crest (0 to 1), how long, how far the wind
+    lifts them off the line of the crest (degrees), how thick at the root. */
+const MANE = [
+  [0.02, 26, 56, 4.6],
+  [0.14, 34, 48, 5.6],
+  [0.28, 40, 41, 6],
+  [0.44, 42, 35, 6],
+  [0.6, 39, 30, 5.6],
+  [0.76, 33, 26, 4.8],
+  [0.9, 26, 22, 4],
+];
+/** The tail's locks: how far above or below the middle they fall (-1 to 1), and how long. */
+const TAIL = [
+  [-1, 56],
+  [-0.4, 72],
+  [0.2, 64],
+  [0.7, 70],
+  [1, 52],
+];
+
+// The legs: where each joins the body (it follows the hoof a little, as the shoulder and thigh
+// swing), the length of its two long bones (forearm and cannon, gaskin and cannon), and its
+// thickness from the body down to the coronet.
+const FORE = { top: [32, -57], root: [36, -68], neutral: 8, bones: [30, 21], bend: 1, widths: [14, 11, 8, 6.8, 4.8, 6, 4.5, 5.4] };
+const HIND = { top: [-45, -63], root: [-48, -72], neutral: -8, bones: [32, 25], bend: -1, widths: [19, 15, 10, 7.6, 5.2, 6.2, 4.7, 5.6] };
+const PASTERN = 9;
+/** Each hoof's turn on the ground: when it lands, for how long, and where (x, before the sweep). */
+const LEGS = [
+  { leg: HIND, lands: 0, stance: 0.25, at: -6 },
+  { leg: HIND, lands: 0.11, stance: 0.25, at: -6 },
+  { leg: FORE, lands: 0.38, stance: 0.24, at: 64 },
+  { leg: FORE, lands: 0.48, stance: 0.24, at: 64 },
+];
+
+// The body rises highest in the air and sinks as the forelegs take the weight; it rocks back onto
+// the hind legs and forward onto the forelegs; the head nods against it.
+const LIFT = loop([
+  [0, -1],
+  [0.2, 1],
+  [0.55, 3.5],
+  [0.75, 0],
+  [0.88, -3.5],
+]);
+const PITCH = loop([
+  [0, 3],
+  [0.15, 6],
+  [0.35, 2],
+  [0.55, -5],
+  [0.72, -2],
+  [0.88, 1],
+]);
+const NOD = loop([
+  [0, 4],
+  [0.2, 6],
+  [0.45, -2],
+  [0.6, -6],
+  [0.8, -2],
+]);
+
+/** Where a hoof's fetlock is, and its pastern's angle from straight down (forward positive). */
+function fetlock({ leg, lands, stance, at }, p) {
+  const s = (((p - lands) % 1) + 1) % 1;
+  const sweep = STRIDE * stance;
+  // On the ground: the toe planted, the fetlock sinking under the weight, the heel lifting last.
+  const planted = (t) => {
+    const toe = at - sweep * t;
+    const angle = t < 0.75 ? lerp(30, 55, Math.sin((Math.PI * t) / 1.5)) : lerp(55, -5, (t - 0.75) / 0.25);
+    const coronet = [toe - 3.5, -4.5];
+    const a = (angle * Math.PI) / 180;
+    return { at: [coronet[0] - PASTERN * Math.sin(a), coronet[1] - PASTERN * Math.cos(a)], angle };
+  };
+  if (s < stance) return planted(s / stance);
+  // In the air: lifted, folded and carried forward to land.
+  const u = (s - stance) / (1 - stance);
+  const [from, to] = [planted(1), planted(0)];
   const fore = leg === FORE;
-  // Lifted and folded: the foreleg tucks its hoof up behind its knee, the hind leg less so.
-  const at = cubic([back, 0], [back - (fore ? 14 : 6), -leg.lift], [front + (fore ? 16 : 6), -leg.lift * 0.85], [front, 0], t);
-  const flick = Math.sin(Math.PI * Math.min(1, t * 1.3));
-  return { at, pastern: lerp(52, 30, t) - (fore ? 110 : 75) * flick };
+  const path = fore
+    ? [from.at, [from.at[0] - 2, -22], [from.at[0] + 9, -35], [from.at[0] + 28, -40], [to.at[0] + 2, -32], [to.at[0] + 8, -20], to.at]
+    : [from.at, [from.at[0] - 4, -24], [from.at[0] + 10, -34], [from.at[0] + 34, -31], [to.at[0] - 2, -20], to.at];
+  const angles = fore ? [-5, -75, -125, -85, -20, 15, 30] : [-5, -45, -75, -40, 5, 30];
+  const knots = path.map((_, i) => i / (path.length - 1));
+  const k = Math.min(knots.length - 2, Math.floor(u * (knots.length - 1)));
+  const t = (u - knots[k]) / (knots[k + 1] - knots[k]);
+  const points = curve(path, { per: 32 });
+  const position = points[Math.min(points.length - 1, Math.round(u * (points.length - 1)))];
+  return { at: position, angle: lerp(angles[k], angles[k + 1], t * t * (3 - 2 * t)) };
 }
 
 /** Two bones from `top` toward `end`, the joint on the side `bend` (+1 front, -1 back). */
-function twoBones(top, end, [a, b], bend) {
-  const dx = end[0] - top[0];
-  const dy = end[1] - top[1];
+function bones(top, end, [a, b], bend) {
+  const [dx, dy] = [end[0] - top[0], end[1] - top[1]];
   const full = Math.hypot(dx, dy);
   const d = Math.min(full, a + b - 0.01);
   const angle = Math.atan2(dy, dx);
@@ -65,140 +249,97 @@ function twoBones(top, end, [a, b], bend) {
 
 /** The shapes of the horse at phase p, in horse units. */
 function shapes(p) {
-  // The body rises highest in the air and sinks as the forelegs take the weight; it rocks forward
-  // onto the forelegs and back onto the hind legs, and the head nods against it.
-  const centre = [-5, -84];
-  const lift = -3.5 * Math.cos(tau * (p - 0.86));
-  const pitch = 4 * Math.cos(tau * (p - 0.12));
-  const nod = 5 * Math.cos(tau * (p - 0.5));
-  const body = ([x, y]) => {
-    const [rx, ry] = turn([x - centre[0], y - centre[1]], -pitch);
-    return [centre[0] + rx, centre[1] + ry + lift];
-  };
-  const head = ([x, y]) => body(turn([x - 40, y + 98], nod).map((v, i) => v + [40, -98][i]));
-
+  const lift = LIFT(p);
+  const pitch = PITCH(p);
+  const nod = NOD(p);
+  const body = (point) => add(rotate(point, CENTRE, -pitch), [0, lift]);
+  const head = (point) => body(rotate(point, NAPE, -nod));
   const out = [];
+  const polygon = (points) => out.push({ kind: 'polygon', points });
   const capsule = (a, ra, b, rb) => out.push({ kind: 'capsule', a, ra, b, rb });
-  const circle = (c, r) => out.push({ kind: 'circle', c, r });
-  const ellipse = (c, rx, ry, deg, at = body) =>
-    out.push({
-      kind: 'polygon',
-      points: Array.from({ length: 40 }, (_, i) => {
-        const [x, y] = turn([rx * Math.cos((tau * i) / 40), ry * Math.sin((tau * i) / 40)], deg);
-        return at([c[0] + x, c[1] + y]);
-      }),
-    });
 
-  // Chest, sloping shoulder, withers, barrel, hindquarters and thigh.
-  circle(body([40, -80]), 18);
-  ellipse([28, -86], 15, 22, -24);
-  circle(body([18, -95]), 12);
-  ellipse([-5, -84], 40, 20, -2);
-  circle(body([-36, -89]), 18);
-  circle(body([-49, -86]), 12.5);
-  ellipse([-37, -74], 13, 20, 16);
+  polygon(curve(TORSO, { closed: true, per: 5 }).map(body));
+  polygon(curve(NECK, { closed: true, per: 5 }).map(head));
+  // Ears, pricked a little back.
+  capsule(head([72, -137.5]), 2.2, head([69, -148.5]), 0.5);
+  capsule(head([75.5, -137.5]), 2, head([74, -149]), 0.5);
 
-  // Neck, arched along its crest, and the head: broad at the cheek, narrowing to the muzzle.
-  const crest = [
-    [32, -95, 18.5],
-    [49, -111, 13.5],
-    [63, -122, 10.2],
-    [72, -129, 8.4],
-  ];
-  for (let i = 0; i < crest.length - 1; i++) capsule(head(crest[i]), crest[i][2], head(crest[i + 1]), crest[i + 1][2]);
-  capsule(head([44, -86]), 14, head([70, -114]), 10);
-  circle(head([78, -116]), 11.8);
-  capsule(head([75, -127]), 8.4, head([98, -100]), 6.4);
-  capsule(head([81, -111]), 9.4, head([99, -95]), 6.3);
-  circle(head([100.5, -97]), 6.8);
-  // Ears, pricked and laid back a little.
-  capsule(head([72, -130]), 2.8, head([66, -143]), 0.6);
-  capsule(head([75, -129]), 2.6, head([71, -142]), 0.6);
-
-  // Mane: a mass along the crest, its locks streaming back in a travelling wave.
-  for (let i = 0; i < crest.length - 1; i++) {
-    const [a, b] = [crest[i], crest[i + 1]];
-    capsule(head([a[0] - 2, a[1] - a[2] + 2]), 4, head([b[0] - 2, b[1] - b[2] + 2]), 3);
-  }
-  for (let k = 0; k < 5; k++) {
-    const t = k / 4;
-    const root = head([lerp(70, 34, t), lerp(-134, -108, t)]);
-    let point = root;
-    for (let j = 1; j <= 3; j++) {
-      const wave = Math.sin(tau * (p * 2 - t * 0.7 - j * 0.2)) * 2.4 * j;
-      const next = [root[0] - 8 * j - 3 * t, root[1] - 1.5 * j + j * j * 0.8 + wave];
-      capsule(point, 4.2 - j * 1.1, next, 3.4 - j * 1.1);
-      point = next;
+  // The mane: a few locks along the crest, streaming back along it and lifted off it by the wind,
+  // their ends curling up, a wave running down them.
+  const poll = head([72, -137]);
+  const withers = head([20, -103]);
+  const slope = Math.atan2(withers[1] - poll[1], withers[0] - poll[0]);
+  for (const [t, length, wind, thick] of MANE) {
+    const root = add(add(poll, scale([withers[0] - poll[0], withers[1] - poll[1]], t)), [0, 3.5]);
+    const angle = slope + (wind * Math.PI) / 180;
+    const along = [Math.cos(angle), Math.sin(angle)];
+    const up = [along[1], -along[0]];
+    const points = [root];
+    for (let j = 1; j <= 8; j++) {
+      const s = j / 8;
+      const wave = Math.sin(tau * (p * 2 - s * 0.8 - t * 0.9)) * 2.6 * s * s;
+      points.push(add(root, add(scale(along, length * s), scale(up, 7 * s * s + wave))));
     }
+    for (let j = 0; j < points.length - 1; j++)
+      capsule(points[j], thick * (1 - j / 8) ** 1.3 + 0.35, points[j + 1], thick * (1 - (j + 1) / 8) ** 1.3 + 0.35);
   }
 
-  // Tail: from the dock, full and flowing back in a travelling wave, fraying at the end.
-  const dock = body([-52, -97]);
-  let previous = dock;
-  for (let k = 1; k <= 7; k++) {
-    const t = k / 7;
-    const wave = Math.sin(tau * (p - t * 0.8)) * (1.5 + 7 * t);
-    // Lifted from the dock, then falling away in an arc.
-    const point = [dock[0] - 50 * t, dock[1] - 12 * t + 30 * t * t + wave];
-    capsule(previous, 9 - 5.4 * (t - 1 / 7), point, 9 - 5.4 * t);
-    if (k >= 3) {
-      const spread = (k - 5) * 4;
-      capsule(point, 2.4, [point[0] - 12, point[1] + spread + wave * 0.5], 0.6);
+  // The tail: lifted from the dock, then flowing back in a mass that parts into locks at its end.
+  const dock = body([-56, -93]);
+  const base = body([-66, -97]);
+  capsule(dock, 5, base, 5);
+  for (const [spread, length] of TAIL) {
+    const points = [base];
+    for (let j = 1; j <= 9; j++) {
+      const s = j / 9;
+      const wave = Math.sin(tau * (p - s * 0.8 - spread * 0.22)) * (1 + 6 * s);
+      points.push([base[0] - length * s, base[1] - 10 * s + 16 * s * s + spread * 6 * s ** 2 + wave]);
     }
-    previous = point;
+    for (let j = 0; j < points.length - 1; j++)
+      capsule(points[j], 5.6 * (1 - j / 9) ** 0.6 + 0.4, points[j + 1], 5.6 * (1 - (j + 1) / 9) ** 0.6 + 0.4);
   }
 
-  // Legs.
-  for (const [leg, lands] of [
-    [FORE, LANDS.foreLeft],
-    [FORE, LANDS.foreRight],
-    [HIND, LANDS.hindLeft],
-    [HIND, LANDS.hindRight],
-  ]) {
-    const top = body(leg.top);
-    const { at, pastern } = hoof(leg, lands, p);
-    const down = [Math.sin((pastern * Math.PI) / 180), Math.cos((pastern * Math.PI) / 180)];
-    const side = [down[1], -down[0]];
-    const [joint, fetlock] = twoBones(top, [at[0] - down[0] * (PASTERN + 4), at[1] - down[1] * (PASTERN + 4)], leg.bones, leg.bend);
-    const coronet = [fetlock[0] + down[0] * PASTERN, fetlock[1] + down[1] * PASTERN];
-    const [r0, r1, r2] = leg.radii;
+  // The legs, each from where it joins the body to the hoof.
+  for (const turn of LEGS) {
+    const { leg } = turn;
+    const { at, angle } = fetlock(turn, p);
+    const top = body([leg.top[0] + 0.28 * (at[0] - leg.top[0] - leg.neutral), leg.top[1]]);
+    const [joint, end] = bones(top, at, leg.bones, leg.bend);
+    const a = (angle * Math.PI) / 180;
+    const down = [Math.sin(a), Math.cos(a)];
+    const coronet = add(end, scale(down, PASTERN));
+    const pastern = add(end, scale(down, PASTERN / 2));
     // Where the leg leaves the body: the forearm's muscle, the gaskin under the thigh.
-    if (leg === HIND) capsule(body([-38, -78]), 12, top, r0 + 2);
-    else capsule(body([32, -72]), 9.5, top, r0 + 1);
-    capsule(top, r0, joint, r1);
-    // Knee in front, hock behind.
-    circle([joint[0] + leg.bend * 0.8, joint[1]], r1 + 0.9);
-    capsule(joint, r1 - 0.6, fetlock, r2);
-    circle(fetlock, r2 + 1);
-    capsule(fetlock, r2 - 0.2, coronet, 2.6);
-    // Hoof: a wedge, wider at the ground.
-    const sole = [coronet[0] + down[0] * 4.2, coronet[1] + down[1] * 4.2];
-    out.push({
-      kind: 'polygon',
-      points: [
-        [coronet[0] - side[0] * 2.9, coronet[1] - side[1] * 2.9],
-        [coronet[0] + side[0] * 2.9, coronet[1] + side[1] * 2.9],
-        [sole[0] + side[0] * 4.2, sole[1] + side[1] * 4.2],
-        [sole[0] - side[0] * 3.6, sole[1] - side[1] * 3.6],
-      ],
-    });
+    const root = body(leg.root);
+    const upper = add(top, scale([joint[0] - top[0], joint[1] - top[1]], 0.45));
+    const lower = add(joint, scale([end[0] - joint[0], end[1] - joint[1]], 0.5));
+    polygon(limb([root, top, upper, joint, lower, end, pastern, coronet], leg.widths));
+    // The knee in front, the point of the hock behind.
+    out.push({ kind: 'circle', c: add(joint, [leg.bend * 0.8, 0]), r: leg.widths[3] / 2 + 0.4 });
+    // The hoof: a wedge, its sole flat on the ground while it is planted.
+    const side = [down[1], -down[0]];
+    const grounded = Math.max(0, Math.min(1, (coronet[1] + 9) / 4));
+    const flat = (q) => [q[0], lerp(q[1], 0, grounded)];
+    const point = (along, across) => add(coronet, add(scale(down, along), scale(side, across)));
+    polygon([point(0, -3), point(-0.5, 3), flat(point(5.5, 4)), flat(point(5, -3.2)), point(2.6, -3.8)]);
   }
   return out;
 }
 
 /**
- * Outlines of `frames` evenly spaced phases of the gallop, at `scale` view units per horse unit,
+ * Outlines of `frames` evenly spaced phases of the gallop, at `size` view units per horse unit,
  * starting `from` a phase where the legs reach out front and back (the still frame, with reduced
- * motion).
+ * motion). Each frame is drawn as the horse is halfway through the time it is shown, so a planted
+ * hoof is never more than half a frame's travel off the moving ground.
  */
-export function gallop(frames, scale, from = 0.33) {
+export function gallop(frames, size, from = 0.33) {
   return Array.from({ length: frames }, (_, i) => {
-    const scaled = shapes((from + i / frames) % 1).map((s) => {
-      const at = ([x, y]) => [x * scale, y * scale];
-      if (s.kind === 'capsule') return { ...s, a: at(s.a), b: at(s.b), ra: s.ra * scale, rb: s.rb * scale };
-      if (s.kind === 'circle') return { ...s, c: at(s.c), r: s.r * scale };
+    const scaled = shapes((from + (i + 0.5) / frames) % 1).map((s) => {
+      const at = ([x, y]) => [x * size, y * size];
+      if (s.kind === 'capsule') return { ...s, a: at(s.a), b: at(s.b), ra: s.ra * size, rb: s.rb * size };
+      if (s.kind === 'circle') return { ...s, c: at(s.c), r: s.r * size };
       return { ...s, points: s.points.map(at) };
     });
-    return outline(scaled, { blend: 3.2 * scale, tolerance: 0.5, shading: false }).d;
+    return outline(scaled, { blend: 3 * size, step: 0.25, tolerance: 0.4, shading: false }).d;
   });
 }

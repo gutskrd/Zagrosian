@@ -24,9 +24,12 @@ When the logo changes, also regenerate the favicons, app icons and social images
 
 ## Footer landscape
 
-The mountains, hills, meadow, clouds and the galloping horse in `src/assets/landscape/` are drawn in
-code. Regenerate them, and `landscape.css` with their positions and speeds, with
-`node scripts/footer-landscape.mjs` (it takes about a minute).
+The mountains, meadow, clouds and the galloping horse in `src/assets/landscape/` are drawn in code.
+The mountains are the real ranges round Rawanduz, from NASA's SRTM elevation data (public domain),
+as served in the Terrarium tiles of the AWS Open Data terrain dataset. The first run downloads about
+16 MB of tiles into `node_modules/.cache/zagros-terrain/`. Regenerate the drawings, and
+`landscape.css` with their positions and speeds, with `node scripts/footer-landscape.mjs` (it takes
+about a minute).
 
 ## Icons and social images
 
@@ -42,12 +45,13 @@ code. Regenerate them, and `landscape.css` with their positions and speeds, with
 ## Color
 
 The palette is black and white. The one accent is late sunlight (`--color-sun` and `--sun` in
-`global.css`), taken from photographs of Hevalo's kilims. It appears in four places:
+`global.css`), taken from photographs of Hevalo's kilims. It appears in five places:
 
 - behind the hero logo;
 - behind the book;
 - across the rug;
-- on the footer wordmark.
+- on the footer wordmark;
+- in the sun over the footer's mountains, whose golds are matched to it.
 
 ## Rug
 
@@ -78,6 +82,8 @@ sharp at any size. The source PNGs are kept for reference.
 
 - **Inter** (Latin) and **Vazirmatn** (Arabic, Sorani and Persian) are self-hosted variable fonts
   under the OFL.
+- **The footer's wordmark** is set in Playfair Display 600, also under the OFL: Fontsource's Latin
+  file, unmodified. The font's name is reserved, so it isn't subset.
 - **Kurdish phrases** use the same serif stack as hevalo.app: Iowan Old Style, Palatino Linotype,
   Palatino, Georgia. These are system fonts, so nothing is downloaded.
 - **Turkish and Kurmanji glyphs:** Inter's Latin file lacks Ğ ğ İ Ş ş. They come from a subset,
