@@ -4,19 +4,20 @@
 // round Rawanduz, in Kurdistan, seen from above the valley, in six layers by distance
 // (scripts/footer-landscape/terrain.mjs), lit by a low sun from the west. A full circle round the
 // viewpoint is one tile, so the page can slide each layer left by a tile forever, the nearer
-// layers faster. Clouds drift above them, and the horse (scripts/footer-landscape/horse.mjs)
-// gallops over a meadow that moves at the pace of its stride.
+// layers faster. Clouds drift above them, and the horse (scripts/footer-landscape/horse.mjs, from
+// the animation in src/assets/landscape/horse.gif) gallops over a meadow that moves at the pace of
+// its stride.
 //
-// The drawings are shapes only, used as CSS masks over colours the component sets for each theme.
-// landscape.css carries what the stylesheet needs to place them: the mask files, where things
-// are and how fast they move.
+// The drawings are shapes only (the horse a strip of silhouettes), used as CSS masks over colours
+// the component sets for each theme. landscape.css carries what the stylesheet needs to place them:
+// the mask files, where things are and how fast they move.
 //
 // Usage: node scripts/footer-landscape.mjs (after `npm install`; the first run downloads about 16
 // MB of elevation tiles, and drawing takes about a minute)
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { compact } from './footer-landscape/geometry.mjs';
-import { gallop, STRIDE } from './footer-landscape/horse.mjs';
+import { POSE_STRIDE, strip } from './footer-landscape/horse.mjs';
 import { tiled } from './footer-landscape/outline.mjs';
 import { CLOUD, clouds, grass, meadow, silhouette } from './footer-landscape/scenery.mjs';
 import { elevation, panorama, shapes, SKY } from './footer-landscape/terrain.mjs';
@@ -33,25 +34,24 @@ const VIEWPOINT = { lat: 36.61, lon: 44.53, eye: 200, bearing: 300 };
 const SUN = { azimuth: 250, elevation: 18 };
 /** The ranges, far to near: bands of distance (m), and how fast each passes, the meadow being 1. */
 const RANGES = [
-  { band: [45000, 85000], speed: 0.03 },
-  { band: [28000, 45000], speed: 0.045 },
-  { band: [16000, 28000], speed: 0.065 },
-  { band: [9000, 16000], speed: 0.09 },
-  { band: [5000, 9000], speed: 0.13 },
-  { band: [2500, 5000], speed: 0.19 },
+  { band: [45000, 85000], speed: 0.016 },
+  { band: [28000, 45000], speed: 0.024 },
+  { band: [16000, 28000], speed: 0.035 },
+  { band: [9000, 16000], speed: 0.048 },
+  { band: [5000, 9000], speed: 0.07 },
+  { band: [2500, 5000], speed: 0.1 },
 ];
 /** The clouds: wisps high up and heaps lower down, between these heights; they drift a little faster
     than the far range. */
-const CLOUDS = { seed: 1, high: 96, low: 196, from: 50, to: 240, speed: 0.04 };
+const CLOUDS = { seed: 1, high: 96, low: 196, from: 50, to: 240, speed: 0.022 };
 /** Elevations the panorama spans, in degrees, and its resolution: two pixels to a view unit. */
 const ANGLES = [13.5, -4];
 const COLUMNS = 2 * TILE;
-/** Where the horse's hooves touch the meadow (x from the middle of the screen), its size, and the
-    frames of its gallop: each in a cell of the strip, its hooves at `origin` in the cell. */
+/** Where the horse's hooves touch the meadow; where the horse is (x from the middle of the screen),
+    its size (view units to a pixel of its animation), and the pose its strip starts from: legs
+    reaching out front and back, the still frame with reduced motion. */
 const GROUND = 300;
-const HORSE = { x: 20, scale: 0.72, frames: 16, cell: [210, 118], origin: [125, 114] };
-/** How long one stride takes, in seconds. */
-const STRIDE_SECONDS = 0.66;
+const HORSE = { x: 20, scale: 0.46, first: 4 };
 
 /** Where the scene fades out behind the letters (FooterLandscape.astro): nothing below shows. */
 const FLOOR = 366;
@@ -128,14 +128,10 @@ cloud('clouds-sunlit', (x, y) => Math.max(CLOUD - sky(x, y), sky(x, y - 8) - CLO
 cloud('clouds-shade', (x, y) => Math.max(CLOUD - sky(x, y), sky(x, y + 6) - CLOUD));
 
 console.log('Drawing the horse…');
-const [cw, ch] = HORSE.cell;
-const frames = gallop(HORSE.frames, HORSE.scale);
-const strip = frames
-  .map((d, i) => `<path transform="translate(${i * cw + HORSE.origin[0]} ${HORSE.origin[1]})" d="${compact(d)}"/>`)
-  .join('');
-const horse = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${HORSE.frames * cw} ${ch}" preserveAspectRatio="none">${strip}</svg>\n`;
-writeFileSync(out('horse.svg'), horse);
-sizes.horse = horse.length;
+const horse = await strip(fileURLToPath(new URL('../src/assets/landscape/horse.gif', import.meta.url)), { first: HORSE.first });
+writeFileSync(out('horse.webp'), horse.image);
+sizes['horse.webp'] = horse.image.length;
+const [hw, hh] = horse.size.map((v) => round(v * HORSE.scale));
 
 // What the stylesheet needs, in view units (the scene is HEIGHT tall). The sun sits over the far
 // range, at its bearing, and moves with it.
@@ -167,14 +163,14 @@ const css = [
   --horizon: ${HORIZON};
   --sun-x: ${round(sun)};
   --sun-y: ${HORIZON - 7 * DEGREE};
-  --horse-x: ${HORSE.x - HORSE.origin[0]};
-  --horse-y: ${GROUND - HORSE.origin[1]};
-  --horse-width: ${cw};
-  --horse-height: ${ch};
-  --horse-frames: ${HORSE.frames};
-  --stride: ${STRIDE_SECONDS}s;
+  --horse-x: ${round(HORSE.x - hw / 2)};
+  --horse-y: ${round(GROUND - horse.ground * HORSE.scale)};
+  --horse-width: ${hw};
+  --horse-height: ${hh};
+  --horse-frames: ${horse.frames};
+  --stride: ${round(horse.frames * horse.seconds)}s;
   /* A tile passes under the horse in this many strides. */
-  --strides-per-tile: ${round(TILE / (STRIDE * HORSE.scale))};
+  --strides-per-tile: ${round(TILE / (horse.frames * POSE_STRIDE * HORSE.scale))};
 }
 `,
   `.landscape__drift--sun {
@@ -198,10 +194,11 @@ const css = [
   }),
   layer('meadow', 1, tops.meadow, [['ground', 'meadow']]),
   `.landscape__gallop {
-  -webkit-mask-image: url('./horse.svg');
-  mask-image: url('./horse.svg');
+  -webkit-mask-image: url('./horse.webp');
+  mask-image: url('./horse.webp');
 }
 `,
 ].join('\n');
 writeFileSync(out('landscape.css'), css);
-for (const [name, size] of Object.entries(sizes)) console.log(`${name}.svg ${(size / 1024).toFixed(1)} KB`);
+for (const [name, size] of Object.entries(sizes))
+  console.log(`${name.includes('.') ? name : `${name}.svg`} ${(size / 1024).toFixed(1)} KB`);

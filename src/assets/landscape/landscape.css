@@ -6,24 +6,24 @@
   --horizon: 300;
   --sun-x: 1377.78;
   --sun-y: 160;
-  --horse-x: -105;
-  --horse-y: 186;
-  --horse-width: 210;
-  --horse-height: 118;
-  --horse-frames: 16;
-  --stride: 0.66s;
+  --horse-x: -81.89;
+  --horse-y: 188.68;
+  --horse-width: 203.78;
+  --horse-height: 112.24;
+  --horse-frames: 9;
+  --stride: 0.72s;
   /* A tile passes under the horse in this many strides. */
-  --strides-per-tile: 10.1;
+  --strides-per-tile: 4.99;
 }
 
 .landscape__drift--sun {
-  --speed: 0.03;
+  --speed: 0.016;
   --box-top: 0;
   --box-height: 366;
 }
 
 .landscape__drift--clouds {
-  --speed: 0.04;
+  --speed: 0.022;
   --top: 89;
   --box-top: 85;
   --box-height: 155;
@@ -45,7 +45,7 @@
 }
 
 .landscape__drift--range-1 {
-  --speed: 0.03;
+  --speed: 0.016;
   --top: 239;
   --box-top: 237;
   --box-height: 129;
@@ -67,7 +67,7 @@
 }
 
 .landscape__drift--range-2 {
-  --speed: 0.045;
+  --speed: 0.024;
   --top: 210;
   --box-top: 208;
   --box-height: 158;
@@ -89,7 +89,7 @@
 }
 
 .landscape__drift--range-3 {
-  --speed: 0.065;
+  --speed: 0.035;
   --top: 179.5;
   --box-top: 177;
   --box-height: 189;
@@ -111,7 +111,7 @@
 }
 
 .landscape__drift--range-4 {
-  --speed: 0.09;
+  --speed: 0.048;
   --top: 119.5;
   --box-top: 117;
   --box-height: 249;
@@ -133,7 +133,7 @@
 }
 
 .landscape__drift--range-5 {
-  --speed: 0.13;
+  --speed: 0.07;
   --top: 90;
   --box-top: 88;
   --box-height: 278;
@@ -155,7 +155,7 @@
 }
 
 .landscape__drift--range-6 {
-  --speed: 0.19;
+  --speed: 0.1;
   --top: 99.5;
   --box-top: 97;
   --box-height: 269;
@@ -189,6 +189,6 @@
 }
 
 .landscape__gallop {
-  -webkit-mask-image: url('./horse.svg');
-  mask-image: url('./horse.svg');
+  -webkit-mask-image: url('./horse.webp');
+  mask-image: url('./horse.webp');
 }
