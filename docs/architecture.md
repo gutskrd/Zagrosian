@@ -111,14 +111,15 @@ reverse.
     from SRTM elevation data: rays are marched out through six bands of distance, every patch of
     ground they meet is lit by the sun from its slope, and the light is cut into ground, shade and
     full sun. A full circle is one tile, so the ranges repeat without a seam, like the clouds, which
-    are noise that tiles. The horse is an original gallop of 16 frames in one strip: drawn outlines
-    for the body, neck and head, legs posed from where the hooves are, and a mane and tail that
-    stream back in the wind.
-  - The drawings are shapes only, used as CSS masks over colours set per theme, and cached across
-    pages rather than inlined. Each layer is drawn twice side by side and slid left by a tile forever
-    on the compositor, nearer ranges faster. The sun moves with the far range, so the light on the
-    mountains always comes from it; the meadow moves at the pace of the horse's stride, so its hooves
-    don't slide. The horse steps through its strip once per stride.
+    are noise that tiles. The horse is a gallop animation
+    ([`horse.gif`](../src/assets/landscape/horse.gif)) made into a strip of its nine poses, kept to
+    the silhouette, its edges smoothed and its dithered hair turned to half tones.
+  - The drawings are shapes only (the horse a strip of silhouettes), used as CSS masks over colours
+    set per theme, and cached across pages rather than inlined. Each layer is drawn twice side by
+    side and slid left by a tile forever on the compositor, nearer ranges faster. The sun moves with
+    the far range, so the light on the mountains always comes from it; the meadow moves at the pace
+    of the horse's stride, so its hooves don't slide. The horse steps through its strip once per
+    stride.
   - The layers rise into place on the wordmark's scroll timeline. Everything pauses while the footer
     is off screen, and stands still with reduced motion. Hidden in forced colors and print.
 - **Command menu** (Ctrl/⌘ K or `/`)
