@@ -104,15 +104,21 @@ reverse.
     same-site navigations, so the score resumes on load there. Other browsers resume on the first
     interaction.
 - **Footer landscape** ([`FooterLandscape.astro`](../src/components/layout/FooterLandscape.astro))
-  - A horse gallops through the Zagros at the end of the day: ranges of mountains one behind the
-    other, hills, a meadow, clouds and a low sun.
+  - A horse gallops through the Zagros at the end of the day, past six ranges of real mountains,
+    under drifting clouds and a low sun (a moon in the dark theme).
   - Drawn by [`scripts/footer-landscape.mjs`](../scripts/footer-landscape.mjs) into
-    `src/assets/landscape/`. Every layer is a seamless tile; the horse is an original gallop cycle of
-    12 frames in one strip, posed from a skeleton whose hooves stay planted while they bear weight.
+    `src/assets/landscape/`. The mountains are a full circle seen from above the valley at Rawanduz,
+    from SRTM elevation data: rays are marched out through six bands of distance, every patch of
+    ground they meet is lit by the sun from its slope, and the light is cut into ground, shade and
+    full sun. A full circle is one tile, so the ranges repeat without a seam, like the clouds, which
+    are noise that tiles. The horse is an original gallop of 16 frames in one strip: drawn outlines
+    for the body, neck and head, legs posed from where the hooves are, and a mane and tail that
+    stream back in the wind.
   - The drawings are shapes only, used as CSS masks over colours set per theme, and cached across
     pages rather than inlined. Each layer is drawn twice side by side and slid left by a tile forever
-    on the compositor, nearer layers faster; the meadow moves at the pace of the horse's stride, so
-    its hooves don't slide. The horse steps through its strip once per stride.
+    on the compositor, nearer ranges faster. The sun moves with the far range, so the light on the
+    mountains always comes from it; the meadow moves at the pace of the horse's stride, so its hooves
+    don't slide. The horse steps through its strip once per stride.
   - The layers rise into place on the wordmark's scroll timeline. Everything pauses while the footer
     is off screen, and stands still with reduced motion. Hidden in forced colors and print.
 - **Command menu** (Ctrl/⌘ K or `/`)
@@ -148,6 +154,7 @@ and Chrome 91+. Neither needs syntax lowering, but several features need a fallb
   - Inter is preloaded.
   - The extra glyphs for Turkish and Kurmanji (Ğ ğ İ Ş ş) load only on pages that use them.
   - Vazirmatn loads only when Arabic script is on screen.
+  - Playfair Display, for the footer's wordmark, is not preloaded.
 - Book pages and the rug texture are served as WebP in two sizes. Fingerprinted assets are cached
   for a year.
 - A `Speculation-Rules` header prerenders same-site pages on hover in Chromium browsers.
