@@ -6,7 +6,8 @@ import { isOpen } from './utils/popover';
 
 /**
  * Adds a hairline under the sticky header once the page has scrolled, and marks when the footer's
- * wordmark is on screen, where the header shows only the logo mark (Header.astro).
+ * wordmark is on screen (`data-footer-visible` on <html>): the header then shows only the logo
+ * mark (Header.astro), and the mist in the footer's landscape drifts (FooterLandscape.astro).
  */
 export function initHeader() {
   const header = document.querySelector<HTMLElement>('[data-site-header]');
@@ -14,7 +15,8 @@ export function initHeader() {
 
   const footerMark = document.querySelector('[data-footer-mark]');
   if (footerMark && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => header.toggleAttribute('data-footer-visible', entry.isIntersecting)).observe(footerMark);
+    const root = document.documentElement;
+    new IntersectionObserver(([entry]) => root.toggleAttribute('data-footer-visible', entry.isIntersecting)).observe(footerMark);
   }
 
   let queued = false;
