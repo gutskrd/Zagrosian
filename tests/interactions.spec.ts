@@ -146,27 +146,26 @@ test.describe('footer', () => {
   });
 });
 
-test.describe('footer tea', () => {
+test.describe('footer landscape', () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 
-  test('pours the tea the first time the wordmark is fully in view', async ({ page }) => {
+  test('gallops only while the footer is on screen', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
-    const scene = page.locator('[data-tea]');
-    const tea = scene.locator('.tea__glass--tea');
-    await expect(scene).toHaveAttribute('data-state', 'waiting');
-    await expect(tea).toHaveCSS('opacity', '0');
+    const horse = page.locator('.landscape__gallop');
+    const meadow = page.locator('.landscape__drift--meadow');
+    await expect(horse).toHaveCSS('animation-play-state', 'paused');
+    await expect(meadow).toHaveCSS('animation-play-state', /^paused/);
 
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    await expect(scene).toHaveAttribute('data-state', 'pouring');
-    await expect(tea).toHaveCSS('opacity', '1');
-    await expect(scene).toHaveAttribute('data-state', 'served', { timeout: 8000 });
+    await expect(horse).toHaveCSS('animation-play-state', 'running');
+    await expect(meadow).toHaveCSS('animation-play-state', /^running/);
   });
 
-  test('stands still, the glass already full, with reduced motion', async ({ page }) => {
+  test('stands still with reduced motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/', { waitUntil: 'networkidle' });
-    const scene = page.locator('[data-tea]');
-    await expect(scene).not.toHaveAttribute('data-state');
-    await expect(scene.locator('.tea__glass--tea')).toHaveCSS('opacity', '1');
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await expect(page.locator('.landscape__gallop')).toHaveCSS('animation-name', 'none');
+    await expect(page.locator('.landscape__drift--meadow')).toHaveCSS('animation-name', 'none');
   });
 });

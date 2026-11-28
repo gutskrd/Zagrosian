@@ -103,21 +103,18 @@ reverse.
   - Autoplay rules allow audio only after a user gesture. Chrome and Edge carry activation across
     same-site navigations, so the score resumes on load there. Other browsers resume on the first
     interaction.
-- **Footer tea scene** ([`FooterTea.astro`](../src/components/layout/FooterTea.astro))
-  - One hand holds Hevalo's tea glass by its rim, the other a porcelain teapot by its handle. The
-    backs of both hands carry deq (traditional Kurdish hand tattoos).
-  - Drawn by [`scripts/footer-tea.mjs`](../scripts/footer-tea.mjs) into `tea-scene.json`. Everything
-    shares one camera that looks down at the angle the glass is drawn at. The hands are bones with
-    thickness, posed in 3D; their outlines and shading are traced from distance fields, so the page
-    needs no filters, and masks only to fade out the forearms.
-  - Three layers: the glass and its hand, the teapot and its hand, and the steam. The first two come
-    in from either side on the wordmark's scroll timeline.
-  - The first time the wordmark is fully in view, the teapot tilts and pours, and the glass fills
-    ([`motion/tea.ts`](../src/scripts/motion/tea.ts)). The pour uses SVG animation elements, so its
-    pivot and path come from the drawing without inline styles. Steam rises while the footer is on
-    screen.
-  - With reduced motion, or without JavaScript, the scene is still and the glass full. It is hidden
-    in forced colors and print.
+- **Footer landscape** ([`FooterLandscape.astro`](../src/components/layout/FooterLandscape.astro))
+  - A horse gallops through the Zagros at the end of the day: ranges of mountains one behind the
+    other, hills, a meadow, clouds and a low sun.
+  - Drawn by [`scripts/footer-landscape.mjs`](../scripts/footer-landscape.mjs) into
+    `src/assets/landscape/`. Every layer is a seamless tile; the horse is an original gallop cycle of
+    12 frames in one strip, posed from a skeleton whose hooves stay planted while they bear weight.
+  - The drawings are shapes only, used as CSS masks over colours set per theme, and cached across
+    pages rather than inlined. Each layer is drawn twice side by side and slid left by a tile forever
+    on the compositor, nearer layers faster; the meadow moves at the pace of the horse's stride, so
+    its hooves don't slide. The horse steps through its strip once per stride.
+  - The layers rise into place on the wordmark's scroll timeline. Everything pauses while the footer
+    is off screen, and stands still with reduced motion. Hidden in forced colors and print.
 - **Command menu** (Ctrl/⌘ K or `/`)
   - Its entries are rendered at build time, and the script only filters them.
   - Follows the ARIA combobox pattern and matches English names in every locale.
