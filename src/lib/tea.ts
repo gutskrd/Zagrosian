@@ -1,11 +1,11 @@
 /**
  * Build-time geometry for the footer's tea scene (FooterTea.astro): the two hands of the logo,
- * posed as in Michelangelo's Creation of Adam. The left hand offers Hevalo's tea glass on its saucer;
- * the right reaches for it. Both carry deq, the traditional Kurdish hand tattoos.
+ * posed as in Michelangelo's Creation of Adam, palms down, reaching for Hevalo's tea glass between
+ * them. The backs of the hands carry deq, the traditional Kurdish hand tattoos.
  *
  * The hands are the logo's own (scripts/footer-hands.mjs cuts them out of its outline), turned and
- * scaled here. Their fingertips and the webs between the fingers are found along the outline, and
- * the tattoos are placed from them. The steam is drawn here too, rising from the glass.
+ * scaled here. Their fingertips and the webs between the fingers are found along the outline; the
+ * nails, knuckle creases, tattoos and a ring are placed from them. The steam is drawn here too.
  */
 import logoHands from '../assets/brand/logo-hands.json';
 
@@ -15,19 +15,18 @@ type Point = [number, number];
 export const VIEW = { width: 1600, height: 580 } as const;
 
 /** Pose of each hand: rotation about the wrist (degrees), scale, and the wrist in logo units. */
-const LEFT = { wrist: [436, 572] as Point, deg: 18, scale: 0.42 };
+const LEFT = { wrist: [436, 572] as Point, deg: 20, scale: 0.42 };
 const RIGHT = { wrist: [866, 771] as Point, deg: 25, scale: 0.42 };
 
 /**
  * Hevalo's tea glass (hevalo-tea-384.webp): its square image box in view units. In the image's own
  * 512 pixels the saucer spans x 36–474, and the tea's surface is centred at (248, 136).
  */
-const CUP = { x: 628, y: 98, size: 192 };
+const CUP = { x: 712, y: 124, size: 176 };
 const fromCup = (x: number, y: number): Point => [CUP.x + (x / 512) * CUP.size, CUP.y + (y / 512) * CUP.size];
-/** The left hand's thumb–index web, so its fingers reach under the saucer. */
-const LEFT_WEB: Point = [CUP.x - 96, CUP.y + 120];
-/** The right hand's leading fingertip, just short of the saucer: the gap of the Creation of Adam. */
-const RIGHT_LEAD: Point = [fromCup(474, 0)[0] + 46, CUP.y + 62];
+/** Each hand's leading fingertip, a little short of the glass: the gap of the Creation of Adam. */
+const LEFT_LEAD: Point = [fromCup(36, 0)[0] - 34, CUP.y + 100];
+const RIGHT_LEAD: Point = [fromCup(474, 0)[0] + 34, CUP.y + 64];
 
 /** Forearms: drawn this far back from the cut, and faded out over this stretch from the wrist. */
 const ARM = 420;
@@ -140,35 +139,129 @@ function curve(points: Point[], closed: boolean) {
   return closed ? `${d}Z` : d;
 }
 
+interface Finger {
+  tip: Point;
+  /** The middle of the finger where it leaves the hand. */
+  base: Point;
+  width: number;
+}
+
+const distance = (a: Point, b: Point) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+const unit = (from: Point, to: Point): Point => [(to[0] - from[0]) / distance(from, to), (to[1] - from[1]) / distance(from, to)];
+
 /**
- * Deq on the back of a hand: a cross and a dot on each finger, a branch from the wrist toward the
- * middle finger with a dot either side, and a band of dots across the wrist.
+ * The fingers, index to little, from their tips and the three webs between them, then the thumb.
+ * Outer fingers take their base from the neighbouring web, mirrored.
  */
-function deq(fingers: { tip: Point; base: Point }[], wrist: Point, axis: Point) {
+function fingers(tips: Point[], webs: Point[], thumbTip: Point, thumbWeb: Point, wrist: Point): Finger[] {
+  const [a, b, c] = webs;
+  return [
+    { tip: tips[0], base: lerp(a, b, -0.5), width: distance(a, b) },
+    { tip: tips[1], base: lerp(a, b, 0.5), width: distance(a, b) },
+    { tip: tips[2], base: lerp(b, c, 0.5), width: distance(b, c) },
+    { tip: tips[3], base: lerp(c, b, -0.5), width: distance(b, c) * 0.85 },
+    { tip: thumbTip, base: lerp(thumbWeb, wrist, 0.35), width: distance(a, b) * 1.15 },
+  ];
+}
+
+/** A point along a finger, `across` its width from the middle (positive to its left). */
+function onFinger({ tip, base }: Finger, t: number, across = 0): Point {
+  const [ux, uy] = unit(base, tip);
+  const [x, y] = lerp(base, tip, t);
+  return [x + uy * across, y - ux * across];
+}
+
+/** An ellipse turned along the direction `u`, as a path. */
+function ellipse([cx, cy]: Point, u: Point, along: number, across: number) {
+  const point = (a: number, b: number) => `${round(cx + u[0] * a - u[1] * b)} ${round(cy + u[1] * a + u[0] * b)}`;
+  const k = 0.5523;
+  return (
+    `M${point(along, 0)}C${point(along, across * k)} ${point(along * k, across)} ${point(0, across)}` +
+    `C${point(-along * k, across)} ${point(-along, across * k)} ${point(-along, 0)}` +
+    `C${point(-along, -across * k)} ${point(-along * k, -across)} ${point(0, -across)}` +
+    `C${point(along * k, -across)} ${point(along, -across * k)} ${point(along, 0)}Z`
+  );
+}
+
+/** A short arc across a finger at t, bowed toward the hand. */
+function crease(finger: Finger, t: number, reach: number) {
+  const a = onFinger(finger, t, finger.width * reach);
+  const b = onFinger(finger, t, -finger.width * reach);
+  const m = onFinger(finger, t - 0.035, 0);
+  return `M${round(a[0])} ${round(a[1])}Q${round(m[0])} ${round(m[1])} ${round(b[0])} ${round(b[1])}`;
+}
+
+const cross = ([x, y]: Point, u: Point, s: number) =>
+  `M${round(x - u[0] * s)} ${round(y - u[1] * s)}L${round(x + u[0] * s)} ${round(y + u[1] * s)}` +
+  `M${round(x + u[1] * s)} ${round(y - u[0] * s)}L${round(x - u[1] * s)} ${round(y + u[0] * s)}`;
+
+/**
+ * The detail on the back of a hand: nails and knuckle creases, and deq after the patterns women of
+ * the older generation wear: a cross ringed by dots on each finger, a tree from the wrist toward the
+ * middle finger, and a band across the wrist.
+ */
+function art(hand: Finger[], wrist: Point, axis: Point, ring: boolean) {
+  let nails = '';
+  let creases = '';
   let lines = '';
   const dots: Point[] = [];
-  const cross = ([x, y]: Point, s: number) => `M${round(x - s)} ${round(y)}h${round(2 * s)}M${round(x)} ${round(y - s)}v${round(2 * s)}`;
-  for (const { tip, base } of fingers) {
-    lines += cross(lerp(base, tip, 0.3), 2.6);
-    dots.push(lerp(base, tip, 0.52));
-  }
-  const middle = fingers[1].base;
-  const a = lerp(wrist, middle, 0.15);
-  const b = lerp(wrist, middle, 0.85);
-  const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
-  const [ux, uy] = [(b[0] - a[0]) / length, (b[1] - a[1]) / length];
-  const [nx, ny] = [-uy, ux];
-  lines += `M${round(a[0])} ${round(a[1])}L${round(b[0])} ${round(b[1])}`;
-  for (let i = 1; i <= 3; i++) {
-    const [cx, cy] = lerp(a, b, i / 4);
-    const w = 4.6;
-    lines += `M${round(cx + (nx - ux) * w)} ${round(cy + (ny - uy) * w)}L${round(cx)} ${round(cy)}L${round(cx - (nx + ux) * w)} ${round(cy - (ny + uy) * w)}`;
-  }
-  const [mx, my] = lerp(wrist, middle, 0.5);
-  dots.push([mx + nx * 11, my + ny * 11], [mx - nx * 11, my - ny * 11]);
+  hand.forEach((finger, i) => {
+    const length = distance(finger.base, finger.tip);
+    const u = unit(finger.base, finger.tip);
+    const thumb = i === 4;
+    nails += ellipse(onFinger(finger, 1 - (0.13 * length + 1.5) / length), u, 0.1 * length, finger.width * 0.25);
+    creases += crease(finger, thumb ? 0.55 : 0.56, 0.26) + crease(finger, thumb ? 0.6 : 0.6, 0.2);
+    if (!thumb) creases += crease(finger, 0.8, 0.18);
+    // A cross ringed by four dots, and a smaller cross further along.
+    const at = onFinger(finger, thumb ? 0.36 : 0.3);
+    lines += cross(at, [(u[0] - u[1]) / Math.SQRT2, (u[1] + u[0]) / Math.SQRT2], finger.width * 0.2);
+    if (!thumb) {
+      for (const [a, b] of [
+        [1, 0],
+        [-1, 0],
+        [0, 1],
+        [0, -1],
+      ])
+        dots.push(onFinger(finger, 0.3 + a * 0.09, b * finger.width * 0.27));
+      lines += cross(onFinger(finger, 0.66), u, finger.width * 0.12);
+    }
+  });
+  // A tree up the back of the hand: a trunk with three pairs of branches, each ending in a dot.
+  const middle = hand[1].base;
+  const trunk = [lerp(wrist, middle, 0.12), lerp(wrist, middle, 0.8)];
+  const [ux, uy] = unit(trunk[0], trunk[1]);
+  lines += `M${round(trunk[0][0])} ${round(trunk[0][1])}L${round(trunk[1][0])} ${round(trunk[1][1])}`;
+  [0.3, 0.55, 0.8].forEach((t, k) => {
+    const [cx, cy] = lerp(trunk[0], trunk[1], t);
+    const w = 9 - k * 1.5;
+    for (const side of [1, -1]) {
+      const end: Point = [cx + (uy * side - ux * 0.6) * w, cy + (-ux * side - uy * 0.6) * w];
+      lines += `M${round(cx)} ${round(cy)}L${round(end[0])} ${round(end[1])}`;
+      dots.push([end[0] + (uy * side - ux * 0.3) * 3.4, end[1] + (-ux * side - uy * 0.3) * 3.4]);
+    }
+  });
+  dots.push(lerp(trunk[0], trunk[1], 1.08));
+  // A band across the wrist: a zigzag between two rows of dots.
   const [px, py] = [-axis[1], axis[0]];
-  for (let k = -2; k <= 2; k++) dots.push([wrist[0] - axis[0] * 20 + px * k * 8, wrist[1] - axis[1] * 20 + py * k * 8]);
-  return { lines, dots: dots.map(([x, y]): Point => [round(x), round(y)]) };
+  const band = (offset: number, k: number): Point => [wrist[0] - axis[0] * offset + px * k, wrist[1] - axis[1] * offset + py * k];
+  lines += Array.from({ length: 9 }, (_, i) => band(18 + (i % 2) * 6, (i - 4) * 6.5))
+    .map(([x, y], i) => `${i ? 'L' : 'M'}${round(x)} ${round(y)}`)
+    .join('');
+  for (let i = -4; i <= 4; i += 2) dots.push(band(10, i * 6.5), band(32, i * 6.5));
+  // A gold ring at the base of the ring finger.
+  let band2 = '';
+  if (ring) {
+    const finger = hand[2];
+    const u = unit(finger.base, finger.tip);
+    band2 = ellipse(onFinger(finger, 0.13), u, 3.2, finger.width * 0.46);
+  }
+  return { nails, creases, deq: { lines, dots: dots.map(([x, y]): Point => [round(x), round(y)]) }, ring: band2 };
+}
+
+/** Light across the back of the hand: a line through the wrist, square to the hand. */
+function shade(wrist: Point, axis: Point) {
+  const [px, py] = [-axis[1], axis[0]];
+  return { x1: round(wrist[0] - px * 60), y1: round(wrist[1] - py * 60), x2: round(wrist[0] + px * 60), y2: round(wrist[1] + py * 60) };
 }
 
 /**
@@ -201,50 +294,43 @@ function build() {
   const up = landmarks(upper, LEFT.wrist);
   const low = landmarks(lower, RIGHT.wrist);
 
-  const left = pose(upper, LEFT, up.webs[0], LEFT_WEB);
-  const lTip = (i: number) => left.outline[up.tips[i]];
-  const lWeb = (i: number) => left.outline[up.webs[i]];
-
-  // The right hand, placed by whichever fingertip leads.
-  const probe = pose(lower, RIGHT, low.tips[3], [0, 0]);
-  const lead = low.tips
-    .slice(0, 4)
-    .map((i) => probe.outline[i])
-    .reduce((a, b) => (b[0] < a[0] ? b : a));
-  const right = pose(lower, RIGHT, low.tips[3], [RIGHT_LEAD[0] - lead[0], RIGHT_LEAD[1] - lead[1]]);
-  const rTip = (i: number) => right.outline[low.tips[i]];
-  const rWeb = (i: number) => right.outline[low.webs[i]];
-
-  const axis = (from: Point, to: Point): Point => {
-    const length = Math.hypot(to[0] - from[0], to[1] - from[1]);
-    return [(to[0] - from[0]) / length, (to[1] - from[1]) / length];
+  /** Poses a hand so that its leading fingertip (furthest toward the glass) lands on `target`. */
+  const reach = (points: Point[], spec: typeof LEFT, tips: number[], leads: (a: Point, b: Point) => boolean, target: Point) => {
+    const probe = pose(points, spec, tips[0], [0, 0]);
+    const lead = tips.map((i) => probe.outline[i]).reduce((a, b) => (leads(b, a) ? b : a));
+    return pose(points, spec, tips[0], [target[0] - lead[0], target[1] - lead[1]]);
   };
-  const leftDeq = deq(
-    [
-      { tip: lTip(1), base: lerp(lWeb(0), lWeb(1), 0.5) },
-      { tip: lTip(2), base: lerp(lWeb(1), lWeb(2), 0.5) },
-      { tip: lTip(3), base: lerp(lWeb(2), lWeb(3), 0.5) },
-      { tip: lTip(4), base: lWeb(3) },
-    ],
-    left.wristAt,
-    axis(left.wristAt, lTip(2)),
-  );
-  const rightDeq = deq(
-    [
-      { tip: rTip(3), base: lerp(rWeb(2), rWeb(3), 0.5) },
-      { tip: rTip(2), base: lerp(rWeb(1), rWeb(2), 0.5) },
-      { tip: rTip(1), base: lerp(rWeb(0), rWeb(1), 0.5) },
-      { tip: rTip(0), base: rWeb(0) },
-    ],
+  const left = reach(upper, LEFT, up.tips.slice(1), (a, b) => a[0] > b[0], LEFT_LEAD);
+  const right = reach(lower, RIGHT, low.tips.slice(0, 4), (a, b) => a[0] < b[0], RIGHT_LEAD);
+
+  const at = (hand: { outline: Point[] }) => (i: number) => hand.outline[i];
+  const [lp, rp] = [at(left), at(right)];
+  const leftFingers = fingers(up.tips.slice(1).map(lp), up.webs.slice(1).map(lp), lp(up.tips[0]), lp(up.webs[0]), left.wristAt);
+  const rightFingers = fingers(
+    [3, 2, 1, 0].map((i) => rp(low.tips[i])),
+    [2, 1, 0].map((i) => rp(low.webs[i])),
+    rp(low.tips[4]),
+    rp(low.webs[3]),
     right.wristAt,
-    axis(right.wristAt, rTip(2)),
   );
+  const leftAxis = unit(left.wristAt, leftFingers[1].tip);
+  const rightAxis = unit(right.wristAt, rightFingers[1].tip);
 
   return {
-    left: { hand: curve(withArm(left.outline, left.wristAt, lTip(2)), true), fade: fade(left.wristAt, lTip(2)), deq: leftDeq },
-    right: { hand: curve(withArm(right.outline, right.wristAt, rTip(2)), true), fade: fade(right.wristAt, rTip(2)), deq: rightDeq },
+    left: {
+      outline: curve(withArm(left.outline, left.wristAt, leftFingers[1].tip), true),
+      fade: fade(left.wristAt, leftFingers[1].tip),
+      shade: shade(left.wristAt, leftAxis),
+      ...art(leftFingers, left.wristAt, leftAxis, true),
+    },
+    right: {
+      outline: curve(withArm(right.outline, right.wristAt, rightFingers[1].tip), true),
+      fade: fade(right.wristAt, rightFingers[1].tip),
+      shade: shade(right.wristAt, rightAxis),
+      ...art(rightFingers, right.wristAt, rightAxis, false),
+    },
     cup: CUP,
-    steam: [wisp(fromCup(222, 140), 150, 15, 9, 0), wisp(fromCup(252, 134), 190, 19, 11, 0.6), wisp(fromCup(282, 140), 130, 13, 8, 1.1)],
+    steam: [wisp(fromCup(220, 140), 150, 24, 10, 0), wisp(fromCup(252, 134), 190, 30, 12, 0.6), wisp(fromCup(284, 140), 130, 21, 9, 1.1)],
   };
 }
 
