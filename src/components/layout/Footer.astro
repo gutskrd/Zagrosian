@@ -3,7 +3,7 @@ import { i18n, navigation } from '../../i18n';
 import { hevalo, kurdish, registration, site, socialProfiles } from '../../site';
 import Arrow from '../ui/Arrow.astro';
 import SocialIcon from '../ui/SocialIcon.astro';
-import FooterTea from './FooterTea.astro';
+import FooterLandscape from './FooterLandscape.astro';
 import ThemeSwitch from './ThemeSwitch.astro';
 
 const { locale, t } = i18n(Astro.url);
@@ -64,7 +64,7 @@ const registered = !!(address || kvk || vat || phone);
     </div>
 
     <div class="site-footer__stage">
-      <FooterTea />
+      <FooterLandscape />
       <div class="site-footer__mark" aria-hidden="true" data-rise data-footer-mark dir="ltr">
         <span>
           <span>{site.name}</span>
@@ -204,7 +204,7 @@ const registered = !!(address || kvk || vat || phone);
   }
 
   /* The wordmark spans the full content width at every breakpoint, in front of the tea scene
-     (FooterTea.astro). */
+     (FooterLandscape.astro). */
   .site-footer__stage {
     position: relative;
     isolation: isolate;

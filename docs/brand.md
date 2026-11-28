@@ -22,16 +22,11 @@ PNG (`zagrosian-logo-*-source.png`).
 
 When the logo changes, also regenerate the favicons, app icons and social images.
 
-## Footer tea scene
+## Footer landscape
 
-- **Hevalo's tea glass** (`hevalo-tea-source.png`, from the shop on hevalo.app)
-  - `hevalo-glass.webp` and `hevalo-glass-empty.webp` are the glass without its saucer or its drawn
-    steam, full and empty; the footer pours the tea and animates its own steam.
-  - `hevalo-glass.json` holds the shape of its inside, for the pour.
-  - Regenerate them with `node scripts/hevalo-tea.mjs`.
-- **The scene** (`tea-scene.json`)
-  - The hands, the teapot, the pour and the steam, drawn to match the glass.
-  - Regenerate it with `node scripts/footer-tea.mjs` after the glass (it takes about half a minute).
+The mountains, hills, meadow, clouds and the galloping horse in `src/assets/landscape/` are drawn in
+code. Regenerate them, and `landscape.css` with their positions and speeds, with
+`node scripts/footer-landscape.mjs` (it takes about a minute).
 
 ## Icons and social images
 

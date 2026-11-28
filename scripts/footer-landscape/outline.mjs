@@ -1,10 +1,10 @@
-// Outlines for the footer's tea scene, traced from signed distance fields in the view.
+// Outlines for the footer's landscape, traced from signed distance fields.
 //
-// A part of a hand is a few simple shapes (capsules round its bones, circles, convex polygons)
-// blended smoothly into one, so fingers flow into the hand rather than meeting at a corner. The
-// field is sampled on a grid and traced with marching squares. Its shading comes from the same
-// field: the shadow is the part of the shape that the shape, moved toward the light, no longer
-// covers; the light is the part it no longer covers moved away from it.
+// A figure (the horse, a cloud) is a few simple shapes, capsules, circles and polygons, blended
+// smoothly into one, so a leg flows into the body rather than meeting it at a corner. The field is
+// sampled on a grid and traced with marching squares. Its shading comes from the same field: the
+// shadow is the part of the shape that the shape, moved toward the light, no longer covers; the
+// light is the part it no longer covers moved away from it.
 import { spline } from './geometry.mjs';
 
 /** Smooth minimum: blends two distances over k units. */
@@ -168,10 +168,10 @@ const paths = (loops, tolerance, minimum = 8) =>
 export const simplify = (points, tolerance) => reduce(points, tolerance);
 
 /**
- * Outline of shapes blended over `blend` units, with its shadow and light: offsets in view units,
- * multiples of the grid's step.
+ * Outline of shapes blended over `blend` units, with its shadow and light (unless `shading` is
+ * false): offsets in view units, multiples of the grid's step.
  */
-export function outline(shapes, { blend = 0, step = 0.25, shadow = [2.5, 3.25], light = [1.5, 2] } = {}) {
+export function outline(shapes, { blend = 0, step = 0.25, tolerance = 0.4, shading = true, shadow = [2.5, 3.25], light = [1.5, 2] } = {}) {
   const box = bounds(shapes);
   const margin = 6 + blend;
   const x0 = box[0] - margin;
@@ -197,8 +197,10 @@ export function outline(shapes, { blend = 0, step = 0.25, shadow = [2.5, 3.25], 
       for (let i = 0; i <= nx; i++) out[j * (nx + 1) + i] = Math.max(field[j * (nx + 1) + i], -sample(i + si, j + sj));
     return out;
   };
+  const d = paths(trace(field, nx, ny, x0, y0, step), tolerance);
+  if (!shading) return { d };
   return {
-    d: paths(trace(field, nx, ny, x0, y0, step), 0.4),
+    d,
     shadow: paths(trace(band(shadow, 1), nx, ny, x0, y0, step), 0.8, 6),
     light: paths(trace(band(light, -1), nx, ny, x0, y0, step), 0.8, 6),
   };

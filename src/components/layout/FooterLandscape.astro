@@ -1,0 +1,353 @@
+---
+/**
+ * The footer's landscape, above the wordmark: a horse gallops through the Zagros at the end of the
+ * day, past ranges of mountains one behind the other, hills and a meadow, under drifting clouds and
+ * a low sun. Drawn by scripts/footer-landscape.mjs.
+ *
+ * Each layer is a seamless tile, drawn twice side by side and slid left by a tile forever, the
+ * nearer layers faster; the meadow moves at the pace of the horse's stride. The drawings are shapes
+ * only, used as masks over colours set here for each theme, and everything moves on the compositor.
+ * The layers rise into place as the footer scrolls in. It all stops while the footer is off screen,
+ * and stands still with reduced motion.
+ */
+import '../../assets/landscape/landscape.css';
+
+const layers = ['far', 'middle', 'near', 'hills'] as const;
+---
+
+<div class="landscape" aria-hidden="true">
+  <div class="landscape__sun"></div>
+  <div class="landscape__drift landscape__drift--clouds">
+    <div class="landscape__fill"></div>
+    <div class="landscape__shade"></div>
+  </div>
+  {layers.map((layer) => (
+    <div class={`landscape__drift landscape__drift--${layer}`}>
+      <div class="landscape__fill" />
+      {layer !== 'hills' && <div class="landscape__shade" />}
+    </div>
+  ))}
+  <div class="landscape__horse">
+    <div class="landscape__gallop"></div>
+  </div>
+  <div class="landscape__drift landscape__drift--meadow">
+    <div class="landscape__fill"></div>
+  </div>
+</div>
+
+<style>
+  .landscape {
+    position: absolute;
+    z-index: -1;
+    inset-inline: 0;
+    bottom: 0;
+    /* In proportion to the wordmark; on narrow screens taller, showing the scene at a larger scale.
+       `--cq` for browsers without container query units (global.css). */
+    --height: max(15.5rem, calc(47.8 * var(--cq)));
+    height: var(--height);
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    /* One unit of the drawing (landscape.css), which is --scene-height units tall. */
+    --unit: calc(var(--height) / var(--scene-height));
+    /* Into the page: soft at the sides and the top, and into mist behind the letters. */
+    -webkit-mask-image:
+      linear-gradient(to right, transparent, #000 8%, #000 92%, transparent),
+      linear-gradient(transparent 2%, #000 15%, #000 46.5%, transparent 55%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent, #000 8%, #000 92%, transparent),
+      linear-gradient(transparent 2%, #000 15%, #000 46.5%, transparent 55%);
+    mask-composite: intersect;
+
+    /* Late afternoon: warm haze, ranges paler with distance, the horse in the colour of the text. */
+    --sun-core: #fbe1b4;
+    --sun-glow: rgb(var(--sun) / 0.3);
+    --clouds-crest: #f9f1e6;
+    --clouds-haze: #fbf6ef;
+    --clouds-shade-crest: #ecdcc6;
+    --clouds-shade-haze: #efe3d3;
+    --far-crest: #e3d4c0;
+    --far-haze: #f2e9dd;
+    --far-shade-crest: #d4c2ab;
+    --far-shade-haze: #ece1d2;
+    --middle-crest: #d8bf9c;
+    --middle-haze: #ede0cd;
+    --middle-shade-crest: #c2a47e;
+    --middle-shade-haze: #e4d4be;
+    --near-crest: #c89f69;
+    --near-haze: #e3cfb1;
+    --near-shade-crest: #ad8552;
+    --near-shade-haze: #dac4a3;
+    --hills-crest: #a67c48;
+    --hills-haze: #d6be9a;
+    --meadow-crest: #8e6b40;
+    --meadow-haze: #eee4d6;
+    --horse: #16110d;
+  }
+
+  @supports (width: 1cqi) {
+    .landscape {
+      --height: max(15.5rem, 47.8cqi);
+    }
+  }
+
+  :global(:root[data-theme='dark']) .landscape {
+    /* Dusk: the ranges darken toward the meadow, the horse pale against them. */
+    --sun-core: #edc98f;
+    --sun-glow: rgb(var(--sun) / 0.16);
+    --clouds-crest: #2c2824;
+    --clouds-haze: #24211e;
+    --clouds-shade-crest: #201d1a;
+    --clouds-shade-haze: #1b1916;
+    --far-crest: #3e3731;
+    --far-haze: #221e1a;
+    --far-shade-crest: #332d28;
+    --far-shade-haze: #1e1b18;
+    --middle-crest: #332c26;
+    --middle-haze: #1d1a17;
+    --middle-shade-crest: #29231f;
+    --middle-shade-haze: #1a1714;
+    --near-crest: #2a241f;
+    --near-haze: #181513;
+    --near-shade-crest: #221d19;
+    --near-shade-haze: #151311;
+    --hills-crest: #211c18;
+    --hills-haze: #141210;
+    --meadow-crest: #171411;
+    --meadow-haze: #0e0c0b;
+    --horse: #efe6da;
+  }
+
+  .landscape > * {
+    position: absolute;
+  }
+
+  /* The sun, low on the right, above the far range: the peaks pass in front of it. */
+  .landscape__sun {
+    left: calc(50% + 250 * var(--unit));
+    top: calc(64 * var(--unit));
+    width: calc(160 * var(--unit));
+    aspect-ratio: 1;
+    background: radial-gradient(closest-side, var(--sun-core) 40%, var(--sun-glow) 44%, transparent);
+  }
+
+  /* A layer: two tiles side by side, from the left edge, sliding left by a tile. */
+  .landscape__drift {
+    left: 0;
+    bottom: 0;
+    width: calc(2 * var(--tile) * var(--unit));
+    height: 100%;
+    --speed: 1;
+  }
+
+  .landscape__fill,
+  .landscape__shade {
+    position: absolute;
+    inset: 0;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    /* Each layer fades toward the haze below its crest. */
+    background: linear-gradient(
+      var(--crest) calc(var(--top) / var(--scene-height) * 100%),
+      var(--haze) calc((var(--top) + 90) / var(--scene-height) * 100%)
+    );
+  }
+
+  .landscape__shade {
+    --crest: var(--shade-crest);
+    --haze: var(--shade-haze);
+  }
+
+  .landscape__drift--clouds {
+    --speed: 0.04;
+    --top: 110;
+    --crest: var(--clouds-crest);
+    --haze: var(--clouds-haze);
+    --shade-crest: var(--clouds-shade-crest);
+    --shade-haze: var(--clouds-shade-haze);
+  }
+
+  .landscape__drift--clouds .landscape__fill {
+    -webkit-mask-image: url('../../assets/landscape/clouds.svg');
+    mask-image: url('../../assets/landscape/clouds.svg');
+  }
+
+  .landscape__drift--clouds .landscape__shade {
+    -webkit-mask-image: url('../../assets/landscape/clouds-shade.svg');
+    mask-image: url('../../assets/landscape/clouds-shade.svg');
+  }
+
+  .landscape__drift--far {
+    --speed: 0.07;
+    --top: var(--far-top);
+    --crest: var(--far-crest);
+    --haze: var(--far-haze);
+    --shade-crest: var(--far-shade-crest);
+    --shade-haze: var(--far-shade-haze);
+    --rise: calc(20 * var(--unit));
+  }
+
+  .landscape__drift--far .landscape__fill {
+    -webkit-mask-image: url('../../assets/landscape/far.svg');
+    mask-image: url('../../assets/landscape/far.svg');
+  }
+
+  .landscape__drift--far .landscape__shade {
+    -webkit-mask-image: url('../../assets/landscape/far-shade.svg');
+    mask-image: url('../../assets/landscape/far-shade.svg');
+  }
+
+  .landscape__drift--middle {
+    --speed: 0.14;
+    --top: var(--middle-top);
+    --crest: var(--middle-crest);
+    --haze: var(--middle-haze);
+    --shade-crest: var(--middle-shade-crest);
+    --shade-haze: var(--middle-shade-haze);
+    --rise: calc(32 * var(--unit));
+  }
+
+  .landscape__drift--middle .landscape__fill {
+    -webkit-mask-image: url('../../assets/landscape/middle.svg');
+    mask-image: url('../../assets/landscape/middle.svg');
+  }
+
+  .landscape__drift--middle .landscape__shade {
+    -webkit-mask-image: url('../../assets/landscape/middle-shade.svg');
+    mask-image: url('../../assets/landscape/middle-shade.svg');
+  }
+
+  .landscape__drift--near {
+    --speed: 0.26;
+    --top: var(--near-top);
+    --crest: var(--near-crest);
+    --haze: var(--near-haze);
+    --shade-crest: var(--near-shade-crest);
+    --shade-haze: var(--near-shade-haze);
+    --rise: calc(44 * var(--unit));
+  }
+
+  .landscape__drift--near .landscape__fill {
+    -webkit-mask-image: url('../../assets/landscape/near.svg');
+    mask-image: url('../../assets/landscape/near.svg');
+  }
+
+  .landscape__drift--near .landscape__shade {
+    -webkit-mask-image: url('../../assets/landscape/near-shade.svg');
+    mask-image: url('../../assets/landscape/near-shade.svg');
+  }
+
+  .landscape__drift--hills {
+    --speed: 0.5;
+    --top: var(--hills-top);
+    --crest: var(--hills-crest);
+    --haze: var(--hills-haze);
+    --rise: calc(56 * var(--unit));
+  }
+
+  .landscape__drift--hills .landscape__fill {
+    -webkit-mask-image: url('../../assets/landscape/hills.svg');
+    mask-image: url('../../assets/landscape/hills.svg');
+  }
+
+  .landscape__drift--meadow {
+    --top: var(--meadow-top);
+    --crest: var(--meadow-crest);
+    --haze: var(--meadow-haze);
+    --rise: calc(68 * var(--unit));
+  }
+
+  .landscape__drift--meadow .landscape__fill {
+    -webkit-mask-image: url('../../assets/landscape/meadow.svg');
+    mask-image: url('../../assets/landscape/meadow.svg');
+  }
+
+  /* The horse, galloping on the spot in the middle of the screen: a strip of frames behind a window
+     one frame wide, stepped through once per stride. */
+  .landscape__horse {
+    left: calc(50% + var(--horse-x) * var(--unit));
+    top: calc(var(--horse-y) * var(--unit));
+    width: calc(var(--horse-width) * var(--unit));
+    height: calc(var(--horse-height) * var(--unit));
+    overflow: hidden;
+    --rise: calc(68 * var(--unit));
+  }
+
+  .landscape__gallop {
+    width: calc(var(--horse-frames) * 100%);
+    height: 100%;
+    background: var(--horse);
+    -webkit-mask: url('../../assets/landscape/horse.svg') 0 0 / 100% 100% no-repeat;
+    mask: url('../../assets/landscape/horse.svg') 0 0 / 100% 100% no-repeat;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .landscape__drift {
+      animation: landscape-drift linear infinite;
+      animation-duration: calc(var(--strides-per-tile) * var(--stride) / var(--speed));
+    }
+
+    .landscape__gallop {
+      animation: landscape-gallop var(--stride) steps(12) infinite;
+    }
+
+    :global(:root:not([data-footer-visible])) :is(.landscape__drift, .landscape__gallop) {
+      animation-play-state: paused;
+    }
+  }
+
+  @keyframes landscape-drift {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes landscape-gallop {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  /* As the footer scrolls in, the layers rise into place, the nearer ones from further down, on the
+     wordmark's timeline (Footer.astro). */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      /* Longhand properties, so the minifier can't fold the timeline into the `animation`
+         shorthand (which browsers reject). */
+      .landscape :is(.landscape__drift, .landscape__horse) {
+        animation-name: landscape-drift, landscape-rise;
+        animation-timing-function: linear, cubic-bezier(0.33, 1, 0.68, 1);
+        animation-iteration-count: infinite, 1;
+        animation-fill-mode: none, both;
+        animation-timeline: auto, --wordmark;
+        animation-range:
+          normal,
+          entry 0% entry 100%;
+      }
+
+      .landscape .landscape__horse {
+        animation-name: none, landscape-rise;
+      }
+
+      /* Off screen only the drift stops; the rise follows the scroll. */
+      :global(:root:not([data-footer-visible])) .landscape :is(.landscape__drift, .landscape__horse) {
+        animation-play-state: paused, running;
+      }
+    }
+  }
+
+  @keyframes landscape-rise {
+    from {
+      translate: 0 var(--rise, 0);
+    }
+  }
+
+  @media (forced-colors: active), print {
+    .landscape {
+      display: none;
+    }
+  }
+</style>
