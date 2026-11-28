@@ -23,6 +23,12 @@ PNG (`zagrosian-logo-*-source.png`).
   - The two hands cut out of the black logo's outline, for the footer's tea scene. Regenerate with
     `node scripts/footer-hands.mjs`.
 
+## Hevalo's tea glass
+
+The tea glass from the shop on hevalo.app (`hevalo-tea-source.png`), in the footer's tea scene.
+`hevalo-tea-384.webp` is the glass without its drawn steam, which the footer animates instead.
+Regenerate it with `node scripts/hevalo-tea.mjs`.
+
 When the logo changes, also regenerate the favicons, app icons and social images.
 
 ## Icons and social images

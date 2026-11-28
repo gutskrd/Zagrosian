@@ -60,7 +60,7 @@ src/
   site.ts           Facts that don't vary by language: names, addresses, profiles, registration
 public/             Served as-is: icons, social images, robots.txt, _headers, the book's PDF
 worker/             HTTPS and www redirects, security.txt expiry
-scripts/            Asset generators (rug, deer layers, logo shadows, footer hands, book import) and IndexNow
+scripts/            Asset generators (rug, deer layers, logo shadows, footer art, book import) and IndexNow
 tests/              Playwright specs
 docs/               Architecture, brand assets, the book, operations
 ```

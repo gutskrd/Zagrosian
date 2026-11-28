@@ -149,23 +149,23 @@ test.describe('footer', () => {
 test.describe('footer tea', () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 
-  test('pours the tea the first time the scene comes into view', async ({ page }) => {
+  test('serves the tea the first time the scene comes into view', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
     const scene = page.locator('[data-tea]');
-    const tea = scene.locator('.tea__tea');
+    const glass = scene.locator('.tea__glass');
     await expect(scene).toHaveAttribute('data-state', 'waiting');
-    await expect(tea).not.toHaveCSS('transform', 'none');
+    await expect(glass).toHaveCSS('opacity', '0');
 
     await scene.scrollIntoViewIfNeeded();
-    await expect(scene).toHaveAttribute('data-state', 'poured');
-    await expect(tea).toHaveCSS('transform', 'none');
+    await expect(scene).toHaveAttribute('data-state', 'served');
+    await expect(glass).toHaveCSS('opacity', '1');
   });
 
-  test('stands still, the glass full, with reduced motion', async ({ page }) => {
+  test('stands still, the glass in place, with reduced motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/', { waitUntil: 'networkidle' });
     const scene = page.locator('[data-tea]');
     await expect(scene).not.toHaveAttribute('data-state');
-    await expect(scene.locator('.tea__tea')).toHaveCSS('transform', 'none');
+    await expect(scene.locator('.tea__glass')).toHaveCSS('opacity', '1');
   });
 });

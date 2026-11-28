@@ -1,26 +1,34 @@
 /**
  * Build-time geometry for the footer's tea scene (FooterTea.astro): the two hands of the logo,
- * posed as in Michelangelo's Creation of Adam. The left hand holds an istikan of tea between thumb and
- * index finger; the right reaches for it. Both carry deq, the traditional Kurdish hand tattoos.
+ * posed as in Michelangelo's Creation of Adam. The left hand offers Hevalo's tea glass on its saucer;
+ * the right reaches for it. Both carry deq, the traditional Kurdish hand tattoos.
  *
  * The hands are the logo's own (scripts/footer-hands.mjs cuts them out of its outline), turned and
  * scaled here. Their fingertips and the webs between the fingers are found along the outline, and
- * the glass and the tattoos are placed from them.
+ * the tattoos are placed from them. The steam is drawn here too, rising from the glass.
  */
 import logoHands from '../assets/brand/logo-hands.json';
 
 type Point = [number, number];
 
 /** The scene's viewBox; it is cropped to its middle on narrow screens. */
-export const VIEW = { width: 1600, height: 470 } as const;
+export const VIEW = { width: 1600, height: 580 } as const;
 
 /** Pose of each hand: rotation about the wrist (degrees), scale, and the wrist in logo units. */
-const LEFT = { wrist: [436, 572] as Point, deg: 22, scale: 0.42 };
+const LEFT = { wrist: [436, 572] as Point, deg: 18, scale: 0.42 };
 const RIGHT = { wrist: [866, 771] as Point, deg: 25, scale: 0.42 };
-/** Where the left hand's thumb–index web sits, which places the glass. */
-const LEFT_WEB: Point = [640, 120];
-/** From the left hand's leading fingertip to the right's: the gap of the Creation of Adam. */
-const GAP: Point = [50, -16];
+
+/**
+ * Hevalo's tea glass (hevalo-tea-384.webp): its square image box in view units. In the image's own
+ * 512 pixels the saucer spans x 36–474, and the tea's surface is centred at (248, 136).
+ */
+const CUP = { x: 628, y: 98, size: 192 };
+const fromCup = (x: number, y: number): Point => [CUP.x + (x / 512) * CUP.size, CUP.y + (y / 512) * CUP.size];
+/** The left hand's thumb–index web, so its fingers reach under the saucer. */
+const LEFT_WEB: Point = [CUP.x - 96, CUP.y + 120];
+/** The right hand's leading fingertip, just short of the saucer: the gap of the Creation of Adam. */
+const RIGHT_LEAD: Point = [fromCup(474, 0)[0] + 46, CUP.y + 62];
+
 /** Forearms: drawn this far back from the cut, and faded out over this stretch from the wrist. */
 const ARM = 420;
 const FADE: [number, number] = [70, 300];
@@ -108,9 +116,18 @@ function simplify(points: Point[], tolerance: number): Point[] {
   return [...simplify(points.slice(0, farthest + 1), tolerance).slice(0, -1), ...simplify(points.slice(farthest), tolerance)];
 }
 
+/** Simplifies a closed outline, split at the point farthest from its start. */
+function simplifyLoop(loop: Point[], tolerance: number): Point[] {
+  const distance = (k: number) => Math.hypot(loop[k][0] - loop[0][0], loop[k][1] - loop[0][1]);
+  const farthest = loop.reduce((best, _, k) => (distance(k) > distance(best) ? k : best), 0);
+  const first = simplify(loop.slice(0, farthest + 1), tolerance);
+  const second = simplify([...loop.slice(farthest), loop[0]], tolerance);
+  return [...first.slice(0, -1), ...second.slice(0, -1)];
+}
+
 /** A smooth path through the points (Catmull–Rom as cubic Béziers). */
 function curve(points: Point[], closed: boolean) {
-  const p = simplify(points, 0.3);
+  const p = closed ? simplifyLoop(points, 0.3) : simplify(points, 0.3);
   const n = p.length;
   const at = (i: number) => p[closed ? (i + n) % n : Math.min(Math.max(i, 0), n - 1)];
   let d = `M${round(p[0][0])} ${round(p[0][1])}`;
@@ -155,40 +172,26 @@ function deq(fingers: { tip: Point; base: Point }[], wrist: Point, axis: Point) 
 }
 
 /**
- * The istikan's tulip profile, left half from the rim down: a start point and three cubic segments,
- * for a glass 90 units tall drawn at a hand scale of 0.34 (an istikan is about half a hand long).
+ * A wisp of steam: a ribbon along a gently swaying line, tapering to nothing at both ends. Base,
+ * height, width and sway are in the tea glass's image pixels.
  */
-const OUTSIDE: Point[] = [
-  [-28, 0],
-  [-26, 21],
-  [-16, 28],
-  [-17, 42],
-  [-18, 55],
-  [-24, 63],
-  [-23, 76],
-  [-22, 84],
-  [-19, 88],
-  [-16, 90],
-];
-/** The tea's outline, just inside the glass. */
-const INSIDE: Point[] = [
-  [-24.5, 11],
-  [-22, 25],
-  [-14, 30],
-  [-14.5, 42],
-  [-15, 55],
-  [-21, 63],
-  [-20, 75],
-  [-19, 82],
-  [-17, 85],
-  [-14, 86],
-];
-
-/** Both halves of a tulip profile: down the left, across the base, up the mirrored right. */
-function tulip(profile: Point[], at: (p: Point) => string, closed: boolean) {
-  const right = profile.map(([x, y]): Point => [-x, y]).reverse();
-  const segments = (points: Point[]) => [1, 4, 7].map((i) => `C${at(points[i])} ${at(points[i + 1])} ${at(points[i + 2])}`).join('');
-  return `M${at(profile[0])}${segments(profile)}L${at(right[0])}${segments(right)}${closed ? 'Z' : ''}`;
+function wisp([bx, by]: Point, height: number, width: number, sway: number, phase: number) {
+  const k = CUP.size / 512;
+  const steps = 24;
+  const line = Array.from({ length: steps + 1 }, (_, i): Point => {
+    const t = i / steps;
+    return [bx + sway * k * Math.sin(Math.PI * (1.7 * t + phase)) * (0.35 + 0.65 * t), by - height * k * t];
+  });
+  const side = (sign: number) =>
+    line.map(([x, y], i): Point => {
+      const t = i / steps;
+      const [px, py] = line[Math.max(i - 1, 0)];
+      const [nx, ny] = line[Math.min(i + 1, steps)];
+      const length = Math.hypot(nx - px, ny - py) || 1;
+      const half = ((width * k) / 2) * Math.sin(Math.PI * t) ** 0.7 * (1 - 0.35 * t);
+      return [x + (sign * (ny - py) * half) / length, y - (sign * (nx - px) * half) / length];
+    });
+  return curve([...side(1), ...side(-1).reverse()], true);
 }
 
 function build() {
@@ -202,25 +205,15 @@ function build() {
   const lTip = (i: number) => left.outline[up.tips[i]];
   const lWeb = (i: number) => left.outline[up.webs[i]];
 
-  // The right hand's leading fingertip, a small gap past the left's.
-  const lead = (points: Point[], indices: number[], pick: (a: Point, b: Point) => boolean) =>
-    indices.map((i) => points[i]).reduce((a, b) => (pick(b, a) ? b : a));
-  const leftLead = lead(left.outline, up.tips.slice(1), (a, b) => a[0] > b[0]);
+  // The right hand, placed by whichever fingertip leads.
   const probe = pose(lower, RIGHT, low.tips[3], [0, 0]);
-  const rightLead = lead(probe.outline, low.tips.slice(0, 4), (a, b) => a[0] < b[0]);
-  const right = pose(lower, RIGHT, low.tips[3], [leftLead[0] + GAP[0] - rightLead[0], leftLead[1] + GAP[1] - rightLead[1]]);
+  const lead = low.tips
+    .slice(0, 4)
+    .map((i) => probe.outline[i])
+    .reduce((a, b) => (b[0] < a[0] ? b : a));
+  const right = pose(lower, RIGHT, low.tips[3], [RIGHT_LEAD[0] - lead[0], RIGHT_LEAD[1] - lead[1]]);
   const rTip = (i: number) => right.outline[low.tips[i]];
   const rWeb = (i: number) => right.outline[low.webs[i]];
-
-  // The left thumb, drawn again in front of the glass: from the narrowest crossing of its base round
-  // the tip to the web.
-  const web = up.webs[0];
-  let base = 0;
-  for (let i = 0; i < up.tips[0] - 30; i++) {
-    const distance = (j: number) => Math.hypot(upper[j][0] - upper[web][0], upper[j][1] - upper[web][1]);
-    if (distance(i) < distance(base)) base = i;
-  }
-  const thumb = left.outline.slice(base, web + 1);
 
   const axis = (from: Point, to: Point): Point => {
     const length = Math.hypot(to[0] - from[0], to[1] - from[1]);
@@ -247,31 +240,11 @@ function build() {
     axis(right.wristAt, rTip(2)),
   );
 
-  // The istikan, upright, its waist in the crook of the left thumb.
-  const k = LEFT.scale / 0.34;
-  const [wx, wy] = lWeb(0);
-  const cx = round(wx + 14 * k);
-  const top = round(wy - 36 * k);
-  const at = ([x, y]: Point) => `${round(cx + x * k)} ${round(top + y * k)}`;
   return {
-    left: {
-      hand: curve(withArm(left.outline, left.wristAt, lTip(2)), true),
-      fade: fade(left.wristAt, lTip(2)),
-      thumb: curve(thumb, false),
-      deq: leftDeq,
-    },
+    left: { hand: curve(withArm(left.outline, left.wristAt, lTip(2)), true), fade: fade(left.wristAt, lTip(2)), deq: leftDeq },
     right: { hand: curve(withArm(right.outline, right.wristAt, rTip(2)), true), fade: fade(right.wristAt, rTip(2)), deq: rightDeq },
-    glass: {
-      body: tulip(OUTSIDE, at, false),
-      inside: tulip(INSIDE, at, true),
-      rim: { cx, cy: top, rx: round(28 * k), ry: round(3.6 * k) },
-      // The tea, as a block the glass's inside clips; it rises by its own height as it pours.
-      tea: { x: round(cx - 26 * k), y: round(top + 11 * k), width: round(52 * k), height: round(76 * k) },
-      steam: [-10, 0, 10].map(
-        (x) =>
-          `M${at([x, -10])}c${round(-5 * k)} ${round(-7 * k)} ${round(5 * k)} ${round(-12 * k)} 0 ${round(-19 * k)}s${round(5 * k)} ${round(-12 * k)} 0 ${round(-19 * k)}`,
-      ),
-    },
+    cup: CUP,
+    steam: [wisp(fromCup(222, 140), 150, 15, 9, 0), wisp(fromCup(252, 134), 190, 19, 11, 0.6), wisp(fromCup(282, 140), 130, 13, 8, 1.1)],
   };
 }
 
