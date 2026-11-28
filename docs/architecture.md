@@ -103,14 +103,16 @@ reverse.
   - Autoplay rules allow audio only after a user gesture. Chrome and Edge carry activation across
     same-site navigations, so the score resumes on load there. Other browsers resume on the first
     interaction.
-- **Footer landscape** ([`FooterLandscape.astro`](../src/components/layout/FooterLandscape.astro))
-  - The Zagros as a terraced model, like a topographic model cut from stacked boards. A seeded
-    heightfield is cut into boards, one per level, by marching squares at build time
-    ([`src/lib/landscape.ts`](../src/lib/landscape.ts)) and inlined as SVG, about 6 KB gzipped.
-  - The first time the footer comes into view, the boards are set down one by one, low to high
-    ([`motion/landscape.ts`](../src/scripts/motion/landscape.ts)).
-  - A sun drawn in dots, in the manner of _deq_ (traditional Kurdish hand tattoos), rises on the
-    wordmark's scroll timeline. Its rings turn only while the footer is on screen.
+- **Footer tea scene** ([`FooterTea.astro`](../src/components/layout/FooterTea.astro))
+  - The two hands of the logo, tattooed with deq (traditional Kurdish hand tattoos), posed as in the
+    Creation of Adam: one offers an istikan of tea, the other reaches for it.
+  - The hands are cut from the logo's outline by
+    [`scripts/footer-hands.mjs`](../scripts/footer-hands.mjs) and posed at build time
+    ([`src/lib/tea.ts`](../src/lib/tea.ts)), which also places the glass and the tattoos from
+    their fingertips and the webs between the fingers.
+  - Each hand is its own layer, drawn together on the wordmark's scroll timeline. The first time the
+    scene is seen the glass fills ([`motion/tea.ts`](../src/scripts/motion/tea.ts)), and steam
+    rises while the footer is on screen.
   - The scene is still with reduced motion, and hidden in forced colors and print.
 - **Command menu** (Ctrl/⌘ K or `/`)
   - Its entries are rendered at build time, and the script only filters them.

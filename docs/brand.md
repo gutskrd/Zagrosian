@@ -19,6 +19,9 @@ PNG (`zagrosian-logo-*-source.png`).
   - Its soft shadows and inner shading are pre-rendered WebP images, because blurred box shadows
     are too costly to redraw while the block moves. Regenerate them with
     `node scripts/logo-shadows.mjs`.
+- **Hands** (`logo-hands.json`)
+  - The two hands cut out of the black logo's outline, for the footer's tea scene. Regenerate with
+    `node scripts/footer-hands.mjs`.
 
 When the logo changes, also regenerate the favicons, app icons and social images.
 
