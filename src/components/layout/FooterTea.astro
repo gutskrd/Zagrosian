@@ -1,16 +1,19 @@
 ---
 /**
  * The footer's tea scene, above the wordmark: the two hands of the logo, tattooed with deq, posed as
- * in the Creation of Adam. One offers an istikan of tea, the other reaches for it (src/lib/tea.ts).
+ * in the Creation of Adam. One offers Hevalo's tea glass on its saucer, the other reaches for it
+ * (src/lib/tea.ts).
  *
  * The hands draw together as the footer scrolls in, on the wordmark's timeline. The first time the
- * scene comes into view the glass fills with tea (scripts/motion/tea.ts), and steam rises while
- * the footer is on screen. Decorative, and still with reduced motion.
+ * scene comes into view the glass is set down on the open hand and the tattoos ink in
+ * (scripts/motion/tea.ts); steam rises while the footer is on screen. Decorative, and still with
+ * reduced motion.
  */
+import teaGlass from '../../assets/brand/hevalo-tea-384.webp';
 import { VIEW, tea } from '../../lib/tea';
 
 const viewBox = `0 0 ${VIEW.width} ${VIEW.height}`;
-const { left, right, glass } = tea;
+const { left, right, cup, steam } = tea;
 ---
 
 <div class="tea" aria-hidden="true" data-tea>
@@ -23,10 +26,12 @@ const { left, right, glass } = tea;
       </linearGradient>
     </defs>
     <path class="tea__hand" d={right.hand} stroke="url(#tea-arm-right)" />
-    <path class="tea__deq" d={right.deq.lines} />
-    {right.deq.dots.map(([cx, cy]) => (
-      <circle class="tea__dot" cx={cx} cy={cy} r="1.3" />
-    ))}
+    <g class="tea__deq tea__deq--right">
+      <path d={right.deq.lines} />
+      {right.deq.dots.map(([cx, cy]) => (
+        <circle cx={cx} cy={cy} r="1.3" />
+      ))}
+    </g>
   </svg>
 
   <svg class="tea__layer tea__layer--left" viewBox={viewBox} preserveAspectRatio="xMidYMax slice" focusable="false">
@@ -35,24 +40,18 @@ const { left, right, glass } = tea;
         <stop offset="0" class="tea__ink" />
         <stop offset="1" class="tea__ink tea__ink--out" />
       </linearGradient>
-      <clipPath id="tea-inside">
-        <path d={glass.inside} />
-      </clipPath>
     </defs>
     <path class="tea__hand" d={left.hand} stroke="url(#tea-arm-left)" />
-    <path class="tea__deq" d={left.deq.lines} />
-    {left.deq.dots.map(([cx, cy]) => (
-      <circle class="tea__dot" cx={cx} cy={cy} r="1.3" />
-    ))}
-    <path class="tea__glass" d={glass.body} />
-    <g clip-path="url(#tea-inside)">
-      <rect class="tea__tea" x={glass.tea.x} y={glass.tea.y} width={glass.tea.width} height={glass.tea.height} />
+    <g class="tea__deq tea__deq--left">
+      <path d={left.deq.lines} />
+      {left.deq.dots.map(([cx, cy]) => (
+        <circle cx={cx} cy={cy} r="1.3" />
+      ))}
     </g>
-    <ellipse class="tea__rim" cx={glass.rim.cx} cy={glass.rim.cy} rx={glass.rim.rx} ry={glass.rim.ry} />
-    {/* The thumb holds the glass from the front. */}
-    <path class="tea__thumb" d={left.thumb} />
+    {/* Hevalo's tea glass, from the shop on hevalo.app, resting on the open hand. */}
+    <image class="tea__glass" href={teaGlass.src} x={cup.x} y={cup.y} width={cup.size} height={cup.size} />
     <g class="tea__steam">
-      {glass.steam.map((d) => (
+      {steam.map((d) => (
         <path d={d} />
       ))}
     </g>
@@ -67,21 +66,25 @@ const { left, right, glass } = tea;
     bottom: 0;
     /* In proportion to the wordmark; on narrow screens taller, showing the middle of the scene at a
        larger scale. `--cq` first, for browsers without container query units (global.css). */
-    height: max(12rem, calc(34 * var(--cq)));
-    height: max(12rem, 34cqi);
+    height: max(14rem, calc(42 * var(--cq)));
+    height: max(14rem, 42cqi);
     overflow: hidden;
     pointer-events: none;
     user-select: none;
-    /* The forearms fade out toward the sides. */
+    /* Soft at the sides, where the forearms reach out of the page. */
     -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
     mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
 
     --tea-line: var(--color-ink);
     --tea-deq: #34516e;
+    --tea-steam: #ffffff;
+    --tea-steam-edge: rgb(120 104 92 / 0.45);
   }
 
   :global(:root[data-theme='dark']) .tea {
     --tea-deq: #93a8be;
+    --tea-steam: rgb(255 255 255 / 0.82);
+    --tea-steam-edge: rgb(255 255 255 / 0.25);
   }
 
   .tea__layer {
@@ -91,19 +94,13 @@ const { left, right, glass } = tea;
     height: 100%;
   }
 
-  .tea__hand,
-  .tea__thumb,
-  .tea__glass,
-  .tea__rim {
+  /* Hands in a fine outline; the forearms fade out along their length (their strokes' gradients). */
+  .tea__hand {
+    fill: none;
     stroke-width: 1.35;
     stroke-linecap: round;
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
-  }
-
-  /* Hands in outline only; the forearms fade out along their length (their strokes' gradients). */
-  .tea__hand {
-    fill: none;
   }
 
   .tea__ink {
@@ -114,92 +111,81 @@ const { left, right, glass } = tea;
     stop-opacity: 0;
   }
 
-  /* The thumb is in front of the glass. */
-  .tea__thumb {
-    fill: var(--color-paper);
-    stroke: var(--tea-line);
-  }
-
-  .tea__glass,
-  .tea__rim {
-    stroke: var(--tea-line);
-  }
-
   /* Deq, in the blue-green of tattoo ink. */
   .tea__deq {
-    fill: none;
+    fill: var(--tea-deq);
     stroke: var(--tea-deq);
     stroke-width: 1.15;
     stroke-linecap: round;
     stroke-linejoin: round;
+  }
+
+  .tea__deq path {
+    fill: none;
     vector-effect: non-scaling-stroke;
   }
 
-  .tea__dot {
-    fill: var(--tea-deq);
+  .tea__deq circle {
+    stroke: none;
   }
 
-  /* Glass: clear, with the hand seen faintly through it. */
-  .tea__glass {
-    fill: color-mix(in srgb, var(--color-paper) 55%, transparent);
-  }
-
-  .tea__rim {
-    fill: none;
-  }
-
-  /* Tea in the site's one accent, the late sun. */
-  .tea__tea {
-    fill: rgb(var(--sun));
-    fill-opacity: 0.92;
-    /* Percentages in its own box: it rises by its height. */
-    transform-box: fill-box;
-  }
-
+  /* Steam as Hevalo draws it: white ribbons with a soft edge. */
   .tea__steam {
-    fill: none;
-    stroke: var(--tea-line);
-    stroke-opacity: 0.3;
-    stroke-width: 1.1;
-    stroke-linecap: round;
+    fill: var(--tea-steam);
+    stroke: var(--tea-steam-edge);
+    stroke-width: 1;
+    stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
   }
 
+  .tea__glass,
   .tea__steam path {
     transform-box: fill-box;
     transform-origin: 50% 100%;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    /* The tea pours the first time the scene is seen (motion/tea.ts); then the steam starts. */
-    .tea[data-state] .tea__tea {
-      transition: transform 1.8s cubic-bezier(0.45, 0, 0.2, 1) 0.4s;
+    /* The first time the scene is seen (motion/tea.ts): the glass is set down on the open hand, the
+       tattoos ink in, and the steam starts. */
+    .tea[data-state] .tea__glass {
+      transition:
+        opacity 0.6s ease 0.15s,
+        transform 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
     }
 
-    .tea[data-state='waiting'] .tea__tea {
-      transform: translateY(100%);
+    .tea[data-state] .tea__deq {
+      transition: opacity 1.2s ease 0.7s;
     }
 
-    .tea[data-state='waiting'] .tea__steam {
-      opacity: 0;
+    .tea[data-state] .tea__deq--right {
+      transition-delay: 0.95s;
     }
 
     .tea[data-state] .tea__steam {
-      transition: opacity 1s ease 1.8s;
+      transition: opacity 1.4s ease 1.1s;
     }
 
-    /* Wisps rise and fade in turn, only while the footer is on screen (`data-footer-visible`,
+    .tea[data-state='waiting'] .tea__glass {
+      opacity: 0;
+      transform: translateY(-14%) scale(0.96);
+    }
+
+    .tea[data-state='waiting'] :is(.tea__deq, .tea__steam) {
+      opacity: 0;
+    }
+
+    /* Wisps rise, sway and fade in turn, only while the footer is on screen (`data-footer-visible`,
        navigation.ts). */
     .tea__steam path {
-      animation: steam 3.6s ease-in-out infinite;
+      animation: steam 4.2s ease-in-out infinite;
     }
 
     .tea__steam path:nth-child(2) {
-      animation-delay: -1.2s;
+      animation-delay: -1.4s;
     }
 
     .tea__steam path:nth-child(3) {
-      animation-delay: -2.4s;
+      animation-delay: -2.8s;
     }
 
     :global(:root:not([data-footer-visible])) .tea__steam path {
@@ -210,16 +196,20 @@ const { left, right, glass } = tea;
   @keyframes steam {
     0% {
       opacity: 0;
-      transform: translateY(6px) scaleY(0.8);
+      transform: translateY(8%) scale(0.92, 0.7);
     }
 
-    35% {
+    30% {
       opacity: 1;
+    }
+
+    65% {
+      transform: translateY(-6%) scale(1, 1) skewX(-4deg);
     }
 
     100% {
       opacity: 0;
-      transform: translateY(-14px) scaleY(1.1);
+      transform: translateY(-18%) scale(1.05, 1.08) skewX(3deg);
     }
   }
 

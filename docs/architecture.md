@@ -105,14 +105,14 @@ reverse.
     interaction.
 - **Footer tea scene** ([`FooterTea.astro`](../src/components/layout/FooterTea.astro))
   - The two hands of the logo, tattooed with deq (traditional Kurdish hand tattoos), posed as in the
-    Creation of Adam: one offers an istikan of tea, the other reaches for it.
+    Creation of Adam: one offers Hevalo's tea glass on its saucer, the other reaches for it.
   - The hands are cut from the logo's outline by
     [`scripts/footer-hands.mjs`](../scripts/footer-hands.mjs) and posed at build time
-    ([`src/lib/tea.ts`](../src/lib/tea.ts)), which also places the glass and the tattoos from
-    their fingertips and the webs between the fingers.
+    ([`src/lib/tea.ts`](../src/lib/tea.ts)), which also places the tattoos from their fingertips and
+    the webs between the fingers, and draws the steam.
   - Each hand is its own layer, drawn together on the wordmark's scroll timeline. The first time the
-    scene is seen the glass fills ([`motion/tea.ts`](../src/scripts/motion/tea.ts)), and steam
-    rises while the footer is on screen.
+    scene is seen the glass is set down and the tattoos ink in
+    ([`motion/tea.ts`](../src/scripts/motion/tea.ts)); steam rises while the footer is on screen.
   - The scene is still with reduced motion, and hidden in forced colors and print.
 - **Command menu** (Ctrl/⌘ K or `/`)
   - Its entries are rendered at build time, and the script only filters them.
