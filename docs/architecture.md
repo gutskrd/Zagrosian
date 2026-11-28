@@ -104,10 +104,13 @@ reverse.
     same-site navigations, so the score resumes on load there. Other browsers resume on the first
     interaction.
 - **Footer landscape** ([`FooterLandscape.astro`](../src/components/layout/FooterLandscape.astro))
-  - Four ridgelines after the Zagros, generated at build time from seeded noise
-    ([`src/lib/landscape.ts`](../src/lib/landscape.ts)) and inlined as SVG, about 3 KB.
-  - They rise into place on the wordmark's scroll timeline. Mist drifts and a small flock crosses
-    on CSS animations, paused while the footer is off screen.
+  - The Zagros as a terraced model, like a topographic model cut from stacked boards. A seeded
+    heightfield is cut into boards, one per level, by marching squares at build time
+    ([`src/lib/landscape.ts`](../src/lib/landscape.ts)) and inlined as SVG, about 6 KB gzipped.
+  - The first time the footer comes into view, the boards are set down one by one, low to high
+    ([`motion/landscape.ts`](../src/scripts/motion/landscape.ts)).
+  - A sun drawn in dots, in the manner of _deq_ (traditional Kurdish hand tattoos), rises on the
+    wordmark's scroll timeline. Its rings turn only while the footer is on screen.
   - The scene is still with reduced motion, and hidden in forced colors and print.
 - **Command menu** (Ctrl/⌘ K or `/`)
   - Its entries are rendered at build time, and the script only filters them.

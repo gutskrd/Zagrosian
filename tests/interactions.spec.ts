@@ -145,3 +145,28 @@ test.describe('footer', () => {
     await expect(wordmark).toHaveCSS('opacity', '1');
   });
 });
+
+test.describe('footer relief', () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  test('builds board by board the first time it comes into view', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' });
+    const relief = page.locator('[data-relief]');
+    const boards = relief.locator(':scope > g');
+    await expect(relief).toHaveAttribute('data-state', 'waiting');
+    await expect(boards.last()).toHaveCSS('opacity', '0');
+
+    await relief.scrollIntoViewIfNeeded();
+    await expect(relief).toHaveAttribute('data-state', 'built');
+    await expect(boards.first()).toHaveCSS('opacity', '1');
+    await expect(boards.last()).toHaveCSS('opacity', '1');
+  });
+
+  test('stands still with reduced motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    const relief = page.locator('[data-relief]');
+    await expect(relief).not.toHaveAttribute('data-state');
+    await expect(relief.locator(':scope > g').last()).toHaveCSS('opacity', '1');
+  });
+});
