@@ -19,17 +19,19 @@ PNG (`zagrosian-logo-*-source.png`).
   - Its soft shadows and inner shading are pre-rendered WebP images, because blurred box shadows
     are too costly to redraw while the block moves. Regenerate them with
     `node scripts/logo-shadows.mjs`.
-- **Hands** (`logo-hands.json`)
-  - The two hands cut out of the black logo's outline, for the footer's tea scene. Regenerate with
-    `node scripts/footer-hands.mjs`.
-
-## Hevalo's tea glass
-
-The tea glass from the shop on hevalo.app (`hevalo-tea-source.png`), in the footer's tea scene.
-`hevalo-tea-384.webp` is the glass without its drawn steam, which the footer animates instead.
-Regenerate it with `node scripts/hevalo-tea.mjs`.
 
 When the logo changes, also regenerate the favicons, app icons and social images.
+
+## Footer tea scene
+
+- **Hevalo's tea glass** (`hevalo-tea-source.png`, from the shop on hevalo.app)
+  - `hevalo-glass.webp` and `hevalo-glass-empty.webp` are the glass without its saucer or its drawn
+    steam, full and empty; the footer pours the tea and animates its own steam.
+  - `hevalo-glass.json` holds the shape of its inside, for the pour.
+  - Regenerate them with `node scripts/hevalo-tea.mjs`.
+- **The scene** (`tea-scene.json`)
+  - The hands, the teapot, the pour and the steam, drawn to match the glass.
+  - Regenerate it with `node scripts/footer-tea.mjs` after the glass (it takes about half a minute).
 
 ## Icons and social images
 
