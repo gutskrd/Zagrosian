@@ -24,13 +24,13 @@ When the logo changes, also regenerate the favicons, app icons and social images
 
 ## Footer landscape
 
-The mountains, meadow and clouds in `src/assets/landscape/` are drawn in code; the galloping horse
+The mountains, clouds and meadow in `src/assets/landscape/` are drawn in code; the galloping horse
 is made from the animation `horse.gif` beside them, with frames drawn in between its poses (its
 joints are marked in `scripts/footer-landscape/horse-legs.json`). The mountains are the real ranges
-round Rawanduz, from NASA's SRTM elevation data (public domain), as served in the Terrarium tiles of
-the AWS Open Data terrain dataset. The first run downloads about 16 MB of tiles into
-`node_modules/.cache/zagros-terrain/`. Regenerate everything, and `landscape.css` with positions and
-speeds, with `node scripts/footer-landscape.mjs` (it takes about a minute).
+north and east of Choman, from NASA's SRTM elevation data (public domain), as served in the
+Terrarium tiles of the AWS Open Data terrain dataset. The first run downloads about 30 MB of tiles
+into `node_modules/.cache/zagros-terrain/`. Regenerate everything, and `landscape.css` with
+positions and speeds, with `node scripts/footer-landscape.mjs` (it takes a few minutes).
 
 ## Icons and social images
 

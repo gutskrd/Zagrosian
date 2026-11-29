@@ -104,26 +104,37 @@ reverse.
     same-site navigations, so the score resumes on load there. Other browsers resume on the first
     interaction.
 - **Footer landscape** ([`FooterLandscape.astro`](../src/components/layout/FooterLandscape.astro))
-  - A horse gallops through the Zagros at the end of the day, past six ranges of real mountains,
-    snow on the farthest peaks, under drifting clouds and a low sun whose light glows across the sky
-    behind them (a moon in the dark theme).
+  - A horse gallops through the Zagros, past six ranges of real mountains painted in tones, snow on
+    the high ground and a sea of fog in the valleys, under thin, wind-drawn cloud (the same under a
+    full moon in the dark theme). Its breath puffs from its nostrils once a stride.
   - Drawn by [`scripts/footer-landscape.mjs`](../scripts/footer-landscape.mjs) into
-    `src/assets/landscape/`. The mountains are a full circle seen from above the valley at Rawanduz,
-    from SRTM elevation data: rays are marched out through six bands of distance, every patch of
-    ground they meet is lit by the sun from its slope, and the light is cut into broad shapes of
-    shade and full sun, with the sunlit crests picked out and snow above 2,800 m. A full circle is
-    one tile, so the ranges repeat without a seam, like the clouds, which are noise that tiles.
+    `src/assets/landscape/`. The mountains are the ranges north and east of Choman, painted from
+    SRTM elevation data ([`terrain.mjs`](../scripts/footer-landscape/terrain.mjs)): for each
+    column of the view a ray is marched out through a band of distance, and every pixel's patch of
+    ground is lit by the sun (its slope, the ridges between it and the sun, the open sky), given
+    its cover (grass, oak trees, limestone in beds, snow lying in the gullies) and seen through the
+    haze. The light sets each pixel between the range's shade and light, in tones from pale
+    blue-grey far off to deep slate near, as a painter of mountains keeps them. Below the data's resolution, erosion-like relief is added. The mountains are drawn twice
+    as high for their width, as painters draw them; a tile spans 160 degrees, the ground at its two
+    ends blended so it repeats. Each range is painted as if everything nearer were a valley floor,
+    and the bands part along valleys, so no mountain is split between two layers.
+  - The clouds are long wisps drawn out by the wind, soft at every edge, and the sea of fog a soft,
+    slowly heaving surface, solid below it
+    ([`scenery.mjs`](../scripts/footer-landscape/scenery.mjs)).
   - The horse is a gallop animation ([`horse.gif`](../src/assets/landscape/horse.gif)) of nine
-    poses, drawn on twos. Three more are drawn between each pose and the next, so it moves at 50
-    frames a second: each pose is cut into body, mane, tail and legs, every part is warped along its
-    own bones (Beier and Neely's field morphing) from the poses either side, and the two are blended
-    as distance fields, which keeps outlines crisp. The joints are marked in
-    [`horse-legs.json`](../scripts/footer-landscape/horse-legs.json).
-  - The drawings are shapes only (the horse a grid of silhouettes), used as CSS masks over colours
-    set per theme, and cached across pages rather than inlined. Each layer is drawn twice side by
-    side and slid left by a tile forever on the compositor, nearer ranges faster. The sun moves with
-    the far range, so the light on the mountains always comes from it; the meadow moves at the pace
-    of the horse's stride, so its hooves don't slide. The horse steps through its 36 frames once per
+    poses, drawn on twos. Four more are drawn between each pose and the next, so it moves at 60
+    frames a second, a frame to each refresh of most screens: each pose is cut into body, mane, tail
+    and legs, their bones move on splines through the poses, every part is warped along its own
+    bones (Beier and Neely's field morphing) from the poses either side, and the two are blended as
+    distance fields, which keeps outlines crisp. The joints are marked in
+    [`horse-legs.json`](../scripts/footer-landscape/horse-legs.json). The breath is soft smoke
+    drawn frame by frame on a grid of its own.
+  - The ranges and clouds are pictures (WebP), one set for each theme, of which only the theme's
+    loads; the meadow, the horse and its breath are shapes used as CSS masks over colours set per
+    theme. All are cached across pages rather than inlined. Each layer is drawn twice side by side
+    and slid left by a tile forever on the compositor, nearer ranges faster; the sun and the moon
+    stay put, as far-off things do. The meadow moves at the pace of the horse's stride, so its
+    hooves don't slide. The horse steps through its 45 frames, and its breath with it, once per
     stride.
   - The layers rise into place on the wordmark's scroll timeline. Everything pauses while the footer
     is off screen, and stands still with reduced motion. Hidden in forced colors and print.

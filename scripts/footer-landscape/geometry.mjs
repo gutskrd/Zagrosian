@@ -67,3 +67,20 @@ export function compact(d, decimals = 1) {
   }
   return out;
 }
+
+/** Simplifies an open polyline (Ramer–Douglas–Peucker): drops points within `tolerance` of the line. */
+export function simplify(points, tolerance) {
+  if (points.length < 3) return points;
+  const [ax, ay] = points[0];
+  const [bx, by] = points.at(-1);
+  const span = Math.hypot(bx - ax, by - ay) || 1;
+  let index = 0;
+  let worst = 0;
+  for (let k = 1; k < points.length - 1; k++) {
+    const [px, py] = points[k];
+    const d = Math.abs((bx - ax) * (ay - py) - (ax - px) * (by - ay)) / span;
+    if (d > worst) [worst, index] = [d, k];
+  }
+  if (worst <= tolerance) return [points[0], points.at(-1)];
+  return [...simplify(points.slice(0, index + 1), tolerance).slice(0, -1), ...simplify(points.slice(index), tolerance)];
+}

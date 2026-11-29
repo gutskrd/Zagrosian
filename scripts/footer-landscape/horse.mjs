@@ -1,11 +1,13 @@
 // The galloping horse of the footer's landscape, made from the animation in
 // src/assets/landscape/horse.gif.
 //
-// The animation has nine poses, each shown twice. In between each pose and the next, three more
-// are drawn, so the horse moves smoothly at the pace of the ground: each pose is cut into its body,
-// mane, tail and four legs; every part is warped to where it is in between, by its own bones
-// (Beier and Neely's field morphing), from the pose before and the pose after; and the two are
-// blended as distance fields, so outlines stay crisp. The legs' joints are marked in
+// The animation has nine poses, each shown twice. In between each pose and the next, four more
+// are drawn, so the horse gallops at 60 frames a second: each pose is cut into its body, mane,
+// tail and four legs; their bones move on smooth curves through the poses (Catmull-Rom splines,
+// so nothing changes direction with a jolt at a pose); every part is warped to where its bones
+// are in between (Beier and Neely's field morphing), from the pose before and the pose after; and
+// the two are blended as distance fields, so outlines stay crisp. The horse's breath, puffing from
+// its nostrils once a stride as in the animation, is drawn as smoke of its own. The legs' joints are marked in
 // horse-legs.json. The body and head follow each pose's torso and head, found by matching their
 // outlines against one pose.
 //
@@ -87,26 +89,31 @@ const MARGIN = { body: 60, mane: 70, tail: 90, HX: 24, HY: 24, FZ: 24, FW: 24 };
 
 // ---- geometry --------------------------------------------------------------------------------
 
-const lerp = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
 /** A rigid motion: turned by `th` about `c`, then moved by (tx, ty). */
 const move = (T, [x, y]) => {
   const [cs, sn] = [Math.cos(T.th), Math.sin(T.th)];
   return [T.c[0] + (x - T.c[0]) * cs - (y - T.c[1]) * sn + T.tx, T.c[1] + (x - T.c[0]) * sn + (y - T.c[1]) * cs + T.ty];
 };
-const blendMotion = (A, B, t) => ({ c: A.c, th: A.th + (B.th - A.th) * t, tx: A.tx + (B.tx - A.tx) * t, ty: A.ty + (B.ty - A.ty) * t });
 const STILL = { c: [0, 0], th: 0, tx: 0, ty: 0 };
-/** A chain of joints in between two poses: its root moved straight, each bone turned and stretched. */
-function chain(a, b, t) {
-  const out = [lerp(a[0], b[0], t)];
-  for (let i = 1; i < a.length; i++) {
-    const ua = [a[i][0] - a[i - 1][0], a[i][1] - a[i - 1][1]];
-    const ub = [b[i][0] - b[i - 1][0], b[i][1] - b[i - 1][1]];
-    const aa = Math.atan2(ua[1], ua[0]);
-    let ab = Math.atan2(ub[1], ub[0]);
-    if (ab - aa > Math.PI) ab -= 2 * Math.PI;
-    if (aa - ab > Math.PI) ab += 2 * Math.PI;
-    const angle = aa + (ab - aa) * t;
-    const length = Math.hypot(...ua) + (Math.hypot(...ub) - Math.hypot(...ua)) * t;
+/** A Catmull-Rom spline through four values, between the second (t = 0) and the third (t = 1). */
+const curve = (p0, p1, p2, p3, t) =>
+  0.5 * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (3 * p1 - p0 - 3 * p2 + p3) * t * t * t);
+/** A rigid motion in between four, on a spline: about the same centre, turned and moved. */
+const motionCurve = (ms, c, t) => ({
+  c,
+  th: curve(...ms.map((m) => m.th), t),
+  tx: curve(...ms.map((m) => m.tx), t),
+  ty: curve(...ms.map((m) => m.ty), t),
+});
+/** A chain of joints in between four poses of it, on splines: its root moved, each bone turned and
+    stretched. */
+function chainCurve(chains, t) {
+  const out = [[0, 1].map((k) => curve(...chains.map((c) => c[0][k]), t))];
+  for (let i = 1; i < chains[1].length; i++) {
+    const angles = chains.map((c) => Math.atan2(c[i][1] - c[i - 1][1], c[i][0] - c[i - 1][0]));
+    const turns = angles.map((a) => a + 2 * Math.PI * Math.round((angles[1] - a) / (2 * Math.PI)));
+    const angle = curve(...turns, t);
+    const length = curve(...chains.map((c) => Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1])), t);
     out.push([out[i - 1][0] + Math.cos(angle) * length, out[i - 1][1] + Math.sin(angle) * length]);
   }
   return out;
@@ -172,11 +179,12 @@ function distanceTo(mask, w, h) {
 
 /**
  * The gallop as a grid of frames, `between` in between each pose and the next, from the pose
- * `first`: an image (WebP, the silhouette as alpha), how many frames, columns and rows, the size of
- * each frame in pixels of the animation, where the ground is in it, how long each frame shows, and
- * how far the ground moves under the horse in one stride.
+ * `first`, `fps` a second: an image (WebP, the silhouette as alpha), how many frames, columns and
+ * rows, the size of each frame in pixels of the animation, where the ground is in it, how long each
+ * frame shows, how far the ground moves under the horse in one stride, and the breath: its frames
+ * on the same grid, and the box they fill (x, y, width and height in pixels of the frame).
  */
-export async function gallop(file, { first = 0, between = 3, columns = 6 } = {}) {
+export async function gallop(file, { first = 0, between = 4, columns = 5, fps = 60 } = {}) {
   const meta = await sharp(file, { animated: true }).metadata();
   const [GW, GH, pages] = [meta.width, meta.pageHeight, meta.pages];
   const { data: gif } = await sharp(file, { animated: true })
@@ -335,17 +343,32 @@ export async function gallop(file, { first = 0, between = 3, columns = 6 } = {})
     return [root, middle(half - 3, half + 3), tip];
   });
 
-  /** Each part's bones, in between poses a and b at t. */
-  const bones = (a, b, t) => {
-    const torso = (p) => move(blendMotion(motions[a].torso, motions[b].torso, t), p);
-    const head = (p) => move(blendMotion(motions[a].head, motions[b].head, t), p);
+  /** Each part's bones, at t of the way from pose k to the next, on splines through the poses
+      either side. */
+  const neighbours = (k) => [-1, 0, 1, 2].map((d) => (k + d + n) % n);
+  const centres = Object.fromEntries(['torso', 'head'].map((part) => [part, motions.find((m) => m[part] !== STILL)[part].c]));
+  const motionAt = (part, k, t) =>
+    motionCurve(
+      neighbours(k).map((j) => motions[j][part]),
+      centres[part],
+      t,
+    );
+  const bones = (k, t) => {
+    const torso = (p) => move(motionAt('torso', k, t), p);
+    const head = (p) => move(motionAt('head', k, t), p);
     const back = TORSO.back.map(torso);
     const rump = TORSO.rump.map(torso);
     const top = HEAD.top.map(head);
     const crest = [torso(TORSO.withers), head(HEAD.poll)];
-    const tail = chain(tails[a], tails[b], t);
+    const tail = chainCurve(
+      neighbours(k).map((j) => tails[j]),
+      t,
+    );
     const legs = LEG_NAMES.map((name) => {
-      const c = chain(LEGS[name][a], LEGS[name][b], t);
+      const c = chainCurve(
+        neighbours(k).map((j) => LEGS[name][j]),
+        t,
+      );
       return [name, [c.slice(0, 2), c.slice(1, 3), c.slice(2, 4)]];
     });
     return {
@@ -364,7 +387,7 @@ export async function gallop(file, { first = 0, between = 3, columns = 6 } = {})
       ...Object.fromEntries(legs),
     };
   };
-  const keys = order.map((_, k) => bones(k, k, 0));
+  const keys = order.map((_, k) => bones(k, 0));
 
   // Which part each pixel of a pose belongs to. Below the body's underside: the nearest leg. Behind
   // the dock, above the legs: the tail. Above the crest, clear of the neck: the mane.
@@ -517,7 +540,7 @@ export async function gallop(file, { first = 0, between = 3, columns = 6 } = {})
     const k = (first + Math.floor(s / steps)) % n;
     const next = (k + 1) % n;
     const t = (s % steps) / steps;
-    const mid = t === 0 ? keys[k] : bones(k, next, t);
+    const mid = t === 0 ? keys[k] : bones(k, t);
     const union = new Float32Array(W2 * H2).fill(20);
     for (const name of PARTS) {
       let values = fields[k][name];
@@ -541,6 +564,94 @@ export async function gallop(file, { first = 0, between = 3, columns = 6 } = {})
     frames.push(frame);
   }
 
+  // The breath: from the nostrils, just behind the tip of the muzzle in the reference pose, puffs
+  // stream forward along the head, slow and swell, break off into a round cloud ahead and fade,
+  // once a stride, from the fifth pose to the first, as in the animation. Each puff is soft smoke
+  // whose texture travels with it.
+  const posed = silhouettes[REFERENCE];
+  let tip = [0, 0];
+  for (let y = 30; y < 110; y++) for (let x = 0; x < W; x++) if (posed[y * W + x] && x > tip[0]) tip = [x, y];
+  let [sumY, count] = [0, 0];
+  for (let y = 30; y < 110; y++) for (let x = tip[0] - 2; x <= tip[0]; x++) if (posed[y * W + x]) [sumY, count] = [sumY + y, count + 1];
+  const nostril = [tip[0] - 3, sumY / count];
+  const headAt = (phase) => motionAt('head', Math.floor(phase) % n, phase - Math.floor(phase));
+  const BREATH = { from: 3.9, to: 6.3, every: 0.04, speed: 120, drag: 2.4, drift: [12, -4], life: 2.7 };
+  let seed = 7;
+  const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+  const puffs = [];
+  for (let te = BREATH.from; te < BREATH.to; te += BREATH.every) {
+    const head = headAt(te);
+    const strength = Math.sin((Math.PI * (te - BREATH.from)) / (BREATH.to - BREATH.from)) ** 0.7;
+    const turn = head.th + 0.27 + (rand() - 0.5) * 0.35;
+    const speed = BREATH.speed * strength * (0.8 + 0.4 * rand());
+    puffs.push({ born: te, at: move(head, nostril), velocity: [Math.cos(turn) * speed, Math.sin(turn) * speed], grain: rand() * 100 });
+  }
+  const state = (puff, phase) => {
+    const age = (((phase - puff.born) % n) + n) % n;
+    if (age > BREATH.life) return null;
+    const glide = (1 - Math.exp(-BREATH.drag * age)) / BREATH.drag;
+    return {
+      x: puff.at[0] + puff.velocity[0] * glide + BREATH.drift[0] * age,
+      y: puff.at[1] + puff.velocity[1] * glide + BREATH.drift[1] * age,
+      r: 1.8 + 9 * (1 - Math.exp(-1.1 * age)) + 5 * age,
+      weight: 0.1 * Math.min(1, age / 0.1) * (1 - Math.max(0, Math.min(1, (age - 1.2) / 1.5))),
+      grain: puff.grain,
+    };
+  };
+  const phases = frames.map((_, s) => (first + s / steps) % n);
+  // The box the breath stays in, in pixels of the animation.
+  let [bx0, by0, bx1, by1] = [nostril[0] - 6, nostril[1] - 6, nostril[0] + 6, nostril[1] + 6];
+  for (const phase of phases)
+    for (const puff of puffs) {
+      const p = state(puff, phase);
+      if (p)
+        [bx0, by0, bx1, by1] = [
+          Math.min(bx0, p.x - 2 * p.r),
+          Math.min(by0, p.y - 2 * p.r),
+          Math.max(bx1, p.x + 2 * p.r),
+          Math.max(by1, p.y + 2 * p.r),
+        ];
+    }
+  const [BX, BY] = [Math.floor(bx0), Math.floor(by0)];
+  const [BW, BH] = [Math.ceil(bx1) - BX, Math.ceil(by1) - BY];
+  const grain = (x, y) => {
+    const [i, j] = [Math.floor(x), Math.floor(y)];
+    const [fx, fy] = [x - i, y - j];
+    const h = (a, b) => {
+      const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
+      return v - Math.floor(v);
+    };
+    const [u, v] = [fx * fx * (3 - 2 * fx), fy * fy * (3 - 2 * fy)];
+    return (
+      h(i, j) + (h(i + 1, j) - h(i, j)) * u + (h(i, j + 1) - h(i, j)) * v + (h(i, j) - h(i + 1, j) - h(i, j + 1) + h(i + 1, j + 1)) * u * v
+    );
+  };
+  const breaths = [];
+  for (const phase of phases) {
+    const alive = puffs.map((puff) => state(puff, phase)).filter(Boolean);
+    const big = Buffer.alloc(BW * 2 * BH * 2);
+    for (let y = 0; y < BH * 2; y++)
+      for (let x = 0; x < BW * 2; x++) {
+        const [px, py] = [BX + (x + 0.5) / 2, BY + (y + 0.5) / 2];
+        let density = 0;
+        for (const p of alive) {
+          const d2 = (px - p.x) ** 2 + (py - p.y) ** 2;
+          if (d2 > 9 * p.r * p.r) continue;
+          const texture =
+            0.15 + 1.1 * grain((px - p.x) / 5 + p.grain, (py - p.y) / 5) + 0.5 * grain((px - p.x) / 2.2 + p.grain, (py - p.y) / 2.2);
+          density += p.weight * Math.exp(-d2 / (2 * (p.r / 1.5) ** 2)) * texture;
+        }
+        big[y * BW * 2 + x] = Math.round(255 * Math.min(0.85, 1 - Math.exp(-2.2 * density)));
+      }
+    breaths.push(
+      await sharp(big, { raw: { width: BW * 2, height: BH * 2, channels: 1 } })
+        .resize(BW, BH, { kernel: 'lanczos3' })
+        .toColourspace('b-w')
+        .raw()
+        .toBuffer(),
+    );
+  }
+
   // A grid of frames, black with the silhouette as alpha in 16 steps, which compresses well.
   const rows = Math.ceil(frames.length / columns);
   const rgba = Buffer.alloc(W * columns * H * rows * 4);
@@ -552,6 +663,25 @@ export async function gallop(file, { first = 0, between = 3, columns = 6 } = {})
   const image = await sharp(rgba, { raw: { width: W * columns, height: H * rows, channels: 4 } })
     .webp({ lossless: true, effort: 6 })
     .toBuffer();
-  const seconds = ((meta.delay?.[0] ?? 40) / 1000) * (pages / n / steps);
-  return { image, frames: frames.length, columns, rows, size: [W, H], ground, seconds, stride: n * POSE_STRIDE };
+  // The breath's frames on the same grid, in full half tones: soft smoke bands in steps.
+  const smoke = Buffer.alloc(BW * columns * BH * rows * 4);
+  breaths.forEach((alpha, f) => {
+    const [cx, cy] = [(f % columns) * BW, Math.floor(f / columns) * BH];
+    for (let y = 0; y < BH; y++) for (let x = 0; x < BW; x++) smoke[((cy + y) * BW * columns + cx + x) * 4 + 3] = alpha[y * BW + x];
+  });
+  const breath = await sharp(smoke, { raw: { width: BW * columns, height: BH * rows, channels: 4 } })
+    .webp({ lossless: true, effort: 6 })
+    .toBuffer();
+  const seconds = 1 / fps;
+  return {
+    image,
+    frames: frames.length,
+    columns,
+    rows,
+    size: [W, H],
+    ground,
+    seconds,
+    stride: n * POSE_STRIDE,
+    breath: { image: breath, box: [BX, BY, BW, BH] },
+  };
 }

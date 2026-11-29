@@ -1,41 +1,36 @@
 ---
 /**
- * The footer's landscape, above the wordmark: a horse gallops through the Zagros at the end of the
- * day. The mountains are the real ones round Rawanduz, in six ranges by distance, each lit by the
- * low sun and fading into the mist of the valleys. Drawn by scripts/footer-landscape.mjs.
+ * The footer's landscape, above the wordmark: a horse gallops through the Zagros. The mountains
+ * are the real ones north and east of Choman, painted in tones from their elevation data in six
+ * ranges by distance, snow on the high ground and a sea of fog in the valleys; at night, under the
+ * moon.
+ * Drawn by scripts/footer-landscape.mjs.
  *
  * Each layer is a seamless tile, drawn twice side by side and slid left by a tile forever, the
- * nearer ranges faster; the sun moves with the far range and the meadow at the pace of the horse's
- * stride. The drawings are shapes only (the horse a strip of silhouettes), used as masks over
- * colours set here for each theme, and everything moves on the compositor. The layers rise into
+ * nearer ranges faster and the meadow at the pace of the horse's stride. The ranges and the clouds
+ * are pictures, one for each theme; the meadow and the horse (a grid of silhouettes) are shapes
+ * used as masks over colours set here, and everything moves on the compositor. The layers rise into
  * place as the footer scrolls in. It all stops while the footer is off screen, and stands still
  * with reduced motion.
  */
 import '../../assets/landscape/landscape.css';
 
-const ranges = ['range-1', 'range-2', 'range-3', 'range-4', 'range-5', 'range-6'] as const;
+/** Far to near: the ranges, with the sea of cloud in the valleys between the far ones and the
+    near hills. */
+const layers = ['clouds', 'range-1', 'range-2', 'range-3', 'range-4', 'sea', 'range-5', 'range-6'] as const;
 ---
 
 <div class="landscape" aria-hidden="true">
   <div class="landscape__sky"></div>
-  <div class="landscape__drift landscape__drift--sun"></div>
-  <div class="landscape__drift landscape__drift--clouds">
-    <div class="landscape__ground"></div>
-    <div class="landscape__shade"></div>
-    <div class="landscape__sunlit"></div>
-  </div>
-  {ranges.map((range) => (
-    <div class={`landscape__drift landscape__drift--${range}`}>
-      <div class="landscape__ground" />
-      <div class="landscape__shade" />
-      <div class="landscape__sunlit" />
-      <div class="landscape__crest" />
-      <div class="landscape__snow" />
-      <div class="landscape__snow-shade" />
-    </div>
+  <div class="landscape__moon"></div>
+  {layers.map((layer) => (
+    <div class={`landscape__drift landscape__picture landscape__drift--${layer}`} />
   ))}
   <div class="landscape__horse">
     <div class="landscape__gallop"></div>
+  </div>
+  <div class="landscape__breath">
+    <div class="landscape__puffs"></div>
   </div>
   <div class="landscape__drift landscape__drift--meadow">
     <div class="landscape__ground"></div>
@@ -71,16 +66,13 @@ const ranges = ['range-1', 'range-2', 'range-3', 'range-4', 'range-5', 'range-6'
       linear-gradient(transparent 2%, #000 15%, #000 46.5%, transparent 55%);
     mask-composite: intersect;
 
-    /* Late afternoon: golden ranges, paler and cooler with distance, their shade bluer; the horse in
-       the colour of the text. */
-    --sun-core: #fff3dd;
-    --sun-glow: rgb(var(--sun) / 0.5);
-    --sun-halo: rgb(var(--sun) / 0.2);
-    --sky: rgb(var(--sun) / 0.2);
-    --mist: #f8f2ea;
-    --snow: #fffaf3;
-    --snow-shade: #d8dbe9;
+    /* A clear day, in tones: a quiet blue-grey sky, paling toward the mountains, and mist in the
+       valleys the colour of the page; the horse in the colour of the text. */
+    --sky-top: #c3d2e4;
+    --sky-low: #eaf0f6;
+    --mist: #f8f9fa;
     --horse: #16110d;
+    --breath: #fff;
   }
 
   @supports (width: 1cqi) {
@@ -91,27 +83,30 @@ const ranges = ['range-1', 'range-2', 'range-3', 'range-4', 'range-5', 'range-6'
   }
 
   :global(:root[data-theme='dark']) .landscape {
-    /* Night: the ranges blue under a full moon, silver where it lights them, darker toward the
-       valleys; the horse pale against them. */
-    --sun-core: #f3ede2;
-    --sun-glow: rgb(208 212 240 / 0.3);
-    --sun-halo: rgb(150 156 210 / 0.12);
-    --sky: rgb(118 122 186 / 0.16);
+    /* Night: a full moon over the snow, the sky deep blue, lighter toward the mountains; the horse
+       pale against them. */
+    --sky-top: #090a0f;
+    --sky-low: #181b25;
     --mist: #0c0c10;
-    --snow: #b6b8d2;
-    --snow-shade: #76789c;
+    --moon-core: #f3ede2;
+    --moon-glow: rgb(208 212 240 / 0.3);
+    --moon-halo: rgb(150 156 210 / 0.12);
     --horse: #efe6da;
+    --breath: #d4d9e8;
   }
 
   .landscape > * {
     position: absolute;
   }
 
-  /* The low sun's light, diffused across the sky behind the ranges, fading out well before the
-     edges. */
+  /* The sky, deepest at the top and palest at the horizon, then mist. */
   .landscape__sky {
     inset: 0;
-    background: radial-gradient(ellipse 56% 52% at 50% calc(var(--horizon) / var(--scene-height) * 100%), var(--sky), transparent);
+    background: linear-gradient(
+      var(--sky-top),
+      var(--sky-low) calc((var(--horizon) - 20) * var(--unit)),
+      var(--mist) calc((var(--horizon) + 10) * var(--unit))
+    );
   }
 
   /* A layer: two tiles side by side, from the left edge, sliding left by a tile. It covers only the
@@ -123,189 +118,81 @@ const ranges = ['range-1', 'range-2', 'range-3', 'range-4', 'range-5', 'range-6'
     height: calc(var(--box-height) * var(--unit));
   }
 
-  /* The sun, once on each tile, behind the clouds and the ranges. */
-  .landscape__drift--sun::before,
-  .landscape__drift--sun::after {
-    content: '';
-    position: absolute;
-    left: calc((var(--sun-x) - 300) * var(--unit));
-    top: calc((var(--sun-y) - var(--box-top) - 300) * var(--unit));
-    width: calc(600 * var(--unit));
+  /* The moon, high on the right, where the light on the mountains comes from: it stays put, as far
+     off things do. Only at night. */
+  .landscape__moon {
+    display: none;
+    left: calc(78% - 150 * var(--unit));
+    top: calc(-50 * var(--unit));
+    width: calc(300 * var(--unit));
     aspect-ratio: 1;
-    background: radial-gradient(closest-side, var(--sun-core) 6.5%, var(--sun-glow) 8%, var(--sun-halo) 26%, transparent);
+    background: radial-gradient(closest-side, var(--moon-core) 9%, var(--moon-glow) 11%, var(--moon-halo) 40%, transparent);
   }
 
-  .landscape__drift--sun::after {
-    translate: calc(var(--tile) * var(--unit)) 0;
+  :global(:root[data-theme='dark']) .landscape__moon {
+    display: block;
   }
 
-  /* A layer's tones: its ground, the slopes in shade, those in full sun and the crests catching
-     it, each fading into the mist toward the foot of the layer. */
-  .landscape__ground,
-  .landscape__shade,
-  .landscape__sunlit,
-  .landscape__crest,
-  .landscape__snow,
-  .landscape__snow-shade {
+  /* The clouds and the ranges: a picture, a tile wide, repeated (landscape.css). */
+  .landscape__picture {
+    background-size: calc(var(--tile) * var(--unit)) 100%;
+    background-repeat: repeat-x;
+  }
+
+  /* Far to near, the layers rise further as the footer scrolls in. */
+  .landscape__drift--clouds {
+    --rise: calc(8 * var(--unit));
+  }
+
+  .landscape__drift--range-1 {
+    --rise: calc(16 * var(--unit));
+  }
+
+  .landscape__drift--range-2 {
+    --rise: calc(22 * var(--unit));
+  }
+
+  .landscape__drift--range-3 {
+    --rise: calc(30 * var(--unit));
+  }
+
+  .landscape__drift--range-4 {
+    --rise: calc(38 * var(--unit));
+  }
+
+  .landscape__drift--sea {
+    --rise: calc(43 * var(--unit));
+  }
+
+  .landscape__drift--range-5 {
+    --rise: calc(48 * var(--unit));
+  }
+
+  .landscape__drift--range-6 {
+    --rise: calc(58 * var(--unit));
+  }
+
+  /* The meadow, the deepest of the tones, fading from its edge into the mist behind the letters. */
+  .landscape__drift--meadow {
+    --grass: #232b2f;
+    --rise: calc(68 * var(--unit));
+  }
+
+  :global(:root[data-theme='dark']) .landscape__drift--meadow {
+    --grass: #08090c;
+  }
+
+  .landscape__ground {
     position: absolute;
     inset: 0;
     -webkit-mask-size: 100% 100%;
     mask-size: 100% 100%;
     -webkit-mask-repeat: no-repeat;
     mask-repeat: no-repeat;
-    --from: calc(var(--top) + (var(--horizon) - var(--top)) * 0.72);
     background: linear-gradient(
-      var(--tone) calc((var(--from) - var(--box-top)) * var(--unit)),
-      var(--mist) calc((var(--horizon) + 14 - var(--box-top)) * var(--unit))
-    );
-  }
-
-  .landscape__ground {
-    --tone: var(--ground);
-  }
-
-  .landscape__shade {
-    --tone: var(--shaded);
-  }
-
-  .landscape__sunlit {
-    --tone: var(--lit);
-  }
-
-  .landscape__crest {
-    --tone: var(--ridge);
-  }
-
-  /* Snow, only on the ranges whose peaks reach the snow line (landscape.css). */
-  .landscape__snow {
-    display: none;
-    --tone: var(--snow);
-  }
-
-  .landscape__snow-shade {
-    display: none;
-    --tone: var(--snow-shade);
-  }
-
-  /* Far to near: paler and cooler with distance, rising further as the footer scrolls in. */
-  .landscape__drift--clouds {
-    --ground: #f3e6d6;
-    --shaded: #e8d3bc;
-    --lit: #fbf3e8;
-    --rise: calc(8 * var(--unit));
-  }
-
-  .landscape__drift--range-1 {
-    --ground: #dcd8d6;
-    --shaded: #c9c8d1;
-    --lit: #ece6dc;
-    --ridge: #f7f1e8;
-    --rise: calc(16 * var(--unit));
-  }
-
-  .landscape__drift--range-2 {
-    --ground: #d4c9c0;
-    --shaded: #bbb5b9;
-    --lit: #e9dccb;
-    --ridge: #f6eadb;
-    --rise: calc(22 * var(--unit));
-  }
-
-  .landscape__drift--range-3 {
-    --ground: #cfb9a2;
-    --shaded: #b0a2a1;
-    --lit: #e6d0b2;
-    --ridge: #f5e3c8;
-    --rise: calc(30 * var(--unit));
-  }
-
-  .landscape__drift--range-4 {
-    --ground: #cbaa86;
-    --shaded: #a88d7f;
-    --lit: #e3c296;
-    --ridge: #f4d9ad;
-    --rise: calc(38 * var(--unit));
-  }
-
-  .landscape__drift--range-5 {
-    --ground: #c49a68;
-    --shaded: #9c765a;
-    --lit: #ddb478;
-    --ridge: #f2cf94;
-    --rise: calc(48 * var(--unit));
-  }
-
-  .landscape__drift--range-6 {
-    --ground: #b98a52;
-    --shaded: #8a6340;
-    --lit: #d9a95e;
-    --ridge: #efc683;
-    --rise: calc(58 * var(--unit));
-  }
-
-  .landscape__drift--meadow {
-    --ground: #9a7646;
-    --rise: calc(68 * var(--unit));
-  }
-
-  /* The meadow fades from its edge, into the mist behind the letters. */
-  .landscape__drift--meadow .landscape__ground {
-    background: linear-gradient(
-      var(--tone) calc((var(--top) + 9 - var(--box-top)) * var(--unit)),
+      var(--grass) calc((var(--top) + 9 - var(--box-top)) * var(--unit)),
       var(--mist) calc((var(--top) + 40 - var(--box-top)) * var(--unit))
     );
-  }
-
-  :global(:root[data-theme='dark']) .landscape__drift--clouds {
-    --ground: #1b1b23;
-    --shaded: #15151b;
-    --lit: #2c2c37;
-  }
-
-  :global(:root[data-theme='dark']) .landscape__drift--range-1 {
-    --ground: #474760;
-    --shaded: #3e3e56;
-    --lit: #5e5e7a;
-    --ridge: #7a7a98;
-  }
-
-  :global(:root[data-theme='dark']) .landscape__drift--range-2 {
-    --ground: #3e3e53;
-    --shaded: #34344a;
-    --lit: #56566f;
-    --ridge: #70708f;
-  }
-
-  :global(:root[data-theme='dark']) .landscape__drift--range-3 {
-    --ground: #343446;
-    --shaded: #2b2b3d;
-    --lit: #4d4c64;
-    --ridge: #666684;
-  }
-
-  :global(:root[data-theme='dark']) .landscape__drift--range-4 {
-    --ground: #2b2b3a;
-    --shaded: #232332;
-    --lit: #444358;
-    --ridge: #5c5b7a;
-  }
-
-  :global(:root[data-theme='dark']) .landscape__drift--range-5 {
-    --ground: #232330;
-    --shaded: #1c1c28;
-    --lit: #3b3a4e;
-    --ridge: #535270;
-  }
-
-  :global(:root[data-theme='dark']) .landscape__drift--range-6 {
-    --ground: #1d1c27;
-    --shaded: #16161f;
-    --lit: #333144;
-    --ridge: #4a4862;
-  }
-
-  :global(:root[data-theme='dark']) .landscape__drift--meadow {
-    --ground: #17161e;
   }
 
   /* The horse, galloping on the spot in the middle of the screen: a grid of frames behind a window
@@ -319,7 +206,19 @@ const ranges = ['range-1', 'range-2', 'range-3', 'range-4', 'range-5', 'range-6'
     --rise: calc(68 * var(--unit));
   }
 
-  .landscape__gallop {
+  /* Its breath, puffing from its nostrils once a stride: a grid of frames like the gallop's, in a
+     window of its own ahead of the horse, stepped through with it. */
+  .landscape__breath {
+    left: calc(50% + var(--breath-x) * var(--unit));
+    top: calc(var(--breath-y) * var(--unit));
+    width: calc(var(--breath-width) * var(--unit));
+    height: calc(var(--breath-height) * var(--unit));
+    overflow: hidden;
+    --rise: calc(68 * var(--unit));
+  }
+
+  .landscape__gallop,
+  .landscape__puffs {
     width: calc(var(--horse-columns) * 100%);
     height: calc(var(--horse-rows) * 100%);
     background: var(--horse);
@@ -329,17 +228,22 @@ const ranges = ['range-1', 'range-2', 'range-3', 'range-4', 'range-5', 'range-6'
     mask-repeat: no-repeat;
   }
 
+  .landscape__puffs {
+    background: var(--breath);
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .landscape__drift {
       animation: landscape-drift linear infinite;
       animation-duration: calc(var(--strides-per-tile) * var(--stride) / var(--speed));
     }
 
-    .landscape__gallop {
+    .landscape__gallop,
+    .landscape__puffs {
       animation: landscape-gallop var(--stride) step-end infinite;
     }
 
-    :global(:root:not([data-footer-visible])) :is(.landscape__drift, .landscape__gallop) {
+    :global(:root:not([data-footer-visible])) :is(.landscape__drift, .landscape__gallop, .landscape__puffs) {
       animation-play-state: paused;
     }
   }
@@ -356,7 +260,7 @@ const ranges = ['range-1', 'range-2', 'range-3', 'range-4', 'range-5', 'range-6'
     @media (prefers-reduced-motion: no-preference) {
       /* Longhand properties, so the minifier can't fold the timeline into the `animation`
          shorthand (which browsers reject). */
-      .landscape :is(.landscape__drift, .landscape__horse) {
+      .landscape :is(.landscape__drift, .landscape__horse, .landscape__breath) {
         animation-name: landscape-drift, landscape-rise;
         animation-timing-function: linear, cubic-bezier(0.33, 1, 0.68, 1);
         animation-iteration-count: infinite, 1;
@@ -367,12 +271,12 @@ const ranges = ['range-1', 'range-2', 'range-3', 'range-4', 'range-5', 'range-6'
           entry 0% entry 100%;
       }
 
-      .landscape .landscape__horse {
+      .landscape :is(.landscape__horse, .landscape__breath) {
         animation-name: none, landscape-rise;
       }
 
       /* Off screen only the drift stops; the rise follows the scroll. */
-      :global(:root:not([data-footer-visible])) .landscape :is(.landscape__drift, .landscape__horse) {
+      :global(:root:not([data-footer-visible])) .landscape :is(.landscape__drift, .landscape__horse, .landscape__breath) {
         animation-play-state: paused, running;
       }
     }

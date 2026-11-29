@@ -4,233 +4,107 @@
   --scene-height: 660;
   --tile: 1600;
   --horizon: 300;
-  --sun-x: 1377.78;
-  --sun-y: 160;
   --horse-x: -81.89;
   --horse-y: 188.68;
   --horse-width: 203.78;
   --horse-height: 112.24;
-  --horse-columns: 6;
-  --horse-rows: 6;
-  --stride: 0.72s;
+  --breath-x: 109.01;
+  --breath-y: 196.04;
+  --breath-width: 70.84;
+  --breath-height: 52.9;
+  --horse-columns: 5;
+  --horse-rows: 9;
+  --stride: 0.75s;
   /* A tile passes under the horse in this many strides. */
   --strides-per-tile: 4.99;
 }
 
-.landscape__drift--sun {
-  --speed: 0.016;
-  --box-top: 0;
-  --box-height: 366;
-}
-
 .landscape__drift--clouds {
   --speed: 0.022;
-  --top: 89;
-  --box-top: 85;
-  --box-height: 155;
+  --box-top: 40;
+  --box-height: 100;
+  background-image: url('./clouds-day.webp');
 }
 
-.landscape__drift--clouds .landscape__ground {
-  -webkit-mask-image: url('./clouds.svg');
-  mask-image: url('./clouds.svg');
-}
-
-.landscape__drift--clouds .landscape__shade {
-  -webkit-mask-image: url('./clouds-shade.svg');
-  mask-image: url('./clouds-shade.svg');
-}
-
-.landscape__drift--clouds .landscape__sunlit {
-  -webkit-mask-image: url('./clouds-sunlit.svg');
-  mask-image: url('./clouds-sunlit.svg');
+:root[data-theme='dark'] .landscape__drift--clouds {
+  background-image: url('./clouds-night.webp');
 }
 
 .landscape__drift--range-1 {
   --speed: 0.016;
-  --top: 239;
-  --box-top: 237;
-  --box-height: 129;
+  --box-top: 270;
+  --box-height: 96;
+  background-image: url('./range-1-day.webp');
 }
 
-.landscape__drift--range-1 .landscape__ground {
-  -webkit-mask-image: url('./range-1.svg');
-  mask-image: url('./range-1.svg');
-}
-
-.landscape__drift--range-1 .landscape__shade {
-  -webkit-mask-image: url('./range-1-shade.svg');
-  mask-image: url('./range-1-shade.svg');
-}
-
-.landscape__drift--range-1 .landscape__sunlit {
-  -webkit-mask-image: url('./range-1-sunlit.svg');
-  mask-image: url('./range-1-sunlit.svg');
-}
-
-.landscape__drift--range-1 .landscape__crest {
-  -webkit-mask-image: url('./range-1-crest.svg');
-  mask-image: url('./range-1-crest.svg');
+:root[data-theme='dark'] .landscape__drift--range-1 {
+  background-image: url('./range-1-night.webp');
 }
 
 .landscape__drift--range-2 {
   --speed: 0.024;
-  --top: 210;
-  --box-top: 208;
-  --box-height: 158;
+  --box-top: 238;
+  --box-height: 128;
+  background-image: url('./range-2-day.webp');
 }
 
-.landscape__drift--range-2 .landscape__ground {
-  -webkit-mask-image: url('./range-2.svg');
-  mask-image: url('./range-2.svg');
-}
-
-.landscape__drift--range-2 .landscape__shade {
-  -webkit-mask-image: url('./range-2-shade.svg');
-  mask-image: url('./range-2-shade.svg');
-}
-
-.landscape__drift--range-2 .landscape__sunlit {
-  -webkit-mask-image: url('./range-2-sunlit.svg');
-  mask-image: url('./range-2-sunlit.svg');
-}
-
-.landscape__drift--range-2 .landscape__crest {
-  -webkit-mask-image: url('./range-2-crest.svg');
-  mask-image: url('./range-2-crest.svg');
+:root[data-theme='dark'] .landscape__drift--range-2 {
+  background-image: url('./range-2-night.webp');
 }
 
 .landscape__drift--range-3 {
   --speed: 0.035;
-  --top: 179.5;
-  --box-top: 177;
-  --box-height: 189;
+  --box-top: 132;
+  --box-height: 234;
+  background-image: url('./range-3-day.webp');
 }
 
-.landscape__drift--range-3 .landscape__ground {
-  -webkit-mask-image: url('./range-3.svg');
-  mask-image: url('./range-3.svg');
-}
-
-.landscape__drift--range-3 .landscape__shade {
-  -webkit-mask-image: url('./range-3-shade.svg');
-  mask-image: url('./range-3-shade.svg');
-}
-
-.landscape__drift--range-3 .landscape__sunlit {
-  -webkit-mask-image: url('./range-3-sunlit.svg');
-  mask-image: url('./range-3-sunlit.svg');
-}
-
-.landscape__drift--range-3 .landscape__crest {
-  -webkit-mask-image: url('./range-3-crest.svg');
-  mask-image: url('./range-3-crest.svg');
+:root[data-theme='dark'] .landscape__drift--range-3 {
+  background-image: url('./range-3-night.webp');
 }
 
 .landscape__drift--range-4 {
   --speed: 0.048;
-  --top: 119.5;
-  --box-top: 117;
-  --box-height: 249;
+  --box-top: 90;
+  --box-height: 276;
+  background-image: url('./range-4-day.webp');
 }
 
-.landscape__drift--range-4 .landscape__ground {
-  -webkit-mask-image: url('./range-4.svg');
-  mask-image: url('./range-4.svg');
-}
-
-.landscape__drift--range-4 .landscape__shade {
-  -webkit-mask-image: url('./range-4-shade.svg');
-  mask-image: url('./range-4-shade.svg');
-}
-
-.landscape__drift--range-4 .landscape__sunlit {
-  -webkit-mask-image: url('./range-4-sunlit.svg');
-  mask-image: url('./range-4-sunlit.svg');
-}
-
-.landscape__drift--range-4 .landscape__crest {
-  -webkit-mask-image: url('./range-4-crest.svg');
-  mask-image: url('./range-4-crest.svg');
+:root[data-theme='dark'] .landscape__drift--range-4 {
+  background-image: url('./range-4-night.webp');
 }
 
 .landscape__drift--range-5 {
   --speed: 0.07;
-  --top: 90;
-  --box-top: 88;
-  --box-height: 278;
+  --box-top: 104;
+  --box-height: 262;
+  background-image: url('./range-5-day.webp');
 }
 
-.landscape__drift--range-5 .landscape__ground {
-  -webkit-mask-image: url('./range-5.svg');
-  mask-image: url('./range-5.svg');
-}
-
-.landscape__drift--range-5 .landscape__shade {
-  -webkit-mask-image: url('./range-5-shade.svg');
-  mask-image: url('./range-5-shade.svg');
-}
-
-.landscape__drift--range-5 .landscape__sunlit {
-  -webkit-mask-image: url('./range-5-sunlit.svg');
-  mask-image: url('./range-5-sunlit.svg');
-}
-
-.landscape__drift--range-5 .landscape__crest {
-  -webkit-mask-image: url('./range-5-crest.svg');
-  mask-image: url('./range-5-crest.svg');
+:root[data-theme='dark'] .landscape__drift--range-5 {
+  background-image: url('./range-5-night.webp');
 }
 
 .landscape__drift--range-6 {
   --speed: 0.1;
-  --top: 99.5;
-  --box-top: 97;
-  --box-height: 269;
+  --box-top: 234;
+  --box-height: 132;
+  background-image: url('./range-6-day.webp');
 }
 
-.landscape__drift--range-6 .landscape__ground {
-  -webkit-mask-image: url('./range-6.svg');
-  mask-image: url('./range-6.svg');
+:root[data-theme='dark'] .landscape__drift--range-6 {
+  background-image: url('./range-6-night.webp');
 }
 
-.landscape__drift--range-6 .landscape__shade {
-  -webkit-mask-image: url('./range-6-shade.svg');
-  mask-image: url('./range-6-shade.svg');
+.landscape__drift--sea {
+  --speed: 0.058;
+  --box-top: 200;
+  --box-height: 166;
+  background-image: url('./sea-day.webp');
 }
 
-.landscape__drift--range-6 .landscape__sunlit {
-  -webkit-mask-image: url('./range-6-sunlit.svg');
-  mask-image: url('./range-6-sunlit.svg');
-}
-
-.landscape__drift--range-6 .landscape__crest {
-  -webkit-mask-image: url('./range-6-crest.svg');
-  mask-image: url('./range-6-crest.svg');
-}
-
-/* Snow on the peaks of range-1: shown only on ranges that have any. */
-.landscape .landscape__drift--range-1 .landscape__snow {
-  display: block;
-  -webkit-mask-image: url('./range-1-snow.svg');
-  mask-image: url('./range-1-snow.svg');
-}
-
-.landscape .landscape__drift--range-1 .landscape__snow-shade {
-  display: block;
-  -webkit-mask-image: url('./range-1-snow-shade.svg');
-  mask-image: url('./range-1-snow-shade.svg');
-}
-
-/* Snow on the peaks of range-2: shown only on ranges that have any. */
-.landscape .landscape__drift--range-2 .landscape__snow {
-  display: block;
-  -webkit-mask-image: url('./range-2-snow.svg');
-  mask-image: url('./range-2-snow.svg');
-}
-
-.landscape .landscape__drift--range-2 .landscape__snow-shade {
-  display: block;
-  -webkit-mask-image: url('./range-2-snow-shade.svg');
-  mask-image: url('./range-2-snow-shade.svg');
+:root[data-theme='dark'] .landscape__drift--sea {
+  background-image: url('./sea-night.webp');
 }
 
 .landscape__drift--meadow {
@@ -250,114 +124,146 @@
   mask-image: url('./horse.webp');
 }
 
+.landscape__puffs {
+  -webkit-mask-image: url('./breath.webp');
+  mask-image: url('./breath.webp');
+}
+
 /* The gallop: a frame of the grid at a time, once per stride. */
 @keyframes landscape-gallop {
   0% {
     transform: translate(0%, 0%);
   }
-  2.78% {
-    transform: translate(-16.67%, 0%);
+  2.22% {
+    transform: translate(-20%, 0%);
   }
-  5.56% {
-    transform: translate(-33.33%, 0%);
+  4.44% {
+    transform: translate(-40%, 0%);
   }
-  8.33% {
-    transform: translate(-50%, 0%);
+  6.67% {
+    transform: translate(-60%, 0%);
+  }
+  8.89% {
+    transform: translate(-80%, 0%);
   }
   11.11% {
-    transform: translate(-66.67%, 0%);
+    transform: translate(0%, -11.11%);
   }
-  13.89% {
-    transform: translate(-83.33%, 0%);
+  13.33% {
+    transform: translate(-20%, -11.11%);
   }
-  16.67% {
-    transform: translate(0%, -16.67%);
+  15.56% {
+    transform: translate(-40%, -11.11%);
   }
-  19.44% {
-    transform: translate(-16.67%, -16.67%);
+  17.78% {
+    transform: translate(-60%, -11.11%);
+  }
+  20% {
+    transform: translate(-80%, -11.11%);
   }
   22.22% {
-    transform: translate(-33.33%, -16.67%);
+    transform: translate(0%, -22.22%);
   }
-  25% {
-    transform: translate(-50%, -16.67%);
+  24.44% {
+    transform: translate(-20%, -22.22%);
   }
-  27.78% {
-    transform: translate(-66.67%, -16.67%);
+  26.67% {
+    transform: translate(-40%, -22.22%);
   }
-  30.56% {
-    transform: translate(-83.33%, -16.67%);
+  28.89% {
+    transform: translate(-60%, -22.22%);
+  }
+  31.11% {
+    transform: translate(-80%, -22.22%);
   }
   33.33% {
     transform: translate(0%, -33.33%);
   }
-  36.11% {
-    transform: translate(-16.67%, -33.33%);
+  35.56% {
+    transform: translate(-20%, -33.33%);
   }
-  38.89% {
-    transform: translate(-33.33%, -33.33%);
+  37.78% {
+    transform: translate(-40%, -33.33%);
   }
-  41.67% {
-    transform: translate(-50%, -33.33%);
+  40% {
+    transform: translate(-60%, -33.33%);
+  }
+  42.22% {
+    transform: translate(-80%, -33.33%);
   }
   44.44% {
-    transform: translate(-66.67%, -33.33%);
+    transform: translate(0%, -44.44%);
   }
-  47.22% {
-    transform: translate(-83.33%, -33.33%);
+  46.67% {
+    transform: translate(-20%, -44.44%);
   }
-  50% {
-    transform: translate(0%, -50%);
+  48.89% {
+    transform: translate(-40%, -44.44%);
   }
-  52.78% {
-    transform: translate(-16.67%, -50%);
+  51.11% {
+    transform: translate(-60%, -44.44%);
+  }
+  53.33% {
+    transform: translate(-80%, -44.44%);
   }
   55.56% {
-    transform: translate(-33.33%, -50%);
+    transform: translate(0%, -55.56%);
   }
-  58.33% {
-    transform: translate(-50%, -50%);
+  57.78% {
+    transform: translate(-20%, -55.56%);
   }
-  61.11% {
-    transform: translate(-66.67%, -50%);
+  60% {
+    transform: translate(-40%, -55.56%);
   }
-  63.89% {
-    transform: translate(-83.33%, -50%);
+  62.22% {
+    transform: translate(-60%, -55.56%);
+  }
+  64.44% {
+    transform: translate(-80%, -55.56%);
   }
   66.67% {
     transform: translate(0%, -66.67%);
   }
-  69.44% {
-    transform: translate(-16.67%, -66.67%);
+  68.89% {
+    transform: translate(-20%, -66.67%);
   }
-  72.22% {
-    transform: translate(-33.33%, -66.67%);
+  71.11% {
+    transform: translate(-40%, -66.67%);
   }
-  75% {
-    transform: translate(-50%, -66.67%);
+  73.33% {
+    transform: translate(-60%, -66.67%);
+  }
+  75.56% {
+    transform: translate(-80%, -66.67%);
   }
   77.78% {
-    transform: translate(-66.67%, -66.67%);
+    transform: translate(0%, -77.78%);
   }
-  80.56% {
-    transform: translate(-83.33%, -66.67%);
+  80% {
+    transform: translate(-20%, -77.78%);
   }
-  83.33% {
-    transform: translate(0%, -83.33%);
+  82.22% {
+    transform: translate(-40%, -77.78%);
   }
-  86.11% {
-    transform: translate(-16.67%, -83.33%);
+  84.44% {
+    transform: translate(-60%, -77.78%);
+  }
+  86.67% {
+    transform: translate(-80%, -77.78%);
   }
   88.89% {
-    transform: translate(-33.33%, -83.33%);
+    transform: translate(0%, -88.89%);
   }
-  91.67% {
-    transform: translate(-50%, -83.33%);
+  91.11% {
+    transform: translate(-20%, -88.89%);
   }
-  94.44% {
-    transform: translate(-66.67%, -83.33%);
+  93.33% {
+    transform: translate(-40%, -88.89%);
   }
-  97.22% {
-    transform: translate(-83.33%, -83.33%);
+  95.56% {
+    transform: translate(-60%, -88.89%);
+  }
+  97.78% {
+    transform: translate(-80%, -88.89%);
   }
 }

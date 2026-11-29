@@ -152,13 +152,27 @@ test.describe('footer landscape', () => {
   test('gallops only while the footer is on screen', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
     const horse = page.locator('.landscape__gallop');
+    const breath = page.locator('.landscape__puffs');
     const meadow = page.locator('.landscape__drift--meadow');
     await expect(horse).toHaveCSS('animation-play-state', 'paused');
+    await expect(breath).toHaveCSS('animation-play-state', 'paused');
     await expect(meadow).toHaveCSS('animation-play-state', /^paused/);
 
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await expect(horse).toHaveCSS('animation-play-state', 'running');
+    await expect(breath).toHaveCSS('animation-play-state', 'running');
     await expect(meadow).toHaveCSS('animation-play-state', /^running/);
+  });
+
+  test('paints the mountains for the theme', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    const range = page.locator('.landscape__drift--range-1');
+    await expect(range).toHaveCSS('background-image', /range-1-day/);
+
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await expect(range).toHaveCSS('background-image', /range-1-night/);
   });
 
   test('stands still with reduced motion', async ({ page }) => {
@@ -166,6 +180,7 @@ test.describe('footer landscape', () => {
     await page.goto('/', { waitUntil: 'networkidle' });
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await expect(page.locator('.landscape__gallop')).toHaveCSS('animation-name', 'none');
+    await expect(page.locator('.landscape__puffs')).toHaveCSS('animation-name', 'none');
     await expect(page.locator('.landscape__drift--meadow')).toHaveCSS('animation-name', 'none');
   });
 });
