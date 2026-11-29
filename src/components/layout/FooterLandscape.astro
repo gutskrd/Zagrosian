@@ -54,6 +54,9 @@ const layers = ['clouds', 'range-1', 'range-2', 'range-3', 'range-4', 'sea', 'ra
     overflow: hidden;
     pointer-events: none;
     user-select: none;
+    /* A picture, not text: laid out left to right in every language, so the grids of frames line
+       up with their windows in Arabic and Persian too. */
+    direction: ltr;
     /* One unit of the drawing (landscape.css), which is --scene-height units tall. */
     --unit: calc(var(--height) / var(--scene-height));
     /* Into the page: soft at the sides and the top, and into mist behind the letters. */

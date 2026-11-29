@@ -175,6 +175,18 @@ test.describe('footer landscape', () => {
     await expect(range).toHaveCSS('background-image', /range-1-night/);
   });
 
+  test('lines its frames up with their windows in right-to-left languages', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/ar', { waitUntil: 'networkidle' });
+    for (const [window, frames] of [
+      ['.landscape__horse', '.landscape__gallop'],
+      ['.landscape__breath', '.landscape__puffs'],
+    ]) {
+      const [a, b] = await Promise.all([page.locator(window).boundingBox(), page.locator(frames).boundingBox()]);
+      expect(Math.abs((a?.x ?? 0) - (b?.x ?? 1))).toBeLessThan(1);
+    }
+  });
+
   test('stands still with reduced motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/', { waitUntil: 'networkidle' });
