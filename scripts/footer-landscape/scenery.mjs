@@ -2,8 +2,7 @@
 //
 // Every profile is periodic over the tile's width, so a layer can be drawn two tiles wide and slid
 // left by one tile, over and over, without a seam.
-import { spline } from './geometry.mjs';
-import { simplify } from './outline.mjs';
+import { simplify, spline } from './geometry.mjs';
 
 /** A small seeded random generator, so the drawing is the same every time. */
 export function random(seed) {
@@ -101,33 +100,54 @@ const smoothstep = (a, b, t) => {
 };
 
 /**
- * The clouds of an evening sky over one tile: long wisps high up, and lower down a few heaps with
- * flat bases and billowing tops. Returns their density at a point; a cloud is where it passes
- * `CLOUD`.
+ * High, thin cloud over one tile: a few long wisps drawn out by the wind, soft at every edge, in
+ * bands at the heights given (view units). Returns, at a point, its density (0 to 1) and how
+ * brightly it is lit (0 to 1), brighter along its upper edge.
  */
-export const CLOUD = 0.42;
-export function clouds({ seed, tile, high, low }) {
+export function wisps({ seed, tile, bands }) {
   const rand = random(seed);
-  const wisps = fractal(rand, tile, [
-    [8, 60, 1],
-    [16, 30, 0.5],
-    [32, 15, 0.25],
-    [64, 8, 0.13],
-    [128, 4, 0.07],
+  const streaks = fractal(rand, tile, [
+    [6, 14, 1],
+    [12, 7, 0.5],
+    [24, 3.5, 0.3],
+    [48, 1.8, 0.15],
+  ]);
+  const reach = noise(rand, tile, 5, 1000);
+  const layers = bands.map(([y, thickness]) => ({ y, thickness, sway: noise(rand, tile, 4, 1000) }));
+  return (x, y) => {
+    let [density, light] = [0, 0];
+    for (const band of layers) {
+      const middle = band.y + (band.sway(x, 0) - 0.5) * band.thickness * 2;
+      const across = (y - middle) / band.thickness;
+      if (Math.abs(across) > 2.5) continue;
+      const d = Math.exp(-across * across) * smoothstep(0.42, 0.78, streaks(x, y) * (0.7 + 0.6 * reach(x, 0)));
+      if (d > density) [density, light] = [d, 0.7 + 0.3 * smoothstep(1, -1, across)];
+    }
+    return [density * 0.75, light];
+  };
+}
+
+/**
+ * A sea of fog filling the valleys, over one tile: a soft, slowly heaving surface about `top`
+ * (view units), thinning into wisps above it and solid below. Returns, at a point, its density
+ * and light, brightest just under its surface where the sky lights it.
+ */
+export function fogSea({ seed, tile, top }) {
+  const rand = random(seed);
+  const level = fractal(rand, tile, [
+    [5, 1000, 1],
+    [11, 1000, 0.5],
+    [23, 1000, 0.25],
   ]);
   const billows = fractal(rand, tile, [
-    [20, 30, 1],
-    [40, 16, 0.55],
-    [80, 8, 0.3],
-    [160, 4, 0.14],
+    [40, 12, 1],
+    [80, 6, 0.5],
+    [160, 3, 0.25],
   ]);
-  // Where the heaps are, and how big: a few to a tile.
-  const spread = noise(rand, tile, 5, 400);
   return (x, y) => {
-    const wisp = wisps(x, y) * Math.exp(-(((y - high) / 12) ** 2)) * 0.95;
-    const size = smoothstep(0.42, 0.7, spread(x, 0));
-    const base = low + (spread(x, 0) - 0.5) * 16;
-    const heap = (0.35 + billows(x, y)) * smoothstep(base + 1, base - 6, y) * Math.exp(-(((base - y) / (30 + 40 * size)) ** 2)) * size;
-    return Math.max(wisp, heap);
+    const surface = top + (level(x, 0) - 0.5) * 34;
+    const depth = (y - surface) / 18 + (billows(x, y) - 0.5) * 1.1;
+    const density = smoothstep(-0.6, 0.5, depth);
+    return [density, 0.8 + 0.2 * smoothstep(1.6, 0.2, depth)];
   };
 }
