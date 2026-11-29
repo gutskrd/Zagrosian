@@ -1,10 +1,11 @@
 ---
 import interLatin from '@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url';
+import playfairLatin from '@fontsource/playfair-display/files/playfair-display-latin-400-normal.woff2?url';
+import playfairWordmark from '@fontsource/playfair-display/files/playfair-display-latin-600-normal.woff2?url';
 import vazirmatnArabic from '@fontsource-variable/vazirmatn/files/vazirmatn-arabic-wght-normal.woff2?url';
 import themeInit from '../scripts/theme-init.js?url';
 import Footer from '../components/layout/Footer.astro';
 import Header from '../components/layout/Header.astro';
-import CommandMenu from '../components/layout/CommandMenu.astro';
 import LanguageSuggestion from '../components/layout/LanguageSuggestion.astro';
 import SoundPrompt from '../components/layout/SoundPrompt.astro';
 import { defaultLocale, i18n, localizePath, locales } from '../i18n';
@@ -134,6 +135,13 @@ const jsonLd = noindex
     <meta name="twitter:image:alt" content={ogAlt} />
 
     <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    {/* The wordmark beside the logo, on every page. */}
+    <link rel="preload" href={playfairWordmark} as="font" type="font/woff2" crossorigin />
+    {
+      // Every Latin page opens on a heading in Playfair Display; Arabic-script pages set headings
+      // in Vazirmatn instead.
+      info.dir === 'ltr' && <link rel="preload" href={playfairLatin} as="font" type="font/woff2" crossorigin />
+    }
     {
       // Arabic-script pages (Arabic, Sorani, Persian) need Vazirmatn from first paint; loading it
       // late would reflow headings on swap.
@@ -153,7 +161,6 @@ const jsonLd = noindex
     <Footer />
     <LanguageSuggestion />
     <SoundPrompt />
-    <CommandMenu />
 
     <script>
       import '../scripts/main';

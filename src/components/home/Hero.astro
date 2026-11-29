@@ -1,8 +1,6 @@
 ---
 import { i18n } from '../../i18n';
-import Arrow from '../ui/Arrow.astro';
 import Cta from '../ui/Cta.astro';
-import HevaloIcon from './HevaloIcon.astro';
 import LiftedLogo from './LiftedLogo.astro';
 
 const { t } = i18n(Astro.url);
@@ -17,12 +15,6 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
   <div class="hero__sun" aria-hidden="true"></div>
   <div class="container hero__grid">
     <div class="hero__text">
-      <a class="hero__notice intro" href="#hevalo">
-        <HevaloIcon class="hero__notice-icon" sizes="20px" />
-        <span>{t.hero.notice}</span>
-        <Arrow direction="down" class="hero__notice-arrow" />
-      </a>
-
       <h1 id="hero-title" class:list={['hero__title', fit && `hero__title--${fit}`]}>
         {t.hero.headline.map((line, index) => (
           <>
@@ -38,8 +30,7 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
       <p class="hero__lead lead intro">{t.hero.lead}</p>
 
       <div class="hero__actions intro">
-        <Cta href="#hevalo" arrow="down" label={t.hero.products} />
-        <Cta href="#about" variant="link" label={t.hero.about} />
+        <Cta href="#hevalo" variant="link" arrow="down" label={t.hero.products} />
       </div>
     </div>
 
@@ -69,11 +60,15 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
     overflow-x: clip;
   }
 
-  /* Short laptop screens (1280x720, 1366x768): less top space, so the headline, copy and both
-     buttons fit above the fold. */
-  @media (min-width: 64rem) and (max-height: 50rem) {
+  /* On wide screens the hero is the first screen, its content centred in it: nothing of the story
+     below shows until the reader scrolls (and so nothing there moves while it sets up). On short
+     laptop screens (1280x720, 1366x768) the padding shrinks so it all still fits. */
+  @media (min-width: 64rem) {
     .hero {
-      padding-top: max(2rem, 12vh - 1rem);
+      display: grid;
+      align-content: center;
+      min-height: calc(100svh - var(--header-height));
+      padding-block: clamp(2rem, 8vh - 1rem, 6rem);
     }
   }
 
@@ -113,58 +108,7 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
     gap: clamp(3rem, 2rem + 4vw, 4rem);
   }
 
-  /* Announcement above the headline, linking to the Hevalo section. */
-  .hero__notice {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.625rem;
-    min-height: 2.25rem;
-    margin-bottom: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
-    padding: 0.25rem 0.875rem 0.25rem 0.75rem;
-    border: 1px solid var(--color-line-strong);
-    /* Half its height: a pill on one line, a rounded box when wrapped. */
-    border-radius: 1.125rem;
-    font-size: clamp(0.8125rem, 0.75rem + 0.3vw, 0.9375rem);
-    font-weight: 450;
-    color: var(--color-ink-soft);
-    text-decoration: none;
-    text-wrap: balance;
-    transition:
-      border-color 0.2s ease,
-      color 0.2s ease;
-  }
-
-  .hero__notice :global(.hero__notice-icon) {
-    width: 1.25rem;
-    margin-inline-start: -0.25rem;
-  }
-
-  .hero__notice :global(.hero__notice-arrow) {
-    width: 0.875rem;
-    height: 0.875rem;
-    color: var(--color-muted);
-    transition: transform 0.3s var(--ease-out);
-  }
-
-  /* Narrowest phones: drop the arrow to give the text more room. */
-  @media (max-width: 22.49rem) {
-    .hero__notice :global(.hero__notice-arrow) {
-      display: none;
-    }
-  }
-
-  @media (hover: hover) {
-    .hero__notice:hover {
-      border-color: var(--color-ink);
-      color: var(--color-ink);
-    }
-
-    .hero__notice:hover :global(.hero__notice-arrow) {
-      transform: translateY(2px);
-    }
-  }
-
-  /* The headline scales with its column ("Technology for" is about 6.1em wide) and stays above the
+  /* The headline scales with its column ("Technology for" is about 6.5em wide) and stays above the
      traveling logo, which may pass behind it. Each `cqi` size is preceded by a `--cq` equivalent
      (global.css) for browsers without container query units. */
   .hero__text {
@@ -175,33 +119,33 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
 
   .hero__title {
     /* Never wider than the column, nor too tall on short landscape screens. */
-    font-size: min(var(--text-display), calc(16 * var(--cq)), 18svh);
-    font-size: min(var(--text-display), 16cqi, 18svh);
-    line-height: 0.98;
-    letter-spacing: -0.045em;
+    font-size: min(var(--text-display), calc(14.5 * var(--cq)), 18svh);
+    font-size: min(var(--text-display), 14.5cqi, 18svh);
+    line-height: 1;
+    letter-spacing: -0.015em;
   }
 
   .hero__title--md {
-    font-size: min(var(--text-display), calc(14 * var(--cq)), 18svh);
-    font-size: min(var(--text-display), 14cqi, 18svh);
+    font-size: min(var(--text-display), calc(13.5 * var(--cq)), 18svh);
+    font-size: min(var(--text-display), 13.5cqi, 18svh);
   }
 
   .hero__title--sm {
-    font-size: min(var(--text-display), calc(12.5 * var(--cq)), 18svh);
-    font-size: min(var(--text-display), 12.5cqi, 18svh);
+    font-size: min(var(--text-display), calc(12 * var(--cq)), 18svh);
+    font-size: min(var(--text-display), 12cqi, 18svh);
   }
 
   .hero__title--xs {
-    font-size: min(var(--text-display), calc(11 * var(--cq)), 18svh);
-    font-size: min(var(--text-display), 11cqi, 18svh);
+    font-size: min(var(--text-display), calc(10.5 * var(--cq)), 18svh);
+    font-size: min(var(--text-display), 10.5cqi, 18svh);
   }
 
   /* Each line rises from its own mask on load. */
   .hero__line {
     display: block;
     overflow: hidden;
-    padding: 0 0.06em 0.14em;
-    margin: 0 -0.06em -0.14em;
+    padding: 0.1em 0.06em 0.2em;
+    margin: -0.1em -0.06em -0.2em;
   }
 
   .hero__line > span {

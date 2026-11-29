@@ -138,9 +138,6 @@ reverse.
     stride.
   - The layers rise into place on the wordmark's scroll timeline. Everything pauses while the footer
     is off screen, and stands still with reduced motion. Hidden in forced colors and print.
-- **Command menu** (Ctrl/⌘ K or `/`)
-  - Its entries are rendered at build time, and the script only filters them.
-  - Follows the ARIA combobox pattern and matches English names in every locale.
 
 ## Browser support
 
@@ -167,11 +164,11 @@ and Chrome 91+. Neither needs syntax lowering, but several features need a fallb
 - WebGL setup waits until scrolling pauses, so compiling shaders never interrupts a swipe.
 - Canvas scenes render at the device pixel ratio, capped at 2. On low-end devices (four cores or
   fewer, or 4 GB of memory or less) the cap is 1.5.
-- Fonts are self-hosted variable fonts:
-  - Inter is preloaded.
+- Fonts are self-hosted:
+  - Inter and Playfair Display 600 (the wordmark) are preloaded on every page, Playfair Display 400
+    (headings) on Latin pages and Vazirmatn on Arabic-script ones.
   - The extra glyphs for Turkish and Kurmanji (Ğ ğ İ Ş ş) load only on pages that use them.
-  - Vazirmatn loads only when Arabic script is on screen.
-  - Playfair Display, for the footer's wordmark, is not preloaded.
+  - Playfair Display swaps in over Times New Roman sized to its metrics, so headings don't move.
 - Book pages and the rug texture are served as WebP in two sizes. Fingerprinted assets are cached
   for a year.
 - A `Speculation-Rules` header prerenders same-site pages on hover in Chromium browsers.

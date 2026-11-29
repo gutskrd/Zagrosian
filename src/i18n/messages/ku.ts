@@ -57,11 +57,9 @@ export const ku: Messages = {
     dismiss: 'Bigire',
   },
   hero: {
-    notice: 'Hevalo tê ser iOS û Androidê',
     headline: ['Teknolojî ji bo', 'jiyana rojane.'],
     lead: 'Zagrosian şirketeke teknolojiyê ya serbixwe ye û navenda wê li Holendayê ye. Em ji bo bikarhêneran berheman disêwirînin û çêdikin; ya yekem Hevalo ye, sepaneke ji bo fêrbûna kurdî.',
     products: 'Berhemên me',
-    about: 'Derbarê Zagrosian de',
     logoAlt: 'Logoya Zagrosian: du dest ku ber bi hev ve dirêj dibin',
   },
   hevalo: {
@@ -92,7 +90,6 @@ export const ku: Messages = {
     headquartersLabel: 'Navend',
     headquarters: 'Holenda',
     productsLabel: 'Berhem',
-    localTime: 'Demjimêra herêmî: {time}',
   },
   under: {
     title: 'Quncikekê hildin.',
@@ -169,19 +166,6 @@ export const ku: Messages = {
     print: 'Çap bike',
     copyLink: 'Girêdana vê beşê kopî bike',
     linkCopied: 'Girêdan hat kopîkirin.',
-  },
-  command: {
-    open: 'Lêgerîn',
-    title: 'Navîgasyona bilez',
-    placeholder: 'Li rûpel, beş û mîhengan bigerin…',
-    pages: 'Rûpel',
-    sections: 'Beş',
-    actions: 'Kiryar',
-    copyEmail: 'Navnîşana e-nameyê kopî bike',
-    empty: 'Encam nehat dîtin.',
-    hintMove: 'ji bo gerê',
-    hintOpen: 'ji bo vekirinê',
-    hintClose: 'ji bo girtinê',
   },
   book: {
     metaTitle: 'Rêya Kurmancî: pirtûka belaş a Hevalo — Zagrosian',

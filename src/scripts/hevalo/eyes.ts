@@ -1,8 +1,8 @@
 /**
  * Hevalo's eyes follow the pointer: the mouse, or a finger while it touches the screen and briefly
  * after. With nothing to follow, the pupils return to their rest position in the artwork (looking
- * slightly inward). They are drawn over the icon (HevaloIcon.astro) and ease toward their target
- * within each eye.
+ * slightly inward). They are drawn over the deer's head (HevaloEyes.astro) and ease toward their
+ * target within each eye.
  *
  * Only on-screen icons update, and nothing runs while the eyes are at rest. Disabled with reduced
  * motion.

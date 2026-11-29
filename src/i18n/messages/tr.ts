@@ -55,11 +55,9 @@ export const tr: Messages = {
     dismiss: 'Kapat',
   },
   hero: {
-    notice: 'Hevalo iOS ve Android’e geliyor',
     headline: ['Günlük yaşam', 'için teknoloji.'],
     lead: 'Zagrosian, Hollanda merkezli bağımsız bir teknoloji şirketidir. Kürtçe öğrenme uygulaması Hevalo’dan başlayarak tüketicilere yönelik ürünler tasarlıyor ve geliştiriyoruz.',
     products: 'Ürünlerimiz',
-    about: 'Zagrosian hakkında',
     logoAlt: 'Zagrosian logosu: birbirine uzanan iki el',
   },
   hevalo: {
@@ -88,7 +86,6 @@ export const tr: Messages = {
     headquartersLabel: 'Merkez',
     headquarters: 'Hollanda',
     productsLabel: 'Ürünler',
-    localTime: 'Yerel saat {time}',
   },
   under: {
     title: 'Bir köşesini kaldırın.',
@@ -165,19 +162,6 @@ export const tr: Messages = {
     print: 'Yazdır',
     copyLink: 'Bu bölümün bağlantısını kopyala',
     linkCopied: 'Bağlantı panoya kopyalandı.',
-  },
-  command: {
-    open: 'Ara',
-    title: 'Hızlı gezinme',
-    placeholder: 'Sayfalarda, bölümlerde ve ayarlarda arayın…',
-    pages: 'Sayfalar',
-    sections: 'Bölümler',
-    actions: 'İşlemler',
-    copyEmail: 'E-posta adresini kopyala',
-    empty: 'Sonuç bulunamadı.',
-    hintMove: 'gezin',
-    hintOpen: 'aç',
-    hintClose: 'kapat',
   },
   book: {
     metaTitle: 'Rêya Kurmancî: Hevalo’nun ücretsiz Kurmanci kitabı — Zagrosian',

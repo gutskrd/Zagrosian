@@ -58,11 +58,9 @@ export const ckb: Messages = {
     dismiss: 'داخستن',
   },
   hero: {
-    notice: 'Hevalo دێتە سەر iOS و ئەندرۆید',
     headline: ['تەکنەلۆژیا بۆ', 'ژیانی ڕۆژانە.'],
     lead: 'Zagrosian کۆمپانیایەکی سەربەخۆی تەکنەلۆژییە و بارەگاکەی لە هۆڵەندایە. ئێمە بەرهەمی دیجیتاڵی بۆ بەکارهێنەران دیزاین و دروست دەکەین، کە یەکەمیان Hevalo، ئەپێکی فێربوونی زمانی کوردییە.',
     products: 'بەرهەمەکانمان',
-    about: 'دەربارەی Zagrosian',
     logoAlt: 'لۆگۆی Zagrosian: دوو دەست کە بەرەو یەکتر درێژ کراون',
   },
   hevalo: {
@@ -90,7 +88,6 @@ export const ckb: Messages = {
     headquartersLabel: 'بارەگا',
     headquarters: 'هۆڵەندا',
     productsLabel: 'بەرهەمەکان',
-    localTime: 'کاتی ناوخۆیی: {time}',
   },
   under: {
     title: 'گۆشەیەک هەڵبگرن.',
@@ -166,19 +163,6 @@ export const ckb: Messages = {
     print: 'چاپکردن',
     copyLink: 'لەبەرگرتنەوەی بەستەری ئەم بەشە',
     linkCopied: 'بەستەرەکە لەبەرگیرایەوە.',
-  },
-  command: {
-    open: 'گەڕان',
-    title: 'ڕێڕەوی خێرا',
-    placeholder: 'لە پەڕە و بەش و ڕێکخستنەکاندا بگەڕێن…',
-    pages: 'پەڕەکان',
-    sections: 'بەشەکان',
-    actions: 'کردارەکان',
-    copyEmail: 'لەبەرگرتنەوەی ناونیشانی ئیمەیل',
-    empty: 'هیچ ئەنجامێک نەدۆزرایەوە.',
-    hintMove: 'بۆ جووڵان',
-    hintOpen: 'بۆ کردنەوە',
-    hintClose: 'بۆ داخستن',
   },
   book: {
     metaTitle: 'Rêya Kurmancî: پەرتووکی خۆڕایی Hevalo بۆ کورمانجی — Zagrosian',

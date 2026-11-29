@@ -227,7 +227,7 @@ function initPrompt() {
       hide();
     });
   }
-  // Chosen elsewhere (header, menu or command menu).
+  // Chosen elsewhere (the menu).
   document.addEventListener('sound:change', hide);
 }
 
@@ -235,7 +235,7 @@ function initPrompt() {
 
 const INTERACTIVE = 'a[href], button:not([disabled]), summary, [role="option"], label[for]';
 /** Controls with their own sounds: the toggles and menu buttons. */
-const OWN_SOUND = '[data-sound-toggle], [data-sound-choice], [popovertarget], [data-command-open]';
+const OWN_SOUND = '[data-sound-toggle], [data-sound-choice], [popovertarget]';
 
 function initInterfaceSounds() {
   // Tick on pointer hover and keyboard focus.
