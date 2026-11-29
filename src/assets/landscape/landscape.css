@@ -10,7 +10,8 @@
   --horse-y: 188.68;
   --horse-width: 203.78;
   --horse-height: 112.24;
-  --horse-frames: 9;
+  --horse-columns: 6;
+  --horse-rows: 6;
   --stride: 0.72s;
   /* A tile passes under the horse in this many strides. */
   --strides-per-tile: 4.99;
@@ -66,6 +67,11 @@
   mask-image: url('./range-1-sunlit.svg');
 }
 
+.landscape__drift--range-1 .landscape__crest {
+  -webkit-mask-image: url('./range-1-crest.svg');
+  mask-image: url('./range-1-crest.svg');
+}
+
 .landscape__drift--range-2 {
   --speed: 0.024;
   --top: 210;
@@ -86,6 +92,11 @@
 .landscape__drift--range-2 .landscape__sunlit {
   -webkit-mask-image: url('./range-2-sunlit.svg');
   mask-image: url('./range-2-sunlit.svg');
+}
+
+.landscape__drift--range-2 .landscape__crest {
+  -webkit-mask-image: url('./range-2-crest.svg');
+  mask-image: url('./range-2-crest.svg');
 }
 
 .landscape__drift--range-3 {
@@ -110,6 +121,11 @@
   mask-image: url('./range-3-sunlit.svg');
 }
 
+.landscape__drift--range-3 .landscape__crest {
+  -webkit-mask-image: url('./range-3-crest.svg');
+  mask-image: url('./range-3-crest.svg');
+}
+
 .landscape__drift--range-4 {
   --speed: 0.048;
   --top: 119.5;
@@ -130,6 +146,11 @@
 .landscape__drift--range-4 .landscape__sunlit {
   -webkit-mask-image: url('./range-4-sunlit.svg');
   mask-image: url('./range-4-sunlit.svg');
+}
+
+.landscape__drift--range-4 .landscape__crest {
+  -webkit-mask-image: url('./range-4-crest.svg');
+  mask-image: url('./range-4-crest.svg');
 }
 
 .landscape__drift--range-5 {
@@ -154,6 +175,11 @@
   mask-image: url('./range-5-sunlit.svg');
 }
 
+.landscape__drift--range-5 .landscape__crest {
+  -webkit-mask-image: url('./range-5-crest.svg');
+  mask-image: url('./range-5-crest.svg');
+}
+
 .landscape__drift--range-6 {
   --speed: 0.1;
   --top: 99.5;
@@ -176,6 +202,37 @@
   mask-image: url('./range-6-sunlit.svg');
 }
 
+.landscape__drift--range-6 .landscape__crest {
+  -webkit-mask-image: url('./range-6-crest.svg');
+  mask-image: url('./range-6-crest.svg');
+}
+
+/* Snow on the peaks of range-1: shown only on ranges that have any. */
+.landscape .landscape__drift--range-1 .landscape__snow {
+  display: block;
+  -webkit-mask-image: url('./range-1-snow.svg');
+  mask-image: url('./range-1-snow.svg');
+}
+
+.landscape .landscape__drift--range-1 .landscape__snow-shade {
+  display: block;
+  -webkit-mask-image: url('./range-1-snow-shade.svg');
+  mask-image: url('./range-1-snow-shade.svg');
+}
+
+/* Snow on the peaks of range-2: shown only on ranges that have any. */
+.landscape .landscape__drift--range-2 .landscape__snow {
+  display: block;
+  -webkit-mask-image: url('./range-2-snow.svg');
+  mask-image: url('./range-2-snow.svg');
+}
+
+.landscape .landscape__drift--range-2 .landscape__snow-shade {
+  display: block;
+  -webkit-mask-image: url('./range-2-snow-shade.svg');
+  mask-image: url('./range-2-snow-shade.svg');
+}
+
 .landscape__drift--meadow {
   --speed: 1;
   --top: 292;
@@ -191,4 +248,116 @@
 .landscape__gallop {
   -webkit-mask-image: url('./horse.webp');
   mask-image: url('./horse.webp');
+}
+
+/* The gallop: a frame of the grid at a time, once per stride. */
+@keyframes landscape-gallop {
+  0% {
+    transform: translate(0%, 0%);
+  }
+  2.78% {
+    transform: translate(-16.67%, 0%);
+  }
+  5.56% {
+    transform: translate(-33.33%, 0%);
+  }
+  8.33% {
+    transform: translate(-50%, 0%);
+  }
+  11.11% {
+    transform: translate(-66.67%, 0%);
+  }
+  13.89% {
+    transform: translate(-83.33%, 0%);
+  }
+  16.67% {
+    transform: translate(0%, -16.67%);
+  }
+  19.44% {
+    transform: translate(-16.67%, -16.67%);
+  }
+  22.22% {
+    transform: translate(-33.33%, -16.67%);
+  }
+  25% {
+    transform: translate(-50%, -16.67%);
+  }
+  27.78% {
+    transform: translate(-66.67%, -16.67%);
+  }
+  30.56% {
+    transform: translate(-83.33%, -16.67%);
+  }
+  33.33% {
+    transform: translate(0%, -33.33%);
+  }
+  36.11% {
+    transform: translate(-16.67%, -33.33%);
+  }
+  38.89% {
+    transform: translate(-33.33%, -33.33%);
+  }
+  41.67% {
+    transform: translate(-50%, -33.33%);
+  }
+  44.44% {
+    transform: translate(-66.67%, -33.33%);
+  }
+  47.22% {
+    transform: translate(-83.33%, -33.33%);
+  }
+  50% {
+    transform: translate(0%, -50%);
+  }
+  52.78% {
+    transform: translate(-16.67%, -50%);
+  }
+  55.56% {
+    transform: translate(-33.33%, -50%);
+  }
+  58.33% {
+    transform: translate(-50%, -50%);
+  }
+  61.11% {
+    transform: translate(-66.67%, -50%);
+  }
+  63.89% {
+    transform: translate(-83.33%, -50%);
+  }
+  66.67% {
+    transform: translate(0%, -66.67%);
+  }
+  69.44% {
+    transform: translate(-16.67%, -66.67%);
+  }
+  72.22% {
+    transform: translate(-33.33%, -66.67%);
+  }
+  75% {
+    transform: translate(-50%, -66.67%);
+  }
+  77.78% {
+    transform: translate(-66.67%, -66.67%);
+  }
+  80.56% {
+    transform: translate(-83.33%, -66.67%);
+  }
+  83.33% {
+    transform: translate(0%, -83.33%);
+  }
+  86.11% {
+    transform: translate(-16.67%, -83.33%);
+  }
+  88.89% {
+    transform: translate(-33.33%, -83.33%);
+  }
+  91.67% {
+    transform: translate(-50%, -83.33%);
+  }
+  94.44% {
+    transform: translate(-66.67%, -83.33%);
+  }
+  97.22% {
+    transform: translate(-83.33%, -83.33%);
+  }
 }

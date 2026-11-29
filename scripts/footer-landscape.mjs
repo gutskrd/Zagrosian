@@ -8,7 +8,7 @@
 // the animation in src/assets/landscape/horse.gif) gallops over a meadow that moves at the pace of
 // its stride.
 //
-// The drawings are shapes only (the horse a strip of silhouettes), used as CSS masks over colours
+// The drawings are shapes only (the horse a grid of silhouettes), used as CSS masks over colours
 // the component sets for each theme. landscape.css carries what the stylesheet needs to place them:
 // the mask files, where things are and how fast they move.
 //
@@ -17,7 +17,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { compact } from './footer-landscape/geometry.mjs';
-import { POSE_STRIDE, strip } from './footer-landscape/horse.mjs';
+import { gallop } from './footer-landscape/horse.mjs';
 import { tiled } from './footer-landscape/outline.mjs';
 import { CLOUD, clouds, grass, meadow, silhouette } from './footer-landscape/scenery.mjs';
 import { elevation, panorama, shapes, SKY } from './footer-landscape/terrain.mjs';
@@ -32,6 +32,8 @@ const DEGREE = 20;
     northwest); the sun low in the west-southwest. */
 const VIEWPOINT = { lat: 36.61, lon: 44.53, eye: 200, bearing: 300 };
 const SUN = { azimuth: 250, elevation: 18 };
+/** Above this height (m), the peaks are under snow: the highest, across the border, far off. */
+const SNOWLINE = 2800;
 /** The ranges, far to near: bands of distance (m), and how fast each passes, the meadow being 1. */
 const RANGES = [
   { band: [45000, 85000], speed: 0.016 },
@@ -48,7 +50,7 @@ const CLOUDS = { seed: 1, high: 96, low: 196, from: 50, to: 240, speed: 0.022 };
 const ANGLES = [13.5, -4];
 const COLUMNS = 2 * TILE;
 /** Where the horse's hooves touch the meadow; where the horse is (x from the middle of the screen),
-    its size (view units to a pixel of its animation), and the pose its strip starts from: legs
+    its size (view units to a pixel of its animation), and the pose its gallop starts from: legs
     reaching out front and back, the still frame with reduced motion. */
 const GROUND = 300;
 const HORSE = { x: 20, scale: 0.46, first: 4 };
@@ -84,24 +86,33 @@ const images = panorama(height, {
   top: ANGLES[0],
   bottom: ANGLES[1],
   sun: SUN,
+  snowline: SNOWLINE,
 });
 /** Each layer's highest point, and the band its box covers. */
 const tops = {};
 const boxes = {};
-images.forEach((image, k) => {
+/** The ranges with snow on their peaks. */
+const snowy = [];
+images.forEach(({ image, snow }, k) => {
   const name = `range-${k + 1}`;
-  // The panorama starts at the viewpoint's bearing: turn the image so that bearing is at x 0.
-  const turned = new Float32Array(image.length);
+  // The panorama starts at the viewpoint's bearing: turn it so that bearing is at x 0.
   const shift = Math.round((VIEWPOINT.bearing / 360) * COLUMNS);
-  for (let y = 0; y < rows; y++) for (let x = 0; x < COLUMNS; x++) turned[y * COLUMNS + x] = image[y * COLUMNS + ((x + shift) % COLUMNS)];
+  const turn = (values) => values.map((_, i) => values[Math.floor(i / COLUMNS) * COLUMNS + (((i % COLUMNS) + shift) % COLUMNS)]);
+  const turned = { image: turn(image), snow: turn(snow) };
   let top = rows;
-  for (let i = 0; i < turned.length; i++) if (turned[i] !== SKY) top = Math.min(top, Math.floor(i / COLUMNS));
+  for (let i = 0; i < turned.image.length; i++) if (turned.image[i] !== SKY) top = Math.min(top, Math.floor(i / COLUMNS));
   tops[name] = y0 + (top * TILE) / COLUMNS;
   boxes[name] = [Math.floor(tops[name]) - 2, FLOOR];
   const layer = shapes(turned, { columns: COLUMNS, rows, tile: TILE, y0 });
   tile(name, layer.ground, boxes[name], 0);
   tile(`${name}-shade`, layer.shade, boxes[name], 0);
   tile(`${name}-sunlit`, layer.sunlit, boxes[name], 0);
+  tile(`${name}-crest`, layer.crest, boxes[name], 0);
+  if (layer.snow || layer.snowShade) {
+    tile(`${name}-snow`, layer.snow, boxes[name], 0);
+    tile(`${name}-snow-shade`, layer.snowShade, boxes[name], 0);
+    snowy.push(name);
+  }
 });
 
 // The meadow, nearly level, with tufts of grass along its edge.
@@ -128,7 +139,7 @@ cloud('clouds-sunlit', (x, y) => Math.max(CLOUD - sky(x, y), sky(x, y - 8) - CLO
 cloud('clouds-shade', (x, y) => Math.max(CLOUD - sky(x, y), sky(x, y + 6) - CLOUD));
 
 console.log('Drawing the horse…');
-const horse = await strip(fileURLToPath(new URL('../src/assets/landscape/horse.gif', import.meta.url)), { first: HORSE.first });
+const horse = await gallop(fileURLToPath(new URL('../src/assets/landscape/horse.gif', import.meta.url)), { first: HORSE.first });
 writeFileSync(out('horse.webp'), horse.image);
 sizes['horse.webp'] = horse.image.length;
 const [hw, hh] = horse.size.map((v) => round(v * HORSE.scale));
@@ -167,10 +178,11 @@ const css = [
   --horse-y: ${round(GROUND - horse.ground * HORSE.scale)};
   --horse-width: ${hw};
   --horse-height: ${hh};
-  --horse-frames: ${horse.frames};
+  --horse-columns: ${horse.columns};
+  --horse-rows: ${horse.rows};
   --stride: ${round(horse.frames * horse.seconds)}s;
   /* A tile passes under the horse in this many strides. */
-  --strides-per-tile: ${round(TILE / (horse.frames * POSE_STRIDE * HORSE.scale))};
+  --strides-per-tile: ${round(TILE / (horse.stride * HORSE.scale))};
 }
 `,
   `.landscape__drift--sun {
@@ -190,12 +202,36 @@ const css = [
       ['ground', name],
       ['shade', `${name}-shade`],
       ['sunlit', `${name}-sunlit`],
+      ['crest', `${name}-crest`],
     ]);
   }),
+  ...snowy.map(
+    (name) => `/* Snow on the peaks of ${name}: shown only on ranges that have any. */
+.landscape .landscape__drift--${name} .landscape__snow {
+  display: block;
+  -webkit-mask-image: url('./${name}-snow.svg');
+  mask-image: url('./${name}-snow.svg');
+}
+
+.landscape .landscape__drift--${name} .landscape__snow-shade {
+  display: block;
+  -webkit-mask-image: url('./${name}-snow-shade.svg');
+  mask-image: url('./${name}-snow-shade.svg');
+}
+`,
+  ),
   layer('meadow', 1, tops.meadow, [['ground', 'meadow']]),
   `.landscape__gallop {
   -webkit-mask-image: url('./horse.webp');
   mask-image: url('./horse.webp');
+}
+
+/* The gallop: a frame of the grid at a time, once per stride. */
+@keyframes landscape-gallop {
+${Array.from({ length: horse.frames }, (_, f) => {
+  const [x, y] = [((f % horse.columns) * 100) / horse.columns, (Math.floor(f / horse.columns) * 100) / horse.rows];
+  return `  ${round((f * 100) / horse.frames)}% {\n    transform: translate(${-round(x)}%, ${-round(y)}%);\n  }`;
+}).join('\n')}
 }
 `,
 ].join('\n');

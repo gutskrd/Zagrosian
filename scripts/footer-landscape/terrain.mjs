@@ -58,12 +58,13 @@ export async function elevation({ zoom, south, north, west, east }) {
 
 /**
  * The panorama, one image per band of distance: for each pixel the light on the ground seen there
- * (0 to 1), MIST below a band's nearest ground, or SKY. Columns run round from north, clockwise;
- * rows run down from `top` to `bottom` degrees of elevation.
+ * (0 to 1), MIST below a band's nearest ground, or SKY; and, in `snow`, where that ground is above
+ * the snow line. Columns run round from north, clockwise; rows run down from `top` to `bottom`
+ * degrees of elevation.
  */
 export const SKY = -1;
 export const MIST = -2;
-export function panorama(height, { lat, lon, eye, bands, columns, rows, top, bottom, sun }) {
+export function panorama(height, { lat, lon, eye, bands, columns, rows, top, bottom, sun, snowline = Infinity }) {
   const earth = 6371000;
   const viewer = height(lat, lon) + eye;
   const cosLat = Math.cos((lat * Math.PI) / 180);
@@ -73,6 +74,7 @@ export function panorama(height, { lat, lon, eye, bands, columns, rows, top, bot
   const light = [Math.sin(az) * Math.cos(el), Math.cos(az) * Math.cos(el), Math.sin(el)];
   return bands.map(([near, far]) => {
     const image = new Float32Array(columns * rows).fill(SKY);
+    const snow = new Uint8Array(columns * rows);
     for (let x = 0; x < columns; x++) {
       const bearing = (x / columns) * 2 * Math.PI;
       const [east, north] = [Math.sin(bearing), Math.cos(bearing)];
@@ -93,11 +95,14 @@ export function panorama(height, { lat, lon, eye, bands, columns, rows, top, bot
         const slopeEast = (at(r * north, r * east + d) - at(r * north, r * east - d)) / (2 * d);
         const slopeNorth = (at(r * north + d, r * east) - at(r * north - d, r * east)) / (2 * d);
         const lit = Math.max(0, (-slopeEast * light[0] - slopeNorth * light[1] + light[2]) / Math.hypot(slopeEast, slopeNorth, 1));
-        for (let yy = y; yy < highest; yy++) image[yy * columns + x] = lit;
+        for (let yy = y; yy < highest; yy++) {
+          image[yy * columns + x] = lit;
+          snow[yy * columns + x] = ground > snowline ? 1 : 0;
+        }
         highest = y;
       }
     }
-    return image;
+    return { image, snow };
   });
 }
 
@@ -126,11 +131,13 @@ function blur(values, columns, rows, sigma) {
 }
 
 /**
- * A band's shapes in view units: where there is ground (or mist below it), where it is in shade and
- * where in full sun. The image spans one tile across in square pixels, its top row at `y0`; the shapes
- * run a little past each end, so copies side by side overlap.
+ * A band's shapes in view units: where there is ground (or mist below it), where it is in shade,
+ * where in full sun, the crests in full sun (a thin bright edge along the skyline), and the snow, in
+ * sun and in shade. Light and shade are smoothed into broad shapes and the smallest dropped, as a
+ * painter would simplify them. The image spans one tile across in square pixels, its top row at
+ * `y0`; the shapes run a little past each end, so copies side by side overlap.
  */
-export function shapes(image, { columns, rows, tile, y0, shadow = 0.3, light = 0.25 }) {
+export function shapes({ image, snow }, { columns, rows, tile, y0, shadow = 0.3, light = 0.25, crest = 4 }) {
   const lit = [];
   for (const v of image) if (v >= 0) lit.push(v);
   lit.sort((a, b) => a - b);
@@ -146,12 +153,28 @@ export function shapes(image, { columns, rows, tile, y0, shadow = 0.3, light = 0
     Float32Array.from(image, (v) => (v >= 0 ? v : (dark + bright) / 2)),
     columns,
     rows,
-    1.6,
+    2.6,
   );
+  // The top `crest` rows of the ground under open sky, where it is in full sun.
+  const ridge = new Float32Array(columns * rows);
+  for (let x = 0; x < columns; x++) {
+    let depth = 0;
+    for (let y = 0; y < rows; y++) {
+      const i = y * columns + x;
+      depth = image[i] === SKY ? 0 : depth + 1;
+      if (depth > 0 && depth <= crest && image[i] >= 0 && tone[i] > bright) ridge[i] = 1;
+    }
+  }
+  const crests = blur(ridge, columns, rows, 0.7);
+  const snowfield = blur(Float32Array.from(snow), columns, rows, 1.2);
   const trace = (value, smallest) => tiled((x, y) => value(y * columns + x), { columns, rows, y0, step: tile / columns, smallest });
   return {
     ground: trace((i) => 0.5 - ground[i], 0),
-    shade: trace((i) => (image[i] === SKY || image[i] === MIST ? 1 : tone[i] - dark), 6),
-    sunlit: trace((i) => (image[i] === SKY || image[i] === MIST ? 1 : bright - tone[i]), 6),
+    shade: trace((i) => (image[i] < 0 ? 1 : tone[i] - dark), 30),
+    sunlit: trace((i) => (image[i] < 0 ? 1 : bright - tone[i]), 30),
+    crest: trace((i) => 0.35 - crests[i], 8),
+    // Snow on the peaks: in the sun, and where the slope turns away from it.
+    snow: trace((i) => Math.max(0.5 - snowfield[i], dark - tone[i]), 12),
+    snowShade: trace((i) => Math.max(0.5 - snowfield[i], tone[i] - dark), 12),
   };
 }
