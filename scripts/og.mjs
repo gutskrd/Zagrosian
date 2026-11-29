@@ -3,14 +3,15 @@
 // Zagros under the moon, the wordmark below as in the footer, and the language's headline as a
 // signature, centred in the sky between hairlines: small capitals spaced wide (in Arabic script,
 // which has no capitals and must not be spaced, its letters as they are). JPEG, to stay well under messaging apps' preview size limits.
+// With --theme day, the same card by day, in the light theme's colours.
 //
 // It is drawn from the landscape's own pictures and frames (src/assets/landscape/, drawn by
 // scripts/footer-landscape.mjs), placed as landscape.css places them, so rerun it after redrawing
 // the landscape, or when a headline changes.
 //
 // Usage: node scripts/og.mjs
-//        node scripts/og.mjs --preview <dir> --frames 0,5,10 (English only, one card per frame of
-//        the gallop, to choose from)
+//        node scripts/og.mjs --preview <dir> --frames 0,5,10 [--languages en,ar] [--theme day]
+//        (English unless told, one card per frame of the gallop, to choose from; at night unless told)
 import { mkdir, readFile, rm, stat } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,20 +30,40 @@ const MOMENT = 12.4;
 /** The frame of the gallop: one of the animation's own poses, not one drawn in between, the legs gathered
     under the horse in mid-air. */
 const FRAME = 25;
-/** The night theme's colours (FooterLandscape.astro, global.css). */
-const COLOURS = {
-  page: '#0a0a0a',
-  skyTop: '#090a0f',
-  skyLow: '#181b25',
-  mist: '#0c0c10',
-  meadow: '#08090c',
-  horse: '#efe6da',
-  ink: '#f2f2f2',
-  moon: ['#f3ede2', 'rgb(208 212 240 / 0.3)', 'rgb(150 156 210 / 0.12)'],
+/** Each theme's colours (FooterLandscape.astro, global.css); the moon only at night. */
+const THEMES = {
+  night: {
+    page: '#0a0a0a',
+    skyTop: '#090a0f',
+    skyLow: '#181b25',
+    mist: '#0c0c10',
+    meadow: '#08090c',
+    horse: '#efe6da',
+    ink: '#f2f2f2',
+    moon: ['#f3ede2', 'rgb(208 212 240 / 0.3)', 'rgb(150 156 210 / 0.12)'],
+  },
+  day: {
+    page: '#ffffff',
+    skyTop: '#c3d2e4',
+    skyLow: '#eaf0f6',
+    mist: '#f8f9fa',
+    meadow: '#232b2f',
+    horse: '#16110d',
+    ink: '#0a0a0a',
+  },
 };
 
-const { values: options } = parseArgs({ options: { preview: { type: 'string' }, frames: { type: 'string' } } });
+const { values: options } = parseArgs({
+  options: {
+    preview: { type: 'string' },
+    frames: { type: 'string' },
+    languages: { type: 'string' },
+    theme: { type: 'string', default: 'night' },
+  },
+});
 const frames = options.frames ? options.frames.split(',').map(Number) : [FRAME];
+const COLOURS = THEMES[options.theme];
+if (!COLOURS) throw new Error(`--theme is one of ${Object.keys(THEMES).join(', ')}`);
 
 // Where everything is, from the stylesheet the landscape's generator writes.
 const css = await readFile(join(LANDSCAPE, 'landscape.css'), 'utf8');
@@ -76,7 +97,7 @@ async function frame(file, f) {
 // The headline of each language, from its messages.
 const codes = [...(await readFile(join(root, 'src/i18n/locales.ts'), 'utf8')).matchAll(/code: '([a-z]+)'/g)].map((m) => m[1]);
 const headlines = {};
-for (const code of options.preview ? ['en'] : codes) {
+for (const code of options.languages?.split(',') ?? (options.preview ? ['en'] : codes)) {
   const source = await readFile(join(root, 'src/i18n/messages', `${code}.ts`), 'utf8');
   const found = /headline:\s*\[([^\]]*)\]/.exec(source);
   if (found) headlines[code] = [...found[1].matchAll(/'((?:[^'\\]|\\.)*)'/g)].map((m) => m[1].replace(/\\'/g, "'")).join(' ');
@@ -101,7 +122,7 @@ const layers = (
   await Promise.all(
     pictures.map(
       async (name) =>
-        `<div class="layer" style="${box(name)} background-image: url(${await picture(`${name}-night.webp`)}); background-position: -${drift(name)}px 0;"></div>`,
+        `<div class="layer" style="${box(name)} background-image: url(${await picture(`${name}-${options.theme}.webp`)}); background-position: -${drift(name)}px 0;"></div>`,
     ),
   )
 ).join('');
@@ -109,7 +130,6 @@ const meadow = await dataUrl(join(LANDSCAPE, 'meadow.svg'), 'image/svg+xml');
 const meadowTop = variable('\\.landscape__drift--meadow \\{', 'top') - layer('meadow').top;
 const horizon = scene('horizon');
 const middle = WIDTH / 2;
-const [core, glow, halo] = COLOURS.moon;
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT }, deviceScaleFactor: 2 });
@@ -125,7 +145,8 @@ for (const f of frames) {
   @font-face { font-family: Text; src: url(${fonts.arabic}); font-weight: 100 900; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }
   html, body { margin: 0; width: ${WIDTH}px; height: ${HEIGHT}px; overflow: hidden; background: ${COLOURS.page}; }
   .sky { position: absolute; inset: 0; background: linear-gradient(${COLOURS.skyTop}, ${COLOURS.skyLow} ${y(horizon - 20)}, ${COLOURS.mist} ${y(horizon + 10)}, ${COLOURS.page} ${y(horizon + 60)}); }
-  .moon { position: absolute; left: ${(WIDTH * 0.8 - 150 * UNIT).toFixed(2)}px; top: ${y(-50)}; width: ${px(300)}; height: ${px(300)}; background: radial-gradient(closest-side, ${core} 9%, ${glow} 11%, ${halo} 40%, transparent); }
+  .moon { position: absolute; left: ${(WIDTH * 0.8 - 150 * UNIT).toFixed(2)}px; top: ${y(-50)}; width: ${px(300)}; height: ${px(300)}; }
+  ${COLOURS.moon ? `.moon { background: radial-gradient(closest-side, ${COLOURS.moon[0]} 9%, ${COLOURS.moon[1]} 11%, ${COLOURS.moon[2]} 40%, transparent); }` : ''}
   .layer { position: absolute; left: 0; width: 100%; background-size: ${px(tile)} 100%; background-repeat: repeat-x; }
   .meadow { position: absolute; left: 0; width: 100%; ${box('meadow')}
     background: linear-gradient(${COLOURS.meadow} ${px(meadowTop + 9)}, ${COLOURS.page} ${px(meadowTop + 40)});
@@ -145,7 +166,9 @@ for (const f of frames) {
 </body>`);
     await page.evaluate(() => document.fonts.ready);
     const png = await page.screenshot({ type: 'png' });
-    const file = preview ? join(preview, `og-frame-${f}.jpg`) : join(root, code === 'en' ? 'public/og.jpg' : `public/og/${code}.jpg`);
+    const file = preview
+      ? join(preview, `og-${options.theme}-${code}-${f}.jpg`)
+      : join(root, code === 'en' ? 'public/og.jpg' : `public/og/${code}.jpg`);
     await sharp(png).resize(WIDTH, HEIGHT).jpeg({ quality: 86, mozjpeg: true, chromaSubsampling: '4:4:4' }).toFile(file);
     // The social images used to be PNGs.
     if (!preview) await rm(file.replace(/\.jpg$/, '.png'), { force: true });
