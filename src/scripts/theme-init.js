@@ -8,7 +8,7 @@
 //   entrance;
 // - holds the homepage entrance until the font and the logo images are ready, so the page appears
 //   once, complete, rather than swapping fonts mid-animation;
-// - from Dec 1 to Jan 6, switches Hevalo's icon to the Christmas version (HevaloIcon.astro).
+// - from Dec 1 to Jan 6, switches Hevalo's deer to the Christmas version (HevaloDeer.astro).
 (function () {
   var preference = 'system';
   try {

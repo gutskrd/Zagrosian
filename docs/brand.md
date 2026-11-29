@@ -67,10 +67,9 @@ sharp at any size. The source PNGs are kept for reference.
 
 ## Hevalo icon and deer
 
-- The icon is served as WebP at 96, 192 and 288 px, cropped to a shared 360 px box so the regular
-  and Christmas versions line up.
+- The sources are cropped to a shared 360 px box so the regular and Christmas versions line up.
 - The Christmas version is shown from December 1 to January 6. `theme-init.js` sets
-  `data-season="christmas"` before first paint, so only the icon in season is downloaded.
+  `data-season="christmas"` before first paint, so only the deer in season is downloaded.
 - The pupils are painted out of the served images (`hevalo-eyeless-source.png`) and drawn on top
   by [`HevaloEyes.astro`](../src/components/home/HevaloEyes.astro), so they can follow the pointer.
 - The products section's 3D deer is the eyeless icon split into layers in `src/assets/brand/deer/`.
@@ -81,12 +80,13 @@ sharp at any size. The source PNGs are kept for reference.
 
 ## Fonts
 
-- **Inter** (Latin) and **Vazirmatn** (Arabic, Sorani and Persian) are self-hosted variable fonts
-  under the OFL.
-- **The footer's wordmark** is set in Playfair Display 600, also under the OFL: Fontsource's Latin
-  file, unmodified. The font's name is reserved, so it isn't subset.
-- **Kurdish phrases** use the same serif stack as hevalo.app: Iowan Old Style, Palatino Linotype,
-  Palatino, Georgia. These are system fonts, so nothing is downloaded.
+Two families, both under the OFL and self-hosted:
+
+- **Playfair Display** sets the wordmark (600), every heading (400) and every Kurdish phrase (400
+  italic): Fontsource's Latin and Latin Extended files, unmodified. The font's name is reserved, so
+  it isn't subset. Arabic, Sorani and Persian have no Playfair, so their headings are in Vazirmatn.
+- **Inter** (Latin) and **Vazirmatn** (Arabic, Sorani and Persian), variable fonts, set everything
+  else. Small labels are Inter in spaced capitals; there is no monospace.
 - **Turkish and Kurmanji glyphs:** Inter's Latin file lacks Ğ ğ İ Ş ş. They come from a subset,
   `src/assets/fonts/inter-latin-extra-opsz.woff2`:
 

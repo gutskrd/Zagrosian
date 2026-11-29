@@ -6,12 +6,10 @@
 // First: installs the Popover API fallback for older browsers before anything uses a popover.
 import './utils/popover';
 
-import { initCommandMenu } from './command-menu';
 import { initDeer } from './hevalo/deer';
 import { initEyes } from './hevalo/eyes';
 import { initLanguageMenu, initLanguageSuggestion } from './language';
 import { initLegalTools, initTableOfContents } from './legal';
-import { initLocalTime } from './local-time';
 import { initMotion } from './motion';
 import { initReveal } from './motion/reveal';
 import { initText } from './motion/text';
@@ -32,9 +30,7 @@ initTableOfContents();
 initSectionNav();
 initCopyButtons();
 initShare();
-initLocalTime();
 initLegalTools();
-initCommandMenu();
 initTheme();
 initLanguageMenu();
 initLanguageSuggestion();

@@ -2,7 +2,7 @@
  * Light and dark themes. Visitors follow their system setting (default) or pick light or dark; the
  * choice is stored in localStorage.
  *
- * - The switch in the site menu and footer offers System, Light and Dark, as does the command menu.
+ * - The switch in the site menu and footer offers System, Light and Dark.
  * - Where view transitions are supported, the new theme expands in a circle from the control that
  *   was used.
  *
@@ -90,14 +90,6 @@ function choose(preference: Preference, origin: { x: number; y: number }) {
   transition.finished.finally(() => {
     delete root.dataset.themeSwitching;
   });
-}
-
-/** The visitor's current choice: system, light or dark. */
-export const currentPreference = (): Preference => readPreference();
-
-/** Sets the theme from another control, such as the command menu. */
-export function setThemePreference(preference: Preference) {
-  choose(preference, { x: window.innerWidth / 2, y: window.innerHeight / 2 });
 }
 
 export function initTheme() {

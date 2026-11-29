@@ -58,10 +58,7 @@ const { t, localize } = i18n(Astro.url);
           </div>
           <div>
             <dt>{t.hevalo.platformsLabel}</dt>
-            <dd class="showcase__status">
-              <span class="status-dot" aria-hidden="true"></span>
-              {t.hevalo.comingSoon}
-            </dd>
+            <dd>{t.hevalo.comingSoon}</dd>
           </div>
         </dl>
       </div>
@@ -101,17 +98,14 @@ const { t, localize } = i18n(Astro.url);
   /* --- Name and copy --- */
   .showcase__name {
     font-size: clamp(4.5rem, 1.75rem + 13vw, 9.5rem);
-    font-weight: 600;
-    line-height: 0.86;
-    letter-spacing: -0.055em;
-    /* Optical alignment: the H's stem sits slightly inside the text box. */
-    margin-inline-start: -0.05em;
+    line-height: 0.95;
+    letter-spacing: -0.015em;
+    /* Optical alignment: the H's serif sits slightly inside the text box. */
+    margin-inline-start: -0.03em;
   }
 
-  /* RTL: the word ends at the edge instead; the tight tracking pushes the last glyph's ink ~0.03em
-     outside its box, so nudge it in. */
   :global([dir='rtl']) .showcase__name {
-    margin-inline-start: 0.03em;
+    margin-inline-start: 0;
   }
 
   .showcase__byline {
@@ -170,12 +164,6 @@ const { t, localize } = i18n(Astro.url);
 
   .showcase__facts a:hover {
     text-decoration-color: currentColor;
-  }
-
-  .showcase__status {
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
   }
 
   @media (min-width: 40rem) {

@@ -57,11 +57,9 @@ export const fa: Messages = {
     dismiss: 'بستن',
   },
   hero: {
-    notice: 'Hevalo به‌زودی برای iOS و اندروید',
     headline: ['فناوری برای', 'زندگی روزمره.'],
     lead: 'Zagrosian شرکت مستقل فناوری با دفتر مرکزی در هلند است. ما محصولات دیجیتال برای کاربران طراحی و توسعه می‌دهیم و نخستین آن‌ها Hevalo است: اپلیکیشنی برای یادگیری زبان کردی.',
     products: 'محصولات ما',
-    about: 'دربارهٔ Zagrosian',
     logoAlt: 'لوگوی Zagrosian: دو دست که به سوی هم دراز شده‌اند',
   },
   hevalo: {
@@ -90,7 +88,6 @@ export const fa: Messages = {
     headquartersLabel: 'دفتر مرکزی',
     headquarters: 'هلند',
     productsLabel: 'محصولات',
-    localTime: 'ساعت {time} به وقت محلی',
   },
   under: {
     title: 'گوشه‌ای را بلند کنید.',
@@ -167,19 +164,6 @@ export const fa: Messages = {
     print: 'چاپ',
     copyLink: 'کپی پیوند این بخش',
     linkCopied: 'پیوند در کلیپ‌بورد کپی شد.',
-  },
-  command: {
-    open: 'جست‌وجو',
-    title: 'ناوبری سریع',
-    placeholder: 'جست‌وجو در صفحه‌ها، بخش‌ها و تنظیمات…',
-    pages: 'صفحه‌ها',
-    sections: 'بخش‌ها',
-    actions: 'کارها',
-    copyEmail: 'کپی نشانی ایمیل',
-    empty: 'نتیجه‌ای یافت نشد.',
-    hintMove: 'برای جابه‌جایی',
-    hintOpen: 'برای باز کردن',
-    hintClose: 'برای بستن',
   },
   book: {
     metaTitle: 'Rêya Kurmancî: کتاب رایگان Hevalo برای یادگیری کرمانجی — Zagrosian',

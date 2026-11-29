@@ -185,9 +185,9 @@ const wide = creases.map(({ from, to }) => [LENGTH - from[1], 0.5 + from[0], LEN
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.25rem 0.75rem;
-    font-family: var(--font-mono);
     font-size: max(0.75rem, 3.7cqi);
-    letter-spacing: 0.08em;
+    font-weight: 500;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--paper-muted);
   }
@@ -195,10 +195,6 @@ const wide = creases.map(({ from, to }) => [LENGTH - from[1], 0.5 + from[0], LEN
   .proverb__source span + span::before {
     content: '·';
     margin-inline-end: 0.75rem;
-  }
-
-  :root:is([lang='ar'], [lang='ckb'], [lang='fa']) .proverb__source {
-    font-family: var(--font-sans);
   }
 
   /* While the plane carries it (plane.ts) the sheet is hidden; on landing the paper appears where

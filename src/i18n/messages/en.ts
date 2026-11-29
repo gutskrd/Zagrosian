@@ -68,12 +68,10 @@ export const en = {
     dismiss: 'Dismiss',
   },
   hero: {
-    notice: 'Hevalo is coming to iOS and Android',
     /** One entry per headline line. */
     headline: ['Technology for', 'everyday life.'],
     lead: 'Zagrosian is an independent technology company based in the Netherlands. We design and build consumer products, starting with Hevalo, an app for learning Kurdish.',
     products: 'Our products',
-    about: 'About Zagrosian',
     logoAlt: 'The Zagrosian logo: two hands reaching towards each other',
   },
   hevalo: {
@@ -123,7 +121,6 @@ export const en = {
     headquarters: 'Netherlands',
     productsLabel: 'Products',
     /** Local time at headquarters. */
-    localTime: '{time} local time',
   },
   /**
    * FAQ (Faq.astro), also used for the Markdown version and FAQPage structured data. Answers may
@@ -199,20 +196,6 @@ export const en = {
     print: 'Print',
     copyLink: 'Copy link to this section',
     linkCopied: 'Link copied to the clipboard.',
-  },
-  /** Command menu (Ctrl+K / Cmd+K). */
-  command: {
-    open: 'Search',
-    title: 'Quick navigation',
-    placeholder: 'Search pages, sections and settings…',
-    pages: 'Pages',
-    sections: 'Sections',
-    actions: 'Actions',
-    copyEmail: 'Copy email address',
-    empty: 'No results found.',
-    hintMove: 'to move',
-    hintOpen: 'to open',
-    hintClose: 'to close',
   },
   /**
    * Book page (BookPage.astro) and reader. The book is in Kurmanji with English alongside every

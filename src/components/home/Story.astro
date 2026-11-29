@@ -111,8 +111,8 @@ const words = kurdish.motto.split(' ');
     margin: 0;
     font-size: min(var(--text-display), 17vw);
     font-size: min(var(--text-display), 17cqi);
-    line-height: 1;
-    letter-spacing: -0.045em;
+    line-height: 1.02;
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
 
@@ -135,8 +135,8 @@ const words = kurdish.motto.split(' ');
   .story__value {
     display: block;
     overflow: clip;
-    padding-block-end: 0.1em;
-    margin-block-end: -0.06em;
+    padding-block: 0.08em 0.14em;
+    margin-block: -0.08em -0.1em;
     perspective: 8em;
   }
 
@@ -157,19 +157,18 @@ const words = kurdish.motto.split(' ');
     margin-bottom: clamp(2rem, 1.5rem + 2vw, 3rem);
   }
 
-  /* The motto uses system serifs, whose metrics vary by device. Sizes allow for the widest likely
-     fallback (DejaVu Serif): "kurdî xweştire." is at most 7.5em wide and the full line 11.5em. Two
-     lines on phones, one on wider screens. */
+  /* In Playfair Display italic, "kurdî xweştire." is 6.2em wide and the full line 9.9em. Two lines
+     on phones, one on wider screens. */
   .story__kurdish {
     margin: 0;
-    font-size: calc((100vw - 2 * var(--gutter)) / 7.8);
-    line-height: 1.08;
+    font-size: calc((100vw - 2 * var(--gutter)) / 7.2);
+    line-height: 1.1;
     letter-spacing: -0.01em;
   }
 
   @media (min-width: 48rem) {
     .story__kurdish {
-      font-size: min(var(--text-display), calc((min(100vw, var(--container)) - 2 * var(--gutter)) / 11.8));
+      font-size: min(var(--text-display), calc((min(100vw, var(--container)) - 2 * var(--gutter)) / 10.8));
     }
   }
 
@@ -338,11 +337,12 @@ const words = kurdish.motto.split(' ');
     opacity: 0;
   }
 
+  /* Room in each word's mask for the italic's overhangs: the J's swash, accents, descenders. */
   .story__word {
     display: inline-block;
     overflow: clip;
-    padding-block-end: 0.12em;
-    margin-block-end: -0.12em;
+    padding: 0.1em 0.16em 0.16em;
+    margin: -0.1em -0.16em -0.16em;
   }
 
   .story__word > span {

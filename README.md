@@ -41,7 +41,7 @@ src/
   views/            One view per page type, shared by a root route and its [lang] twin
   layouts/          BaseLayout (document head, SEO, structured data), LegalLayout, NoticeLayout
   components/
-    layout/         Header, footer, site and language menus, command menu, theme and sound
+    layout/         Header, footer, site and language menus, theme and sound
     home/           Homepage sections and their parts
     book/           The book reader
     ui/             Shared primitives: buttons, logo, icons, text effects

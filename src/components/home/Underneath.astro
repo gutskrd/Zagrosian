@@ -38,12 +38,13 @@ const { t } = i18n(Astro.url);
     padding-block: calc(var(--section-space) * 0.5);
   }
 
+  /* Centred under the rug: the hint, and the button that does the same. */
   .under__controls {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    gap: 1rem 2rem;
+    gap: 1rem;
+    text-align: center;
   }
 
   /* Small print in the same style as the eyebrows. */
@@ -51,9 +52,9 @@ const { t } = i18n(Astro.url);
     display: flex;
     align-items: center;
     gap: 0.625rem;
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    letter-spacing: 0.08em;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--color-muted);
   }
@@ -69,7 +70,6 @@ const { t } = i18n(Astro.url);
   }
 
   :root:is([lang='ar'], [lang='ckb'], [lang='fa']) .under__hint {
-    font-family: var(--font-sans);
     font-size: var(--text-sm);
   }
 

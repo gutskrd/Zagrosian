@@ -55,11 +55,9 @@ export const nl: Messages = {
     dismiss: 'Sluiten',
   },
   hero: {
-    notice: 'Hevalo komt naar iOS en Android',
     headline: ['Technologie', 'voor elke dag.'],
     lead: 'Zagrosian is een onafhankelijk technologiebedrijf uit Nederland. We ontwerpen en bouwen producten voor consumenten, te beginnen met Hevalo: een app om Koerdisch te leren.',
     products: 'Onze producten',
-    about: 'Over Zagrosian',
     logoAlt: 'Het logo van Zagrosian: twee handen die naar elkaar reiken',
   },
   hevalo: {
@@ -88,7 +86,6 @@ export const nl: Messages = {
     headquartersLabel: 'Hoofdkantoor',
     headquarters: 'Nederland',
     productsLabel: 'Producten',
-    localTime: '{time} lokale tijd',
   },
   under: {
     title: 'Til een hoek op.',
@@ -165,19 +162,6 @@ export const nl: Messages = {
     print: 'Afdrukken',
     copyLink: 'Link naar dit onderdeel kopiëren',
     linkCopied: 'Link gekopieerd naar het klembord.',
-  },
-  command: {
-    open: 'Zoeken',
-    title: 'Snelle navigatie',
-    placeholder: 'Zoek pagina’s, onderdelen en instellingen…',
-    pages: 'Pagina’s',
-    sections: 'Onderdelen',
-    actions: 'Acties',
-    copyEmail: 'E-mailadres kopiëren',
-    empty: 'Geen resultaten gevonden.',
-    hintMove: 'navigeren',
-    hintOpen: 'openen',
-    hintClose: 'sluiten',
   },
   book: {
     metaTitle: 'Rêya Kurmancî: het gratis Kurmanji-boek van Hevalo — Zagrosian',

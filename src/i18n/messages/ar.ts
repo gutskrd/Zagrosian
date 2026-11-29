@@ -55,11 +55,9 @@ export const ar: Messages = {
     dismiss: 'إغلاق',
   },
   hero: {
-    notice: 'Hevalo قريبًا على iOS وأندرويد',
     headline: ['تقنية', 'للحياة اليومية.'],
     lead: 'Zagrosian شركة تقنية مستقلة مقرّها هولندا. نصمّم ونطوّر منتجات رقمية للأفراد، أولها Hevalo، تطبيق لتعلّم اللغة الكردية.',
     products: 'منتجاتنا',
-    about: 'عن Zagrosian',
     logoAlt: 'شعار Zagrosian: يدان ممدودتان إحداهما نحو الأخرى',
   },
   hevalo: {
@@ -88,7 +86,6 @@ export const ar: Messages = {
     headquartersLabel: 'المقر الرئيسي',
     headquarters: 'هولندا',
     productsLabel: 'المنتجات',
-    localTime: 'الساعة {time} بالتوقيت المحلي',
   },
   under: {
     title: 'ارفع إحدى الزوايا.',
@@ -164,19 +161,6 @@ export const ar: Messages = {
     print: 'طباعة',
     copyLink: 'نسخ رابط هذا القسم',
     linkCopied: 'تم نسخ الرابط إلى الحافظة.',
-  },
-  command: {
-    open: 'بحث',
-    title: 'التنقل السريع',
-    placeholder: 'ابحث في الصفحات والأقسام والإعدادات…',
-    pages: 'الصفحات',
-    sections: 'الأقسام',
-    actions: 'الإجراءات',
-    copyEmail: 'نسخ عنوان البريد الإلكتروني',
-    empty: 'لا توجد نتائج.',
-    hintMove: 'للتنقل',
-    hintOpen: 'للفتح',
-    hintClose: 'للإغلاق',
   },
   book: {
     metaTitle: 'Rêya Kurmancî: كتاب Hevalo المجاني لتعلّم الكرمانجية — Zagrosian',

@@ -49,8 +49,6 @@ export const site = {
   indexNowKey: '7c9302be7e61891041f0aa00b0435b84',
   /** Headquarters country (ISO 3166-1 alpha-2). */
   country: 'NL',
-  /** Headquarters time zone, for the local time shown in About. */
-  timeZone: 'Europe/Amsterdam',
   /**
    * Public email addresses. Only monitored inboxes are listed: contact@ for everything (general,
    * partnerships, press, legal, jobs, security reports), and privacy@, which appears only in the

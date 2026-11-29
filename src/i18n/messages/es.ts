@@ -55,11 +55,9 @@ export const es: Messages = {
     dismiss: 'Cerrar',
   },
   hero: {
-    notice: 'Hevalo llega a iOS y Android',
     headline: ['Tecnología para', 'el día a día.'],
     lead: 'Zagrosian es una empresa tecnológica independiente con sede en los Países Bajos. Diseñamos y desarrollamos productos de consumo, empezando por Hevalo, una aplicación para aprender kurdo.',
     products: 'Nuestros productos',
-    about: 'Sobre Zagrosian',
     logoAlt: 'El logotipo de Zagrosian: dos manos que se tienden la una hacia la otra',
   },
   hevalo: {
@@ -88,7 +86,6 @@ export const es: Messages = {
     headquartersLabel: 'Sede',
     headquarters: 'Países Bajos',
     productsLabel: 'Productos',
-    localTime: '{time}, hora local',
   },
   under: {
     title: 'Levanta una esquina.',
@@ -165,19 +162,6 @@ export const es: Messages = {
     print: 'Imprimir',
     copyLink: 'Copiar enlace a esta sección',
     linkCopied: 'Enlace copiado al portapapeles.',
-  },
-  command: {
-    open: 'Buscar',
-    title: 'Navegación rápida',
-    placeholder: 'Busca páginas, secciones y ajustes…',
-    pages: 'Páginas',
-    sections: 'Secciones',
-    actions: 'Acciones',
-    copyEmail: 'Copiar dirección de correo',
-    empty: 'No se han encontrado resultados.',
-    hintMove: 'para moverte',
-    hintOpen: 'para abrir',
-    hintClose: 'para cerrar',
   },
   book: {
     metaTitle: 'Rêya Kurmancî: el libro gratuito de kurmanji de Hevalo — Zagrosian',
