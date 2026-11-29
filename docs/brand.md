@@ -34,14 +34,14 @@ positions and speeds, with `node scripts/footer-landscape.mjs` (it takes a few m
 
 ## Icons and social images
 
-| File                                                   | Notes                                                                                  |
-| ------------------------------------------------------ | -------------------------------------------------------------------------------------- |
-| `public/favicon.svg`                                   | Black on light browsers, white on dark ones (`prefers-color-scheme` inside the SVG)    |
-| `public/favicon-96.png`, `favicon-96-dark.png`         | PNG fallbacks, chosen with `media` queries                                             |
-| `public/favicon.ico`                                   | 16, 32 and 48 px, black. Declared as `32x32`, so Chrome prefers the SVG                |
-| `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | Black logo on white, inside the maskable safe zone                                     |
-| `public/og.png`, `public/og/<locale>.png`              | Logo beside the hero headline, one per language; update them when the headline changes |
-| `public/og/book.jpg`                                   | Drawn by `scripts/book.mjs`                                                            |
+| File                                                   | Notes                                                                                                  |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `public/favicon.svg`                                   | Black on light browsers, white on dark ones (`prefers-color-scheme` inside the SVG)                    |
+| `public/favicon-96.png`, `favicon-96-dark.png`         | PNG fallbacks, chosen with `media` queries                                                             |
+| `public/favicon.ico`                                   | 16, 32 and 48 px, black. Declared as `32x32`, so Chrome prefers the SVG                                |
+| `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | Black logo on white, inside the maskable safe zone                                                     |
+| `public/og.jpg`, `public/og/<locale>.jpg`              | The footer's scene at night as a still, with the headline; one per language, drawn by `scripts/og.mjs` |
+| `public/og/book.jpg`                                   | Drawn by `scripts/book.mjs`                                                                            |
 
 ## Color
 

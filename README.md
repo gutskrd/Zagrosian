@@ -60,7 +60,7 @@ src/
   site.ts           Facts that don't vary by language: names, addresses, profiles, registration
 public/             Served as-is: icons, social images, robots.txt, _headers, the book's PDF
 worker/             HTTPS and www redirects, security.txt expiry
-scripts/            Asset generators (rug, deer layers, logo shadows, footer art, book import) and IndexNow
+scripts/            Asset generators (rug, deer layers, logo shadows, footer art, social images, book import) and IndexNow
 tests/              Playwright specs
 docs/               Architecture, brand assets, the book, operations
 ```
@@ -112,7 +112,7 @@ To add a language:
 2. Add a message file and import it in `src/i18n/index.ts`.
 3. Add its legal pages under `src/content/legal/<code>/`.
 4. Add its `Content-Language` rules to `public/_headers`.
-5. Add a social image at `public/og/<code>.png`.
+5. Render its social image, `public/og/<code>.jpg`, with `node scripts/og.mjs`.
 
 The build fails if the message file or any legal page is missing.
 
