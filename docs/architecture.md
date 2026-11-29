@@ -105,20 +105,25 @@ reverse.
     interaction.
 - **Footer landscape** ([`FooterLandscape.astro`](../src/components/layout/FooterLandscape.astro))
   - A horse gallops through the Zagros at the end of the day, past six ranges of real mountains,
-    under drifting clouds and a low sun (a moon in the dark theme).
+    snow on the farthest peaks, under drifting clouds and a low sun whose light glows across the sky
+    behind them (a moon in the dark theme).
   - Drawn by [`scripts/footer-landscape.mjs`](../scripts/footer-landscape.mjs) into
     `src/assets/landscape/`. The mountains are a full circle seen from above the valley at Rawanduz,
     from SRTM elevation data: rays are marched out through six bands of distance, every patch of
-    ground they meet is lit by the sun from its slope, and the light is cut into ground, shade and
-    full sun. A full circle is one tile, so the ranges repeat without a seam, like the clouds, which
-    are noise that tiles. The horse is a gallop animation
-    ([`horse.gif`](../src/assets/landscape/horse.gif)) made into a strip of its nine poses, kept to
-    the silhouette, its edges smoothed and its dithered hair turned to half tones.
-  - The drawings are shapes only (the horse a strip of silhouettes), used as CSS masks over colours
+    ground they meet is lit by the sun from its slope, and the light is cut into broad shapes of
+    shade and full sun, with the sunlit crests picked out and snow above 2,800 m. A full circle is
+    one tile, so the ranges repeat without a seam, like the clouds, which are noise that tiles.
+  - The horse is a gallop animation ([`horse.gif`](../src/assets/landscape/horse.gif)) of nine
+    poses, drawn on twos. Three more are drawn between each pose and the next, so it moves at 50
+    frames a second: each pose is cut into body, mane, tail and legs, every part is warped along its
+    own bones (Beier and Neely's field morphing) from the poses either side, and the two are blended
+    as distance fields, which keeps outlines crisp. The joints are marked in
+    [`horse-legs.json`](../scripts/footer-landscape/horse-legs.json).
+  - The drawings are shapes only (the horse a grid of silhouettes), used as CSS masks over colours
     set per theme, and cached across pages rather than inlined. Each layer is drawn twice side by
     side and slid left by a tile forever on the compositor, nearer ranges faster. The sun moves with
     the far range, so the light on the mountains always comes from it; the meadow moves at the pace
-    of the horse's stride, so its hooves don't slide. The horse steps through its strip once per
+    of the horse's stride, so its hooves don't slide. The horse steps through its 36 frames once per
     stride.
   - The layers rise into place on the wordmark's scroll timeline. Everything pauses while the footer
     is off screen, and stands still with reduced motion. Hidden in forced colors and print.

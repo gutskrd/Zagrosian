@@ -17,6 +17,7 @@ const ranges = ['range-1', 'range-2', 'range-3', 'range-4', 'range-5', 'range-6'
 ---
 
 <div class="landscape" aria-hidden="true">
+  <div class="landscape__sky"></div>
   <div class="landscape__drift landscape__drift--sun"></div>
   <div class="landscape__drift landscape__drift--clouds">
     <div class="landscape__ground"></div>
@@ -28,6 +29,9 @@ const ranges = ['range-1', 'range-2', 'range-3', 'range-4', 'range-5', 'range-6'
       <div class="landscape__ground" />
       <div class="landscape__shade" />
       <div class="landscape__sunlit" />
+      <div class="landscape__crest" />
+      <div class="landscape__snow" />
+      <div class="landscape__snow-shade" />
     </div>
   ))}
   <div class="landscape__horse">
@@ -72,7 +76,10 @@ const ranges = ['range-1', 'range-2', 'range-3', 'range-4', 'range-5', 'range-6'
     --sun-core: #fff3dd;
     --sun-glow: rgb(var(--sun) / 0.5);
     --sun-halo: rgb(var(--sun) / 0.2);
+    --sky: rgb(var(--sun) / 0.2);
     --mist: #f8f2ea;
+    --snow: #fffaf3;
+    --snow-shade: #d8dbe9;
     --horse: #16110d;
   }
 
@@ -89,12 +96,22 @@ const ranges = ['range-1', 'range-2', 'range-3', 'range-4', 'range-5', 'range-6'
     --sun-core: #f3ede2;
     --sun-glow: rgb(208 212 240 / 0.3);
     --sun-halo: rgb(150 156 210 / 0.12);
+    --sky: rgb(118 122 186 / 0.16);
     --mist: #0c0c10;
+    --snow: #b6b8d2;
+    --snow-shade: #76789c;
     --horse: #efe6da;
   }
 
   .landscape > * {
     position: absolute;
+  }
+
+  /* The low sun's light, diffused across the sky behind the ranges, fading out well before the
+     edges. */
+  .landscape__sky {
+    inset: 0;
+    background: radial-gradient(ellipse 56% 52% at 50% calc(var(--horizon) / var(--scene-height) * 100%), var(--sky), transparent);
   }
 
   /* A layer: two tiles side by side, from the left edge, sliding left by a tile. It covers only the
@@ -122,11 +139,14 @@ const ranges = ['range-1', 'range-2', 'range-3', 'range-4', 'range-5', 'range-6'
     translate: calc(var(--tile) * var(--unit)) 0;
   }
 
-  /* A layer's tones: its ground, the slopes in shade and those in full sun, each fading into the
-     mist toward the foot of the layer. */
+  /* A layer's tones: its ground, the slopes in shade, those in full sun and the crests catching
+     it, each fading into the mist toward the foot of the layer. */
   .landscape__ground,
   .landscape__shade,
-  .landscape__sunlit {
+  .landscape__sunlit,
+  .landscape__crest,
+  .landscape__snow,
+  .landscape__snow-shade {
     position: absolute;
     inset: 0;
     -webkit-mask-size: 100% 100%;
@@ -152,6 +172,21 @@ const ranges = ['range-1', 'range-2', 'range-3', 'range-4', 'range-5', 'range-6'
     --tone: var(--lit);
   }
 
+  .landscape__crest {
+    --tone: var(--ridge);
+  }
+
+  /* Snow, only on the ranges whose peaks reach the snow line (landscape.css). */
+  .landscape__snow {
+    display: none;
+    --tone: var(--snow);
+  }
+
+  .landscape__snow-shade {
+    display: none;
+    --tone: var(--snow-shade);
+  }
+
   /* Far to near: paler and cooler with distance, rising further as the footer scrolls in. */
   .landscape__drift--clouds {
     --ground: #f3e6d6;
@@ -164,6 +199,7 @@ const ranges = ['range-1', 'range-2', 'range-3', 'range-4', 'range-5', 'range-6'
     --ground: #dcd8d6;
     --shaded: #c9c8d1;
     --lit: #ece6dc;
+    --ridge: #f7f1e8;
     --rise: calc(16 * var(--unit));
   }
 
@@ -171,6 +207,7 @@ const ranges = ['range-1', 'range-2', 'range-3', 'range-4', 'range-5', 'range-6'
     --ground: #d4c9c0;
     --shaded: #bbb5b9;
     --lit: #e9dccb;
+    --ridge: #f6eadb;
     --rise: calc(22 * var(--unit));
   }
 
@@ -178,6 +215,7 @@ const ranges = ['range-1', 'range-2', 'range-3', 'range-4', 'range-5', 'range-6'
     --ground: #cfb9a2;
     --shaded: #b0a2a1;
     --lit: #e6d0b2;
+    --ridge: #f5e3c8;
     --rise: calc(30 * var(--unit));
   }
 
@@ -185,6 +223,7 @@ const ranges = ['range-1', 'range-2', 'range-3', 'range-4', 'range-5', 'range-6'
     --ground: #cbaa86;
     --shaded: #a88d7f;
     --lit: #e3c296;
+    --ridge: #f4d9ad;
     --rise: calc(38 * var(--unit));
   }
 
@@ -192,6 +231,7 @@ const ranges = ['range-1', 'range-2', 'range-3', 'range-4', 'range-5', 'range-6'
     --ground: #c49a68;
     --shaded: #9c765a;
     --lit: #ddb478;
+    --ridge: #f2cf94;
     --rise: calc(48 * var(--unit));
   }
 
@@ -199,6 +239,7 @@ const ranges = ['range-1', 'range-2', 'range-3', 'range-4', 'range-5', 'range-6'
     --ground: #b98a52;
     --shaded: #8a6340;
     --lit: #d9a95e;
+    --ridge: #efc683;
     --rise: calc(58 * var(--unit));
   }
 
@@ -225,44 +266,50 @@ const ranges = ['range-1', 'range-2', 'range-3', 'range-4', 'range-5', 'range-6'
     --ground: #474760;
     --shaded: #3e3e56;
     --lit: #5e5e7a;
+    --ridge: #7a7a98;
   }
 
   :global(:root[data-theme='dark']) .landscape__drift--range-2 {
     --ground: #3e3e53;
     --shaded: #34344a;
     --lit: #56566f;
+    --ridge: #70708f;
   }
 
   :global(:root[data-theme='dark']) .landscape__drift--range-3 {
     --ground: #343446;
     --shaded: #2b2b3d;
     --lit: #4d4c64;
+    --ridge: #666684;
   }
 
   :global(:root[data-theme='dark']) .landscape__drift--range-4 {
     --ground: #2b2b3a;
     --shaded: #232332;
     --lit: #444358;
+    --ridge: #5c5b7a;
   }
 
   :global(:root[data-theme='dark']) .landscape__drift--range-5 {
     --ground: #232330;
     --shaded: #1c1c28;
     --lit: #3b3a4e;
+    --ridge: #535270;
   }
 
   :global(:root[data-theme='dark']) .landscape__drift--range-6 {
     --ground: #1d1c27;
     --shaded: #16161f;
     --lit: #333144;
+    --ridge: #4a4862;
   }
 
   :global(:root[data-theme='dark']) .landscape__drift--meadow {
     --ground: #17161e;
   }
 
-  /* The horse, galloping on the spot in the middle of the screen: a strip of frames behind a window
-     one frame wide, stepped through once per stride. */
+  /* The horse, galloping on the spot in the middle of the screen: a grid of frames behind a window
+     one frame in size, stepped through once per stride (landscape.css). */
   .landscape__horse {
     left: calc(50% + var(--horse-x) * var(--unit));
     top: calc(var(--horse-y) * var(--unit));
@@ -273,8 +320,8 @@ const ranges = ['range-1', 'range-2', 'range-3', 'range-4', 'range-5', 'range-6'
   }
 
   .landscape__gallop {
-    width: calc(var(--horse-frames) * 100%);
-    height: 100%;
+    width: calc(var(--horse-columns) * 100%);
+    height: calc(var(--horse-rows) * 100%);
     background: var(--horse);
     -webkit-mask-size: 100% 100%;
     mask-size: 100% 100%;
@@ -289,7 +336,7 @@ const ranges = ['range-1', 'range-2', 'range-3', 'range-4', 'range-5', 'range-6'
     }
 
     .landscape__gallop {
-      animation: landscape-gallop var(--stride) steps(var(--horse-frames)) infinite;
+      animation: landscape-gallop var(--stride) step-end infinite;
     }
 
     :global(:root:not([data-footer-visible])) :is(.landscape__drift, .landscape__gallop) {
@@ -300,12 +347,6 @@ const ranges = ['range-1', 'range-2', 'range-3', 'range-4', 'range-5', 'range-6'
   @keyframes landscape-drift {
     to {
       transform: translateX(-50%);
-    }
-  }
-
-  @keyframes landscape-gallop {
-    to {
-      transform: translateX(-100%);
     }
   }
 
