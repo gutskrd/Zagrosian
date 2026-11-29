@@ -58,7 +58,7 @@ export function structuredData(page: PageData) {
       legalName: site.legalName,
       url: home,
       logo: { '@type': 'ImageObject', url: `${site.url}/logo.png`, width: 512, height: 512 },
-      image: `${site.url}/og.png`,
+      image: `${site.url}/og.jpg`,
       description: english.meta.description,
       slogan: english.meta.tagline,
       email: site.emails.contact,
@@ -109,7 +109,7 @@ export function structuredData(page: PageData) {
         about: { '@id': ids.organization },
         primaryImageOfPage: {
           '@type': 'ImageObject',
-          url: page.locale === 'en' ? `${site.url}/og.png` : `${site.url}/og/${page.locale}.png`,
+          url: page.locale === 'en' ? `${site.url}/og.jpg` : `${site.url}/og/${page.locale}.jpg`,
           width: 1200,
           height: 630,
         },

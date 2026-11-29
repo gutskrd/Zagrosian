@@ -4,7 +4,7 @@
  * page. The registered address, KvK number and phone appear in no page or crawlable file, yet every
  * footer still shows them to visitors.
  */
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
@@ -115,6 +115,10 @@ for (const file of built) {
     for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
       expect(() => JSON.parse(json), 'structured data').not.toThrow();
     }
+
+    // The social image is a file the site serves.
+    const image = html.match(/<meta property="og:image" content="https:\/\/zagrosian\.com(\/[^"]+)"/)?.[1] ?? '';
+    expect(existsSync(join(dist, image)), `social image ${image}`).toBe(true);
 
     if (notFound) {
       expect(robots, 'a 404 page is never indexed').toContain('noindex');

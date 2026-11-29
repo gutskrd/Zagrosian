@@ -22,7 +22,7 @@ interface Props {
   breadcrumb?: string;
   /** Last material change (YYYY-MM-DD). */
   dateModified?: string;
-  /** Page-specific social image; defaults to the localized site image (og.png, og/<locale>.png). */
+  /** Page-specific social image; defaults to the localized site image (og.jpg, og/<locale>.jpg). */
   image?: { url: string; type: string; width: number; height: number; alt: string };
   /** Extra schema.org nodes for this page, and the @id of its main entity. */
   nodes?: Record<string, unknown>[];
@@ -52,7 +52,7 @@ const alternates = noindex
       ...locales.map(({ code }) => ({ hreflang: code, href: absolute(localizePath(code, base)) })),
       { hreflang: 'x-default', href: absolute(base) },
     ];
-const ogImage = absolute(image?.url ?? (locale === defaultLocale ? '/og.png' : `/og/${locale}.png`));
+const ogImage = absolute(image?.url ?? (locale === defaultLocale ? '/og.jpg' : `/og/${locale}.jpg`));
 const ogSize = { width: image?.width ?? 1200, height: image?.height ?? 630 };
 const ogAlt = image?.alt ?? `${site.name}: ${t.meta.tagline}`;
 // Every indexable page has a Markdown version: /index.md, /de/index.md, /de/privacy.md.
@@ -125,7 +125,7 @@ const jsonLd = noindex
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:type" content={image?.type ?? 'image/png'} />
+    <meta property="og:image:type" content={image?.type ?? 'image/jpeg'} />
     <meta property="og:image:width" content={String(ogSize.width)} />
     <meta property="og:image:height" content={String(ogSize.height)} />
     <meta property="og:image:alt" content={ogAlt} />
