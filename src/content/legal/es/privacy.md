@@ -1,7 +1,7 @@
 ---
 title: Política de privacidad
 description: Cómo trata Zagrosian los datos personales cuando visitas zagrosian.com, te pones en contacto con nosotros o visitas nuestros perfiles en redes sociales.
-updated: 2026-11-12
+updated: 2026-11-30
 ---
 
 Esta política explica qué datos personales tratamos cuando visitas zagrosian.com, te pones en contacto con nosotros o visitas nuestros perfiles en redes sociales, por qué los tratamos y qué derechos tienes. Como recogemos muy pocos datos, es breve.
@@ -49,7 +49,7 @@ No tomamos decisiones sobre ti basadas únicamente en un tratamiento automatizad
 
 ## Redes sociales
 
-Tenemos perfiles en [Instagram](https://www.instagram.com/zagrosian_official/) (@zagrosian_official) y [TikTok](https://www.tiktok.com/@zagrosianofficial) (@zagrosianofficial). zagrosian.com solo enlaza a ellos: no inserta publicaciones ni carga nada de estas plataformas, de modo que no reciben datos de nuestro sitio web hasta que sigues un enlace.
+Tenemos perfiles en [Instagram](https://www.instagram.com/zagrosian_official/) (@zagrosian_official) y [TikTok](https://www.tiktok.com/@zagrosian_official) (@zagrosian_official). zagrosian.com solo enlaza a ellos: no inserta publicaciones ni carga nada de estas plataformas, de modo que no reciben datos de nuestro sitio web hasta que sigues un enlace.
 
 Cuando visitas, sigues o interactúas con nuestros perfiles, la plataforma trata tus datos personales conforme a su propia política de privacidad y es responsable de ese tratamiento:
 

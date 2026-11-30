@@ -1,7 +1,7 @@
 ---
 title: Polîtîkaya nepeniyê
 description: Zagrosian çawa daneyên kesane pêvajo dike dema ku hûn serdana zagrosian.com dikin, bi me re têkilî datînin an serdana profîlên me yên medyaya civakî dikin.
-updated: 2026-11-12
+updated: 2026-11-30
 ---
 
 Ev polîtîka rave dike ka em kîjan daneyên kesane pêvajo dikin dema ku hûn serdana zagrosian.com dikin, bi me re têkilî datînin an serdana profîlên me yên medyaya civakî dikin, em çima wan pêvajo dikin û mafên we çi ne. Em pir hindik dane berhev dikin, ji ber vê yekê ev polîtîka kurt e.
@@ -49,7 +49,7 @@ Em li ser we biryarên ku tenê li ser pêvajokirina otomatîk hatine avakirin n
 
 ## Medyaya civakî
 
-Profîlên me li ser [Instagram](https://www.instagram.com/zagrosian_official/) (@zagrosian_official) û [TikTok](https://www.tiktok.com/@zagrosianofficial) (@zagrosianofficial) hene. zagrosian.com tenê girêdanan dide wan: ew şandiyan tê de bi cih nake û tiştekî ji van platforman bar nake, ji ber vê yekê heta ku hûn girêdanekê neşopînin, ew ji malpera me ti daneyan nastînin.
+Profîlên me li ser [Instagram](https://www.instagram.com/zagrosian_official/) (@zagrosian_official) û [TikTok](https://www.tiktok.com/@zagrosian_official) (@zagrosian_official) hene. zagrosian.com tenê girêdanan dide wan: ew şandiyan tê de bi cih nake û tiştekî ji van platforman bar nake, ji ber vê yekê heta ku hûn girêdanekê neşopînin, ew ji malpera me ti daneyan nastînin.
 
 Dema ku hûn serdana profîlên me dikin, wan dişopînin an bi wan re têkildar dibin, platform daneyên we yên kesane li gorî polîtîkaya xwe ya nepeniyê pêvajo dike û ji wê pêvajokirinê berpirsiyar e:
 

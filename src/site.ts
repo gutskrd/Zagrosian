@@ -121,5 +121,5 @@ export const kurdish = {
 
 export const socialProfiles: SocialProfile[] = [
   { label: 'Instagram', handle: 'zagrosian_official', url: 'https://www.instagram.com/zagrosian_official/', icon: 'instagram' },
-  { label: 'TikTok', handle: 'zagrosianofficial', url: 'https://www.tiktok.com/@zagrosianofficial', icon: 'tiktok' },
+  { label: 'TikTok', handle: 'zagrosian_official', url: 'https://www.tiktok.com/@zagrosian_official', icon: 'tiktok' },
 ];
