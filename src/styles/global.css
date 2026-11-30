@@ -873,7 +873,9 @@ html:has(.site-menu:popover-open) {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    /* Off, not merely short: a near-zero duration would give every element (whose
+       transition-property defaults to all) a transition on every change. */
+    transition-duration: 0s !important;
     scroll-behavior: auto !important;
   }
 }
