@@ -166,6 +166,27 @@ const { t, localize } = i18n(Astro.url);
     text-decoration-color: currentColor;
   }
 
+  /* In one column (phones and tablets), everything is centred on the icon. */
+  @media (max-width: 63.99rem) {
+    .showcase {
+      text-align: center;
+    }
+
+    .showcase__name,
+    :global([dir='rtl']) .showcase__name {
+      margin-inline-start: 0;
+    }
+
+    .showcase__details,
+    .showcase__actions {
+      justify-items: center;
+    }
+
+    .showcase__description {
+      margin-inline: auto;
+    }
+  }
+
   @media (min-width: 40rem) {
     .showcase__art {
       width: 17rem;
