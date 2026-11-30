@@ -82,8 +82,8 @@ sharp at any size. The source PNGs are kept for reference.
 
 Two families, both under the OFL and self-hosted:
 
-- **Playfair Display** sets the wordmark (600), every heading (400) and every Kurdish phrase (400
-  italic): Fontsource's Latin and Latin Extended files, unmodified. The font's name is reserved, so
+- **Playfair Display** sets the wordmark (600), every heading and every Kurdish phrase (400,
+  upright): Fontsource's Latin and Latin Extended files, unmodified. The font's name is reserved, so
   it isn't subset. Arabic, Sorani and Persian have no Playfair, so their headings are in Vazirmatn.
 - **Inter** (Latin) and **Vazirmatn** (Arabic, Sorani and Persian), variable fonts, set everything
   else. Small labels are Inter in spaced capitals; there is no monospace.
