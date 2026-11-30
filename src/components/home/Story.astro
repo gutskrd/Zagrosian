@@ -157,18 +157,18 @@ const words = kurdish.motto.split(' ');
     margin-bottom: clamp(2rem, 1.5rem + 2vw, 3rem);
   }
 
-  /* In Playfair Display italic, "kurdî xweştire." is 6.2em wide and the full line 9.9em. Two lines
-     on phones, one on wider screens. */
+  /* In Playfair Display, "kurdî xweştire." is 6.6em wide and the full line 10em. Two lines on
+     phones, one on wider screens. */
   .story__kurdish {
     margin: 0;
-    font-size: calc((100vw - 2 * var(--gutter)) / 7.2);
+    font-size: calc((100vw - 2 * var(--gutter)) / 7.4);
     line-height: 1.1;
     letter-spacing: -0.01em;
   }
 
   @media (min-width: 48rem) {
     .story__kurdish {
-      font-size: min(var(--text-display), calc((min(100vw, var(--container)) - 2 * var(--gutter)) / 10.8));
+      font-size: min(var(--text-display), calc((min(100vw, var(--container)) - 2 * var(--gutter)) / 11));
     }
   }
 
@@ -337,7 +337,7 @@ const words = kurdish.motto.split(' ');
     opacity: 0;
   }
 
-  /* Room in each word's mask for the italic's overhangs: the J's swash, accents, descenders. */
+  /* Room in each word's mask for overhangs: the J's tail, accents, descenders. */
   .story__word {
     display: inline-block;
     overflow: clip;
