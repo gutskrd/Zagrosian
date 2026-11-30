@@ -1,7 +1,7 @@
 ---
 title: Privacyverklaring
 description: Hoe Zagrosian omgaat met persoonsgegevens wanneer u zagrosian.com bezoekt, contact met ons opneemt of onze socialemediaprofielen bekijkt.
-updated: 2026-11-12
+updated: 2026-11-30
 ---
 
 Deze verklaring legt uit welke persoonsgegevens wij verwerken wanneer u zagrosian.com bezoekt, contact met ons opneemt of onze socialemediaprofielen bekijkt, waarom wij dat doen en welke rechten u heeft. Omdat wij heel weinig gegevens verzamelen, is deze verklaring kort.
@@ -49,7 +49,7 @@ Wij nemen geen besluiten over u die uitsluitend op geautomatiseerde verwerking z
 
 ## Sociale media
 
-Wij hebben profielen op [Instagram](https://www.instagram.com/zagrosian_official/) (@zagrosian_official) en [TikTok](https://www.tiktok.com/@zagrosianofficial) (@zagrosianofficial). zagrosian.com linkt er alleen naar: de website toont geen ingesloten berichten en laadt niets van deze platforms, dus zij ontvangen geen gegevens via onze website totdat u een link volgt.
+Wij hebben profielen op [Instagram](https://www.instagram.com/zagrosian_official/) (@zagrosian_official) en [TikTok](https://www.tiktok.com/@zagrosian_official) (@zagrosian_official). zagrosian.com linkt er alleen naar: de website toont geen ingesloten berichten en laadt niets van deze platforms, dus zij ontvangen geen gegevens via onze website totdat u een link volgt.
 
 Als u onze profielen bezoekt, volgt of er interactie mee heeft, verwerkt het platform uw persoonsgegevens volgens zijn eigen privacybeleid en is het zelf verantwoordelijk voor die verwerking:
 

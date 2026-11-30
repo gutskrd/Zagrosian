@@ -1,7 +1,7 @@
 ---
 title: Datenschutzerklärung
 description: Wie Zagrosian personenbezogene Daten verarbeitet, wenn Sie zagrosian.com besuchen, uns kontaktieren oder unsere Social-Media-Profile aufrufen.
-updated: 2026-11-12
+updated: 2026-11-30
 ---
 
 Diese Erklärung beschreibt, welche personenbezogenen Daten wir verarbeiten, wenn Sie zagrosian.com besuchen, uns kontaktieren oder unsere Social-Media-Profile aufrufen, zu welchem Zweck wir das tun und welche Rechte Sie haben. Da wir nur sehr wenige Daten erheben, ist sie kurz.
@@ -49,7 +49,7 @@ Wir treffen keine Entscheidungen über Sie, die ausschließlich auf einer automa
 
 ## Soziale Medien
 
-Wir haben Profile bei [Instagram](https://www.instagram.com/zagrosian_official/) (@zagrosian_official) und [TikTok](https://www.tiktok.com/@zagrosianofficial) (@zagrosianofficial). zagrosian.com verlinkt lediglich darauf: Die Website bettet keine Beiträge ein und lädt nichts von diesen Plattformen, sodass diese erst dann Daten erhalten, wenn Sie einem Link folgen.
+Wir haben Profile bei [Instagram](https://www.instagram.com/zagrosian_official/) (@zagrosian_official) und [TikTok](https://www.tiktok.com/@zagrosian_official) (@zagrosian_official). zagrosian.com verlinkt lediglich darauf: Die Website bettet keine Beiträge ein und lädt nichts von diesen Plattformen, sodass diese erst dann Daten erhalten, wenn Sie einem Link folgen.
 
 Wenn Sie unsere Profile besuchen, ihnen folgen oder mit ihnen interagieren, verarbeitet die jeweilige Plattform Ihre personenbezogenen Daten nach ihrer eigenen Datenschutzrichtlinie und ist für diese Verarbeitung verantwortlich:
 

@@ -1,7 +1,7 @@
 ---
 title: Gizlilik Politikası
 description: zagrosian.com’u ziyaret ettiğinizde, bizimle iletişime geçtiğinizde veya sosyal medya profillerimizi ziyaret ettiğinizde Zagrosian’ın kişisel verileri nasıl işlediği.
-updated: 2026-11-12
+updated: 2026-11-30
 ---
 
 Bu politika, zagrosian.com’u ziyaret ettiğinizde, bizimle iletişime geçtiğinizde veya sosyal medya profillerimizi ziyaret ettiğinizde hangi kişisel verileri işlediğimizi, bunları neden işlediğimizi ve hangi haklara sahip olduğunuzu açıklar. Çok az veri topladığımız için kısadır.
@@ -49,7 +49,7 @@ Hakkınızda yalnızca otomatik işlemeye dayalı kararlar almayız ve ziyaretç
 
 ## Sosyal medya
 
-[Instagram](https://www.instagram.com/zagrosian_official/) (@zagrosian_official) ve [TikTok](https://www.tiktok.com/@zagrosianofficial) (@zagrosianofficial) üzerinde profillerimiz vardır. zagrosian.com bu profillere yalnızca bağlantı verir: gönderileri sayfaya gömmez ve bu platformlardan hiçbir şey yüklemez. Bu nedenle siz bir bağlantıya tıklayana kadar platformlar web sitemizden hiçbir veri almaz.
+[Instagram](https://www.instagram.com/zagrosian_official/) (@zagrosian_official) ve [TikTok](https://www.tiktok.com/@zagrosian_official) (@zagrosian_official) üzerinde profillerimiz vardır. zagrosian.com bu profillere yalnızca bağlantı verir: gönderileri sayfaya gömmez ve bu platformlardan hiçbir şey yüklemez. Bu nedenle siz bir bağlantıya tıklayana kadar platformlar web sitemizden hiçbir veri almaz.
 
 Profillerimizi ziyaret ettiğinizde, takip ettiğinizde veya onlarla etkileşime geçtiğinizde ilgili platform kişisel verilerinizi kendi gizlilik politikasına göre işler ve bu işlemeden kendisi sorumludur:
 
