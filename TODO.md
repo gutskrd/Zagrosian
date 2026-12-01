@@ -43,7 +43,10 @@ The items below need a decision, a person or access that the repository doesn't 
 ## Needs people
 
 1. **Native speakers.** No native speaker has reviewed the translations. Review every language,
-   Kurmanji and Sorani first. The newest strings are `book.otherLanguages` and
+   Kurmanji and Sorani first. The newest strings are the Arabic and Sorani book strings, with the
+   characters' names in script and smoother phrasing (`book.lead`, `book.metaDescription`,
+   `book.hearHamo`, `book.sections.letter`, `book.keysHint`, `book.swipeHint`; in Arabic also
+   `book.inside` and `book.zoomHint`, in Sorani `book.licence`), `book.otherLanguages` and
    `book.sections.reference`; before them `footer.vat`, `share`, all `book.*` strings
    (`book.slider`, `book.zoomHint`, `book.loadFailed`) and `book.chapters`.
 2. **A lawyer.** No lawyer has reviewed the privacy policy, terms or security policy.
