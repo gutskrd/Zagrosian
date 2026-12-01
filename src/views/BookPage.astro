@@ -1,15 +1,16 @@
 ---
 /**
- * Book page (src/pages/book.astro and [lang]/book.astro): a short intro with the download (plus, on
- * wide screens, the cover, which opens the reader), the reader itself (BookReader), the contents
- * (BookContents), the download again, and a note on the edition and license.
+ * Book page (src/pages/book.astro and [lang]/book.astro): a short intro with the download in the
+ * visitor's language and the other languages below it (plus, on wide screens, the cover, which
+ * opens the reader), the reader itself (BookReader), the contents (BookContents), the download
+ * again, and a note on the edition and license.
  *
  * The title, Rêya Kurmancî, is the page's h1 in every locale, kept in Kurmanji like the motto, with
  * its meaning and author line below.
  */
 import { format, i18n } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { book, chapters, editionDate, levels, pageSizes, pages } from '../lib/book';
+import { book, chapters, editionDate, editionFor, editions, levels, pageSizes, pages, pdfPath } from '../lib/book';
 import { bookNode } from '../lib/structured-data';
 import { book as bookSite, hevalo, kurdish, site } from '../site';
 import BookContents from '../components/book/BookContents.astro';
@@ -23,10 +24,10 @@ const node = bookNode({
   pageCount: book.pageCount,
   levels,
   cover: pages[0]!.images[720].src,
-  pdfBytes: book.pdf.bytes,
+  pdfs: editions,
   chapters,
 });
-const pdfUrl = new URL(bookSite.pdf, site.url).href;
+const pdfUrl = new URL(pdfPath(editionFor(locale)), site.url).href;
 const cover = pages[0]!.images;
 ---
 
@@ -51,7 +52,7 @@ const cover = pages[0]!.images;
       <p class="book-intro__subtitle">{t.book.subtitle}</p>
       <p class="book-intro__lead">{t.book.lead}</p>
       <div class="book-intro__actions">
-        <BookDownload inApp />
+        <BookDownload languages inApp />
         <a class="book-intro__start" href="#reader" data-book-start-reading>
           {t.book.startReading}
           <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
@@ -86,7 +87,7 @@ const cover = pages[0]!.images;
     </section>
 
     <div class="container book-again">
-      <BookDownload inApp />
+      <BookDownload languages inApp />
     </div>
 
     <div class="container book-note">

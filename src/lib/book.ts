@@ -6,19 +6,24 @@
  * names under /_astro/ (immutable caching, served without the Worker). The page text (text.json) is
  * imported raw and parsed here, so the large JSON doesn't slow down type checking.
  *
+ * The PDF comes in eight learner languages (editions.json, in the order of `book.languages` in
+ * src/site.ts); a visitor is offered the one in the site's language, or else English.
+ *
  * Any inconsistency fails the build rather than shipping a broken reader: images vs. the manifest,
- * the PDF vs. its recorded size, chapter names in every locale (English from the book itself), and
+ * each PDF vs. its recorded size, chapter names in every locale (English from the book itself), and
  * every plural form needed for "192 pages".
  */
 import { statSync } from 'node:fs';
 import { join } from 'node:path';
 import type { ImageMetadata } from 'astro';
-import { formatDate, localeInfo, locales, messages, type Locale } from '../i18n';
+import { format, formatDate, localeInfo, locales, messages, type Locale } from '../i18n';
 import manifest from '../assets/book/book.json';
+import editionsJson from '../assets/book/editions.json';
 import textJson from '../assets/book/text.json?raw';
 import { book as bookSite } from '../site';
 
-export type SectionKey = 'cover' | 'letter' | 'contents' | 'passport' | 'alphabet' | 'people' | 'answers' | 'words' | 'author' | 'farewell';
+export type SectionKey =
+  'cover' | 'letter' | 'contents' | 'passport' | 'alphabet' | 'people' | 'answers' | 'reference' | 'words' | 'author' | 'farewell';
 
 export interface TextSpan {
   lang: 'ku' | 'en';
@@ -60,6 +65,15 @@ export interface BookPage {
   blocks: TextBlock[];
 }
 
+/** A learner language's PDF of the current edition, served at /book/<file>. */
+export interface BookEdition {
+  lang: keyof typeof bookSite.languages;
+  dir: 'ltr' | 'rtl';
+  file: string;
+  bytes: number;
+  pageCount: number;
+}
+
 /** Widths each page is rendered at. */
 export const renditions = [720, 1440] as const;
 
@@ -67,6 +81,14 @@ export const renditions = [720, 1440] as const;
 export const book = manifest as typeof manifest & { sections: BookSection[]; chapters: BookChapter[] };
 export const chapters: BookChapter[] = book.chapters;
 export const sections: BookSection[] = book.sections;
+/** Every language's PDF, English (the reader's) first. */
+export const editions = editionsJson as BookEdition[];
+
+/** URL path of an edition's PDF. */
+export const pdfPath = (edition: BookEdition) => `/book/${edition.file}`;
+
+/** The edition offered first: the one in the site's language, or else English. */
+export const editionFor = (locale: Locale): BookEdition => editions.find((edition) => edition.lang === locale) ?? editions[0]!;
 
 /** Page image filename, e.g. p001-720.webp. */
 const fileName = (n: number, width: number) => `p${String(n).padStart(3, '0')}-${width}.webp`;
@@ -92,8 +114,15 @@ for (let n = 1; n <= book.pageCount; n++) {
       fail(`${fileName(n, width)} is ${image.width}×${image.height}`);
   }
 }
-const pdfBytes = statSync(join(process.cwd(), 'public', bookSite.pdf)).size;
-if (pdfBytes !== book.pdf.bytes) fail(`public${bookSite.pdf} is ${pdfBytes} bytes, book.json says ${book.pdf.bytes}`);
+const languages = Object.keys(bookSite.languages);
+if (editions.map((edition) => edition.lang).join() !== languages.join())
+  fail(`editions.json lists ${editions.map((edition) => edition.lang).join(', ')}, expected ${languages.join(', ')}`);
+if (editions[0]!.file !== book.pdf.file || editions[0]!.bytes !== book.pdf.bytes || editions[0]!.pageCount !== book.pageCount)
+  fail('the English PDF in editions.json is not the one book.json describes');
+for (const edition of editions) {
+  const bytes = statSync(join(process.cwd(), 'public', pdfPath(edition)), { throwIfNoEntry: false })?.size;
+  if (bytes !== edition.bytes) fail(`public${pdfPath(edition)} is ${bytes ?? 'missing'} bytes, editions.json says ${edition.bytes}`);
+}
 for (const { code, intl } of locales) {
   const t = messages(code).book;
   for (const chapter of chapters) {
@@ -145,11 +174,18 @@ export function pageCountText(locale: Locale, count = book.pageCount): string {
   return form.replace('{n}', formatNumber(locale, count));
 }
 
-/** PDF size in MB, localized: "2.6 MB", "2,6 Mo". */
-export const pdfSize = (locale: Locale) =>
-  new Intl.NumberFormat(localeInfo(locale).intl, { style: 'unit', unit: 'megabyte', maximumFractionDigits: 1 }).format(
-    book.pdf.bytes / 1e6,
-  );
+/** PDF size in MB, localized, always with one decimal so a list of sizes lines up: "2.6 MB", "4,0 Mo". */
+export const pdfSize = (locale: Locale, edition: BookEdition) =>
+  new Intl.NumberFormat(localeInfo(locale).intl, {
+    style: 'unit',
+    unit: 'megabyte',
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  }).format(edition.bytes / 1e6);
+
+/** What a PDF is, localized: "PDF · 3.4 MB · 244 pages". */
+export const pdfFacts = (locale: Locale, edition: BookEdition) =>
+  format(messages(locale).book.facts, { size: pdfSize(locale, edition), pages: pageCountText(locale, edition.pageCount) });
 
 /** Edition date, localized. */
 export const editionDate = (locale: Locale) => formatDate(locale, book.date);

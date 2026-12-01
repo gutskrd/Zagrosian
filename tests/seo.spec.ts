@@ -69,21 +69,28 @@ test('favicon follows the browser color scheme', async ({ page }) => {
   }
 });
 
-test('describes the book with its PDF, chapters and page count', () => {
+test('describes the book with its PDFs, chapters and page count', () => {
   const book = JSON.parse(readFileSync(new URL('../src/assets/book/book.json', import.meta.url), 'utf8'));
+  const editions = JSON.parse(readFileSync(new URL('../src/assets/book/editions.json', import.meta.url), 'utf8')) as {
+    lang: string;
+    file: string;
+  }[];
   for (const file of ['book.html', 'de/book.html', 'ar/book.html']) {
     const html = readFileSync(join(dist, file), 'utf8');
     const json = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? '{}';
-    type Node = { '@type': string; '@id'?: string; numberOfPages?: number; encoding?: object; hasPart?: object[]; mainEntity?: object };
+    type Node = { '@type': string; '@id'?: string; numberOfPages?: number; encoding?: object[]; hasPart?: object[]; mainEntity?: object };
     const graph = (JSON.parse(json) as { '@graph': Node[] })['@graph'];
     const node = graph.find((item) => item['@type'] === 'Book');
     expect(node, file).toBeDefined();
     expect(node!.numberOfPages).toBe(book.pageCount);
-    expect(node!.encoding).toMatchObject({
-      '@type': 'MediaObject',
-      encodingFormat: 'application/pdf',
-      contentUrl: 'https://zagrosian.com/book/reya-kurmanci.pdf',
-    });
+    expect(node!.encoding).toMatchObject(
+      editions.map((edition) => ({
+        '@type': 'MediaObject',
+        encodingFormat: 'application/pdf',
+        contentUrl: `https://zagrosian.com/book/${edition.file}`,
+        inLanguage: ['ku', edition.lang],
+      })),
+    );
     expect(node!.hasPart).toHaveLength(book.chapters.length);
     expect(node!.hasPart![0]).toMatchObject({
       '@type': 'Chapter',

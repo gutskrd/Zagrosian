@@ -199,8 +199,9 @@ export const en = {
   },
   /**
    * Book page (BookPage.astro) and reader. The book is in Kurmanji with English alongside every
-   * line; its title, Rêya Kurmancî, stays in Kurmanji in every locale (`kurdish.book` in
-   * src/site.ts). Placeholders: {size} and {pages} are localized; {a}, {b}, {n} and {total} are
+   * line, and its PDF also comes with German, Dutch, French, Spanish, Turkish, Arabic or Sorani in
+   * place of English. Its title, Rêya Kurmancî, stays in Kurmanji in every locale (`kurdish.book`
+   * in src/site.ts). Placeholders: {size} and {pages} are localized; {a}, {b}, {n} and {total} are
    * page numbers; {where} is a counter and {chapter} a chapter or section name.
    */
   book: {
@@ -223,6 +224,8 @@ export const en = {
     downloadShort: 'Download',
     /** Below the download: "PDF · 2.6 MB · 192 pages". */
     facts: 'PDF · {size} · {pages}',
+    /** Below the download: opens the list of the book in its other learner languages. */
+    otherLanguages: 'Other languages',
     /** Page count per plural category (Intl.PluralRules); `other` is required. */
     pageCount: { one: '{n} page', other: '{n} pages' } as Plural,
     edition: 'Edition of {date}',
@@ -265,6 +268,7 @@ export const en = {
       alphabet: 'The alphabet',
       people: 'The people of the road',
       answers: 'Answers',
+      reference: 'Numbers, months and little words',
       words: 'The word list',
       author: 'About the author',
       farewell: 'The last page',
