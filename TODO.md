@@ -37,8 +37,8 @@ The items below need a decision, a person or access that the repository doesn't 
      the privacy policy, and possibly consent under the ePrivacy rules.
    - **The PDF** (in Hevalo's repository): add chapter bookmarks, linked contents and the document
      language.
-   - **Editions:** each one adds about 50 MB of pages and 29 MB of PDFs to the repository's
-     history, so keep them infrequent.
+   - **Editions:** each one adds about 400 MB of pages (a reader per language) and 29 MB of PDFs
+     to the repository's history, so keep them infrequent.
 
 ## Needs people
 

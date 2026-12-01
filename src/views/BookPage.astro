@@ -1,34 +1,38 @@
 ---
 /**
- * Book page (src/pages/book.astro and [lang]/book.astro): a short intro with the download in the
- * visitor's language, "Start reading" and the other languages on a line below them (plus, on wide
- * screens, the cover, which opens the reader), the reader itself (BookReader), the contents
- * (BookContents), the download again, and a note on the edition and license.
+ * Book page (src/pages/book.astro and [lang]/book.astro), all from the visitor's edition (the one in
+ * the site's language, or English): a short intro with the download, "Start reading" and the other
+ * languages on a line below them (plus, on wide screens, the cover, which opens the reader), the
+ * reader itself (BookReader), the contents (BookContents), the download again, and a note on the
+ * edition and license.
  *
  * The title, Rêya Kurmancî, is the page's h1 in every locale, kept in Kurmanji like the motto, with
  * its meaning and author line below.
  */
 import { format, i18n } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { book, chapters, editionDate, editionFor, editions, levels, pageSizes, pages, pdfPath } from '../lib/book';
+import { book, editionDate, editionFor, editions, pageSizes, pdfPath, readerFor, readers, shareImageOf } from '../lib/book';
 import { bookNode } from '../lib/structured-data';
-import { book as bookSite, hevalo, kurdish, site } from '../site';
+import { hevalo, kurdish, site } from '../site';
 import BookContents from '../components/book/BookContents.astro';
 import BookDownload from '../components/book/BookDownload.astro';
 import BookReader from '../components/book/BookReader.astro';
 
 const { locale, t } = i18n(Astro.url);
+// Structured data describes the English edition in every locale, like the rest of the site's.
 const node = bookNode({
   date: book.date,
   edition: book.edition,
   pageCount: book.pageCount,
-  levels,
-  cover: pages[0]!.images[720].src,
+  levels: readers.en.levels,
+  cover: readers.en.pages[0]!.images[720].src,
   pdfs: editions,
-  chapters,
+  chapters: readers.en.chapters,
 });
-const pdfUrl = new URL(pdfPath(editionFor(locale)), site.url).href;
-const cover = pages[0]!.images;
+const edition = editionFor(locale);
+const reader = readerFor(locale);
+const pdfUrl = new URL(pdfPath(edition), site.url).href;
+const cover = reader.pages[0]!.images;
 ---
 
 <BaseLayout
@@ -36,7 +40,7 @@ const cover = pages[0]!.images;
   description={t.book.metaDescription}
   breadcrumb={t.nav.book}
   dateModified={book.date}
-  image={{ url: bookSite.shareImage, type: 'image/jpeg', width: 1200, height: 630, alt: t.book.shareAlt }}
+  image={{ url: shareImageOf(edition), type: 'image/jpeg', width: 1200, height: 630, alt: t.book.shareAlt }}
   nodes={[node]}
   mainEntity={node['@id']}
 >
@@ -64,7 +68,14 @@ const cover = pages[0]!.images;
       {/* Cover next to the intro on wide screens: the same image the reader opens with (same source
          choice, so it's fetched once), as a mouse entry point. "Start reading" is the entry point
          for keyboard and screen reader users. */}
-      <a class="book-intro__cover" href="#reader" tabindex="-1" aria-hidden="true" data-book-start-reading>
+      <a
+        class="book-intro__cover"
+        href="#reader"
+        tabindex="-1"
+        aria-hidden="true"
+        data-rtl={reader.dir === 'rtl' ? '' : undefined}
+        data-book-start-reading
+      >
         <img
           src={cover[720].src}
           srcset={`${cover[720].src} 720w, ${cover[1440].src} 1440w`}
@@ -171,6 +182,22 @@ const cover = pages[0]!.images;
     @media (hover: hover) {
       .book-intro__cover:hover img {
         transform: rotateY(-16deg) rotateZ(1deg) translateY(-4px);
+      }
+    }
+
+    /* A right-to-left book's spine is on its right: the mirror image of the above. */
+    .book-intro__cover[data-rtl] img {
+      border-radius: 5px 2px 2px 5px;
+      box-shadow:
+        0 1px 2px rgb(0 0 0 / 0.1),
+        10px 26px 50px -18px rgb(0 0 0 / 0.5);
+      transform: rotateY(10deg) rotateZ(-1.5deg);
+      transform-origin: 100% 50%;
+    }
+
+    @media (hover: hover) {
+      .book-intro__cover[data-rtl]:hover img {
+        transform: rotateY(16deg) rotateZ(-1deg) translateY(-4px);
       }
     }
 

@@ -10,7 +10,7 @@
  * compact; the reader marks the current chapter (`aria-current`) and turns to the selected one.
  */
 import { i18n, format } from '../../i18n';
-import { chapterName, chapters, formatNumber, sections, type SectionKey } from '../../lib/book';
+import { chapterName, formatNumber, readerFor, type SectionKey } from '../../lib/book';
 
 interface Props {
   variant: 'section' | 'menu';
@@ -18,6 +18,8 @@ interface Props {
 
 const { variant } = Astro.props;
 const { locale, t } = i18n(Astro.url);
+// The visitor's edition: its page numbers and chapter names.
+const { chapters, sections } = readerFor(locale);
 
 const matter = (keys: SectionKey[]) => keys.map((key) => sections.find((section) => section.key === key)!).filter(Boolean);
 const front = matter(['passport', 'alphabet', 'people']);

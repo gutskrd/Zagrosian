@@ -12,15 +12,17 @@
  * view lays every page out in one column again with lazy images; the text view does the same with
  * the text alone.
  *
- * The stage models the physical book and is always LTR: page 1 is on the right, the next page is to
- * the right, and the arrows and slider point the reading direction. All other controls follow the
- * page's direction.
+ * The book is the visitor's edition (lib/book.ts). The stage models a left-to-right book: page 1 is
+ * on the right and the next page is to the right. A right-to-left edition (Arabic, Sorani) is drawn
+ * mirrored, each page's content the right way round, so it opens on the left and turns leftward;
+ * index.ts mirrors pointer input to match, and the arrows, slider and keys follow the book's
+ * direction. All other controls follow the page's direction.
  *
  * Styles are `is:global` because the reader creates page copies through the DOM API, and those must
  * be styled like the pages.
  */
 import { format, i18n } from '../../i18n';
-import { book, chapterName, chapters, formatNumber, pageSizes, pages, type BookPage } from '../../lib/book';
+import { chapterName, formatNumber, pageSizes, readerFor, type BookPage } from '../../lib/book';
 import { hevalo, kurdish } from '../../site';
 import Arrow from '../ui/Arrow.astro';
 import BookContents from './BookContents.astro';
@@ -28,7 +30,10 @@ import BookDownload from './BookDownload.astro';
 import BookLeaf from './BookLeaf.astro';
 import BookPageText from './BookPageText.astro';
 
-const { locale, t } = i18n(Astro.url);
+const { locale, info, t } = i18n(Astro.url);
+const { lang, dir, pages, chapters } = readerFor(locale);
+const pageCount = pages.length;
+const rtl = dir === 'rtl';
 
 // Locale digits, as rendered at build time; the reader uses them for the numbers it updates.
 const digits = Array.from({ length: 10 }, (_, d) => formatNumber(locale, d)).join('');
@@ -43,8 +48,11 @@ const heading = (page: BookPage) => {
   const number = format(t.book.pageLabel, { n: formatNumber(locale, page.n) });
   return page.opens ? `${number}. ${label(page)}` : number;
 };
-// Slider chapter marks, positioned at each chapter's start.
-const marks = chapters.map((chapter) => ({ n: chapter.number, x: `${(((chapter.start - 1) / (book.pageCount - 1)) * 100).toFixed(2)}%` }));
+// Slider chapter marks, positioned at each chapter's start, from the right in a right-to-left book.
+const marks = chapters.map((chapter) => {
+  const at = ((chapter.start - 1) / (pageCount - 1)) * 100;
+  return { n: chapter.number, x: `${(rtl ? 100 - at : at).toFixed(2)}%` };
+});
 ---
 
 <section
@@ -54,7 +62,8 @@ const marks = chapters.map((chapter) => ({ n: chapter.number, x: `${(((chapter.s
   data-book
   data-closed
   data-digits={digits}
-  data-page-count={book.pageCount}
+  data-page-count={pageCount}
+  data-rtl={rtl ? '' : undefined}
   data-counter-spread={t.book.counterSpread}
   data-counter-page={t.book.counterPage}
   data-counter-short={t.book.counterShort}
@@ -174,14 +183,14 @@ const marks = chapters.map((chapter) => ({ n: chapter.number, x: `${(((chapter.s
                       draggable="false"
                     />
                   </div>
-                  <div class="book__text visually-hidden" dir="ltr" lang="en">
-                    <BookPageText blocks={page.blocks} />
+                  <div class="book__text visually-hidden" dir={dir} lang={lang}>
+                    <BookPageText blocks={page.blocks} dir={dir} />
                   </div>
                 </article>
               </li>
             ))}
           </ol>
-          <div class="book__end" data-book-end>
+          <div class="book__end" dir={info.dir} data-book-end>
             <p class="book__end-title">{t.book.endTitle}</p>
             <BookDownload />
             <a class="book__end-link" href={hevalo.url}>
@@ -213,7 +222,7 @@ const marks = chapters.map((chapter) => ({ n: chapter.number, x: `${(((chapter.s
       </p>
     </div>
 
-    <div class="book__bar book__bar--nav" dir="ltr">
+    <div class="book__bar book__bar--nav" dir={dir}>
       <button class="book__button book__button--round" type="button" data-book-prev aria-disabled="true">
         <Arrow direction="left" />
         <span class="visually-hidden">{t.book.previous}</span>
@@ -227,23 +236,23 @@ const marks = chapters.map((chapter) => ({ n: chapter.number, x: `${(((chapter.s
         <input
           class="book__range"
           type="range"
-          dir="ltr"
+          dir={dir}
           min="0"
-          max={Math.ceil(book.pageCount / 2)}
+          max={Math.ceil(pageCount / 2)}
           step="1"
           value="0"
           aria-label={t.book.slider}
-          aria-valuetext={format(t.book.counterPage, { a: formatNumber(locale, 1), total: formatNumber(locale, book.pageCount) })}
+          aria-valuetext={format(t.book.counterPage, { a: formatNumber(locale, 1), total: formatNumber(locale, pageCount) })}
           data-book-range
         />
         <span class="book__bubble" aria-hidden="true" data-book-bubble></span>
       </div>
       <p class="book__counter" aria-hidden="true" data-book-counter>
         <bdi class="book__counter-short" data-book-counter-short>
-          {format(t.book.counterShort, { a: formatNumber(locale, 1), total: formatNumber(locale, book.pageCount) })}
+          {format(t.book.counterShort, { a: formatNumber(locale, 1), total: formatNumber(locale, pageCount) })}
         </bdi>
         <bdi class="book__counter-long" data-book-counter-long>
-          {format(t.book.counterPage, { a: formatNumber(locale, 1), total: formatNumber(locale, book.pageCount) })}
+          {format(t.book.counterPage, { a: formatNumber(locale, 1), total: formatNumber(locale, pageCount) })}
         </bdi>
       </p>
       <button class="book__button book__button--round" type="button" data-book-next>
@@ -522,6 +531,22 @@ const marks = chapters.map((chapter) => ({ n: chapter.number, x: `${(((chapter.s
   /* Closed book: the cover alone, centered (it glides into place as it opens). */
   :root[data-theme] .book[data-closed]:not([data-book='off']) .book__spread {
     transform: translateX(calc(var(--page-w) * var(--book-spread) * -0.5));
+  }
+
+  /* A right-to-left edition is drawn as the mirror image of a left-to-right book, so it opens on the
+     left and turns leftward, with each page's content mirrored back. Pages, leaves and the glide
+     keep their left-to-right model (the scale applies outside the spread's transform). The column
+     views have no sides and stay as they are. */
+  :root[data-theme] .book[data-rtl]:not([data-book='off'], [data-scroll], [data-text]) .book__spread,
+  :root[data-theme]
+    .book[data-rtl]:not([data-book='off'], [data-scroll], [data-text])
+    :is(.book__paper img, .book__hold-page img, .leaf__page img, .book__end) {
+    scale: -1 1;
+  }
+
+  /* Mirrored back, the end card shades its own spine side. */
+  :root[data-theme] .book[data-rtl]:not([data-book='off'], [data-scroll], [data-text]) .book__end::before {
+    background: linear-gradient(to left, rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.03) 4%, transparent 9%);
   }
 
   :root[data-theme] .book:not([data-book='off']) .book__pages {
@@ -883,7 +908,8 @@ const marks = chapters.map((chapter) => ({ n: chapter.number, x: `${(((chapter.s
     height: 1.125rem;
   }
 
-  /* Reading direction: next is always to the right and points right. */
+  /* Reading direction (the book's): in a left-to-right book next is on the right and points right,
+     even on a right-to-left page; in a right-to-left book the global rule mirrors the arrows. */
   .book__bar--nav[dir='ltr'] .arrow {
     scale: none;
   }
