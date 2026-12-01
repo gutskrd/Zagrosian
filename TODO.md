@@ -31,20 +31,20 @@ The items below need a decision, a person or access that the repository doesn't 
      free.
    - **License:** confirm the line under the book (`book.licence`), which is CC BY-NC-ND 4.0 in
      plain words.
-   - **Author:** page 191 names the author in indexable text. Confirm that, and decide whether
+   - **Author:** page 243 names the author in indexable text. Confirm that, and decide whether
      to add `author` to the structured data.
    - **Reading position:** saving it is deliberately left out. Storing it would need a mention in
      the privacy policy, and possibly consent under the ePrivacy rules.
    - **The PDF** (in Hevalo's repository): add chapter bookmarks, linked contents and the document
      language.
-   - **Editions:** each one adds about 45 MB to the repository's history, so launch with a single
-     final edition.
-   - **Publication date:** set `book.published` in `src/site.ts` to the day the book goes live.
+   - **Editions:** each one adds about 50 MB of pages and 29 MB of PDFs to the repository's
+     history, so keep them infrequent.
 
 ## Needs people
 
 1. **Native speakers.** No native speaker has reviewed the translations. Review every language,
-   Kurmanji and Sorani first. The newest strings are `footer.vat`, `share`, all `book.*` strings
+   Kurmanji and Sorani first. The newest strings are `book.otherLanguages` and
+   `book.sections.reference`; before them `footer.vat`, `share`, all `book.*` strings
    (`book.slider`, `book.zoomHint`, `book.loadFailed`) and `book.chapters`.
 2. **A lawyer.** No lawyer has reviewed the privacy policy, terms or security policy.
    - Review them now that the company is registered, and again whenever the site starts collecting

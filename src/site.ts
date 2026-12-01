@@ -81,17 +81,26 @@ export const registration: Registration = {
 };
 
 /**
- * Hevalo's book: page path, PDF path and download filename (matching hevalo.app), share image
- * (rendered by scripts/book.mjs), and the first-publication date, which later editions keep
- * (`datePublished` in structured data). The edition itself lives in src/assets/book/ (imported by
- * scripts/book.mjs, read by src/lib/book.ts).
+ * Hevalo's book: page path, share image (rendered by scripts/book.mjs), the first-publication date,
+ * which later editions keep (`datePublished` in structured data), and the learner languages its PDF
+ * comes in, each named in its own language, in the order of the download list. The edition itself
+ * lives in src/assets/book/: the reader's pages in English, and editions.json listing each
+ * language's PDF in public/book/ (imported by scripts/book.mjs, read by src/lib/book.ts).
  */
 export const book = {
   path: '/book',
-  pdf: '/book/reya-kurmanci.pdf',
-  fileName: 'Reya-Kurmanci-Pirtuka-Hevalo.pdf',
   shareImage: '/og/book.jpg',
-  published: '2026-11-17',
+  published: '2026-12-01',
+  languages: {
+    en: 'English',
+    de: 'Deutsch',
+    nl: 'Nederlands',
+    fr: 'Français',
+    es: 'Español',
+    tr: 'Türkçe',
+    ar: 'العربية',
+    ckb: 'کوردیی ناوەندی',
+  },
 };
 
 export const hevalo = {

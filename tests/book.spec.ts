@@ -6,9 +6,10 @@
  * Also zoom, the scroll view (every page in a column, toolbar tracking the page being read), the
  * text view, and full view (over the header, trapping focus); focus stays in the book on the last
  * page; only nearby pages are fetched, all same-origin; toolbar controls never overlap and the
- * chapter name fits in every locale at every width; the download is the PDF under its own filename,
- * including from the phone toolbar. Without JS the pages render as a column; a missing image or a
- * reader that fails to start both leave the book readable.
+ * chapter name fits in every locale at every width; the download is the PDF in the page's language
+ * (or English) under its own filename, including from the phone toolbar, with the other languages
+ * one disclosure away, and the PDF's old address redirects to the English one. Without JS the pages
+ * render as a column; a missing image or a reader that fails to start both leave the book readable.
  */
 import { readFileSync } from 'node:fs';
 import { type Page, expect, test } from '@playwright/test';
@@ -16,10 +17,17 @@ import { settled } from './support';
 
 const manifest = JSON.parse(readFileSync(new URL('../src/assets/book/book.json', import.meta.url), 'utf8')) as {
   pageCount: number;
-  pdf: { bytes: number };
   chapters: { number: number; start: number; end: number }[];
 };
 const chapter = (number: number) => manifest.chapters.find((item) => item.number === number)!;
+const editions = JSON.parse(readFileSync(new URL('../src/assets/book/editions.json', import.meta.url), 'utf8')) as {
+  lang: string;
+  dir: 'ltr' | 'rtl';
+  file: string;
+  bytes: number;
+  pageCount: number;
+}[];
+const english = editions.find((edition) => edition.lang === 'en')!;
 
 // The last two spreads on desktop: with an even page count the last page sits beside the end card;
 // with an odd one the last two pages share a spread and the end card follows alone.
@@ -61,6 +69,24 @@ test.describe('serving', () => {
     expect(slash.status()).toBeGreaterThanOrEqual(301);
     expect(slash.status()).toBeLessThanOrEqual(308);
     expect(new URL(slash.headers()['location']!, 'http://127.0.0.1:8788').pathname).toBe('/book');
+  });
+
+  test('serves every language’s PDF as a download, and redirects the old address to the English one', async ({ request }) => {
+    expect(editions.map((edition) => edition.lang)).toEqual(['en', 'de', 'nl', 'fr', 'es', 'tr', 'ar', 'ckb']);
+    for (const edition of editions) {
+      const response = await request.get(`/book/${edition.file}`);
+      expect(response.status(), edition.file).toBe(200);
+      const headers = response.headers();
+      // Generic binary type, so browsers with a built-in PDF viewer save the file instead of opening
+      // it.
+      expect(headers['content-type']).toBe('application/octet-stream');
+      expect(headers['content-disposition']).toContain('attachment');
+      expect(headers['x-robots-tag']).toBe('noindex');
+      expect((await response.body()).length).toBe(edition.bytes);
+    }
+    const old = await request.get('/book/reya-kurmanci.pdf', { maxRedirects: 0 });
+    expect(old.status()).toBe(301);
+    expect(new URL(old.headers()['location']!, 'http://127.0.0.1:8788').pathname).toBe(`/book/${english.file}`);
   });
 });
 
@@ -359,19 +385,45 @@ test.describe('desktop', () => {
     expect(documents).toEqual([]);
   });
 
-  test('downloads the PDF under its own file name', async ({ page, request }) => {
+  test('downloads the PDF under its own file name', async ({ page }) => {
     await open(page);
     const [download] = await Promise.all([page.waitForEvent('download'), page.locator('.book-intro [data-book-download]').click()]);
-    expect(download.suggestedFilename()).toBe('Reya-Kurmanci-Pirtuka-Hevalo.pdf');
-    const response = await request.get('/book/reya-kurmanci.pdf');
-    const headers = response.headers();
-    // Generic binary type, so browsers with a built-in PDF viewer save the file instead of opening
-    // it.
-    expect(headers['content-type']).toBe('application/octet-stream');
-    expect(headers['content-disposition']).toContain('attachment');
-    expect(headers['x-robots-tag']).toBe('noindex');
-    expect((await response.body()).length).toBe(manifest.pdf.bytes);
-    await expect(page.locator('.book-intro .book-download__facts')).toContainText(`${(manifest.pdf.bytes / 1e6).toFixed(1)} MB`);
+    expect(download.suggestedFilename()).toBe(english.file);
+    await expect(page.locator('.book-intro .book-download__facts')).toHaveText(
+      `PDF · English · ${(english.bytes / 1e6).toFixed(1)} MB · ${english.pageCount} pages`,
+    );
+  });
+
+  test('offers the edition in the page’s language, or English, and the others in a disclosure', async ({ page }) => {
+    for (const [code, lang, name] of [
+      ['de', 'de', 'Deutsch'],
+      ['ar', 'ar', 'العربية'],
+      ['ckb', 'ckb', 'کوردیی ناوەندی'],
+      ['ku', 'en', 'English'],
+      ['fa', 'en', 'English'],
+    ]) {
+      await page.goto(`/${code}/book`);
+      const edition = editions.find((item) => item.lang === lang)!;
+      await expect(page.locator(`.book-intro .book-download__facts bdi[lang="${lang}"]`)).toHaveText(name!);
+      await expect(page.locator('.book-intro [data-book-download]')).toHaveAttribute('href', `/book/${edition.file}`);
+      await expect(page.locator('.book-intro [data-book-download]')).toHaveAttribute('download', edition.file);
+      await expect(page.locator('.book__bar [data-book-download]').first()).toHaveAttribute('download', edition.file);
+      const others = page.locator('.book-intro [data-book-edition]');
+      await expect(others.first()).toBeHidden();
+      await page.locator('.book-intro .book-download__summary').click();
+      await expect(others).toHaveCount(editions.length - 1);
+      await expect(others.first()).toBeVisible();
+      for (const other of editions.filter((item) => item !== edition)) {
+        const link = page.locator(`.book-intro [data-book-edition="${other.lang}"]`);
+        await expect(link).toHaveAttribute('href', `/book/${other.file}`);
+        await expect(link).toHaveAttribute('download', other.file);
+        await expect(link.locator('[lang]')).toHaveAttribute('lang', other.lang);
+        await expect(link.locator('[lang]')).toHaveAttribute('dir', other.dir);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    }
+    const [download] = await Promise.all([page.waitForEvent('download'), page.locator('.book-intro [data-book-edition="de"]').click()]);
+    expect(download.suggestedFilename()).toBe(editions.find((item) => item.lang === 'de')!.file);
   });
 });
 
@@ -419,7 +471,7 @@ test.describe('mobile', () => {
     await open(page);
     const download = page.locator('.book__bar--end [data-book-download]:visible');
     await expect(download).toBeVisible();
-    await expect(download).toHaveAttribute('download', 'Reya-Kurmanci-Pirtuka-Hevalo.pdf');
+    await expect(download).toHaveAttribute('download', english.file);
   });
 
   test('pans a zoomed page horizontally by touch', async ({ page }) => {
@@ -571,7 +623,10 @@ test.describe('without JavaScript', () => {
     expect(new URL(page.url()).hash).toBe(`#page-${chapter(5).start}`);
     await expect(page.locator(`#page-${chapter(5).start}`)).toBeInViewport();
     const [download] = await Promise.all([page.waitForEvent('download'), page.locator('.book-intro [data-book-download]').click()]);
-    expect(download.suggestedFilename()).toBe('Reya-Kurmanci-Pirtuka-Hevalo.pdf');
+    expect(download.suggestedFilename()).toBe(english.file);
+    await page.locator('.book-intro .book-download__summary').click();
+    await expect(page.locator('.book-intro [data-book-edition]')).toHaveCount(editions.length - 1);
+    await expect(page.locator('.book-intro [data-book-edition="ckb"]')).toBeVisible();
   });
 });
 
