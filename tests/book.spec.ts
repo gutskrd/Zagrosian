@@ -389,21 +389,22 @@ test.describe('desktop', () => {
     await open(page);
     const [download] = await Promise.all([page.waitForEvent('download'), page.locator('.book-intro [data-book-download]').click()]);
     expect(download.suggestedFilename()).toBe(english.file);
-    await expect(page.locator('.book-intro .book-download__facts')).toContainText(
-      `${(english.bytes / 1e6).toFixed(1)} MB · ${english.pageCount} pages`,
+    await expect(page.locator('.book-intro .book-download__facts')).toHaveText(
+      `PDF · English · ${(english.bytes / 1e6).toFixed(1)} MB · ${english.pageCount} pages`,
     );
   });
 
   test('offers the edition in the page’s language, or English, and the others in a disclosure', async ({ page }) => {
-    for (const [code, lang] of [
-      ['de', 'de'],
-      ['ar', 'ar'],
-      ['ckb', 'ckb'],
-      ['ku', 'en'],
-      ['fa', 'en'],
+    for (const [code, lang, name] of [
+      ['de', 'de', 'Deutsch'],
+      ['ar', 'ar', 'العربية'],
+      ['ckb', 'ckb', 'کوردیی ناوەندی'],
+      ['ku', 'en', 'English'],
+      ['fa', 'en', 'English'],
     ]) {
       await page.goto(`/${code}/book`);
       const edition = editions.find((item) => item.lang === lang)!;
+      await expect(page.locator(`.book-intro .book-download__facts bdi[lang="${lang}"]`)).toHaveText(name!);
       await expect(page.locator('.book-intro [data-book-download]')).toHaveAttribute('href', `/book/${edition.file}`);
       await expect(page.locator('.book-intro [data-book-download]')).toHaveAttribute('download', edition.file);
       await expect(page.locator('.book__bar [data-book-download]').first()).toHaveAttribute('download', edition.file);

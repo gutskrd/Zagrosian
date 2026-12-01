@@ -3,8 +3,9 @@
  * Download links for Hevalo's book, whose PDF comes in eight learner languages, each saved under its
  * own filename. The visitor's edition is the one in the site's language, or else English (for
  * Kurmanji and Persian). As the primary action: a pill with that edition's facts below it ("PDF ·
- * 3.4 MB · 244 pages"), the other seven in a disclosure (`languages`, each named in its own
- * language) and, in in-app browsers, a hint on how to open it there (`inApp`). In the reader's
+ * English · 3.4 MB · 244 pages") and, in in-app browsers, a hint on how to open it there (`inApp`).
+ * The `languages` variant lists the other seven in a disclosure, each named in its own language;
+ * the page gives it a line of its own below the pill and whatever sits beside it. In the reader's
  * toolbar and contents menu: a small button, round and icon-only in the phone toolbar.
  *
  * Plain links with `download` and a native disclosure, so everything works without JS. The server
@@ -12,14 +13,17 @@
  * binary type so browsers with a built-in PDF viewer save it instead of opening it (public/_headers).
  */
 import { i18n } from '../../i18n';
-import { editionFor, editions, pdfFacts, pdfPath, pdfSize } from '../../lib/book';
+import { editionFor, editions, pdfFacts, pdfFactsParts, pdfPath, pdfSize } from '../../lib/book';
 import { book } from '../../site';
 import Cta from '../ui/Cta.astro';
 
 interface Props {
-  variant?: 'pill' | 'small' | 'icon';
-  /** Below the pill: the other languages' editions, in a disclosure. */
-  languages?: boolean;
+  variant?: 'pill' | 'languages' | 'small' | 'icon';
+  /**
+   * Something sits beside the pill (the book page's "Start reading"): the facts may then run on
+   * under it rather than widen the download, so it stays beside the pill wherever it fits there.
+   */
+  sharesRow?: boolean;
   /**
    * Hint below the pill for in-app browsers, which often can't download files (shown by
    * book/index.ts).
@@ -28,15 +32,15 @@ interface Props {
   class?: string;
 }
 
-const { variant = 'pill', languages = false, inApp = false, class: className } = Astro.props;
-const { locale, t } = i18n(Astro.url);
+const { variant = 'pill', sharesRow = false, inApp = false, class: className } = Astro.props;
+const { locale, info, t } = i18n(Astro.url);
 const edition = editionFor(locale);
 const others = editions.filter((other) => other !== edition);
 const facts = pdfFacts(locale, edition);
 ---
 
 {variant === 'pill' ? (
-  <div class:list={['book-download', className]}>
+  <div class:list={['book-download', sharesRow && 'book-download--row', className]}>
     <Cta
       href={pdfPath(edition)}
       download={edition.file}
@@ -46,45 +50,60 @@ const facts = pdfFacts(locale, edition);
       label={t.book.download}
       data-book-download
     />
-    <p class="book-download__facts">{facts}</p>
-    {languages && (
-      <details class="book-download__more">
-        <summary class="book-download__summary">
-          {t.book.otherLanguages}
-          <svg class="book-download__chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
-            <path d="M3 4.5 6 7.5l3-3" />
-          </svg>
-        </summary>
-        <ul class="book-download__list">
-          {others.map((other) => (
-            <li>
-              <a
-                class="book-download__edition"
-                href={pdfPath(other)}
-                download={other.file}
-                hreflang={other.lang}
-                type="application/pdf"
-                data-book-edition={other.lang}
-              >
-                <span class="book-download__language" lang={other.lang} dir={other.dir}>
-                  {book.languages[other.lang]}
-                </span>
-                <span class="book-download__size">{pdfSize(locale, other)}</span>
-                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
-                  <path d="M10 3v10M5.5 8.75 10 13.25l4.5-4.5M4 16.5h12" />
-                </svg>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </details>
-    )}
+    {/* Each value is isolated in the page's direction (the language name in its own), so in Arabic,
+       Sorani and Persian the Latin "PDF" doesn't pull the number after it into its run. */}
+    <p class="book-download__facts">
+      <span class="book-download__facts-line">
+        {pdfFactsParts(locale, edition).map((part) =>
+          part.value === 'language' ? (
+            <bdi lang={edition.lang} dir={edition.dir}>
+              {part.text}
+            </bdi>
+          ) : part.value ? (
+            <bdi dir={info.dir}>{part.text}</bdi>
+          ) : (
+            part.text
+          ),
+        )}
+      </span>
+    </p>
     {inApp && (
       <p class="book-download__inapp" data-book-inapp hidden>
         {t.book.inAppHint}
       </p>
     )}
   </div>
+) : variant === 'languages' ? (
+  <details class:list={['book-download__more', className]}>
+    <summary class="book-download__summary">
+      {t.book.otherLanguages}
+      <svg class="book-download__chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+        <path d="M3 4.5 6 7.5l3-3" />
+      </svg>
+    </summary>
+    <ul class="book-download__list">
+      {others.map((other) => (
+        <li>
+          <a
+            class="book-download__edition"
+            href={pdfPath(other)}
+            download={other.file}
+            hreflang={other.lang}
+            type="application/pdf"
+            data-book-edition={other.lang}
+          >
+            <span class="book-download__language" lang={other.lang} dir={other.dir}>
+              {book.languages[other.lang]}
+            </span>
+            <span class="book-download__size">{pdfSize(locale, other)}</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="M10 3v10M5.5 8.75 10 13.25l4.5-4.5M4 16.5h12" />
+            </svg>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </details>
 ) : variant === 'icon' ? (
   <a
     class:list={['book-download__icon', className]}
@@ -123,8 +142,6 @@ const facts = pdfFacts(locale, edition);
     display: grid;
     justify-items: start;
     gap: 0.75rem;
-    width: fit-content;
-    max-width: 100%;
   }
 
   .book-download__facts {
@@ -132,13 +149,28 @@ const facts = pdfFacts(locale, edition);
     color: var(--color-muted);
   }
 
-  /* Other languages: as wide as the pill and its facts, and at least wide enough for a name and its
-     size on one line. The width doesn't depend on whether it's open, so opening it moves nothing
-     beside it. */
-  .book-download__more {
+  /* A line breaks between the facts, never within one. */
+  .book-download__facts bdi {
+    white-space: nowrap;
+  }
+
+  /* Beside "Start reading": the download is as wide as its pill, and the facts run on under "Start
+     reading" (which is no taller than the pill), wrapping only at the container's edge. */
+  .book-download--row .book-download__facts {
     justify-self: stretch;
     contain: inline-size;
-    min-width: 14rem;
+  }
+
+  .book-download--row .book-download__facts-line {
+    display: block;
+    width: max-content;
+    max-width: calc(100 * var(--cq));
+  }
+
+  /* Other languages: a line of its own in the page's row of actions (flex), close under the facts,
+     so opening it moves nothing beside the pill. The list is never wider than a comfortable row. */
+  .book-download__more {
+    flex-basis: 100%;
     margin-top: -0.625rem;
   }
 
@@ -186,6 +218,7 @@ const facts = pdfFacts(locale, edition);
   }
 
   .book-download__list {
+    max-width: 24rem;
     border-bottom: 1px solid var(--color-line);
   }
 

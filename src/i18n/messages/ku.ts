@@ -178,7 +178,7 @@ export const ku: Messages = {
     startReading: 'Dest bi xwendinê bike',
     download: 'Pirtûkê daxe',
     downloadShort: 'Daxe',
-    facts: 'PDF · {size} · {pages}',
+    facts: 'PDF · {language} · {size} · {pages}',
     otherLanguages: 'Zimanên din',
     pageCount: { one: '{n} rûpel', other: '{n} rûpel' },
     edition: 'Çapa {date}',

@@ -222,8 +222,11 @@ export const en = {
     startReading: 'Start reading',
     download: 'Download the book',
     downloadShort: 'Download',
-    /** Below the download: "PDF · 2.6 MB · 192 pages". */
-    facts: 'PDF · {size} · {pages}',
+    /**
+     * Below the download: "PDF · English · 3.4 MB · 244 pages". {language} is the edition's own name
+     * (`book.languages` in src/site.ts), which can differ from the page's language.
+     */
+    facts: 'PDF · {language} · {size} · {pages}',
     /** Below the download: opens the list of the book in its other learner languages. */
     otherLanguages: 'Other languages',
     /** Page count per plural category (Intl.PluralRules); `other` is required. */

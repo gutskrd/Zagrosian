@@ -16,7 +16,7 @@
 import { statSync } from 'node:fs';
 import { join } from 'node:path';
 import type { ImageMetadata } from 'astro';
-import { format, formatDate, localeInfo, locales, messages, type Locale } from '../i18n';
+import { formatDate, localeInfo, locales, messages, type Locale } from '../i18n';
 import manifest from '../assets/book/book.json';
 import editionsJson from '../assets/book/editions.json';
 import textJson from '../assets/book/text.json?raw';
@@ -134,6 +134,9 @@ for (const { code, intl } of locales) {
   for (const category of new Intl.PluralRules(intl).resolvedOptions().pluralCategories) {
     if (!(category in t.pageCount)) fail(`book.pageCount in ${code}.ts has no “${category}” form`);
   }
+  for (const value of ['{language}', '{size}', '{pages}']) {
+    if (!t.facts.includes(value)) fail(`book.facts in ${code}.ts has no ${value}`);
+  }
 }
 
 // --- Pages ---
@@ -183,9 +186,37 @@ export const pdfSize = (locale: Locale, edition: BookEdition) =>
     maximumFractionDigits: 1,
   }).format(edition.bytes / 1e6);
 
-/** What a PDF is, localized: "PDF · 3.4 MB · 244 pages". */
+/** A part of `pdfFacts`: text from the message, or one of its values. */
+export interface FactsPart {
+  text: string;
+  value?: 'language' | 'size' | 'pages';
+}
+
+/**
+ * What a PDF is, in parts: "PDF · ", "English", " · ", "3.4 MB", " · ", "244 pages". Shown with each
+ * value isolated, so a line in Arabic, Sorani or Persian keeps its reading order around the Latin
+ * "PDF" and "MB".
+ */
+export function pdfFactsParts(locale: Locale, edition: BookEdition): FactsPart[] {
+  const values = {
+    language: bookSite.languages[edition.lang],
+    size: pdfSize(locale, edition),
+    pages: pageCountText(locale, edition.pageCount),
+  };
+  return messages(locale)
+    .book.facts.split(/(\{\w+\})/)
+    .filter(Boolean)
+    .map((piece) => {
+      const key = /^\{(\w+)\}$/.exec(piece)?.[1];
+      return key && key in values ? { text: values[key as keyof typeof values], value: key as keyof typeof values } : { text: piece };
+    });
+}
+
+/** What a PDF is, as plain text: "PDF · English · 3.4 MB · 244 pages". */
 export const pdfFacts = (locale: Locale, edition: BookEdition) =>
-  format(messages(locale).book.facts, { size: pdfSize(locale, edition), pages: pageCountText(locale, edition.pageCount) });
+  pdfFactsParts(locale, edition)
+    .map((part) => part.text)
+    .join('');
 
 /** Edition date, localized. */
 export const editionDate = (locale: Locale) => formatDate(locale, book.date);

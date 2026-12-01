@@ -1,7 +1,7 @@
 // Imports an edition of Hevalo's book, which comes in eight learner languages. Hevalo's export
-// (`npm run book:export --workspace api -- --out <dir>` in the Hevalo repo) writes one folder per
-// language, each with the PDF, every page as WebP at 720 and 1440px wide, each page's text
-// (text.json) and a manifest (book.json). The reader on the book page (src/pages/book.astro) is
+// (`npm run book:export --workspace api -- --out <dir> --lang <language>` in the Hevalo repo, once
+// per language) writes <dir>/<language>/ with the PDF, every page as WebP at 720 and 1440px wide,
+// each page's text (text.json) and a manifest (book.json). The reader on the book page (src/pages/book.astro) is
 // built from the English edition; every language's PDF is offered for download.
 //
 // Validates everything first and stops at the first problem. For the English edition: page count,

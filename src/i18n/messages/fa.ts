@@ -176,7 +176,7 @@ export const fa: Messages = {
     startReading: 'شروع خواندن',
     download: 'دانلود کتاب',
     downloadShort: 'دانلود',
-    facts: 'PDF · {size} · {pages}',
+    facts: 'PDF · {language} · {size} · {pages}',
     otherLanguages: 'زبان‌های دیگر',
     pageCount: { one: '{n} صفحه', other: '{n} صفحه' },
     edition: 'ویراست {date}',

@@ -8,10 +8,11 @@ Turkish, Arabic and Sorani (`public/book/`).
 ## Download
 
 [`BookDownload.astro`](../src/components/book/BookDownload.astro) offers the PDF in the page's
-language, or in English on the Kurmanji and Persian pages, with its size and page count below.
-Under that, an _Other languages_ disclosure lists the other seven, each named in its own language
-(`book.languages` in [`src/site.ts`](../src/site.ts)). The reader's toolbar and contents menu
-download the visitor's edition too. Everything is a plain link, so it works without JavaScript.
+language, or in English on the Kurmanji and Persian pages, with its language, size and page count
+below. On a line of its own under that and _Start reading_, an _Other languages_ disclosure lists
+the other seven, each named in its own language (`book.languages` in
+[`src/site.ts`](../src/site.ts)). The reader's toolbar and contents menu download the visitor's
+edition too. Everything is a plain link, so it works without JavaScript.
 
 ## Reader
 
@@ -66,12 +67,11 @@ download the visitor's edition too. Everything is a plain link, so it works with
 
 ## Publishing a new edition
 
-1. In Hevalo's repository, export the book in every learner language, each into a folder named
-   for its language (`<dir>/en`, `<dir>/de`, `<dir>/nl`, `<dir>/fr`, `<dir>/es`, `<dir>/tr`,
-   `<dir>/ar` and `<dir>/ckb`):
+1. In Hevalo's repository, export the book once for each learner language (`en`, `de`, `nl`, `fr`,
+   `es`, `tr`, `ar` and `ckb`), all into the same `<dir>`. Each run writes `<dir>/<language>/`:
 
    ```sh
-   npm run book:export --workspace api -- --out <dir>/<language> [chapters…]
+   npm run book:export --workspace api -- --out <dir> --lang <language>
    ```
 
    - The export needs poppler (`poppler-utils` or `brew install poppler`).
