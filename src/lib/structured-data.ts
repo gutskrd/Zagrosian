@@ -152,9 +152,10 @@ export function structuredData(page: PageData) {
 }
 
 /**
- * Hevalo's book (/book): a free Kurmanji/English e-book with its PDF and chapters, published by the
- * company. Always in English, like the Organization. `datePublished` is the first edition on the
- * site (`book.published` in src/site.ts); later editions set `dateModified`.
+ * Hevalo's book (/book): a free Kurmanji/English e-book with its chapters and a PDF per learner
+ * language (Kurmanji with English, German and so on), published by the company. Always in English,
+ * like the Organization. `datePublished` is the first edition on the site (`book.published` in
+ * src/site.ts); later editions set `dateModified`.
  */
 export function bookNode(edition: {
   date: string;
@@ -162,7 +163,7 @@ export function bookNode(edition: {
   pageCount: number;
   levels: string;
   cover: string;
-  pdfBytes: number;
+  pdfs: { lang: string; file: string; bytes: number }[];
   chapters: { number: number; titleKu: string; titleEn: string; start: number; end: number }[];
 }) {
   const id = `${site.url}${bookSite.path}#book`;
@@ -184,12 +185,13 @@ export function bookNode(edition: {
     identifier: edition.edition,
     image: new URL(edition.cover, site.url).href,
     publisher: { '@id': ids.organization },
-    encoding: {
+    encoding: edition.pdfs.map((pdf) => ({
       '@type': 'MediaObject',
-      contentUrl: `${site.url}${bookSite.pdf}`,
+      contentUrl: `${site.url}/book/${pdf.file}`,
       encodingFormat: 'application/pdf',
-      contentSize: `${(edition.pdfBytes / 1e6).toFixed(1)} MB`,
-    },
+      contentSize: `${(pdf.bytes / 1e6).toFixed(1)} MB`,
+      inLanguage: ['ku', pdf.lang],
+    })),
     hasPart: edition.chapters.map((chapter) => ({
       '@type': 'Chapter',
       position: chapter.number,

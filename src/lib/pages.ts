@@ -9,7 +9,21 @@
 import { getCollection } from 'astro:content';
 import { defaultLocale, format, legalSlugs, localizePath, locales, messages, navigation, type LegalSlug, type Locale } from '../i18n';
 import { book as bookSite, hevalo, kurdish, site, socialProfiles } from '../site';
-import { book, chapterName, chapters, editionDate, pageCountText, pages as bookPages, pdfSize, sections, type TextBlock } from './book';
+import {
+  book,
+  chapterName,
+  chapters,
+  editionDate,
+  editionFor,
+  editions,
+  pageCountText,
+  pages as bookPages,
+  pdfFacts,
+  pdfPath,
+  pdfSize,
+  sections,
+  type TextBlock,
+} from './book';
 import { answerMarkdown, faq, faqMore } from './faq';
 
 export interface TextPage {
@@ -131,8 +145,11 @@ function blocksMarkdown(blocks: TextBlock[]): string {
 function bookMarkdown(locale: Locale): { markdown: string; summary: string } {
   const t = messages(locale);
   const page = (n: number) => absolute(`${localizePath(locale, '/book')}#page-${n}`);
-  const facts = format(t.book.facts, { size: pdfSize(locale), pages: pageCountText(locale) });
-  const matter = (key: 'passport' | 'alphabet' | 'people' | 'answers' | 'words' | 'author') => {
+  const edition = editionFor(locale);
+  const others = editions
+    .filter((other) => other !== edition)
+    .map((other) => `[${bookSite.languages[other.lang]}](${absolute(pdfPath(other))}) (${pdfSize(locale, other)})`);
+  const matter = (key: 'passport' | 'alphabet' | 'people' | 'answers' | 'reference' | 'words' | 'author') => {
     const section = sections.find((item) => item.key === key)!;
     return `- [${t.book.sections[key]}](${page(section.start)})`;
   };
@@ -147,7 +164,8 @@ function bookMarkdown(locale: Locale): { markdown: string; summary: string } {
 
 ${t.book.lead}
 
-- [${t.book.download}](${absolute(bookSite.pdf)}): ${facts}
+- [${t.book.download}](${absolute(pdfPath(edition))}): ${pdfFacts(locale, edition)}
+- ${t.book.otherLanguages}: ${others.join(' · ')}
 - ${format(t.book.edition, { date: editionDate(locale) })}
 - ${t.book.licence}
 - [${t.book.hearHamo}](${hevalo.url})
@@ -158,7 +176,7 @@ ${[matter('passport'), matter('alphabet'), matter('people')].join('\n')}
 
 ${chapterLines.join('\n')}
 
-${[matter('answers'), matter('words'), matter('author')].join('\n')}
+${[matter('answers'), matter('reference'), matter('words'), matter('author')].join('\n')}
 `;
   if (locale !== defaultLocale) {
     return { markdown: `${intro}\n[${t.book.textView} (English, Kurmancî)](${absolute('/book.md')})\n`, summary: intro };
@@ -237,6 +255,7 @@ export async function llmsTxt(): Promise<string> {
       `- [${name}](${absolute(markdownPath(code, 'index'))}): ${englishName}, ${absolute(localizePath(code, '/'))}`,
   );
   const social = socialProfiles.map((profile) => `${profile.label} @${profile.handle}`).join(', ');
+  const pdf = editionFor(defaultLocale);
 
   return `# ${site.name}
 
@@ -263,7 +282,7 @@ ${languages.join('\n')}
 ## Products
 
 - [${hevalo.name}](${hevalo.url}): ${t.hevalo.description}
-- [${kurdish.book}, ${t.nav.book} (PDF, ${pdfSize(defaultLocale)}, ${pageCountText(defaultLocale)})](${absolute(bookSite.pdf)}): ${t.book.metaDescription}
+- [${kurdish.book}, ${t.nav.book} (PDF, ${pdfSize(defaultLocale, pdf)}, ${pageCountText(defaultLocale, pdf.pageCount)})](${absolute(pdfPath(pdf))}): ${t.book.metaDescription}
 
 ## Optional
 

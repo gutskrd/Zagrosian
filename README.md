@@ -58,7 +58,7 @@ src/
   styles/           Design tokens and global styles
   assets/           Images, fonts and book pages, fingerprinted at build time
   site.ts           Facts that don't vary by language: names, addresses, profiles, registration
-public/             Served as-is: icons, social images, robots.txt, _headers, the book's PDF
+public/             Served as-is: icons, social images, robots.txt, _headers, _redirects, the book's PDFs
 worker/             HTTPS and www redirects, security.txt expiry
 scripts/            Asset generators (rug, deer layers, logo shadows, footer art, social images, book import) and IndexNow
 tests/              Playwright specs

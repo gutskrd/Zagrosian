@@ -2,7 +2,8 @@
 /**
  * Book contents, each entry linking to its starting page: the front matter (passport, alphabet,
  * people of the road, as in the book's own contents page), every chapter (number, Kurmanji title,
- * localized name, CEFR level and its four parts), then the answers, glossary and author's note.
+ * localized name, CEFR level and its four parts), then the answers, numbers and little words,
+ * glossary and author's note.
  *
  * As a page section ("Inside the book") it serves everyone, including without JS, where each link
  * opens the page in the column layout. As a menu (the reader's Contents) it's the same list,
@@ -20,7 +21,7 @@ const { locale, t } = i18n(Astro.url);
 
 const matter = (keys: SectionKey[]) => keys.map((key) => sections.find((section) => section.key === key)!).filter(Boolean);
 const front = matter(['passport', 'alphabet', 'people']);
-const back = matter(['answers', 'words', 'author']);
+const back = matter(['answers', 'reference', 'words', 'author']);
 const pageNumber = (n: number) => format(t.book.pageLabel, { n: formatNumber(locale, n) });
 // In Kurmanji the chapter name is the title, already shown.
 const named = (name: string, titleKu: string) => name !== titleKu;

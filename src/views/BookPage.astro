@@ -1,7 +1,8 @@
 ---
 /**
- * Book page (src/pages/book.astro and [lang]/book.astro): a short intro with the download (plus, on
- * wide screens, the cover, which opens the reader), the reader itself (BookReader), the contents
+ * Book page (src/pages/book.astro and [lang]/book.astro): a short intro with the download in the
+ * visitor's language, "Start reading" and the other languages on a line below them (plus, on wide
+ * screens, the cover, which opens the reader), the reader itself (BookReader), the contents
  * (BookContents), the download again, and a note on the edition and license.
  *
  * The title, Rêya Kurmancî, is the page's h1 in every locale, kept in Kurmanji like the motto, with
@@ -9,7 +10,7 @@
  */
 import { format, i18n } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { book, chapters, editionDate, levels, pageSizes, pages } from '../lib/book';
+import { book, chapters, editionDate, editionFor, editions, levels, pageSizes, pages, pdfPath } from '../lib/book';
 import { bookNode } from '../lib/structured-data';
 import { book as bookSite, hevalo, kurdish, site } from '../site';
 import BookContents from '../components/book/BookContents.astro';
@@ -23,10 +24,10 @@ const node = bookNode({
   pageCount: book.pageCount,
   levels,
   cover: pages[0]!.images[720].src,
-  pdfBytes: book.pdf.bytes,
+  pdfs: editions,
   chapters,
 });
-const pdfUrl = new URL(bookSite.pdf, site.url).href;
+const pdfUrl = new URL(pdfPath(editionFor(locale)), site.url).href;
 const cover = pages[0]!.images;
 ---
 
@@ -51,13 +52,14 @@ const cover = pages[0]!.images;
       <p class="book-intro__subtitle">{t.book.subtitle}</p>
       <p class="book-intro__lead">{t.book.lead}</p>
       <div class="book-intro__actions">
-        <BookDownload inApp />
+        <BookDownload sharesRow inApp />
         <a class="book-intro__start" href="#reader" data-book-start-reading>
           {t.book.startReading}
           <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
             <path d="M8 2.5v11M3.5 9 8 13.5 12.5 9"></path>
           </svg>
         </a>
+        <BookDownload variant="languages" />
       </div>
       {/* Cover next to the intro on wide screens: the same image the reader opens with (same source
          choice, so it's fetched once), as a mouse entry point. "Start reading" is the entry point
@@ -87,6 +89,7 @@ const cover = pages[0]!.images;
 
     <div class="container book-again">
       <BookDownload inApp />
+      <BookDownload variant="languages" />
     </div>
 
     <div class="container book-note">
@@ -288,6 +291,9 @@ const cover = pages[0]!.images;
 
   /* --- Second download and edition note --- */
   .book-again {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
     margin-top: clamp(3rem, 2.5rem + 2vw, 4.5rem);
   }
 
