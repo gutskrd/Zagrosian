@@ -81,11 +81,12 @@ export const registration: Registration = {
 };
 
 /**
- * Hevalo's book: page path, share image (rendered by scripts/book.mjs), the first-publication date,
- * which later editions keep (`datePublished` in structured data), and the learner languages its PDF
- * comes in, each named in its own language, in the order of the download list. The edition itself
- * lives in src/assets/book/: the reader's pages in English, and editions.json listing each
- * language's PDF in public/book/ (imported by scripts/book.mjs, read by src/lib/book.ts).
+ * Hevalo's book: page path, the English edition's share image (the others' are
+ * og/book-<language>.jpg, all rendered by scripts/book.mjs), the first-publication date, which later
+ * editions keep (`datePublished` in structured data), and the learner languages it comes in, each
+ * named in its own language, in the order of the download list. The editions themselves live in
+ * src/assets/book/<language>/, with editions.json listing each language's PDF in public/book/
+ * (imported by scripts/book.mjs, read by src/lib/book.ts).
  */
 export const book = {
   path: '/book',

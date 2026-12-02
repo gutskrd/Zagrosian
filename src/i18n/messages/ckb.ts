@@ -2,7 +2,8 @@ import type { Messages } from './en';
 
 /* Central Kurdish (Sorani). Terms shared with Hevalo's UI (بڕۆ بۆ ناوەڕۆک، لیست، داخستن،
    لەبەرگیرایەوە، پەڕە نەدۆزرایەوە) are kept identical. Brand and product names stay in Latin
-   script. */
+   script, and so do Kurmanji titles (Rêya Kurmancî). The book's characters and places are written
+   in Sorani script: حەمۆ، خەزۆ، هەڤالۆ (Hevalo the deer, not the app). */
 export const ckb: Messages = {
   meta: {
     title: 'Zagrosian — تەکنەلۆژیا بۆ ژیانی ڕۆژانە',
@@ -167,11 +168,11 @@ export const ckb: Messages = {
   book: {
     metaTitle: 'Rêya Kurmancî: پەرتووکی خۆڕایی Hevalo بۆ کورمانجی — Zagrosian',
     metaDescription:
-      'پەرتووکی وێنەداری وانەکانی Hevalo: کورمانجی لەگەڵ Hamo و Xezo و Hevalo، وەرگێڕان لە تەنیشت هەموو دێڕێک. لێرە لاپەڕە بە لاپەڕە بیخوێنەوە یان PDF ـەکە دابگرە.',
+      'پەرتووکی وێنەداری وانەکانی Hevalo: کورمانجی لەگەڵ حەمۆ و خەزۆ و هەڤالۆ، و وەرگێڕانی هەر دێڕێک لە تەنیشتیەوە. لێرە لاپەڕە بە لاپەڕە بیخوێنەوە یان PDF ـەکە دابگرە.',
     shareAlt: 'Rêya Kurmancî، پەرتووکی Hevalo، لە یەکەم لاپەڕەکانیدا کراوەتەوە',
     eyebrow: 'پەرتووکی خۆڕایی',
     subtitle: 'ڕێگای کورمانجی · پەرتووکی Hevalo',
-    lead: 'پەرتووکێکی وانەیە بە کورمانجی، و لە تەنیشت هەموو دێڕێک وەرگێڕانەکەی هەیە. لەگەڵ Hamo و Xezo و Hevalo فێر ببە، لە یەکەم سڵاوەوە تا چیرۆک و گۆرانی: لێرە لاپەڕە بە لاپەڕە بیخوێنەوە، یان دایبگرە بۆ ئەوەی چاپی بکەیت و لای خۆت بیهێڵیتەوە.',
+    lead: 'پەرتووکێکی وانەیە بە کورمانجی، و لە تەنیشت هەموو دێڕێک وەرگێڕانەکەی هەیە. لەگەڵ حەمۆ و خەزۆ و هەڤالۆ فێر ببە، لە یەکەم سڵاوەوە تا چیرۆک و گۆرانی: لێرە لاپەڕە بە لاپەڕە بیخوێنەوە، یان دایبگرە بۆ ئەوەی چاپی بکەیت و لای خۆت بیهێڵیتەوە.',
     startReading: 'دەست بە خوێندنەوە بکە',
     download: 'پەرتووکەکە دابگرە',
     downloadShort: 'داگرتن',
@@ -179,8 +180,8 @@ export const ckb: Messages = {
     otherLanguages: 'زمانەکانی تر',
     pageCount: { one: '{n} لاپەڕە', other: '{n} لاپەڕە' },
     edition: 'چاپی {date}',
-    licence: 'بۆ فێربوون خۆڕاییە: دایبگرە، چاپی بکە و بەشی بکە. بۆ فرۆشتن نییە.',
-    hearHamo: 'لە Hevalo گوێ لە Hamo بگرە کە هەموو دێڕێک دەڵێت',
+    licence: 'بۆ فێربوون خۆڕاییە: دایبگرە، چاپی بکە و هاوبەشی پێ بکە. بۆ فرۆشتن نییە.',
+    hearHamo: 'لە Hevalo گوێ لە حەمۆ بگرە کە هەموو دێڕێک دەخوێنێتەوە',
     inside: 'لەناو پەرتووکەکەدا',
     readerTitle: 'پەرتووکەکە بخوێنەوە',
     slider: 'لاپەڕە',
@@ -193,8 +194,8 @@ export const ckb: Messages = {
     scrollView: 'خشاندن',
     textView: 'دەق',
     fullView: 'شاشەی تەواو',
-    keysHint: 'بە دوگمەکانی تیر لاپەڕەکان هەڵدەدرێنەوە؛ [ و ] دەچن بۆ بەشی پێشوو یان دواتر؛ + و − گەورە و بچووک دەکەنەوە.',
-    swipeHint: 'بۆ هەڵدانەوەی لاپەڕە، لە لێوارەکان بدە یان پەنجەت ڕابکێشە',
+    keysHint: 'بە دوگمەکانی تیر لاپەڕەکان هەڵبدەوە، بە [ و ] بچۆ بۆ بەشی پێشوو یان دواتر، و بە + و − گەورە و بچووکی بکەرەوە.',
+    swipeHint: 'بۆ هەڵدانەوەی لاپەڕە، دەست لە لێوارەکان بدە یان پەنجەت ڕابکێشە',
     zoomHint: 'بۆ گەورەکردن دووجار لێی بدە',
     counterSpread: 'لاپەڕەکانی {a} و {b} لە {total}',
     counterPage: 'لاپەڕەی {a} لە {total}',
@@ -204,7 +205,7 @@ export const ckb: Messages = {
     status: '{where}. {chapter}.',
     sections: {
       cover: 'بەرگ',
-      letter: 'نامەیەک لە Hamo',
+      letter: 'نامەیەک لە حەمۆوە',
       contents: 'ناوەڕۆک',
       passport: 'پاسپۆرتی ڕێگا',
       alphabet: 'ئەلفوبێ',

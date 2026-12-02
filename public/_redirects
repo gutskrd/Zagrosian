@@ -1,3 +1,11 @@
 # Written by scripts/book.mjs: links to PDFs of Hevalo's book that have since been replaced go to the
 # current edition in the same language.
-/book/reya-kurmanci.pdf /book/Reya-Kurmanci-Pirtuka-Hevalo-en-2026-12-01.pdf 301
+/book/Reya-Kurmanci-Pirtuka-Hevalo-ar-2026-12-01.pdf /book/Reya-Kurmanci-Pirtuka-Hevalo-ar-2026-12-02.pdf 301
+/book/Reya-Kurmanci-Pirtuka-Hevalo-ckb-2026-12-01.pdf /book/Reya-Kurmanci-Pirtuka-Hevalo-ckb-2026-12-02.pdf 301
+/book/Reya-Kurmanci-Pirtuka-Hevalo-de-2026-12-01.pdf /book/Reya-Kurmanci-Pirtuka-Hevalo-de-2026-12-02.pdf 301
+/book/Reya-Kurmanci-Pirtuka-Hevalo-en-2026-12-01.pdf /book/Reya-Kurmanci-Pirtuka-Hevalo-en-2026-12-02.pdf 301
+/book/Reya-Kurmanci-Pirtuka-Hevalo-es-2026-12-01.pdf /book/Reya-Kurmanci-Pirtuka-Hevalo-es-2026-12-02.pdf 301
+/book/Reya-Kurmanci-Pirtuka-Hevalo-fr-2026-12-01.pdf /book/Reya-Kurmanci-Pirtuka-Hevalo-fr-2026-12-02.pdf 301
+/book/Reya-Kurmanci-Pirtuka-Hevalo-nl-2026-12-01.pdf /book/Reya-Kurmanci-Pirtuka-Hevalo-nl-2026-12-02.pdf 301
+/book/Reya-Kurmanci-Pirtuka-Hevalo-tr-2026-12-01.pdf /book/Reya-Kurmanci-Pirtuka-Hevalo-tr-2026-12-02.pdf 301
+/book/reya-kurmanci.pdf /book/Reya-Kurmanci-Pirtuka-Hevalo-en-2026-12-02.pdf 301

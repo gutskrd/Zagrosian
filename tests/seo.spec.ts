@@ -70,7 +70,7 @@ test('favicon follows the browser color scheme', async ({ page }) => {
 });
 
 test('describes the book with its PDFs, chapters and page count', () => {
-  const book = JSON.parse(readFileSync(new URL('../src/assets/book/book.json', import.meta.url), 'utf8'));
+  const book = JSON.parse(readFileSync(new URL('../src/assets/book/en/book.json', import.meta.url), 'utf8'));
   const editions = JSON.parse(readFileSync(new URL('../src/assets/book/editions.json', import.meta.url), 'utf8')) as {
     lang: string;
     file: string;
@@ -100,7 +100,9 @@ test('describes the book with its PDFs, chapters and page count', () => {
     });
     const webPage = graph.find((item) => item['@type'] === 'WebPage')!;
     expect(webPage.mainEntity).toEqual({ '@id': node!['@id'] });
-    expect(html).toContain('<meta property="og:image" content="https://zagrosian.com/og/book.jpg"');
+    // Each locale shares the cover of its own edition; structured data describes the English one.
+    const image = file === 'book.html' ? 'book.jpg' : `book-${file.split('/')[0]}.jpg`;
+    expect(html).toContain(`<meta property="og:image" content="https://zagrosian.com/og/${image}"`);
     expect(html).toContain('<meta property="og:image:type" content="image/jpeg"');
   }
 });

@@ -56,7 +56,7 @@ src/
   i18n/             Locales, URL helpers and messages (one file per language)
   content/legal/    Privacy policy, terms and security policy in Markdown, per language
   styles/           Design tokens and global styles
-  assets/           Images, fonts and book pages, fingerprinted at build time
+  assets/           Images, fonts and the book's pages in eight languages, fingerprinted at build time
   site.ts           Facts that don't vary by language: names, addresses, profiles, registration
 public/             Served as-is: icons, social images, robots.txt, _headers, _redirects, the book's PDFs
 worker/             HTTPS and www redirects, security.txt expiry

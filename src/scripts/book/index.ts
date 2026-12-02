@@ -15,6 +15,9 @@
  * - The URL hash tracks the page (`#page-12`) via replaceState, so Back leaves the book; `#page-N`
  *   and `#chapter-N` deep-link.
  * - Numbers use the locale's digits as rendered at build time (`data-digits`).
+ * - A right-to-left edition (`data-rtl`) is drawn mirrored (BookReader.astro), so screen positions
+ *   and horizontal movement are mirrored into the book's left-to-right model, and the arrow keys and
+ *   trackpad swipes turn the way the book reads.
  *
  * Reading never blocks on animation: a turn waits at most 120 ms for its images, and any failure
  * while turning falls back to an instant page change. Temporarily unavailable controls use
@@ -106,6 +109,13 @@ function setUp(root: HTMLElement) {
   const chapterStarts = [...new Set(chapterLinks.map((link) => Number(link.dataset.start)))].sort((a, b) => a - b);
 
   const turner = new Turner(root, spread, leavesLayer);
+  // A right-to-left book is drawn mirrored: -1 maps screen movement into the book's model.
+  const rtl = root.hasAttribute('data-rtl');
+  const flip = rtl ? -1 : 1;
+  /** A screen x within `box`, mirrored into the book's model for a right-to-left book. */
+  const bookX = (x: number, box: DOMRect) => (rtl ? box.left + box.right - x : x);
+  /** Whether a zoomed page is scrolled fully toward a side of the book (not of the screen). */
+  const atBookEdge = (side: 'left' | 'right') => zoom.atEdge(rtl ? (side === 'left' ? 'right' : 'left') : side);
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const fine = matchMedia('(pointer: fine) and (hover: hover)');
   const touch = matchMedia('(hover: none) and (pointer: coarse)');
@@ -460,7 +470,9 @@ function setUp(root: HTMLElement) {
     const min = Number(range.min);
     const max = Number(range.max);
     const thumb = 14;
-    const x = ((Number(range.value) - min) / Math.max(1, max - min)) * (range.offsetWidth - thumb) + thumb / 2;
+    const along = ((Number(range.value) - min) / Math.max(1, max - min)) * (range.offsetWidth - thumb) + thumb / 2;
+    // The slider runs from the right in a right-to-left book.
+    const x = rtl ? range.offsetWidth - along : along;
     const room = range.offsetWidth - bubble.offsetWidth / 2;
     bubble.style.transform = `translateX(${Math.max(bubble.offsetWidth / 2, Math.min(room, x)) - bubble.offsetWidth / 2}px)`;
   };
@@ -540,8 +552,8 @@ function setUp(root: HTMLElement) {
       if (zoom.level > 1) zoom.fit();
       else if (root.hasAttribute('data-full')) setFull(false);
       else handled = false;
-    } else if (key === 'ArrowRight') step(1, event.repeat);
-    else if (key === 'ArrowLeft') step(-1, event.repeat);
+    } else if (key === 'ArrowRight') step(flip, event.repeat);
+    else if (key === 'ArrowLeft') step(-flip as 1 | -1, event.repeat);
     else if (column) handled = false;
     else if (key === 'PageDown' || (key === ' ' && !event.shiftKey && !control)) step(1, event.repeat);
     else if (key === 'PageUp' || (key === ' ' && event.shiftKey && !control)) step(-1, event.repeat);
@@ -571,7 +583,7 @@ function setUp(root: HTMLElement) {
     if (column || stageInView < 0.5 || somethingOpen()) return;
     event.preventDefault();
     stage.focus({ preventScroll: true });
-    step(event.key === 'ArrowRight' ? 1 : -1, event.repeat);
+    step(event.key === 'ArrowRight' ? flip : (-flip as 1 | -1), event.repeat);
   });
 
   // Horizontal trackpad swipe: one page per swipe, without triggering the browser's back gesture.
@@ -595,7 +607,7 @@ function setUp(root: HTMLElement) {
       wheelSum += event.deltaX * (event.deltaMode === 1 ? 16 : 1);
       if (Math.abs(wheelSum) < 30) return;
       wheelTurned = true;
-      step(wheelSum > 0 ? 1 : -1);
+      step(wheelSum * flip > 0 ? 1 : -1);
     },
     { passive: false },
   );
@@ -690,7 +702,7 @@ function setUp(root: HTMLElement) {
       return;
     }
     if (event.pointerId !== press.id) return;
-    const dx = event.clientX - press.x;
+    const dx = (event.clientX - press.x) * flip;
     const dy = event.clientY - press.y;
     samples.push({ x: event.clientX, t: event.timeStamp });
     if (samples.length > 12) samples.shift();
@@ -717,7 +729,7 @@ function setUp(root: HTMLElement) {
       const recent = samples.filter((sample) => sample.t >= end.t - 100);
       const from = recent[0];
       const velocity =
-        from && from.t < end.t ? ((end.x - from.x) / Math.max(16, end.t - from.t)) * (state.direction === 'forward' ? -1 : 1) : 0;
+        from && from.t < end.t ? ((end.x - from.x) / Math.max(16, end.t - from.t)) * flip * (state.direction === 'forward' ? -1 : 1) : 0;
       // Past a third of the way, or flicked: complete the turn; otherwise fall back.
       const moved = Math.abs(event.clientX - started.x) > DRAG_START;
       release(state, !canceled && (!moved || state.progress > 1 / 3 || velocity > 0.3));
@@ -742,7 +754,7 @@ function setUp(root: HTMLElement) {
     // edge.
     const box = zoomed ? stage.getBoundingClientRect() : pageBox();
     const width = zoomed ? box.width : pageWidth();
-    const x = event.clientX;
+    const x = bookX(event.clientX, box);
     if (type === 'mouse') {
       if (x < box.left || x > box.right) return;
       step(x >= (twoPages ? box.left + width : box.left + width / 2) ? 1 : -1);
@@ -751,8 +763,8 @@ function setUp(root: HTMLElement) {
     // Touch: the outer edges turn; the middle zooms (double tap) or, in full view, toggles the
     // toolbars (single tap).
     const edge = (zoomed ? 0.18 : 0.3) * width;
-    if (x >= box.right - edge && x <= box.right + 16 && (!zoomed || zoom.atEdge('right'))) return step(1);
-    if (x <= box.left + edge && x >= box.left - 16 && (!zoomed || zoom.atEdge('left'))) return step(-1);
+    if (x >= box.right - edge && x <= box.right + 16 && (!zoomed || atBookEdge('right'))) return step(1);
+    if (x <= box.left + edge && x >= box.left - 16 && (!zoomed || atBookEdge('left'))) return step(-1);
     const now = performance.now();
     const twice = now - lastTap.time < 300 && Math.hypot(x - lastTap.x, event.clientY - lastTap.y) < 30;
     lastTap = { time: now, x, y: event.clientY };
@@ -760,7 +772,7 @@ function setUp(root: HTMLElement) {
     if (twice) {
       lastTap.time = 0;
       if (zoomed) zoom.fit();
-      else zoom.set(2, { x, y: event.clientY });
+      else zoom.set(2, { x: event.clientX, y: event.clientY });
       return;
     }
     if (root.hasAttribute('data-full')) singleTap = window.setTimeout(() => root.toggleAttribute('data-bars-hidden'), 300);
@@ -786,12 +798,12 @@ function setUp(root: HTMLElement) {
       swipe = null;
       const finger = event.changedTouches[0];
       if (!started || !finger || zoom.level === 1 || event.touches.length > 0) return;
-      const dx = finger.clientX - started.x;
+      const dx = (finger.clientX - started.x) * flip;
       const dy = finger.clientY - started.y;
       if (Math.abs(dx) < 60 || Math.abs(dx) < 1.5 * Math.abs(dy) || performance.now() - started.time > 800) return;
       if (Math.abs(stage.scrollLeft - started.left) > 2) return;
-      if (dx < 0 && zoom.atEdge('right')) step(1);
-      else if (dx > 0 && zoom.atEdge('left')) step(-1);
+      if (dx < 0 && atBookEdge('right')) step(1);
+      else if (dx > 0 && atBookEdge('left')) step(-1);
     },
     { passive: true },
   );
@@ -804,8 +816,9 @@ function setUp(root: HTMLElement) {
     if (reduceMotion.matches || zoom.level > 1 || (turner.busy && !peek)) return cancelPeek();
     const box = pageBox();
     const reach = 96;
-    const nearRight = Math.hypot(box.right - event.clientX, box.bottom - event.clientY);
-    const nearLeft = twoPages ? Math.hypot(event.clientX - box.left, box.bottom - event.clientY) : Infinity;
+    const x = bookX(event.clientX, box);
+    const nearRight = Math.hypot(box.right - x, box.bottom - event.clientY);
+    const nearLeft = twoPages ? Math.hypot(x - box.left, box.bottom - event.clientY) : Infinity;
     const direction: Direction | null = nearRight < reach ? 'forward' : nearLeft < reach ? 'back' : null;
     if (!direction) return cancelPeek();
     if (peek && peek.direction !== direction) cancelPeek();

@@ -1,6 +1,8 @@
 import type { Messages } from './en';
 
-/* Brand and product names (Zagrosian, Hevalo, iOS) stay in Latin script. */
+/* Brand and product names (Zagrosian, Hevalo, iOS) stay in Latin script, and so do Kurmanji titles
+   (Rêya Kurmancî). The book's characters and places are written in Arabic script: حمو، خيزو،
+   هيفالو (Hevalo the deer, not the app). */
 export const ar: Messages = {
   meta: {
     title: 'Zagrosian — تقنية للحياة اليومية',
@@ -165,11 +167,11 @@ export const ar: Messages = {
   book: {
     metaTitle: 'Rêya Kurmancî: كتاب Hevalo المجاني لتعلّم الكرمانجية — Zagrosian',
     metaDescription:
-      'كتاب Hevalo المصوّر لتعلّم الكرمانجية، مع Hamo وXezo وHevalo وترجمة بجانب كل سطر. اقرأه هنا صفحةً صفحة أو نزّل ملف PDF مجانًا.',
+      'كتاب Hevalo المصوّر لتعلّم الكرمانجية مع حمو وخيزو وهيفالو، وبجانب كل سطر ترجمته. اقرأه هنا صفحةً صفحة أو نزّل ملف PDF مجانًا.',
     shareAlt: 'Rêya Kurmancî، كتاب Hevalo، مفتوحًا على صفحاته الأولى',
     eyebrow: 'كتاب مجاني',
     subtitle: 'طريق الكرمانجية · كتاب Hevalo',
-    lead: 'كتاب دروس بالكرمانجية، وبجانب كل سطر ترجمته. تعلّم مع Hamo وXezo وHevalo، من أول تحية إلى الحكايات والأغاني: اقرأه هنا صفحةً صفحة، أو نزّله لتطبعه وتحتفظ به.',
+    lead: 'كتاب دروس بالكرمانجية، وبجانب كل سطر ترجمته. تعلّم مع حمو وخيزو وهيفالو، من أول تحية إلى الحكايات والأغاني: اقرأه هنا صفحةً صفحة، أو نزّله لتطبعه وتحتفظ به.',
     startReading: 'ابدأ القراءة',
     download: 'نزّل الكتاب',
     downloadShort: 'تنزيل',
@@ -178,8 +180,8 @@ export const ar: Messages = {
     pageCount: { zero: '{n} صفحة', one: 'صفحة واحدة', two: 'صفحتان', few: '{n} صفحات', many: '{n} صفحة', other: '{n} صفحة' },
     edition: 'طبعة {date}',
     licence: 'مجاني للتنزيل والطباعة والمشاركة بغرض التعلّم، لكنه ليس للبيع.',
-    hearHamo: 'استمع إلى Hamo يقول كل سطر في Hevalo',
-    inside: 'داخل الكتاب',
+    hearHamo: 'استمع إلى حمو ينطق كل سطر في Hevalo',
+    inside: 'ما في الكتاب',
     readerTitle: 'اقرأ الكتاب',
     slider: 'الصفحة',
     contents: 'المحتويات',
@@ -191,9 +193,9 @@ export const ar: Messages = {
     scrollView: 'تمرير',
     textView: 'النص',
     fullView: 'ملء الشاشة',
-    keysHint: 'تقلّب مفاتيح الأسهم الصفحات؛ وتنتقل [ و ] إلى الفصل السابق أو التالي؛ ويكبّر + ويصغّر −.',
-    swipeHint: 'انقر على الحافتين أو اسحب لتقليب الصفحة',
-    zoomHint: 'انقر مرتين للتكبير',
+    keysHint: 'اقلب الصفحات بمفاتيح الأسهم، وانتقل إلى الفصل السابق أو التالي بـ [ و ]، وكبّر أو صغّر بـ + و −.',
+    swipeHint: 'اضغط على طرف الصفحة أو اسحبها لتقلبها',
+    zoomHint: 'اضغط مرتين للتكبير',
     counterSpread: 'الصفحتان {a} و{b} من {total}',
     counterPage: 'الصفحة {a} من {total}',
     counterShort: '{a} / {total}',
@@ -202,7 +204,7 @@ export const ar: Messages = {
     status: '{where}. {chapter}.',
     sections: {
       cover: 'الغلاف',
-      letter: 'رسالة من Hamo',
+      letter: 'رسالة من حمو',
       contents: 'المحتويات',
       passport: 'جواز سفر الطريق',
       alphabet: 'الأبجدية',

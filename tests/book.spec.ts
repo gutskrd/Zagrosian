@@ -2,7 +2,9 @@
  * Book page (/book) and reader: the cover alone and centered, spreads on desktop and single pages
  * on mobile. Covers turning via buttons, keys (also before the book has focus, and `[`/`]` with
  * AltGr), clicks, rapid clicks that each count, drag, swipe and edge taps, chapter jumps from the
- * contents; instant changes with reduced motion; correct direction on RTL pages with locale digits.
+ * contents; instant changes with reduced motion. Each locale reads its own edition (English for
+ * Kurmanji and Persian); Arabic and Sorani are right-to-left books that open on the left and turn
+ * leftward (buttons, keys, clicks, drag), and every RTL page keeps its locale digits.
  * Also zoom, the scroll view (every page in a column, toolbar tracking the page being read), the
  * text view, and full view (over the header, trapping focus); focus stays in the book on the last
  * page; only nearby pages are fetched, all same-origin; toolbar controls never overlap and the
@@ -15,10 +17,10 @@ import { readFileSync } from 'node:fs';
 import { type Page, expect, test } from '@playwright/test';
 import { settled } from './support';
 
-const manifest = JSON.parse(readFileSync(new URL('../src/assets/book/book.json', import.meta.url), 'utf8')) as {
-  pageCount: number;
-  chapters: { number: number; start: number; end: number }[];
-};
+type Manifest = { pageCount: number; lang: string; dir: 'ltr' | 'rtl'; chapters: { number: number; start: number; end: number }[] };
+const manifestOf = (lang: string) =>
+  JSON.parse(readFileSync(new URL(`../src/assets/book/${lang}/book.json`, import.meta.url), 'utf8')) as Manifest;
+const manifest = manifestOf('en');
 const chapter = (number: number) => manifest.chapters.find((item) => item.number === number)!;
 const editions = JSON.parse(readFileSync(new URL('../src/assets/book/editions.json', import.meta.url), 'utf8')) as {
   lang: string;
@@ -586,26 +588,100 @@ test.describe('reduced motion', () => {
   });
 });
 
+test.describe('editions', () => {
+  test('each locale reads the edition in its language, or English', async ({ page }) => {
+    for (const [code, lang] of [
+      ['', 'en'],
+      ['ku', 'en'],
+      ['fa', 'en'],
+      ['de', 'de'],
+      ['nl', 'nl'],
+      ['fr', 'fr'],
+      ['es', 'es'],
+      ['tr', 'tr'],
+      ['ar', 'ar'],
+      ['ckb', 'ckb'],
+    ]) {
+      const edition = manifestOf(lang!);
+      await page.goto(code ? `/${code}/book` : '/book');
+      await expect(reader(page)).toHaveAttribute('data-page-count', String(edition.pageCount));
+      await expect(page.locator('.book__page')).toHaveCount(edition.pageCount);
+      await expect(page.locator('.book__text').first()).toHaveAttribute('lang', lang!);
+      await expect(page.locator('.book__text').first()).toHaveAttribute('dir', edition.dir);
+      const five = edition.chapters.find((item) => item.number === 5)!;
+      await expect(page.locator('.book-inside [data-book-chapter="5"]')).toHaveAttribute('data-start', String(five.start));
+    }
+  });
+});
+
 test.describe('right-to-left', () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
-  for (const code of ['ar', 'fa', 'ckb']) {
-    test(code, async ({ page }) => {
+  // The counter keeps the build-time digits, also after a turn.
+  const digitsKept = async (page: Page, before: string) => {
+    const digits = (await reader(page).getAttribute('data-digits'))!;
+    const after = (await page.locator('[data-book-counter-long]').textContent())!;
+    for (const text of [before, after]) expect(text.replace(new RegExp(`[^${digits}]`, 'g'), '').length).toBeGreaterThan(2);
+    if (digits !== '0123456789') expect(after).not.toMatch(/[0-9]/);
+  };
+
+  test('fa: an English book on a right-to-left page still reads left to right', async ({ page }) => {
+    await open(page, '/fa/book');
+    expect(await page.locator('html').getAttribute('dir')).toBe('rtl');
+    await expect(reader(page)).not.toHaveAttribute('data-rtl', '');
+    const previous = (await page.locator('[data-book-prev]').boundingBox())!;
+    const next = (await page.locator('[data-book-next]').boundingBox())!;
+    expect(next.x).toBeGreaterThan(previous.x);
+    const before = (await page.locator('[data-book-counter-long]').textContent())!;
+    await stage(page).focus();
+    await page.keyboard.press('ArrowRight');
+    await expectShown(page, ['2', '3']);
+    await digitsKept(page, before);
+  });
+
+  for (const code of ['ar', 'ckb']) {
+    test(`${code}: a right-to-left book opens on the left and turns leftward`, async ({ page }) => {
+      const edition = manifestOf(code);
       await open(page, `/${code}/book`);
-      expect(await page.locator('html').getAttribute('dir')).toBe('rtl');
-      expect(await stage(page).getAttribute('dir')).toBe('ltr');
+      await expect(reader(page)).toHaveAttribute('data-rtl', '');
       const previous = (await page.locator('[data-book-prev]').boundingBox())!;
       const next = (await page.locator('[data-book-next]').boundingBox())!;
-      expect(next.x).toBeGreaterThan(previous.x);
-      // The counter keeps the build-time digits, also after a turn.
-      const digits = (await reader(page).getAttribute('data-digits'))!;
+      expect(next.x).toBeLessThan(previous.x);
       const before = (await page.locator('[data-book-counter-long]').textContent())!;
+
+      // Keys: left goes forward, right goes back; page 2 lies to the right of page 3.
       await stage(page).focus();
-      await page.keyboard.press('ArrowRight');
+      await page.keyboard.press('ArrowLeft');
       await expectShown(page, ['2', '3']);
-      const after = (await page.locator('[data-book-counter-long]').textContent())!;
-      for (const text of [before, after]) expect(text.replace(new RegExp(`[^${digits}]`, 'g'), '').length).toBeGreaterThan(2);
-      if (digits !== '0123456789') expect(after).not.toMatch(/[0-9]/);
+      await digitsKept(page, before);
+      const two = (await page.locator('#page-2').boundingBox())!;
+      const three = (await page.locator('#page-3').boundingBox())!;
+      expect(two.x).toBeGreaterThan(three.x);
+      await page.keyboard.press('ArrowRight');
+      await expectShown(page, ['1']);
+      await page.locator('[data-book-next]').click();
+      await expectShown(page, ['2', '3']);
+
+      // A click on the left-hand page turns forward, on the right-hand one back.
+      await page.locator('#page-3').click();
+      await expectShown(page, ['4', '5']);
+      await page.locator('#page-4').click();
+      await expectShown(page, ['2', '3']);
+
+      // Dragging the left-hand page across to the right turns it.
+      await stage(page).evaluate((element) => element.scrollIntoView({ block: 'center' }));
+      const box = (await page.locator('[data-book-spread]').boundingBox())!;
+      const y = box.y + box.height * 0.6;
+      await page.mouse.move(box.x + box.width * 0.1, y);
+      await page.mouse.down();
+      for (let i = 1; i <= 12; i++) await page.mouse.move(box.x + box.width * (0.1 + (0.8 * i) / 12), y);
+      await page.mouse.up();
+      await expectShown(page, ['4', '5']);
+
+      // The contents go to the chapter's page in this edition.
+      const five = edition.chapters.find((item) => item.number === 5)!;
+      await page.locator('.book-inside [data-book-chapter="5"]').click();
+      await expect.poll(() => shown(page)).toContain(String(five.start));
     });
   }
 });
