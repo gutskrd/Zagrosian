@@ -1,9 +1,11 @@
 # Hevalo's book
 
 `/book`, with a copy in every locale, publishes _Rêya Kurmancî_, Hevalo's free course book:
-twelve chapters of Kurmanji with English alongside. It can be read in the browser or downloaded
-as a PDF, which comes in eight learner languages: English, German, Dutch, French, Spanish,
-Turkish, Arabic and Sorani (`public/book/`).
+twelve chapters of Kurmanji with a translation alongside. It comes in eight learner languages:
+English, German, Dutch, French, Spanish, Turkish, Arabic and Sorani. Each locale's page shows the
+edition in its own language, or the English one on the Kurmanji and Persian pages: the cover, the
+reader, the contents, the text, the Markdown version and the social image all come from it. Every
+edition can be downloaded as a PDF (`public/book/`).
 
 ## Download
 
@@ -21,8 +23,14 @@ edition too. Everything is a plain link, so it works without JavaScript.
 (the reader), `turn.ts` (page-turn animation) and `zoom.ts`.
 
 - **Content first:** every page is an `<article>` in the HTML, with its number as a heading, its
-  image (`alt=""`) and its text, Kurmanji marked `lang="ku"`. Only the open pages are displayed, so
-  assistive technology stays on them. Without JavaScript the pages render as a scrollable column.
+  image (`alt=""`) and its text in the edition's language, Kurmanji marked `lang="ku"`. Only the
+  open pages are displayed, so assistive technology stays on them. Without JavaScript the pages
+  render as a scrollable column.
+- **Direction:** the Arabic and Sorani editions are right-to-left books. They are drawn as the
+  mirror image of a left-to-right book, each page the right way round: the cover opens on the
+  left, the first page lies on the right, and pages turn leftward. The arrows, the slider, the
+  arrow keys, trackpad swipes, clicks, edge taps and dragging all follow the book's direction. A
+  left-to-right book on a right-to-left page (English on the Persian page) reads left to right.
 - **Layout:** a two-page spread when the stage is at least 600 px wide and wider than tall
   (decided by a container query). Otherwise, one page at a time.
 - **Navigation:**
@@ -47,16 +55,19 @@ edition too. Everything is a plain link, so it works without JavaScript.
 
 ## Data and build checks
 
-- **Page images:** every page is a WebP at 720 and 1440 px in `src/assets/book/pages/`. The images
-  are imported as assets, so they are fingerprinted and cached for a year.
+- **One folder per language:** `src/assets/book/<language>/` holds an edition's pages, text and
+  manifest.
+- **Page images:** every page is a WebP at 720 and 1440 px in `<language>/pages/`. The images are
+  imported as assets, so they are fingerprinted and cached for a year.
 - **Text:** `text.json` holds each page's words.
-- **Edition manifest:** `book.json` holds the edition, page count, chapters and English PDF.
+- **Edition manifest:** `book.json` holds the edition, page count, direction, chapters (with their
+  names in the edition's language), sections and PDF.
 - **PDFs:** `editions.json` lists each language's PDF in `public/book/`, with its direction, size
   and page count, in the order of the download list.
 - **Build checks:** [`src/lib/book.ts`](../src/lib/book.ts) fails the build when any of these is
   missing or wrong:
-  - a page image;
-  - a chapter name in any locale;
+  - a page image, in any edition;
+  - a chapter name for Kurmanji or Persian, or an English one that differs from the book;
   - a plural form;
   - a PDF, or its size.
 - **The PDFs** are served as attachments (`application/octet-stream`) with `noindex`, and are
@@ -86,17 +97,19 @@ edition too. Everything is a plain link, so it works without JavaScript.
    ```
 
    - The script validates every edition, and does nothing if the site already has it.
-   - The reader comes from the English edition. Its pages, text and manifest are replaced only
-     when they or the English PDF changed (the edition name is a hash of all three); the script
-     then reports the changed pages and redraws `public/og/book.jpg`.
+   - Each edition's pages, text and manifest in `src/assets/book/<language>/` are replaced only
+     when they or its PDF changed (the edition name is a hash of all three); the script then
+     reports the changed pages and redraws its social image (`public/og/book.jpg` for English,
+     `book-<language>.jpg` for the others).
    - Each language's PDF is copied to `public/book/` under its own name, and the previous
      edition's PDFs are removed. `src/assets/book/editions.json` and `public/_redirects` are
      rewritten to match.
 
-3. If a chapter was added or renamed, add its name to `book.chapters` in every message file. The
-   build lists any that are missing.
+3. If a chapter was added or renamed, update `book.chapters` in `en.ts`, `ku.ts` and `fa.ts` (the
+   other locales name chapters as their own edition does). The build lists any that are missing.
 4. Run `npm run build` and `npm test`, then commit the edition together with the code.
 
-Each edition adds about 50 MB of pages and 29 MB of PDFs to the repository's history. Keep
-editions infrequent. If the repository grows too large, move the page images and PDFs to R2 on the
-same origin.
+Each edition adds about 400 MB of pages (eight readers of about 50 MB) and 29 MB of PDFs to the
+repository's history, and the built site holds about 4,000 page images, a fifth of the host's
+20,000-file limit. Keep editions infrequent. If the repository grows too large, move the page
+images and PDFs to R2 on the same origin.

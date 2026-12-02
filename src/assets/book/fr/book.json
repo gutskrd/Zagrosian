@@ -1,0 +1,395 @@
+{
+  "edition": "2026-12-02.f705c2a80c08",
+  "date": "2026-12-02",
+  "lang": "fr",
+  "dir": "ltr",
+  "title": {
+    "ku": "Rêya Kurmancî",
+    "fr": "La route du kurmancî"
+  },
+  "pageCount": 252,
+  "pagePt": {
+    "w": 419.53,
+    "h": 595.28
+  },
+  "renditions": [
+    720,
+    1440
+  ],
+  "pdf": {
+    "file": "Reya-Kurmanci-Pirtuka-Hevalo-fr-2026-12-02.pdf",
+    "bytes": 3396481,
+    "sha256": "7ea8fc064ead1b068397d362497df5031155c65c13f68bd7184717681cfb62c1"
+  },
+  "sections": [
+    {
+      "key": "cover",
+      "start": 1,
+      "end": 1
+    },
+    {
+      "key": "letter",
+      "start": 2,
+      "end": 2
+    },
+    {
+      "key": "contents",
+      "start": 3,
+      "end": 3
+    },
+    {
+      "key": "passport",
+      "start": 4,
+      "end": 4
+    },
+    {
+      "key": "alphabet",
+      "start": 5,
+      "end": 6
+    },
+    {
+      "key": "people",
+      "start": 7,
+      "end": 8
+    },
+    {
+      "key": "answers",
+      "start": 235,
+      "end": 240
+    },
+    {
+      "key": "reference",
+      "start": 241,
+      "end": 241
+    },
+    {
+      "key": "words",
+      "start": 242,
+      "end": 250
+    },
+    {
+      "key": "author",
+      "start": 251,
+      "end": 251
+    },
+    {
+      "key": "farewell",
+      "start": 252,
+      "end": 252
+    }
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "cefr": "A1",
+      "titleKu": "Silav",
+      "titleEn": "Salut",
+      "start": 9,
+      "end": 24,
+      "parts": [
+        {
+          "titleKu": "Silav!",
+          "start": 10
+        },
+        {
+          "titleKu": "Çay û nan",
+          "start": 12
+        },
+        {
+          "titleKu": "Navê te çi ye?",
+          "start": 15
+        },
+        {
+          "titleKu": "Şev baş!",
+          "start": 18
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "cefr": "A1",
+      "titleKu": "Malbat",
+      "titleEn": "La famille",
+      "start": 25,
+      "end": 41,
+      "parts": [
+        {
+          "titleKu": "Malbat û cîran",
+          "start": 26
+        },
+        {
+          "titleKu": "Yek, du, sê",
+          "start": 29
+        },
+        {
+          "titleKu": "Taştê",
+          "start": 32
+        },
+        {
+          "titleKu": "Heye û tune",
+          "start": 34
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "cefr": "A1",
+      "titleKu": "Mal û gund",
+      "titleEn": "La maison et le village",
+      "start": 42,
+      "end": 58,
+      "parts": [
+        {
+          "titleKu": "Ev mala me ye",
+          "start": 43
+        },
+        {
+          "titleKu": "Rengên Sêvanê",
+          "start": 46
+        },
+        {
+          "titleKu": "Li ku ye?",
+          "start": 49
+        },
+        {
+          "titleKu": "Gundê me",
+          "start": 52
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "cefr": "A1",
+      "titleKu": "Bazar",
+      "titleEn": "Le marché",
+      "start": 59,
+      "end": 76,
+      "parts": [
+        {
+          "titleKu": "Em diçin bazarê",
+          "start": 60
+        },
+        {
+          "titleKu": "Çi dixwazî?",
+          "start": 63
+        },
+        {
+          "titleKu": "Bi çend e?",
+          "start": 65
+        },
+        {
+          "titleKu": "Na, naxwazim",
+          "start": 69
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "cefr": "A2",
+      "titleKu": "Roj û dem",
+      "titleEn": "Les jours et l’heure",
+      "start": 77,
+      "end": 95,
+      "parts": [
+        {
+          "titleKu": "Rojên hefteyê",
+          "start": 78
+        },
+        {
+          "titleKu": "Meh û sal",
+          "start": 81
+        },
+        {
+          "titleKu": "Demjimêr çend e?",
+          "start": 84
+        },
+        {
+          "titleKu": "Her roj",
+          "start": 87
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "cefr": "A2",
+      "titleKu": "Bajar",
+      "titleEn": "La ville",
+      "start": 96,
+      "end": 113,
+      "parts": [
+        {
+          "titleKu": "Li bajêr",
+          "start": 97
+        },
+        {
+          "titleKu": "Werin, rûnin!",
+          "start": 99
+        },
+        {
+          "titleKu": "Divê em biçin",
+          "start": 103
+        },
+        {
+          "titleKu": "Bi çi diçî?",
+          "start": 106
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "cefr": "A2",
+      "titleKu": "Hewa û Newroz",
+      "titleEn": "La météo et Newroz",
+      "start": 114,
+      "end": 133,
+      "parts": [
+        {
+          "titleKu": "Hewa çawa ye?",
+          "start": 115
+        },
+        {
+          "titleKu": "Ez ê biçim",
+          "start": 118
+        },
+        {
+          "titleKu": "Govend",
+          "start": 122
+        },
+        {
+          "titleKu": "Newroz pîroz be!",
+          "start": 126
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "cefr": "A2",
+      "titleKu": "Laş û tenduristî",
+      "titleEn": "Le corps et la santé",
+      "start": 134,
+      "end": 153,
+      "parts": [
+        {
+          "titleKu": "Serê min diêşe",
+          "start": 135
+        },
+        {
+          "titleKu": "Ez te dibînim",
+          "start": 138
+        },
+        {
+          "titleKu": "Mezintir, herî mezin",
+          "start": 141
+        },
+        {
+          "titleKu": "Ez ditirsim",
+          "start": 144
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "cefr": "A2",
+      "titleKu": "Duh",
+      "titleEn": "Hier",
+      "start": 154,
+      "end": 173,
+      "parts": [
+        {
+          "titleKu": "Duh çi bû?",
+          "start": 155
+        },
+        {
+          "titleKu": "Berê",
+          "start": 158
+        },
+        {
+          "titleKu": "Pêşî, paşê",
+          "start": 161
+        },
+        {
+          "titleKu": "Wê rojê",
+          "start": 165
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "cefr": "B1",
+      "titleKu": "Zozan",
+      "titleEn": "Les alpages",
+      "start": 174,
+      "end": 193,
+      "parts": [
+        {
+          "titleKu": "Min nan xwar",
+          "start": 175
+        },
+        {
+          "titleKu": "Jiyana zozanê",
+          "start": 178
+        },
+        {
+          "titleKu": "Min dixwar, ez diçûm",
+          "start": 182
+        },
+        {
+          "titleKu": "Me çi kir?",
+          "start": 186
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "cefr": "B1",
+      "titleKu": "Kar û xwendin",
+      "titleEn": "Le travail et l’école",
+      "start": 194,
+      "end": 214,
+      "parts": [
+        {
+          "titleKu": "Karê te çi ye?",
+          "start": 195
+        },
+        {
+          "titleKu": "Me sêv berhev kirine",
+          "start": 198
+        },
+        {
+          "titleKu": "Ji ber ku…",
+          "start": 202
+        },
+        {
+          "titleKu": "Planên me",
+          "start": 206
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "cefr": "B1",
+      "titleKu": "Çîrok û stran",
+      "titleEn": "Contes et chansons",
+      "start": 215,
+      "end": 234,
+      "parts": [
+        {
+          "titleKu": "Şengê û Pengê",
+          "start": 216
+        },
+        {
+          "titleKu": "Mêvan hatin",
+          "start": 219
+        },
+        {
+          "titleKu": "Gotinên pêşiyan",
+          "start": 222
+        },
+        {
+          "titleKu": "Rêya te vekirî be!",
+          "start": 225
+        }
+      ]
+    }
+  ]
+}

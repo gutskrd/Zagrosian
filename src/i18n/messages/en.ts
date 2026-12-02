@@ -277,7 +277,9 @@ export const en = {
       farewell: 'The last page',
     },
     /**
-     * Chapter names, in order; the English ones must match the book (checked in src/lib/book.ts).
+     * Chapter names, in order, for the locales that read another language's edition (Kurmanji and
+     * Persian read the English one); elsewhere the reader names chapters as its own edition does.
+     * The English ones must match the book (checked in src/lib/book.ts).
      */
     chapters: [
       'Hello',

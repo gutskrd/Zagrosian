@@ -2,9 +2,9 @@
  * Plain-text versions of the site for machines: every page as Markdown in every locale (/index.md,
  * /privacy.md, /de/index.md, ...) plus /llms.txt. Homepage text comes from the same messages as the
  * HTML (src/i18n/messages); legal pages are served from their Markdown source (src/content/legal).
- * The book (/book.md) contains its introduction and contents, plus the full page-by-page text in
- * English, from the same edition as the HTML (src/lib/book.ts); other locales introduce it and link
- * to the English text.
+ * The book (/book.md, /de/book.md, ...) contains its introduction, contents and the full page-by-page
+ * text of the visitor's edition, as in the HTML (src/lib/book.ts); Kurmanji and Persian, which show
+ * the English edition, introduce it and link to the English text.
  */
 import { getCollection } from 'astro:content';
 import { defaultLocale, format, legalSlugs, localizePath, locales, messages, navigation, type LegalSlug, type Locale } from '../i18n';
@@ -12,16 +12,14 @@ import { book as bookSite, hevalo, kurdish, site, socialProfiles } from '../site
 import {
   book,
   chapterName,
-  chapters,
   editionDate,
   editionFor,
   editions,
   pageCountText,
-  pages as bookPages,
   pdfFacts,
   pdfPath,
   pdfSize,
-  sections,
+  readerFor,
   type TextBlock,
 } from './book';
 import { answerMarkdown, faq, faqMore } from './faq';
@@ -118,8 +116,8 @@ ${legal.join('\n')}
 }
 
 /**
- * One book page's text as Markdown: headings, speakers, and the Kurmanji and English lines
- * verbatim.
+ * One book page's text as Markdown: headings, speakers, and the Kurmanji lines and their
+ * translation verbatim.
  */
 function blocksMarkdown(blocks: TextBlock[]): string {
   const text = (block: TextBlock) => block.spans.map((span) => span.text).join('');
@@ -140,12 +138,14 @@ function blocksMarkdown(blocks: TextBlock[]): string {
 }
 
 /**
- * Book Markdown: introduction, contents and (in English) the full text. The summary omits the text.
+ * Book Markdown: introduction, contents and the full text of the visitor's edition, or a link to it
+ * where it is another locale's (English for Kurmanji and Persian). The summary omits the text.
  */
 function bookMarkdown(locale: Locale): { markdown: string; summary: string } {
   const t = messages(locale);
   const page = (n: number) => absolute(`${localizePath(locale, '/book')}#page-${n}`);
   const edition = editionFor(locale);
+  const { chapters, sections, pages: bookPages } = readerFor(locale);
   const others = editions
     .filter((other) => other !== edition)
     .map((other) => `[${bookSite.languages[other.lang]}](${absolute(pdfPath(other))}) (${pdfSize(locale, other)})`);
@@ -178,8 +178,9 @@ ${chapterLines.join('\n')}
 
 ${[matter('answers'), matter('reference'), matter('words'), matter('author')].join('\n')}
 `;
-  if (locale !== defaultLocale) {
-    return { markdown: `${intro}\n[${t.book.textView} (English, Kurmancî)](${absolute('/book.md')})\n`, summary: intro };
+  if (edition.lang !== locale) {
+    const link = `[${t.book.textView} (${bookSite.languages[edition.lang]}, Kurmancî)](${absolute(markdownPath(edition.lang, 'book'))})`;
+    return { markdown: `${intro}\n${link}\n`, summary: intro };
   }
   const text = bookPages.map((item) => `### ${format(t.book.pageLabel, { n: String(item.n) })}\n\n${blocksMarkdown(item.blocks)}`);
   return { markdown: `${intro}\n## ${t.book.readerTitle}\n\n${text.join('\n\n')}\n`, summary: intro };

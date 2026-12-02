@@ -2,8 +2,8 @@
  * Zoom for the book reader (index.ts): 1x, 1.5x, 2x and 3x. The pages are laid out larger inside
  * the stage, which then scrolls, so panning is native scrolling (wheel, trackpad, touch, arrow
  * keys); a mouse can also drag. The zoom anchor stays fixed, the zoom persists across page turns
- * (each new page starts at its top left), and images get updated `sizes` so the sharper candidate
- * loads. Browser pinch-zoom is never intercepted.
+ * (each new page starts at its top left, or top right in a right-to-left book), and images get
+ * updated `sizes` so the sharper candidate loads. Browser pinch-zoom is never intercepted.
  */
 
 const ZOOM_LEVELS = [1, 1.5, 2, 3] as const;
@@ -53,9 +53,9 @@ export class Zoom {
     return side === 'left' ? scrollLeft <= 1 : scrollLeft + clientWidth >= scrollWidth - 1;
   }
 
-  /** While zoomed, show a new page from its top left. */
+  /** While zoomed, show a new page from where it starts: top left, or top right in a right-to-left book. */
   toStart() {
-    this.stage.scrollTo(0, 0);
+    this.stage.scrollTo(this.root.hasAttribute('data-rtl') ? this.stage.scrollWidth : 0, 0);
     this.sharpen();
   }
 

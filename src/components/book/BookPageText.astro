@@ -2,17 +2,20 @@
 /**
  * Text content of one book page: what screen readers, search engines and translation tools read
  * instead of the page image, and what the reader's text view shows. The book's own headings are h4
- * (below the page's h3), Kurmanji is marked `lang="ku"` (the rest inherits English), and speakers
- * are set in bold before their line. Each row of the page reads as one line, with pieces separated
- * by " · " ("1 · Silav · Hello · 9").
+ * (below the page's h3), Kurmanji is marked `lang="ku"` (the rest inherits the edition's language),
+ * and speakers are set in bold before their line. Each row of the page reads as one line, with
+ * pieces separated by " · " ("1 · Silav · Hello · 9").
  */
 import type { TextBlock, TextSpan } from '../../lib/book';
 
 interface Props {
   blocks: TextBlock[];
+  /** The edition's direction; in a right-to-left one, Kurmanji is isolated as left-to-right. */
+  dir?: 'ltr' | 'rtl';
 }
 
-const { blocks } = Astro.props;
+const { blocks, dir = 'ltr' } = Astro.props;
+const kurmanji = dir === 'rtl' ? 'ltr' : undefined;
 
 // A speaker and their line form one paragraph. Each row of the page is already one block (joined by
 // Hevalo's export), and the export drops the number badges; any badge that slips through (a bare
@@ -37,10 +40,28 @@ for (let i = 0; i < blocks.length; i++) {
     <Tag class:list={[row.kind === 'label' && 'book__label', row.kind === 'speaker' && 'book__label']}>
       {row.speaker && (
         <>
-          <b>{row.speaker.map((span) => (span.lang === 'ku' ? <span lang="ku">{span.text}</span> : span.text))}</b>{' '}
+          <b>
+            {row.speaker.map((span) =>
+              span.lang === 'ku' ? (
+                <span lang="ku" dir={kurmanji}>
+                  {span.text}
+                </span>
+              ) : (
+                span.text
+              ),
+            )}
+          </b>{' '}
         </>
       )}
-      {row.spans.map((span) => (span.lang === 'ku' ? <span lang="ku">{span.text}</span> : span.text))}
+      {row.spans.map((span) =>
+        span.lang === 'ku' ? (
+          <span lang="ku" dir={kurmanji}>
+            {span.text}
+          </span>
+        ) : (
+          span.text
+        ),
+      )}
     </Tag>
   );
 })}
