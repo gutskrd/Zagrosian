@@ -1,13 +1,13 @@
 {
-  "edition": "2026-12-01.86a82d8b4205",
-  "date": "2026-12-01",
+  "edition": "2026-12-02.f705c2a80c08",
+  "date": "2026-12-02",
   "lang": "fr",
   "dir": "ltr",
   "title": {
     "ku": "Rêya Kurmancî",
     "fr": "La route du kurmancî"
   },
-  "pageCount": 253,
+  "pageCount": 252,
   "pagePt": {
     "w": 419.53,
     "h": 595.28
@@ -17,9 +17,9 @@
     1440
   ],
   "pdf": {
-    "file": "Reya-Kurmanci-Pirtuka-Hevalo-fr-2026-12-01.pdf",
-    "bytes": 3397143,
-    "sha256": "391ce2e7b9a3ada9fd87ba1b015b26e80d75d1ec2286b66f90ba805162c4538f"
+    "file": "Reya-Kurmanci-Pirtuka-Hevalo-fr-2026-12-02.pdf",
+    "bytes": 3396481,
+    "sha256": "7ea8fc064ead1b068397d362497df5031155c65c13f68bd7184717681cfb62c1"
   },
   "sections": [
     {
@@ -54,28 +54,28 @@
     },
     {
       "key": "answers",
-      "start": 236,
-      "end": 241
+      "start": 235,
+      "end": 240
     },
     {
       "key": "reference",
-      "start": 242,
-      "end": 242
+      "start": 241,
+      "end": 241
     },
     {
       "key": "words",
-      "start": 243,
-      "end": 251
+      "start": 242,
+      "end": 250
     },
     {
       "key": "author",
-      "start": 252,
-      "end": 252
+      "start": 251,
+      "end": 251
     },
     {
       "key": "farewell",
-      "start": 253,
-      "end": 253
+      "start": 252,
+      "end": 252
     }
   ],
   "chapters": [
@@ -267,7 +267,7 @@
       "titleKu": "Laş û tenduristî",
       "titleEn": "Le corps et la santé",
       "start": 134,
-      "end": 154,
+      "end": 153,
       "parts": [
         {
           "titleKu": "Serê min diêşe",
@@ -279,11 +279,11 @@
         },
         {
           "titleKu": "Mezintir, herî mezin",
-          "start": 142
+          "start": 141
         },
         {
           "titleKu": "Ez ditirsim",
-          "start": 145
+          "start": 144
         }
       ]
     },
@@ -292,24 +292,24 @@
       "cefr": "A2",
       "titleKu": "Duh",
       "titleEn": "Hier",
-      "start": 155,
-      "end": 174,
+      "start": 154,
+      "end": 173,
       "parts": [
         {
           "titleKu": "Duh çi bû?",
-          "start": 156
+          "start": 155
         },
         {
           "titleKu": "Berê",
-          "start": 159
+          "start": 158
         },
         {
           "titleKu": "Pêşî, paşê",
-          "start": 162
+          "start": 161
         },
         {
           "titleKu": "Wê rojê",
-          "start": 166
+          "start": 165
         }
       ]
     },
@@ -318,24 +318,24 @@
       "cefr": "B1",
       "titleKu": "Zozan",
       "titleEn": "Les alpages",
-      "start": 175,
-      "end": 194,
+      "start": 174,
+      "end": 193,
       "parts": [
         {
           "titleKu": "Min nan xwar",
-          "start": 176
+          "start": 175
         },
         {
           "titleKu": "Jiyana zozanê",
-          "start": 179
+          "start": 178
         },
         {
           "titleKu": "Min dixwar, ez diçûm",
-          "start": 183
+          "start": 182
         },
         {
           "titleKu": "Me çi kir?",
-          "start": 187
+          "start": 186
         }
       ]
     },
@@ -344,24 +344,24 @@
       "cefr": "B1",
       "titleKu": "Kar û xwendin",
       "titleEn": "Le travail et l’école",
-      "start": 195,
-      "end": 215,
+      "start": 194,
+      "end": 214,
       "parts": [
         {
           "titleKu": "Karê te çi ye?",
-          "start": 196
+          "start": 195
         },
         {
           "titleKu": "Me sêv berhev kirine",
-          "start": 199
+          "start": 198
         },
         {
           "titleKu": "Ji ber ku…",
-          "start": 203
+          "start": 202
         },
         {
           "titleKu": "Planên me",
-          "start": 207
+          "start": 206
         }
       ]
     },
@@ -370,24 +370,24 @@
       "cefr": "B1",
       "titleKu": "Çîrok û stran",
       "titleEn": "Contes et chansons",
-      "start": 216,
-      "end": 235,
+      "start": 215,
+      "end": 234,
       "parts": [
         {
           "titleKu": "Şengê û Pengê",
-          "start": 217
+          "start": 216
         },
         {
           "titleKu": "Mêvan hatin",
-          "start": 220
+          "start": 219
         },
         {
           "titleKu": "Gotinên pêşiyan",
-          "start": 223
+          "start": 222
         },
         {
           "titleKu": "Rêya te vekirî be!",
-          "start": 226
+          "start": 225
         }
       ]
     }

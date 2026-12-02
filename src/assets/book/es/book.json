@@ -1,6 +1,6 @@
 {
-  "edition": "2026-12-01.8f436a550052",
-  "date": "2026-12-01",
+  "edition": "2026-12-02.9b44bc0f6870",
+  "date": "2026-12-02",
   "lang": "es",
   "dir": "ltr",
   "title": {
@@ -17,9 +17,9 @@
     1440
   ],
   "pdf": {
-    "file": "Reya-Kurmanci-Pirtuka-Hevalo-es-2026-12-01.pdf",
-    "bytes": 3425585,
-    "sha256": "d20fb2ce29031d0587d0aace401f399ce09944bb6332c6927bab1702e5667368"
+    "file": "Reya-Kurmanci-Pirtuka-Hevalo-es-2026-12-02.pdf",
+    "bytes": 3425846,
+    "sha256": "c752a434e13ea9772396f246830b45ae15855decaecf5f87680d7ed188e09bd7"
   },
   "sections": [
     {

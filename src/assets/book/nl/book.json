@@ -1,13 +1,13 @@
 {
-  "edition": "2026-12-01.72cf95ea57db",
-  "date": "2026-12-01",
+  "edition": "2026-12-02.c4f03c54d72c",
+  "date": "2026-12-02",
   "lang": "nl",
   "dir": "ltr",
   "title": {
     "ku": "Rêya Kurmancî",
     "nl": "De weg van het Kurmancî"
   },
-  "pageCount": 254,
+  "pageCount": 255,
   "pagePt": {
     "w": 419.53,
     "h": 595.28
@@ -17,9 +17,9 @@
     1440
   ],
   "pdf": {
-    "file": "Reya-Kurmanci-Pirtuka-Hevalo-nl-2026-12-01.pdf",
-    "bytes": 3377476,
-    "sha256": "fcb36b53e0ff05bd71bf2af1050a38b8744a9d84f892e35d63fed0c2a8d3f22f"
+    "file": "Reya-Kurmanci-Pirtuka-Hevalo-nl-2026-12-02.pdf",
+    "bytes": 3378662,
+    "sha256": "03b7939deff36f1e1f74ea2c7202eddbef2385301db326878a47ba51362287d4"
   },
   "sections": [
     {
@@ -54,28 +54,28 @@
     },
     {
       "key": "answers",
-      "start": 237,
-      "end": 242
-    },
-    {
-      "key": "reference",
-      "start": 243,
+      "start": 238,
       "end": 243
     },
     {
-      "key": "words",
+      "key": "reference",
       "start": 244,
-      "end": 252
+      "end": 244
     },
     {
-      "key": "author",
-      "start": 253,
+      "key": "words",
+      "start": 245,
       "end": 253
     },
     {
-      "key": "farewell",
+      "key": "author",
       "start": 254,
       "end": 254
+    },
+    {
+      "key": "farewell",
+      "start": 255,
+      "end": 255
     }
   ],
   "chapters": [
@@ -345,7 +345,7 @@
       "titleKu": "Kar û xwendin",
       "titleEn": "Werk en school",
       "start": 196,
-      "end": 215,
+      "end": 216,
       "parts": [
         {
           "titleKu": "Karê te çi ye?",
@@ -357,11 +357,11 @@
         },
         {
           "titleKu": "Ji ber ku…",
-          "start": 204
+          "start": 205
         },
         {
           "titleKu": "Planên me",
-          "start": 207
+          "start": 208
         }
       ]
     },
@@ -370,24 +370,24 @@
       "cefr": "B1",
       "titleKu": "Çîrok û stran",
       "titleEn": "Verhalen en liedjes",
-      "start": 216,
-      "end": 236,
+      "start": 217,
+      "end": 237,
       "parts": [
         {
           "titleKu": "Şengê û Pengê",
-          "start": 217
+          "start": 218
         },
         {
           "titleKu": "Mêvan hatin",
-          "start": 220
+          "start": 221
         },
         {
           "titleKu": "Gotinên pêşiyan",
-          "start": 223
+          "start": 224
         },
         {
           "titleKu": "Rêya te vekirî be!",
-          "start": 226
+          "start": 227
         }
       ]
     }

@@ -1,13 +1,13 @@
 {
-  "edition": "2026-12-01.11045c8736e7",
-  "date": "2026-12-01",
+  "edition": "2026-12-02.a22a05e23dc2",
+  "date": "2026-12-02",
   "lang": "ckb",
   "dir": "rtl",
   "title": {
     "ku": "Rêya Kurmancî",
     "ckb": "ڕێگای کورمانجی"
   },
-  "pageCount": 238,
+  "pageCount": 237,
   "pagePt": {
     "w": 419.53,
     "h": 595.28
@@ -17,9 +17,9 @@
     1440
   ],
   "pdf": {
-    "file": "Reya-Kurmanci-Pirtuka-Hevalo-ckb-2026-12-01.pdf",
-    "bytes": 4089306,
-    "sha256": "d090f564e451554f96a3c1b3fe740d64b254b09a69a4acf19a1b3fd9c8a36d97"
+    "file": "Reya-Kurmanci-Pirtuka-Hevalo-ckb-2026-12-02.pdf",
+    "bytes": 4104572,
+    "sha256": "ca44bd5ebfd3732a92fc1756cecd01568f50f2bcbccfa015d1ef8357a863ad54"
   },
   "sections": [
     {
@@ -54,28 +54,28 @@
     },
     {
       "key": "answers",
-      "start": 222,
-      "end": 226
+      "start": 221,
+      "end": 225
     },
     {
       "key": "reference",
-      "start": 227,
-      "end": 227
+      "start": 226,
+      "end": 226
     },
     {
       "key": "words",
-      "start": 228,
-      "end": 236
+      "start": 227,
+      "end": 235
     },
     {
       "key": "author",
-      "start": 237,
-      "end": 237
+      "start": 236,
+      "end": 236
     },
     {
       "key": "farewell",
-      "start": 238,
-      "end": 238
+      "start": 237,
+      "end": 237
     }
   ],
   "chapters": [
@@ -319,7 +319,7 @@
       "titleKu": "Zozan",
       "titleEn": "زۆزان",
       "start": 164,
-      "end": 183,
+      "end": 182,
       "parts": [
         {
           "titleKu": "Min nan xwar",
@@ -331,11 +331,11 @@
         },
         {
           "titleKu": "Min dixwar, ez diçûm",
-          "start": 172
+          "start": 171
         },
         {
           "titleKu": "Me çi kir?",
-          "start": 176
+          "start": 175
         }
       ]
     },
@@ -344,24 +344,24 @@
       "cefr": "B1",
       "titleKu": "Kar û xwendin",
       "titleEn": "کار و خوێندن",
-      "start": 184,
-      "end": 202,
+      "start": 183,
+      "end": 201,
       "parts": [
         {
           "titleKu": "Karê te çi ye?",
-          "start": 185
+          "start": 184
         },
         {
           "titleKu": "Me sêv berhev kirine",
-          "start": 188
+          "start": 187
         },
         {
           "titleKu": "Ji ber ku…",
-          "start": 191
+          "start": 190
         },
         {
           "titleKu": "Planên me",
-          "start": 195
+          "start": 194
         }
       ]
     },
@@ -370,24 +370,24 @@
       "cefr": "B1",
       "titleKu": "Çîrok û stran",
       "titleEn": "چیرۆک و گۆرانی",
-      "start": 203,
-      "end": 221,
+      "start": 202,
+      "end": 220,
       "parts": [
         {
           "titleKu": "Şengê û Pengê",
-          "start": 204
+          "start": 203
         },
         {
           "titleKu": "Mêvan hatin",
-          "start": 207
+          "start": 206
         },
         {
           "titleKu": "Gotinên pêşiyan",
-          "start": 210
+          "start": 209
         },
         {
           "titleKu": "Rêya te vekirî be!",
-          "start": 213
+          "start": 212
         }
       ]
     }

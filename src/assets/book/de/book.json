@@ -1,11 +1,11 @@
 {
-  "edition": "2026-12-01.32ce404472e2",
-  "date": "2026-12-01",
+  "edition": "2026-12-02.620e494dc468",
+  "date": "2026-12-02",
   "lang": "de",
   "dir": "ltr",
   "title": {
     "ku": "Rêya Kurmancî",
-    "de": "Der Kurmancî-Weg"
+    "de": "Der Weg ins Kurmancî"
   },
   "pageCount": 260,
   "pagePt": {
@@ -17,9 +17,9 @@
     1440
   ],
   "pdf": {
-    "file": "Reya-Kurmanci-Pirtuka-Hevalo-de-2026-12-01.pdf",
-    "bytes": 3448951,
-    "sha256": "3fb66f48ffd4219409036d3ad756cb5d43f363751e66a56b8f0d37c1257b1036"
+    "file": "Reya-Kurmanci-Pirtuka-Hevalo-de-2026-12-02.pdf",
+    "bytes": 3449597,
+    "sha256": "20de55c864c04aab851215bd9d275629c9c5e60c380c56600d8848c0afcc357d"
   },
   "sections": [
     {

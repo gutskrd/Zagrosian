@@ -1,13 +1,13 @@
 {
-  "edition": "2026-12-01.d4944e0aa90f",
-  "date": "2026-12-01",
+  "edition": "2026-12-02.397605b745de",
+  "date": "2026-12-02",
   "lang": "tr",
   "dir": "ltr",
   "title": {
     "ku": "Rêya Kurmancî",
     "tr": "Kurmancî Yolu"
   },
-  "pageCount": 244,
+  "pageCount": 245,
   "pagePt": {
     "w": 419.53,
     "h": 595.28
@@ -17,9 +17,9 @@
     1440
   ],
   "pdf": {
-    "file": "Reya-Kurmanci-Pirtuka-Hevalo-tr-2026-12-01.pdf",
-    "bytes": 3404846,
-    "sha256": "d6c3336c1a2c3cdd2f965794990d8e563cf70c7ef67dc491ec6bce7bbe2f3d0d"
+    "file": "Reya-Kurmanci-Pirtuka-Hevalo-tr-2026-12-02.pdf",
+    "bytes": 3407224,
+    "sha256": "e0a5c65eec3a87977d1a10cda21300cb6f1ffc3d3992b799142db3a595883b30"
   },
   "sections": [
     {
@@ -54,28 +54,28 @@
     },
     {
       "key": "answers",
-      "start": 227,
-      "end": 232
-    },
-    {
-      "key": "reference",
-      "start": 233,
+      "start": 228,
       "end": 233
     },
     {
-      "key": "words",
+      "key": "reference",
       "start": 234,
-      "end": 242
+      "end": 234
     },
     {
-      "key": "author",
-      "start": 243,
+      "key": "words",
+      "start": 235,
       "end": 243
     },
     {
-      "key": "farewell",
+      "key": "author",
       "start": 244,
       "end": 244
+    },
+    {
+      "key": "farewell",
+      "start": 245,
+      "end": 245
     }
   ],
   "chapters": [
@@ -119,11 +119,11 @@
         },
         {
           "titleKu": "Yek, du, sê",
-          "start": 28
+          "start": 27
         },
         {
           "titleKu": "Taştê",
-          "start": 31
+          "start": 30
         },
         {
           "titleKu": "Heye û tune",
@@ -345,7 +345,7 @@
       "titleKu": "Kar û xwendin",
       "titleEn": "İş ve okul",
       "start": 189,
-      "end": 206,
+      "end": 207,
       "parts": [
         {
           "titleKu": "Karê te çi ye?",
@@ -370,24 +370,24 @@
       "cefr": "B1",
       "titleKu": "Çîrok û stran",
       "titleEn": "Hikâyeler ve şarkılar",
-      "start": 207,
-      "end": 226,
+      "start": 208,
+      "end": 227,
       "parts": [
         {
           "titleKu": "Şengê û Pengê",
-          "start": 208
+          "start": 209
         },
         {
           "titleKu": "Mêvan hatin",
-          "start": 211
+          "start": 212
         },
         {
           "titleKu": "Gotinên pêşiyan",
-          "start": 214
+          "start": 215
         },
         {
           "titleKu": "Rêya te vekirî be!",
-          "start": 217
+          "start": 218
         }
       ]
     }
