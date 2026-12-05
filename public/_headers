@@ -148,19 +148,23 @@
 
 # Hevalo's book, a PDF per learner language: downloaded under its own filename
 # (taken from the URL; BookDownload.astro also sets `download`), noindex like
-# the Markdown versions (the book page is what gets indexed). Served as
-# application/octet-stream: browsers with a built-in PDF viewer (mobile Safari,
-# Firefox, most iOS browsers) tend to open PDFs even when asked to save them.
-# The .pdf extension still makes the OS open the saved file as a PDF. No
-# Content-Language, since each file is in Kurmanji and its own learner
-# language. The old single PDF's address redirects to the English one
-# (public/_redirects, written by scripts/book.mjs).
+# the Markdown versions (the book page is what gets indexed). Served as what it
+# is, application/pdf, as an attachment: browsers that can save files save it,
+# and those that can't (the in-app browsers of Instagram, TikTok and the like)
+# show it in their PDF viewer, where it can still be saved. A generic binary
+# type made those show the file's raw bytes as text instead. The pages' CSP and
+# cross-origin isolation are for HTML and can leave a PDF viewer blank, so the
+# PDFs go without them. No Content-Language, since each file is in Kurmanji and
+# its own learner language. The old single PDF's address redirects to the
+# English one (public/_redirects, written by scripts/book.mjs).
 /book/*.pdf
   ! Content-Type
-  Content-Type: application/octet-stream
+  Content-Type: application/pdf
   Content-Disposition: attachment
   X-Robots-Tag: noindex
   ! Content-Language
+  ! Content-Security-Policy
+  ! Cross-Origin-Embedder-Policy
 
 # Prerender same-site pages on hover or tap so they open instantly (Chrome and
 # Edge). Delivered as a header, so no inline script is needed.

@@ -70,8 +70,9 @@ edition too. Everything is a plain link, so it works without JavaScript.
   - a chapter name for Kurmanji or Persian, or an English one that differs from the book;
   - a plural form;
   - a PDF, or its size.
-- **The PDFs** are served as attachments (`application/octet-stream`) with `noindex`, and are
-  excluded from prerendering.
+- **The PDFs** are served as attachments (`application/pdf`) with `noindex`, without the pages'
+  CSP and cross-origin isolation, and are excluded from prerendering. In-app browsers that can't
+  save files show them in their PDF viewer; a generic binary type made those show raw bytes.
 - **Old addresses:** the single PDF's old address, `/book/reya-kurmanci.pdf`, and the PDFs of
   earlier editions redirect (301) to the current edition in the same language, or else the English
   one. The import keeps `public/_redirects` up to date, so links already shared keep working.

@@ -79,11 +79,15 @@ test.describe('serving', () => {
       const response = await request.get(`/book/${edition.file}`);
       expect(response.status(), edition.file).toBe(200);
       const headers = response.headers();
-      // Generic binary type, so browsers with a built-in PDF viewer save the file instead of opening
-      // it.
-      expect(headers['content-type']).toBe('application/octet-stream');
+      // A PDF, saved where the browser can save files and shown in its PDF viewer where it can't (in
+      // the in-app browsers of social apps), never shown as text; without the pages' CSP and
+      // cross-origin isolation, which can leave a PDF viewer blank.
+      expect(headers['content-type']).toBe('application/pdf');
       expect(headers['content-disposition']).toContain('attachment');
       expect(headers['x-robots-tag']).toBe('noindex');
+      expect(headers['x-content-type-options']).toBe('nosniff');
+      expect(headers['content-security-policy']).toBeUndefined();
+      expect(headers['cross-origin-embedder-policy']).toBeUndefined();
       expect((await response.body()).length).toBe(edition.bytes);
     }
     const old = await request.get('/book/reya-kurmanci.pdf', { maxRedirects: 0 });

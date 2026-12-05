@@ -9,8 +9,8 @@
  * toolbar and contents menu: a small button, round and icon-only in the phone toolbar.
  *
  * Plain links with `download` and a native disclosure, so everything works without JS. The server
- * also sends each file as an attachment for browsers that ignore the attribute, with a generic
- * binary type so browsers with a built-in PDF viewer save it instead of opening it (public/_headers).
+ * also sends each file as an attachment for browsers that ignore the attribute; browsers that can't
+ * save files at all (in-app browsers) show it in their PDF viewer instead (public/_headers).
  */
 import { i18n } from '../../i18n';
 import { editionFor, editions, pdfFacts, pdfFactsParts, pdfPath, pdfSize } from '../../lib/book';
