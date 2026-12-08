@@ -1,14 +1,14 @@
 ---
 title: Gebruiksvoorwaarden
 description: De voorwaarden die gelden wanneer u zagrosian.com gebruikt.
-updated: 2026-11-12
+updated: 2026-12-08
 ---
 
-Deze voorwaarden gelden voor uw gebruik van zagrosian.com (de „website”), die wordt beheerd door Zagrosian, gevestigd in Nederland. Door de website te gebruiken, gaat u akkoord met deze voorwaarden. Als u niet akkoord gaat, gebruik de website dan niet.
+Deze voorwaarden gelden voor uw gebruik van zagrosian.com (de „website”), die wordt beheerd door Zagrosian, een eenmanszaak ingeschreven in Nederland; het adres en het KvK-nummer staan onderaan elke pagina. Door de website te gebruiken, gaat u akkoord met deze voorwaarden. Als u niet akkoord gaat, gebruik de website dan niet.
 
 ## Onze producten
 
-De website geeft informatie over Zagrosian en zijn producten. Voor Hevalo en onze andere producten gelden eigen voorwaarden wanneer u ze gebruikt. Deze voorwaarden zijn daarop niet van toepassing.
+De website geeft informatie over Zagrosian en Hevalo. Voor Hevalo gelden eigen voorwaarden, op [hevalo.app/terms](https://hevalo.app/terms), wanneer u het gebruikt. Deze voorwaarden zijn daarop niet van toepassing.
 
 ## Gebruik van de website
 
@@ -18,6 +18,10 @@ U bent van harte welkom om de website te bekijken en links ernaar te delen. Bij 
 - proberen zonder toestemming toegang te krijgen tot de website of de systemen waarop die draait, of de website verstoren of overbelasten, behalve bij beveiligingsonderzoek te goeder trouw volgens ons [beveiligingsbeleid](/nl/security);
 - geautomatiseerde hulpmiddelen gebruiken om de website te benaderen op een manier die haar onredelijk zwaar belast (normale indexering door zoekmachines is toegestaan);
 - de website, of onze namen en logo’s, zo presenteren dat de indruk ontstaat van een aanbeveling of band die niet bestaat.
+
+## Het boek van Hevalo
+
+Het boek van Hevalo, Rêya Kurmancî, is gratis. U mag het op de website lezen, downloaden, afdrukken en exemplaren aan anderen geven, bijvoorbeeld aan een klas, zolang het ongewijzigd en gratis blijft. U mag het niet verkopen, en het niet, of een gewijzigde versie ervan, als uw eigen werk uitgeven.
 
 ## Intellectueel eigendom
 

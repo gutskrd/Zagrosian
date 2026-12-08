@@ -1,14 +1,14 @@
 ---
 title: Condiciones de uso
 description: Las condiciones que se aplican cuando usas zagrosian.com.
-updated: 2026-11-12
+updated: 2026-12-08
 ---
 
-Estas condiciones se aplican al uso que hagas de zagrosian.com (el «sitio web»), gestionado por Zagrosian, con sede en los Países Bajos. Al usar el sitio web, aceptas estas condiciones. Si no las aceptas, no lo uses.
+Estas condiciones se aplican al uso que hagas de zagrosian.com (el «sitio web»), gestionado por Zagrosian, una empresa individual inscrita en los Países Bajos, cuya dirección y número de la KvK figuran al pie de cada página. Al usar el sitio web, aceptas estas condiciones. Si no las aceptas, no lo uses.
 
 ## Nuestros productos
 
-El sitio web ofrece información sobre Zagrosian y sus productos. Hevalo y nuestros demás productos tienen sus propias condiciones, que se aplican cuando los usas. Estas condiciones no los cubren.
+El sitio web ofrece información sobre Zagrosian y Hevalo. Hevalo tiene sus propias condiciones, en [hevalo.app/terms](https://hevalo.app/terms), que se aplican cuando lo usas. Estas condiciones no lo cubren.
 
 ## Uso del sitio web
 
@@ -18,6 +18,10 @@ Puedes navegar por el sitio web y compartir enlaces a él con total libertad. Al
 - intentar acceder sin autorización al sitio web o a los sistemas que lo alojan, ni interrumpirlo o sobrecargarlo, salvo en el caso de investigaciones de seguridad realizadas de buena fe conforme a nuestra [política de seguridad](/es/security);
 - usar herramientas automatizadas para acceder al sitio web de forma que le suponga una carga excesiva (la indexación habitual de los motores de búsqueda está permitida);
 - presentar el sitio web, o nuestros nombres y logotipos, de forma que sugiera un respaldo o una vinculación que no existe.
+
+## El libro de Hevalo
+
+El libro de Hevalo, Rêya Kurmancî, es gratuito. Puedes leerlo en el sitio web, descargarlo, imprimirlo y dar copias a otras personas, por ejemplo a una clase, siempre que siga sin cambios y gratuito. No puedes venderlo ni publicarlo, ni publicar una versión modificada, como si fuera tuyo.
 
 ## Propiedad intelectual
 

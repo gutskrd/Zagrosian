@@ -1,14 +1,14 @@
 ---
 title: Nutzungsbedingungen
 description: Die Bedingungen, die für die Nutzung von zagrosian.com gelten.
-updated: 2026-11-12
+updated: 2026-12-08
 ---
 
-Diese Bedingungen gelten für Ihre Nutzung von zagrosian.com (die „Website“), die von Zagrosian mit Sitz in den Niederlanden betrieben wird. Indem Sie die Website nutzen, erklären Sie sich mit diesen Bedingungen einverstanden. Wenn Sie nicht einverstanden sind, nutzen Sie die Website bitte nicht.
+Diese Bedingungen gelten für Ihre Nutzung von zagrosian.com (die „Website“), die von Zagrosian betrieben wird, einem in den Niederlanden eingetragenen Einzelunternehmen, dessen Anschrift und KvK-Nummer unten auf jeder Seite stehen. Indem Sie die Website nutzen, erklären Sie sich mit diesen Bedingungen einverstanden. Wenn Sie nicht einverstanden sind, nutzen Sie die Website bitte nicht.
 
 ## Unsere Produkte
 
-Die Website informiert über Zagrosian und die Produkte des Unternehmens. Für Hevalo und unsere anderen Produkte gelten eigene Bedingungen, die bei deren Nutzung Anwendung finden. Diese Bedingungen erstrecken sich nicht auf sie.
+Die Website informiert über Zagrosian und Hevalo. Für Hevalo gelten eigene Bedingungen, unter [hevalo.app/terms](https://hevalo.app/terms), die bei seiner Nutzung Anwendung finden. Diese Bedingungen erstrecken sich nicht darauf.
 
 ## Nutzung der Website
 
@@ -18,6 +18,10 @@ Sie können die Website gerne besuchen und Links darauf teilen. Bei der Nutzung 
 - versuchen, sich unbefugten Zugang zur Website oder zu den Systemen zu verschaffen, auf denen sie betrieben wird, oder sie stören oder überlasten, ausgenommen gutgläubige Sicherheitsforschung im Rahmen unserer [Sicherheitsrichtlinie](/de/security);
 - automatisierte Werkzeuge verwenden, um auf eine Weise auf die Website zuzugreifen, die sie unangemessen belastet (die übliche Indexierung durch Suchmaschinen ist erlaubt);
 - die Website oder unsere Namen und Logos so darstellen, dass der Eindruck einer Empfehlung oder Verbindung entsteht, die nicht besteht.
+
+## Hevalos Buch
+
+Hevalos Buch, Rêya Kurmancî, ist kostenlos. Sie dürfen es auf der Website lesen, herunterladen, ausdrucken und Exemplare an andere weitergeben, zum Beispiel an eine Klasse, solange es unverändert und kostenlos bleibt. Sie dürfen es nicht verkaufen und es oder eine veränderte Fassung davon nicht als Ihr eigenes Werk veröffentlichen.
 
 ## Geistiges Eigentum
 

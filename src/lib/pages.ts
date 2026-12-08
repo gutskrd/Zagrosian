@@ -74,10 +74,13 @@ ${t.hero.lead}
 
 ${t.hevalo.category}. ${t.hevalo.description}
 
+${t.hevalo.inside.map((item) => `- **${item.title}.** ${item.text}`).join('\n')}
+
 > *${kurdish.proverb}*${t.hevalo.proverb ? ` (${t.hevalo.proverb})` : ''}
 > — ${kurdish.proverbSource}${t.hevalo.proverbSource ? `, ${t.hevalo.proverbSource}` : ''}
 
 - ${t.hevalo.dialectsLabel}: ${t.hevalo.dialects}
+- ${t.hevalo.priceLabel}: ${t.hevalo.price}
 - ${t.hevalo.website}: [${hevalo.domain}](${hevalo.url})
 - ${t.hevalo.platformsLabel}: ${t.hevalo.comingSoon}
 
@@ -263,7 +266,7 @@ export async function llmsTxt(): Promise<string> {
 > ${t.meta.description}
 
 - Headquarters: ${t.about.headquarters}
-- Products: ${hevalo.name} (${hevalo.url}): ${t.hevalo.category}. Website: ${hevalo.domain}; iOS and Android apps coming soon.
+- Products: ${hevalo.name} (${hevalo.url}): ${t.hevalo.category}. Free to learn in the browser at ${hevalo.domain}; iOS and Android apps coming soon.
 - Contact: ${site.emails.contact} (general and press)
 - Social media: ${social}
 - Languages: ${locales.map((locale) => locale.englishName).join(', ')}

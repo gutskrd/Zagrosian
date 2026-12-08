@@ -1,7 +1,7 @@
 ---
 title: Política de privacidad
 description: Cómo trata Zagrosian los datos personales cuando visitas zagrosian.com, te pones en contacto con nosotros o visitas nuestros perfiles en redes sociales.
-updated: 2026-11-30
+updated: 2026-12-08
 ---
 
 Esta política explica qué datos personales tratamos cuando visitas zagrosian.com, te pones en contacto con nosotros o visitas nuestros perfiles en redes sociales, por qué los tratamos y qué derechos tienes. Como recogemos muy pocos datos, es breve.
@@ -17,11 +17,11 @@ Esta política explica qué datos personales tratamos cuando visitas zagrosian.c
 
 ## Quiénes somos
 
-Zagrosian, con sede en los Países Bajos, decide cómo y para qué se tratan los datos personales descritos en esta política; es decir, es el «responsable del tratamiento» según el Reglamento General de Protección de Datos (RGPD).
+Zagrosian decide cómo y para qué se tratan los datos personales descritos en esta política; es decir, es el «responsable del tratamiento» según el Reglamento General de Protección de Datos (RGPD). Zagrosian es una empresa individual inscrita en la Cámara de Comercio de los Países Bajos (KvK), que también opera con el nombre Hevalo; su dirección y su número de la KvK figuran al pie de cada página.
 
 Para cualquier cuestión relacionada con esta política, incluidas las solicitudes sobre tus datos personales, escribe a [privacy@zagrosian.com](mailto:privacy@zagrosian.com). No estamos obligados a designar un delegado de protección de datos y no lo hemos hecho.
 
-Esta política se aplica únicamente a zagrosian.com. Hevalo y nuestros demás productos tienen sus propias políticas de privacidad.
+Esta política se aplica únicamente a zagrosian.com. Hevalo tiene su propia política de privacidad, en [hevalo.app/privacy](https://hevalo.app/privacy).
 
 ## Qué datos tratamos y por qué
 
@@ -30,6 +30,8 @@ Esta política se aplica únicamente a zagrosian.com. Hevalo y nuestros demás p
 Cuando abres una página, tu navegador envía automáticamente la información técnica necesaria para mostrarla: tu dirección IP, la fecha y hora de la solicitud, la página solicitada, tu navegador y sistema operativo y, en su caso, la página desde la que llegaste.
 
 Nuestro proveedor de alojamiento, Cloudflare, utiliza esta información para ofrecer el sitio web, mantenerlo disponible y protegerlo frente a ataques y abusos, por ejemplo filtrando el tráfico malicioso. Nosotros no guardamos registros del servidor. En nuestra cuenta de Cloudflare podemos ver estadísticas agregadas, como el número de solicitudes y los países de los que proceden, que no permiten identificarte.
+
+Todo lo que hay en zagrosian.com, incluidas las fuentes, viene de zagrosian.com: ninguna página carga nada de otra empresa. Descargar el libro de Hevalo es una petición como cualquier otra: no registramos quién lo descarga.
 
 **Base jurídica:** nuestro interés legítimo en mantener un sitio web seguro y fiable (artículo 6.1.f) del RGPD).
 

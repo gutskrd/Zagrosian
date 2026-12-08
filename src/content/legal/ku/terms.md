@@ -1,14 +1,14 @@
 ---
 title: Şertên bikaranînê
 description: Şertên ku dema hûn zagrosian.com bi kar tînin derbasdar in.
-updated: 2026-11-12
+updated: 2026-12-08
 ---
 
-Ev şert ji bo bikaranîna we ya zagrosian.com (“malper”) derbasdar in. Malper ji aliyê Zagrosian ve tê birêvebirin, ku navenda wê li Holendayê ye. Bi bikaranîna malperê, hûn van şertan qebûl dikin. Heke hûn wan qebûl nakin, ji kerema xwe malperê bi kar neynin.
+Ev şert ji bo bikaranîna we ya zagrosian.com (“malper”) derbasdar in. Malper ji aliyê Zagrosian ve tê birêvebirin, karsaziyeke kesane ya li Holendayê qeydkirî, ku navnîşan û hejmara wê ya KvK li binê her rûpelê ne. Bi bikaranîna malperê, hûn van şertan qebûl dikin. Heke hûn wan qebûl nakin, ji kerema xwe malperê bi kar neynin.
 
 ## Berhemên me
 
-Malper agahiyan li ser Zagrosian û berhemên wê dide. Hevalo û berhemên me yên din xwedî şertên xwe ne, ku dema hûn wan bi kar tînin derbasdar in. Ev şert wan nagirin nav xwe.
+Malper agahiyan li ser Zagrosian û Hevalo dide. Hevalo xwedî şertên xwe ye, li [hevalo.app/terms](https://hevalo.app/terms), ku dema hûn wî bi kar tînin derbasdar in. Ev şert wî nagirin nav xwe.
 
 ## Bikaranîna malperê
 
@@ -18,6 +18,10 @@ Hûn dikarin bi azadî li malperê bigerin û girêdanên wê parve bikin. Dema 
 - hewl nedin ku bê destûr xwe bigihînin malperê an pergalên ku wê host dikin, an wê têk nedin an zêde bar nekin, ji bilî lêkolînên ewlekariyê yên bi niyeta baş ku li gorî [polîtîkaya me ya ewlekariyê](/ku/security) tên kirin;
 - amûrên otomatîk bi awayekî ku barekî ne maqûl dixe ser malperê bi kar neynin (îndekskirina asayî ya motorên lêgerînê bê pirsgirêk e);
 - malperê, an nav û logoyên me, bi awayekî ku piştgirî an têkiliyeke ku tune ye nîşan bide pêşkêş nekin.
+
+## Pirtûka Hevalo
+
+Pirtûka Hevalo, Rêya Kurmancî, belaş e. Hûn dikarin wê li ser malperê bixwînin, daxin, çap bikin û kopiyên wê bidin kesên din, wek polekê, bi şertê ku neguhertî û belaş bimîne. Hûn nikarin wê bifroşin, an wê yan jî guhertoyeke wê ya guhertî wek ya xwe biweşînin.
 
 ## Milkê fikrî
 

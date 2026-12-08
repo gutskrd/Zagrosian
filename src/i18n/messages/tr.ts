@@ -5,7 +5,7 @@ export const tr: Messages = {
     title: 'Zagrosian — Günlük yaşam için teknoloji',
     tagline: 'Günlük yaşam için teknoloji.',
     description:
-      'Zagrosian, Hollanda merkezli bağımsız bir teknoloji şirketidir. Kürtçe öğrenme uygulaması Hevalo’dan başlayarak tüketicilere yönelik ürünler tasarlıyor ve geliştiriyoruz.',
+      'Zagrosian, Hollanda’da bağımsız bir teknoloji şirketidir. İnsanların birlikte Kürtçe öğrendiği Hevalo’yu yapıyoruz; tarayıcıda ücretsiz.',
   },
   common: {
     skipToContent: 'İçeriğe geç',
@@ -56,21 +56,35 @@ export const tr: Messages = {
   },
   hero: {
     headline: ['Günlük yaşam', 'için teknoloji.'],
-    lead: 'Zagrosian, Hollanda merkezli bağımsız bir teknoloji şirketidir. Kürtçe öğrenme uygulaması Hevalo’dan başlayarak tüketicilere yönelik ürünler tasarlıyor ve geliştiriyoruz.',
-    products: 'Ürünlerimiz',
+    lead: 'Zagrosian, Hollanda’da bağımsız bir teknoloji şirketidir. İnsanların birlikte Kürtçe öğrendiği Hevalo’yu yapıyoruz: her seferinde birkaç kelime.',
+    products: 'Hevalo ile tanışın',
     logoAlt: 'Zagrosian logosu: birbirine uzanan iki el',
   },
   hevalo: {
     eyebrow: 'Ürünler',
-    category: 'Kürtçe öğrenme',
+    category: 'Bir arkadaşla Kürtçe öğrenin',
     description:
-      'Kısa dersler ve arkadaşlarla oynanan oyunlarla Kürtçe öğreten bir uygulama. İlk olarak Kurmanci lehçesinde sunuluyor; diğer lehçeler de planlanıyor.',
+      'Oyunlara, mektuplara ve sevdiğiniz insanlarla sohbetlere açılan kısa dersler. Bugünden tarayıcınızda ücretsiz; iPhone ve Android uygulamaları yolda.',
     visit: 'hevalo.app’i ziyaret et',
     readBook: 'Hevalo’nun kitabını ücretsiz okuyun',
     website: 'Web sitesi',
     comingSoon: 'Çok yakında',
     dialectsLabel: 'Lehçeler',
     dialects: 'Önce Kurmanci, diğerleri planlanıyor',
+    priceLabel: 'Ücret',
+    price: 'Ücretsiz',
+    inside: [
+      {
+        title: 'Bir yere varan dersler',
+        text: 'Öğrendiğiniz her kelimenin gidecek bir yeri var: bir arkadaşla oyun, bir mektup, yolunuzdaki bir sonraki durak.',
+      },
+      {
+        title: 'Güvercinle mektuplar',
+        text: 'Arkadaşlarınıza ve mektup arkadaşlarınıza Kürtçe yazın; size cevap veren biriyle pratik yapın.',
+      },
+      { title: 'Büyüyen bir ağaç', text: 'Her ders ağacınızı sular. Bir hafta ara verirseniz solar ama asla ölmez.' },
+      { title: 'Kürt efsaneleri', text: 'Demirci Kawa, Şahmaran, Mem û Zîn: zor kelimeleri açıklanmış eski hikâyeler.' },
+    ],
     platformsLabel: 'iOS ve Android',
     proverb: 'Ağaç köküyle, insan diliyle yeşerir.',
     proverbSource: 'Kürt atasözü',
@@ -81,8 +95,9 @@ export const tr: Messages = {
   motto: 'Hayat Kürtçe daha tatlı.',
   about: {
     eyebrow: 'Hakkımızda',
-    mission: 'Misyonumuz, insanların her gün kullanmaktan keyif aldığı yazılımlar geliştirmek: sade, gizliliğe saygılı ve net.',
-    approach: 'Zagrosian özel bir şirkettir. Ürünlerimizi kendi bünyemizde tasarlıyor ve geliştiriyoruz.',
+    mission: 'İyi bir yazılım iyi bir komşu gibi olmalı: yardımsever, ağzı sıkı ve size bir şey satmak için hiç acelesi olmayan.',
+    approach:
+      'Zagrosian küçük, özel bir şirket; memnun edilecek yatırımcısı yok. Her şeyi kendimiz tasarlayıp geliştiriyoruz ve on şeyi gürültüyle yapmaktansa tek bir şeyi iyi yapmayı tercih ediyoruz.',
     headquartersLabel: 'Merkez',
     headquarters: 'Hollanda',
     productsLabel: 'Ürünler',
@@ -103,20 +118,30 @@ export const tr: Messages = {
       {
         question: 'Zagrosian ne yapar?',
         answer:
-          'Zagrosian, Hollanda merkezli, bağımsız ve özel bir teknoloji şirketidir. Tüketicilere yönelik ürünleri kendi bünyemizde tasarlıyor ve geliştiriyoruz. İlk ürünümüz, Kürtçe öğrenme uygulaması Hevalo’dur.',
+          'Günlük hayat için yazılım yapıyoruz ve işe yakından başladık: insanların birlikte Kürtçe öğrendiği Hevalo ile. Zagrosian bağımsız, özel sermayeli ve Hollanda merkezlidir.',
       },
       {
         question: 'Hevalo nedir?',
         answer:
-          'Hevalo, kısa dersler ve arkadaşlarla oynanan oyunlarla Kürtçe öğreten bir uygulamadır. Hevalo’yu {hevalo} adresinde bulabilirsiniz.',
+          'Başkalarıyla birlikte Kürtçe öğrenilen bir yer: kısa dersler, arkadaşlarınıza karşı kelime oyunları, posta güvercinleriyle mektuplar, öğrendikçe büyüyen bir ağaç ve okunacak Kürt efsaneleri. Ücretsizdir: {hevalo}.',
       },
       {
         question: 'Hevalo hangi Kürtçe lehçelerini öğretiyor?',
-        answer: 'Hevalo, Kurmanci ile başlıyor. Diğer lehçeler de planlanıyor.',
+        answer:
+          'Önce Kurmanci, Latin alfabesiyle. Hevalo’nun tüm arayüzü Soranice de kullanılabilir ve başka Kürtçe varyantlarda kurslar da gelecek.',
       },
       {
         question: 'Hevalo iOS ve Android’de var mı?',
-        answer: 'Henüz değil. Yerel uygulamalar geliştirme aşamasında ve App Store ile Google Play’de yayınlanacak.',
+        answer:
+          'Yakında. Uygulamalar henüz mağazalarda değil, ama beklemenize gerek yok: dersler şimdiden tarayıcınızda, telefonda da bilgisayarda da çalışıyor: {hevalo}.',
+      },
+      {
+        question: 'Ana sayfada neden bir halı var?',
+        answer: 'Çünkü hiçbir Kürt evi halısız tamamlanmaz ve altında her zaman saklı bir şey vardır. Bir köşesini kaldırıp bakın.',
+      },
+      {
+        question: 'Zagrosian adı nereden geliyor?',
+        answer: 'Kürtlerin binlerce yıldır yurt bildiği Zagros Dağları’ndan. Bu sayfanın en altındaki at hâlâ o dağlarda dörtnala koşuyor.',
       },
       {
         question: 'zagrosian.com kişisel veri topluyor mu?',
@@ -133,7 +158,7 @@ export const tr: Messages = {
   contact: {
     eyebrow: 'İletişim',
     title: 'Bize ulaşın.',
-    lead: 'Genel sorular ve iş birlikleri için lütfen bize e-posta gönderin.',
+    lead: 'Sorular, fikirler, iş birlikleri ya da sadece bir silav: bize yazın. Her e-postayı okuyoruz.',
     general: 'Genel sorular:',
     copy: 'Adresi kopyala',
     copied: 'Kopyalandı',
@@ -240,7 +265,7 @@ export const tr: Messages = {
     title: 'Sayfa bulunamadı',
     heading: 'Bu sayfa mevcut değil.',
     description: 'Aradığınız sayfa bulunamadı.',
-    body: 'Bağlantı hatalı olabilir ya da sayfa taşınmış olabilir.',
+    body: 'Bağlantı bozuk olabilir ya da sayfa dağlarda yolunu kaybetmiş olabilir.',
     back: 'Ana sayfaya dön',
   },
 };

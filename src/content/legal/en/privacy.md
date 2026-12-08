@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
 description: How Zagrosian handles personal data when you visit zagrosian.com, contact us or visit our social media profiles.
-updated: 2026-11-30
+updated: 2026-12-08
 ---
 
 This policy explains what personal data we process when you visit zagrosian.com, contact us or visit our social media profiles, why we process it, and what rights you have. We collect very little, so it is short.
@@ -17,11 +17,11 @@ This policy explains what personal data we process when you visit zagrosian.com,
 
 ## Who we are
 
-Zagrosian, based in the Netherlands, is responsible for the processing of personal data described in this policy (the "controller" under the General Data Protection Regulation, or GDPR).
+Zagrosian is responsible for the processing of personal data described in this policy (the "controller" under the General Data Protection Regulation, or GDPR). Zagrosian is a sole proprietorship registered with the Dutch Chamber of Commerce (KvK), which also trades as Hevalo; its registered address and KvK number are at the foot of every page.
 
 For anything in this policy, including requests about your personal data, email [privacy@zagrosian.com](mailto:privacy@zagrosian.com). We are not required to appoint a data protection officer and have not done so.
 
-This policy covers zagrosian.com only. Hevalo and our other products have their own privacy policies.
+This policy covers zagrosian.com only. Hevalo has its own privacy policy, at [hevalo.app/privacy](https://hevalo.app/privacy).
 
 ## What we process and why
 
@@ -30,6 +30,8 @@ This policy covers zagrosian.com only. Hevalo and our other products have their 
 When you open a page, your browser automatically sends technical information needed to deliver it: your IP address, the date and time of the request, the page requested, your browser and operating system, and the page that referred you, if any.
 
 Our hosting provider, Cloudflare, uses this information to deliver the website, keep it available and protect it from attacks and abuse, for example by filtering malicious traffic. We do not keep server logs ourselves. In our Cloudflare account we can see aggregated statistics, such as the number of requests and the countries they come from, which do not identify you.
+
+Everything on zagrosian.com, its fonts included, comes from zagrosian.com itself: no page loads anything from another company. Downloading Hevalo's book is a request like any other: we don't record who downloads it.
 
 **Legal basis:** our legitimate interest in operating a secure and reliable website (Article 6(1)(f) GDPR).
 

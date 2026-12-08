@@ -7,7 +7,7 @@ export const ku: Messages = {
     title: 'Zagrosian — Teknolojî ji bo jiyana rojane',
     tagline: 'Teknolojî ji bo jiyana rojane.',
     description:
-      'Zagrosian şirketeke teknolojiyê ya serbixwe ye li Holendayê. Em berheman ji bo bikarhêneran çêdikin; ya yekem Hevalo ye, sepaneke ji bo fêrbûna kurdî.',
+      'Zagrosian şirketeke teknolojiyê ya serbixwe ye li Holendayê. Em Hevalo çêdikin, ku mirov tê de bi hev re kurdî hîn dibin, belaş di gerokê de.',
   },
   common: {
     skipToContent: 'Biçe naverokê',
@@ -58,21 +58,35 @@ export const ku: Messages = {
   },
   hero: {
     headline: ['Teknolojî ji bo', 'jiyana rojane.'],
-    lead: 'Zagrosian şirketeke teknolojiyê ya serbixwe ye û navenda wê li Holendayê ye. Em ji bo bikarhêneran berheman disêwirînin û çêdikin; ya yekem Hevalo ye, sepaneke ji bo fêrbûna kurdî.',
-    products: 'Berhemên me',
+    lead: 'Zagrosian şirketeke teknolojiyê ya serbixwe ye li Holendayê. Em Hevalo çêdikin, ku mirov tê de bi hev re kurdî hîn dibin, her carê çend peyv.',
+    products: 'Hevalo nas bikin',
     logoAlt: 'Logoya Zagrosian: du dest ku ber bi hev ve dirêj dibin',
   },
   hevalo: {
     eyebrow: 'Berhem',
-    category: 'Fêrbûna kurdî',
+    category: 'Bi hevalekî re kurdî hîn bibin',
     description:
-      'Sepanek ji bo fêrbûna kurdî bi dersên kurt û lîstikên ku bi hevalan re tên lîstin. Pêşî bi kurmancî heye; zaravayên din jî di plana me de ne.',
+      'Dersên kurt ku digihîjin lîstikan, nameyan û axaftinên bi kesên ku hûn jê hez dikin. Îro belaş di geroka we de; sepanên iPhone û Androidê di rê de ne.',
     visit: 'Serdana hevalo.app bike',
     readBook: 'Pirtûka Hevalo belaş bixwîne',
     website: 'Malper',
     comingSoon: 'Di rê de',
     dialectsLabel: 'Zarava',
     dialects: 'Pêşî kurmancî, yên din di plana me de ne',
+    priceLabel: 'Biha',
+    price: 'Belaş',
+    inside: [
+      {
+        title: 'Dersên ku diçin cihekî',
+        text: 'Her peyva ku hûn hîn dibin cihekî wê heye: lîstikek bi hevalekî re, nameyek, rawestgeha din a rêya we.',
+      },
+      {
+        title: 'Nameyên bi kevokan',
+        text: 'Bi kurdî ji heval û hevalên xwe yên nameyan re binivîsin, û bi kesekî ku bersivê dide we re pratîkê bikin.',
+      },
+      { title: 'Darek ku mezin dibe', text: 'Her ders dara we av dide. Heke hûn hefteyekê nebin, ew diçilmise, lê qet namire.' },
+      { title: 'Efsaneyên kurdî', text: 'Kawayê Hesinkar, Şahmaran, Mem û Zîn: çîrokên kevn, bi ravekirina peyvên dijwar.' },
+    ],
     platformsLabel: 'iOS û Android',
     proverb: '',
     proverbSource: '',
@@ -84,9 +98,9 @@ export const ku: Messages = {
   motto: '',
   about: {
     eyebrow: 'Derbarê me de',
-    mission:
-      'Armanca me ew e ku em nermalavên wisa çêbikin ku mirov her roj bi kêfxweşî bi kar bînin: sade, nepeniyê diparêzin û zelal in.',
-    approach: 'Zagrosian şirketeke taybet e. Em berhemên xwe bi xwe disêwirînin û çêdikin.',
+    mission: 'Nermalava baş divê wek cîranekî baş be: alîkar, hêmin û qet ne bi lez ku tiştekî bi we bifroşe.',
+    approach:
+      'Zagrosian şirketeke biçûk û taybet e, bê veberhênerên ku divê bên razîkirin. Em her tiştî bi xwe disêwirînin û çêdikin, û em tercîh dikin ku tiştekî baş bikin, ne ku deh tiştan bi qerebalixê.',
     headquartersLabel: 'Navend',
     headquarters: 'Holenda',
     productsLabel: 'Berhem',
@@ -107,20 +121,29 @@ export const ku: Messages = {
       {
         question: 'Zagrosian çi dike?',
         answer:
-          'Zagrosian şirketeke teknolojiyê ya serbixwe û taybet e, û navenda wê li Holendayê ye. Em berhemên ji bo bikarhêneran bi xwe disêwirînin û çêdikin. Berhema me ya yekem Hevalo ye, sepaneke ji bo fêrbûna kurdî.',
+          'Em ji bo jiyana rojane nermalavan çêdikin, û em ji nêzî malê dest pê dikin: bi Hevalo, ku mirov tê de bi hev re kurdî hîn dibin. Zagrosian serbixwe ye, xwedîtiya wê taybet e û navenda wê li Holendayê ye.',
       },
       {
         question: 'Hevalo çi ye?',
         answer:
-          'Hevalo sepaneke ji bo fêrbûna kurdî ye, bi dersên kurt û lîstikên ku bi hevalan re tên lîstin. Hûn dikarin wê li {hevalo} bibînin.',
+          'Cihek e ku mirov bi kesên din re kurdî hîn dibe: dersên kurt, lîstikên peyvan li hember hevalên we, nameyên bi kevokan, darek ku bi hînbûna we re mezin dibe, û efsaneyên kurdî ji bo xwendinê. Belaş e, li {hevalo}.',
       },
       {
         question: 'Hevalo kîjan zaravayên kurdî hîn dike?',
-        answer: 'Hevalo bi kurmancî dest pê dike. Zaravayên din jî di plana me de ne.',
+        answer: 'Pêşî kurmancî, bi alfabeya latînî. Hemû navrûya Hevalo bi soranî jî heye, û dê qursên bi zaravayên din ên kurdî jî werin.',
       },
       {
         question: 'Gelo Hevalo li ser iOS û Androidê heye?',
-        answer: 'Hêj na. Sepanên xwecihî di pêşxistinê de ne û dê li App Store û Google Playê peyda bibin.',
+        answer:
+          'Di demeke nêz de. Sepan hê di firoşgehan de nînin, lê ne hewce ye ku hûn li bendê bimînin: ders jixwe di geroka we de dixebitin, hem li ser telefonê hem jî li ser kompîturê, li {hevalo}.',
+      },
+      {
+        question: 'Çima li ser rûpela sereke xalîçeyek heye?',
+        answer: 'Ji ber ku tu mala kurdan bê xalîçe temam nabe, û her tim tiştek li binê wê veşartî ye. Quncikekî wê rakin û binêrin.',
+      },
+      {
+        question: 'Navê Zagrosian ji ku tê?',
+        answer: 'Ji çiyayên Zagrosê, ku kurd bi hezaran sal in tê de dijîn. Hespê li binê vê rûpelê hê jî di nav wan de dibeze.',
       },
       {
         question: 'Gelo zagrosian.com daneyên kesane berhev dike?',
@@ -137,7 +160,7 @@ export const ku: Messages = {
   contact: {
     eyebrow: 'Têkilî',
     title: 'Bi me re têkilî daynin.',
-    lead: 'Ji bo pirsên giştî û hevkariyan, ji kerema xwe bi e-nameyê bi me re têkilî daynin.',
+    lead: 'Pirs, raman, hevkarî an jî tenê silavek: ji me re binivîsin. Em her e-nameyê dixwînin.',
     general: 'Pirsên giştî:',
     copy: 'Navnîşanê kopî bike',
     copied: 'Hat kopîkirin',
@@ -244,7 +267,7 @@ export const ku: Messages = {
     title: 'Rûpel nehat dîtin',
     heading: 'Ev rûpel tune ye.',
     description: 'Rûpela ku hûn lê digeriyan nehat dîtin.',
-    body: 'Dibe ku girêdan xelet be, an jî rûpel hatibe guhastin.',
+    body: 'Dibe ku girêdan şikestî be, an jî rûpel di nav çiyan de winda bûbe.',
     back: 'Vegere rûpela sereke',
   },
 };

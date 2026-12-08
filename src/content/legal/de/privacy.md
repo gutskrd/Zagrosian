@@ -1,7 +1,7 @@
 ---
 title: Datenschutzerklärung
 description: Wie Zagrosian personenbezogene Daten verarbeitet, wenn Sie zagrosian.com besuchen, uns kontaktieren oder unsere Social-Media-Profile aufrufen.
-updated: 2026-11-30
+updated: 2026-12-08
 ---
 
 Diese Erklärung beschreibt, welche personenbezogenen Daten wir verarbeiten, wenn Sie zagrosian.com besuchen, uns kontaktieren oder unsere Social-Media-Profile aufrufen, zu welchem Zweck wir das tun und welche Rechte Sie haben. Da wir nur sehr wenige Daten erheben, ist sie kurz.
@@ -17,11 +17,11 @@ Diese Erklärung beschreibt, welche personenbezogenen Daten wir verarbeiten, wen
 
 ## Wer wir sind
 
-Zagrosian mit Sitz in den Niederlanden ist für die in dieser Erklärung beschriebene Verarbeitung personenbezogener Daten verantwortlich („Verantwortlicher“ im Sinne der Datenschutz-Grundverordnung, DSGVO).
+Zagrosian ist für die in dieser Erklärung beschriebene Verarbeitung personenbezogener Daten verantwortlich („Verantwortlicher“ im Sinne der Datenschutz-Grundverordnung, DSGVO). Zagrosian ist ein bei der niederländischen Handelskammer (KvK) eingetragenes Einzelunternehmen, das auch unter dem Namen Hevalo auftritt; Anschrift und KvK-Nummer stehen unten auf jeder Seite.
 
 Bei allen Fragen zu dieser Erklärung, auch zu Ihren personenbezogenen Daten, erreichen Sie uns unter [privacy@zagrosian.com](mailto:privacy@zagrosian.com). Wir sind nicht verpflichtet, einen Datenschutzbeauftragten zu benennen, und haben dies auch nicht getan.
 
-Diese Erklärung gilt nur für zagrosian.com. Für Hevalo und unsere anderen Produkte gelten eigene Datenschutzerklärungen.
+Diese Erklärung gilt nur für zagrosian.com. Für Hevalo gilt eine eigene Datenschutzerklärung, unter [hevalo.app/privacy](https://hevalo.app/privacy).
 
 ## Welche Daten wir verarbeiten und warum
 
@@ -30,6 +30,8 @@ Diese Erklärung gilt nur für zagrosian.com. Für Hevalo und unsere anderen Pro
 Wenn Sie eine Seite aufrufen, übermittelt Ihr Browser automatisch die technischen Informationen, die für ihre Auslieferung nötig sind: Ihre IP-Adresse, Datum und Uhrzeit der Anfrage, die angeforderte Seite, Ihren Browser und Ihr Betriebssystem sowie gegebenenfalls die Seite, von der Sie gekommen sind.
 
 Unser Hosting-Anbieter Cloudflare nutzt diese Informationen, um die Website auszuliefern, ihre Verfügbarkeit sicherzustellen und sie vor Angriffen und Missbrauch zu schützen, etwa durch das Herausfiltern schädlicher Zugriffe. Wir selbst speichern keine Server-Logs. In unserem Cloudflare-Konto sehen wir zusammengefasste Statistiken, etwa die Anzahl der Anfragen und die Länder, aus denen sie stammen. Diese lassen keinen Rückschluss auf Ihre Person zu.
+
+Alles auf zagrosian.com, auch die Schriften, kommt von zagrosian.com selbst: Keine Seite lädt etwas von einem anderen Unternehmen. Das Herunterladen von Hevalos Buch ist eine Anfrage wie jede andere: Wir halten nicht fest, wer es herunterlädt.
 
 **Rechtsgrundlage:** unser berechtigtes Interesse am Betrieb einer sicheren und zuverlässigen Website (Art. 6 Abs. 1 lit. f DSGVO).
 
