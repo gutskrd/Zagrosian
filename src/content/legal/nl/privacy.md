@@ -1,7 +1,7 @@
 ---
 title: Privacyverklaring
 description: Hoe Zagrosian omgaat met persoonsgegevens wanneer u zagrosian.com bezoekt, contact met ons opneemt of onze socialemediaprofielen bekijkt.
-updated: 2026-11-30
+updated: 2026-12-08
 ---
 
 Deze verklaring legt uit welke persoonsgegevens wij verwerken wanneer u zagrosian.com bezoekt, contact met ons opneemt of onze socialemediaprofielen bekijkt, waarom wij dat doen en welke rechten u heeft. Omdat wij heel weinig gegevens verzamelen, is deze verklaring kort.
@@ -17,11 +17,11 @@ Deze verklaring legt uit welke persoonsgegevens wij verwerken wanneer u zagrosia
 
 ## Wie wij zijn
 
-Zagrosian, gevestigd in Nederland, is verantwoordelijk voor de verwerking van persoonsgegevens die in deze verklaring wordt beschreven (de „verwerkingsverantwoordelijke” volgens de Algemene verordening gegevensbescherming, AVG).
+Zagrosian is verantwoordelijk voor de verwerking van persoonsgegevens die in deze verklaring wordt beschreven (de „verwerkingsverantwoordelijke” volgens de Algemene verordening gegevensbescherming, AVG). Zagrosian is een eenmanszaak, ingeschreven bij de Kamer van Koophandel (KvK), die ook handelt onder de naam Hevalo; het adres en het KvK-nummer staan onderaan elke pagina.
 
 Voor alles wat met deze verklaring te maken heeft, waaronder verzoeken over uw persoonsgegevens, kunt u mailen naar [privacy@zagrosian.com](mailto:privacy@zagrosian.com). Wij zijn niet verplicht een functionaris voor gegevensbescherming aan te stellen en hebben dat ook niet gedaan.
 
-Deze verklaring geldt alleen voor zagrosian.com. Hevalo en onze andere producten hebben hun eigen privacyverklaringen.
+Deze verklaring geldt alleen voor zagrosian.com. Hevalo heeft een eigen privacyverklaring, op [hevalo.app/privacy](https://hevalo.app/privacy).
 
 ## Wat wij verwerken en waarom
 
@@ -30,6 +30,8 @@ Deze verklaring geldt alleen voor zagrosian.com. Hevalo en onze andere producten
 Wanneer u een pagina opent, stuurt uw browser automatisch de technische informatie die nodig is om die pagina te leveren: uw IP-adres, de datum en tijd van het verzoek, de opgevraagde pagina, uw browser en besturingssysteem en, als die er is, de pagina waarvandaan u kwam.
 
 Onze hostingprovider Cloudflare gebruikt deze informatie om de website te leveren, beschikbaar te houden en te beschermen tegen aanvallen en misbruik, bijvoorbeeld door kwaadaardig verkeer te filteren. Wij houden zelf geen serverlogs bij. In ons Cloudflare-account zien wij geaggregeerde statistieken, zoals het aantal verzoeken en de landen waar ze vandaan komen, waarmee u niet te identificeren bent.
+
+Alles op zagrosian.com, ook de lettertypen, komt van zagrosian.com zelf: geen enkele pagina laadt iets van een ander bedrijf. Het boek van Hevalo downloaden is een verzoek zoals elk ander: wij houden niet bij wie het downloadt.
 
 **Grondslag:** ons gerechtvaardigd belang bij een veilige en betrouwbare website (artikel 6, lid 1, onder f, AVG).
 

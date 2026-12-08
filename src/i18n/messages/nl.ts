@@ -5,7 +5,7 @@ export const nl: Messages = {
     title: 'Zagrosian — Technologie voor elke dag',
     tagline: 'Technologie voor elke dag.',
     description:
-      'Zagrosian is een onafhankelijk technologiebedrijf uit Nederland. We ontwerpen en bouwen producten voor consumenten, te beginnen met Hevalo: een app om Koerdisch te leren.',
+      'Zagrosian is een onafhankelijk technologiebedrijf in Nederland. Wij maken Hevalo, waar mensen samen Koerdisch leren, gratis in de browser.',
   },
   common: {
     skipToContent: 'Direct naar de inhoud',
@@ -56,21 +56,35 @@ export const nl: Messages = {
   },
   hero: {
     headline: ['Technologie', 'voor elke dag.'],
-    lead: 'Zagrosian is een onafhankelijk technologiebedrijf uit Nederland. We ontwerpen en bouwen producten voor consumenten, te beginnen met Hevalo: een app om Koerdisch te leren.',
-    products: 'Onze producten',
+    lead: 'Zagrosian is een onafhankelijk technologiebedrijf in Nederland. Wij maken Hevalo, waar mensen samen Koerdisch leren, een paar woorden per keer.',
+    products: 'Maak kennis met Hevalo',
     logoAlt: 'Het logo van Zagrosian: twee handen die naar elkaar reiken',
   },
   hevalo: {
     eyebrow: 'Producten',
-    category: 'Koerdisch leren',
+    category: 'Koerdisch leren met een vriend',
     description:
-      'Een app om Koerdisch te leren met korte lessen en spelletjes die je samen met vrienden speelt. Eerst beschikbaar in het Kurmanji; meer dialecten volgen.',
+      'Korte lessen die uitlopen op spelletjes, brieven en gesprekken met de mensen van wie u houdt. Nu al gratis in uw browser; de apps voor iPhone en Android komen eraan.',
     visit: 'Bezoek hevalo.app',
     readBook: 'Lees het boek van Hevalo, gratis',
     website: 'Website',
     comingSoon: 'Binnenkort',
     dialectsLabel: 'Dialecten',
     dialects: 'Eerst Kurmanji, meer volgen',
+    priceLabel: 'Prijs',
+    price: 'Gratis leren',
+    inside: [
+      {
+        title: 'Lessen die ergens heen gaan',
+        text: 'Elk woord dat u leert, kunt u ergens kwijt: in een spelletje met een vriend, in een brief, op de volgende halte van uw route.',
+      },
+      { title: 'Brieven per postduif', text: 'Schrijf vrienden en penvrienden in het Koerdisch, en oefen op iemand die terugschrijft.' },
+      {
+        title: 'Een boom die groeit',
+        text: 'Elke les geeft uw boom water. Slaat u een week over, dan verwelkt hij, maar hij gaat nooit dood.',
+      },
+      { title: 'Koerdische legenden', text: 'Kawa de smid, Şahmaran, Mem û Zîn: de oude verhalen, met uitleg bij de moeilijke woorden.' },
+    ],
     platformsLabel: 'iOS en Android',
     proverb: 'De boom groeit uit zijn wortels, de mens uit zijn taal.',
     proverbSource: 'Koerdisch spreekwoord',
@@ -81,8 +95,9 @@ export const nl: Messages = {
   motto: 'In het Koerdisch is het leven zoeter.',
   about: {
     eyebrow: 'Over ons',
-    mission: 'Onze missie is software te maken die mensen elke dag graag gebruiken: eenvoudig, privacyvriendelijk en helder.',
-    approach: 'Zagrosian is in particuliere handen. We ontwerpen en bouwen onze producten zelf.',
+    mission: 'Goede software is als een goede buur: behulpzaam, discreet en nooit gehaast om u iets te verkopen.',
+    approach:
+      'Zagrosian is één klein bedrijf, in particuliere handen, zonder investeerders om tevreden te houden. We ontwerpen en bouwen alles zelf, en maken liever één ding goed dan tien dingen luidruchtig.',
     headquartersLabel: 'Hoofdkantoor',
     headquarters: 'Nederland',
     productsLabel: 'Producten',
@@ -103,20 +118,31 @@ export const nl: Messages = {
       {
         question: 'Wat doet Zagrosian?',
         answer:
-          'Zagrosian is een onafhankelijk technologiebedrijf uit Nederland, in particuliere handen. We ontwerpen en bouwen producten voor consumenten, helemaal zelf. Ons eerste product is Hevalo, een app om Koerdisch te leren.',
+          'We maken software voor het dagelijks leven, en we beginnen dicht bij huis: met Hevalo, waar mensen samen Koerdisch leren. Zagrosian is onafhankelijk, in particuliere handen en gevestigd in Nederland.',
       },
       {
         question: 'Wat is Hevalo?',
         answer:
-          'Hevalo is een app om Koerdisch te leren met korte lessen en spelletjes die je samen met vrienden speelt. U vindt de app op {hevalo}.',
+          'Een plek om samen met anderen Koerdisch te leren: korte lessen, woordspelletjes tegen vrienden, brieven per postduif, een boom die groeit terwijl u leert, en Koerdische legenden om te lezen. Het is gratis, op {hevalo}.',
       },
       {
         question: 'Welke Koerdische dialecten leert u met Hevalo?',
-        answer: 'Hevalo begint met het Kurmanji. Meer dialecten volgen.',
+        answer:
+          'Eerst Kurmanji, in het Latijnse alfabet. Hevalo is ook helemaal in het Sorani te gebruiken, en cursussen in meer Koerdische varianten volgen.',
       },
       {
         question: 'Is Hevalo beschikbaar voor iOS en Android?',
-        answer: 'Nog niet. De native apps zijn in ontwikkeling en verschijnen in de App Store en Google Play.',
+        answer:
+          'Binnenkort. De apps staan nog niet in de winkels, maar wachten hoeft niet: de lessen werken nu al in uw browser, op een telefoon en op een computer, op {hevalo}.',
+      },
+      {
+        question: 'Waarom ligt er een tapijt op de homepage?',
+        answer: 'Omdat geen Koerdisch huis compleet is zonder tapijt, en er altijd iets onder verstopt ligt. Til een hoek op en kijk maar.',
+      },
+      {
+        question: 'Waar komt de naam Zagrosian vandaan?',
+        answer:
+          'Van het Zagrosgebergte, waar Koerden al duizenden jaren thuis zijn. Het paard onderaan deze pagina galoppeert er nog steeds doorheen.',
       },
       {
         question: 'Verzamelt zagrosian.com persoonsgegevens?',
@@ -133,7 +159,7 @@ export const nl: Messages = {
   contact: {
     eyebrow: 'Contact',
     title: 'Neem contact op.',
-    lead: 'Voor algemene vragen en samenwerkingen kunt u ons per e-mail bereiken.',
+    lead: 'Vragen, ideeën, samenwerkingen of gewoon een silav: schrijf ons. We lezen elke e-mail.',
     general: 'Algemene vragen:',
     copy: 'Adres kopiëren',
     copied: 'Gekopieerd',
@@ -240,7 +266,7 @@ export const nl: Messages = {
     title: 'Pagina niet gevonden',
     heading: 'Deze pagina bestaat niet.',
     description: 'De pagina die u zocht, is niet gevonden.',
-    body: 'De link is mogelijk onjuist, of de pagina is verplaatst.',
+    body: 'De link werkt misschien niet meer, of de pagina is de bergen in gedwaald.',
     back: 'Terug naar de homepage',
   },
 };

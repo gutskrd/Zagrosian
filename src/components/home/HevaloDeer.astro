@@ -1,9 +1,9 @@
 ---
 /**
  * Hevalo's app icon as a hole cut into the page, with the deer emerging through it (used by
- * ProductShowcase.astro). Behind the hole is the icon's purple backdrop.
+ * ProductShowcase.astro). Behind the hole is the icon's green backdrop.
  *
- * As the section scrolls into view, the deer rises from deep inside, small and hazed in purple with
+ * As the section scrolls into view, the deer rises from deep inside, small and hazed in green with
  * its ears laid back, and pushes through the hole until its head is in front of the page. There its
  * ears spring up, it casts a shadow around the hole, and it settles into the icon's pose with its
  * neck going back into the hole. Scrolling back reverses it.
@@ -88,7 +88,7 @@ const parts = ['antlers', 'ear-left', 'ear-right', 'head', 'nose'] as const;
 <span class="deer" data-deer data-hevalo-eyes>
   <span class="deer__glow"></span>
 
-  {/* The hole: the purple backdrop, and the deer while it's behind the page. */}
+  {/* The hole: the green backdrop, and the deer while it's behind the page. */}
   <span class="deer__hole">
     <span class="deer__back">
       {images('snow').map((img) => (
@@ -170,10 +170,11 @@ const parts = ['antlers', 'ear-left', 'ear-right', 'head', 'nose'] as const;
        wide ones the icon sits right of center (left in RTL). The backdrop parallaxes slightly
        toward it. */
     --look: 0;
-    /* Backdrop purple, matching the icon (lighter toward the bottom left). */
-    --purple-from: #db7df5;
-    --purple-to: #9a6cf1;
-    --purple-haze: #b775f3;
+    /* Backdrop green, matching the app icon on hevalo.app: light at the top, deep at the bottom. */
+    --green-top: #35d36d;
+    --green-middle: #1cae55;
+    --green-bottom: #01883c;
+    --green-haze: #1fb258;
 
     position: absolute;
     inset: 0;
@@ -191,12 +192,6 @@ const parts = ['antlers', 'ear-left', 'ear-right', 'head', 'nose'] as const;
     :global([dir='rtl']) .deer {
       --look: 1;
     }
-  }
-
-  :global(:root[data-season='christmas']) .deer {
-    --purple-from: #d779f2;
-    --purple-to: #9569ec;
-    --purple-haze: #b271ef;
   }
 
   .deer__image {
@@ -217,12 +212,12 @@ const parts = ['antlers', 'ear-left', 'ear-right', 'head', 'nose'] as const;
     display: block;
   }
 
-  /* Faint purple glow on the page around the hole. */
+  /* Faint green glow on the page around the hole. */
   .deer__glow {
     position: absolute;
     inset: -22%;
     border-radius: 50%;
-    background: radial-gradient(closest-side, rgb(176 112 242 / 0.16), rgb(176 112 242 / 0));
+    background: radial-gradient(closest-side, rgb(28 174 85 / 0.14), rgb(28 174 85 / 0));
   }
 
   /* --- Hole ---
@@ -244,8 +239,8 @@ const parts = ['antlers', 'ear-left', 'ear-right', 'head', 'nose'] as const;
      light comes from). It also falls on the deer while it's behind the page. */
   .deer__rim {
     box-shadow:
-      inset 0 1.4cqi 3cqi rgb(28 6 58 / 0.32),
-      inset 0 0 0 0.35cqi rgb(28 6 58 / 0.08);
+      inset 0 1.4cqi 3cqi rgb(0 48 20 / 0.34),
+      inset 0 0 0 0.35cqi rgb(0 48 20 / 0.08);
   }
 
   /* Far backdrop, larger than the hole so it still fills it at full parallax. */
@@ -257,8 +252,8 @@ const parts = ['antlers', 'ear-left', 'ear-right', 'head', 'nose'] as const;
     inset: -14cqi;
     translate: var(--dx) calc(var(--dy) * -0.3);
     background:
-      radial-gradient(closest-side, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0)),
-      linear-gradient(to top right, var(--purple-from) 12%, var(--purple-to) 88%);
+      radial-gradient(closest-side, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0)),
+      linear-gradient(var(--green-top) 12%, var(--green-middle) 50%, var(--green-bottom) 88%);
   }
 
   /* Offset 15, 0; 330 wide within the backdrop. */
@@ -273,7 +268,7 @@ const parts = ['antlers', 'ear-left', 'ear-right', 'head', 'nose'] as const;
   .deer__veil {
     position: absolute;
     inset: 0;
-    background: var(--purple-haze);
+    background: var(--green-haze);
     opacity: 0;
   }
 

@@ -41,7 +41,7 @@ export const site = {
    * Last material change to the homepage (YYYY-MM-DD), used as its sitemap `lastmod`. Bump it when
    * the homepage copy changes.
    */
-  updated: '2026-11-17',
+  updated: '2026-12-08',
   /**
    * IndexNow key (`npm run indexnow`). Public by design: public/<key>.txt proves ownership of the
    * domain.

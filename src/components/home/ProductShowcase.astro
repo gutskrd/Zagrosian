@@ -42,19 +42,15 @@ const { t, localize } = i18n(Astro.url);
             <Cta href={localize('/book')} variant="link" arrow="right" label={t.hevalo.readBook} />
           </div>
         </div>
-        {/* Key facts, consistent with the FAQ and the hero announcement. */}
+        {/* Key facts, consistent with the FAQ and with hevalo.app. */}
         <dl class="showcase__facts rule" data-reveal>
           <div>
             <dt>{t.hevalo.dialectsLabel}</dt>
             <dd>{t.hevalo.dialects}</dd>
           </div>
           <div>
-            <dt>{t.hevalo.website}</dt>
-            <dd>
-              <a href={hevalo.url} dir="ltr">
-                {hevalo.domain}
-              </a>
-            </dd>
+            <dt>{t.hevalo.priceLabel}</dt>
+            <dd>{t.hevalo.price}</dd>
           </div>
           <div>
             <dt>{t.hevalo.platformsLabel}</dt>
@@ -63,6 +59,16 @@ const { t, localize } = i18n(Astro.url);
         </dl>
       </div>
     </div>
+
+    {/* What's inside Hevalo: four features, as hevalo.app describes them. */}
+    <ul class="showcase__inside" data-reveal>
+      {t.hevalo.inside.map((item) => (
+        <li>
+          <h3 class="showcase__inside-title">{item.title}</h3>
+          <p class="showcase__inside-text">{item.text}</p>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
 
@@ -166,6 +172,32 @@ const { t, localize } = i18n(Astro.url);
     text-decoration-color: currentColor;
   }
 
+  /* What's inside: below a hairline, one feature each in a column on wide screens, two by two on
+     tablets, one under the other on phones. */
+  .showcase__inside {
+    display: grid;
+    gap: 2rem;
+    margin-top: clamp(4rem, 3rem + 3vw, 6rem);
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-line-strong);
+  }
+
+  .showcase__inside-title {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+  }
+
+  .showcase__inside-text {
+    max-width: 22rem;
+    margin-top: 0.625rem;
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: var(--color-ink-soft);
+  }
+
   /* In one column (phones and tablets), everything is centred on the icon. */
   @media (max-width: 63.99rem) {
     .showcase {
@@ -182,7 +214,8 @@ const { t, localize } = i18n(Astro.url);
       justify-items: center;
     }
 
-    .showcase__description {
+    .showcase__description,
+    .showcase__inside-text {
       margin-inline: auto;
     }
   }
@@ -195,6 +228,11 @@ const { t, localize } = i18n(Astro.url);
     .showcase__facts {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       column-gap: 2rem;
+    }
+
+    .showcase__inside {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.5rem 2rem;
     }
   }
 
@@ -222,6 +260,10 @@ const { t, localize } = i18n(Astro.url);
 
     .showcase__facts {
       --reveal-delay: 0.2s;
+    }
+
+    .showcase__inside {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 </style>

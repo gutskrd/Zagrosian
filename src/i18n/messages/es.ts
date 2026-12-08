@@ -5,7 +5,7 @@ export const es: Messages = {
     title: 'Zagrosian — Tecnología para el día a día',
     tagline: 'Tecnología para el día a día.',
     description:
-      'Zagrosian es una empresa tecnológica independiente de los Países Bajos. Diseñamos productos de consumo, empezando por Hevalo, una app para aprender kurdo.',
+      'Zagrosian es una empresa tecnológica independiente en los Países Bajos. Hacemos Hevalo, donde la gente aprende kurdo en compañía, gratis en el navegador.',
   },
   common: {
     skipToContent: 'Saltar al contenido',
@@ -56,21 +56,38 @@ export const es: Messages = {
   },
   hero: {
     headline: ['Tecnología para', 'el día a día.'],
-    lead: 'Zagrosian es una empresa tecnológica independiente con sede en los Países Bajos. Diseñamos y desarrollamos productos de consumo, empezando por Hevalo, una aplicación para aprender kurdo.',
-    products: 'Nuestros productos',
+    lead: 'Zagrosian es una empresa tecnológica independiente en los Países Bajos. Hacemos Hevalo, donde la gente aprende kurdo en compañía, unas pocas palabras cada vez.',
+    products: 'Conoce Hevalo',
     logoAlt: 'El logotipo de Zagrosian: dos manos que se tienden la una hacia la otra',
   },
   hevalo: {
     eyebrow: 'Productos',
-    category: 'Aprender kurdo',
+    category: 'Aprende kurdo con un amigo',
     description:
-      'Una aplicación para aprender kurdo con lecciones breves y juegos para compartir con amigos. Disponible primero en kurmanji; pronto llegarán más dialectos.',
+      'Lecciones cortas que llevan a juegos, cartas y conversaciones con las personas que quieres. Gratis en tu navegador desde hoy; las apps para iPhone y Android están en camino.',
     visit: 'Visitar hevalo.app',
     readBook: 'Lee gratis el libro de Hevalo',
     website: 'Sitio web',
     comingSoon: 'Próximamente',
     dialectsLabel: 'Dialectos',
     dialects: 'Primero kurmanji, más previstos',
+    priceLabel: 'Precio',
+    price: 'Gratis',
+    inside: [
+      {
+        title: 'Lecciones que llevan a algo',
+        text: 'Cada palabra que aprendes tiene adónde ir: un juego con un amigo, una carta, la siguiente parada de tu camino.',
+      },
+      {
+        title: 'Cartas por paloma',
+        text: 'Escribe en kurdo a amigos y amigos por correspondencia, y practica con alguien que te contesta.',
+      },
+      { title: 'Un árbol que crece', text: 'Cada lección riega tu árbol. Si faltas una semana se marchita, pero nunca muere.' },
+      {
+        title: 'Leyendas kurdas',
+        text: 'Kawa el herrero, Şahmaran, Mem û Zîn: las historias de siempre, con las palabras difíciles explicadas.',
+      },
+    ],
     platformsLabel: 'iOS y Android',
     proverb: 'El árbol se nutre de sus raíces, y la persona, de su lengua.',
     proverbSource: 'Proverbio kurdo',
@@ -81,8 +98,9 @@ export const es: Messages = {
   motto: 'La vida es más dulce en kurdo.',
   about: {
     eyebrow: 'Nosotros',
-    mission: 'Nuestra misión es crear software que la gente disfrute usando cada día: sencillo, respetuoso con la privacidad y claro.',
-    approach: 'Zagrosian es una empresa de propiedad privada. Diseñamos y desarrollamos nuestros productos con un equipo propio.',
+    mission: 'El buen software debería ser como un buen vecino: útil, discreto y sin ninguna prisa por venderte nada.',
+    approach:
+      'Zagrosian es una empresa pequeña y de propiedad privada, sin inversores a los que contentar. Diseñamos y construimos todo nosotros mismos, y preferimos hacer una cosa bien que diez a bombo y platillo.',
     headquartersLabel: 'Sede',
     headquarters: 'Países Bajos',
     productsLabel: 'Productos',
@@ -103,20 +121,31 @@ export const es: Messages = {
       {
         question: '¿Qué hace Zagrosian?',
         answer:
-          'Zagrosian es una empresa tecnológica independiente y de propiedad privada con sede en los Países Bajos. Diseñamos y desarrollamos productos de consumo con un equipo propio. Nuestro primer producto es Hevalo, una aplicación para aprender kurdo.',
+          'Hacemos software para el día a día, y empezamos cerca de casa: con Hevalo, donde la gente aprende kurdo en compañía. Zagrosian es independiente, de propiedad privada y tiene su sede en los Países Bajos.',
       },
       {
         question: '¿Qué es Hevalo?',
         answer:
-          'Hevalo es una aplicación para aprender kurdo con lecciones breves y juegos para compartir con amigos. La encontrarás en {hevalo}.',
+          'Un lugar para aprender kurdo con otras personas: lecciones cortas, juegos de palabras contra tus amigos, cartas por paloma mensajera, un árbol que crece mientras aprendes y leyendas kurdas para leer. Es gratis, en {hevalo}.',
       },
       {
         question: '¿Qué dialectos del kurdo enseña Hevalo?',
-        answer: 'Hevalo empieza por el kurmanji. Hay más dialectos previstos.',
+        answer:
+          'Primero el kurmanji, en alfabeto latino. Toda la interfaz de Hevalo está también en sorani, y llegarán cursos en más variedades del kurdo.',
       },
       {
         question: '¿Está Hevalo disponible para iOS y Android?',
-        answer: 'Todavía no. Las aplicaciones nativas están en desarrollo y estarán disponibles en App Store y Google Play.',
+        answer:
+          'Pronto. Las apps aún no están en las tiendas, pero no hace falta esperar: las lecciones ya funcionan en tu navegador, en el móvil y en el ordenador, en {hevalo}.',
+      },
+      {
+        question: '¿Por qué hay una alfombra en la página de inicio?',
+        answer: 'Porque ninguna casa kurda está completa sin una, y siempre hay algo escondido debajo. Levanta una esquina y verás.',
+      },
+      {
+        question: '¿De dónde viene el nombre Zagrosian?',
+        answer:
+          'De los Zagros, las montañas que los kurdos llaman hogar desde hace miles de años. El caballo del final de esta página sigue galopando entre ellas.',
       },
       {
         question: '¿Recoge zagrosian.com datos personales?',
@@ -133,7 +162,7 @@ export const es: Messages = {
   contact: {
     eyebrow: 'Contacto',
     title: 'Hablemos.',
-    lead: 'Para consultas generales y colaboraciones, escríbenos por correo electrónico.',
+    lead: 'Preguntas, ideas, colaboraciones o simplemente un silav: escríbenos. Leemos todos los correos.',
     general: 'Consultas generales:',
     copy: 'Copiar dirección',
     copied: 'Copiada',
@@ -240,7 +269,7 @@ export const es: Messages = {
     title: 'Página no encontrada',
     heading: 'Esta página no existe.',
     description: 'No se ha encontrado la página que buscabas.',
-    body: 'Es posible que el enlace esté roto o que la página se haya movido.',
+    body: 'Puede que el enlace esté roto, o que la página se haya perdido por las montañas.',
     back: 'Volver al inicio',
   },
 };

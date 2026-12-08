@@ -1,7 +1,7 @@
 ---
 title: Polîtîkaya nepeniyê
 description: Zagrosian çawa daneyên kesane pêvajo dike dema ku hûn serdana zagrosian.com dikin, bi me re têkilî datînin an serdana profîlên me yên medyaya civakî dikin.
-updated: 2026-11-30
+updated: 2026-12-08
 ---
 
 Ev polîtîka rave dike ka em kîjan daneyên kesane pêvajo dikin dema ku hûn serdana zagrosian.com dikin, bi me re têkilî datînin an serdana profîlên me yên medyaya civakî dikin, em çima wan pêvajo dikin û mafên we çi ne. Em pir hindik dane berhev dikin, ji ber vê yekê ev polîtîka kurt e.
@@ -17,11 +17,11 @@ Ev polîtîka rave dike ka em kîjan daneyên kesane pêvajo dikin dema ku hûn 
 
 ## Em kî ne
 
-Zagrosian, ku navenda wê li Holendayê ye, ji pêvajokirina daneyên kesane ya ku di vê polîtîkayê de hatiye ravekirin berpirsiyar e (“berpirsê pêvajokirinê” li gorî Rêziknameya Giştî ya Parastina Daneyan, an GDPR).
+Zagrosian ji pêvajokirina daneyên kesane ya ku di vê polîtîkayê de hatiye ravekirin berpirsiyar e (“berpirsê pêvajokirinê” li gorî Rêziknameya Giştî ya Parastina Daneyan, an GDPR). Zagrosian karsaziyeke kesane ye ku li Odeya Bazirganiyê ya Holendayê (KvK) qeydkirî ye û bi navê Hevalo jî kar dike; navnîşan û hejmara wê ya KvK li binê her rûpelê ne.
 
 Ji bo her tiştê di derbarê vê polîtîkayê de, di nav de daxwazên li ser daneyên we yên kesane, e-nameyekê ji [privacy@zagrosian.com](mailto:privacy@zagrosian.com) re bişînin. Em ne mecbûr in ku berpirsekî parastina daneyan destnîşan bikin û me ev yek nekiriye.
 
-Ev polîtîka tenê zagrosian.com digire nav xwe. Hevalo û berhemên me yên din xwedî polîtîkayên xwe yên nepeniyê ne.
+Ev polîtîka tenê zagrosian.com digire nav xwe. Hevalo xwedî polîtîkaya xwe ya nepeniyê ye, li [hevalo.app/privacy](https://hevalo.app/privacy).
 
 ## Em çi pêvajo dikin û çima
 
@@ -30,6 +30,8 @@ Ev polîtîka tenê zagrosian.com digire nav xwe. Hevalo û berhemên me yên di
 Dema ku hûn rûpelekê vedikin, geroka we bi awayekî otomatîk agahiyên teknîkî yên ku ji bo pêşkêşkirina wê pêwîst in dişîne: navnîşana IPya we, dîrok û dema daxwazê, rûpela ku hatiye xwestin, geroka we û pergala xebitandinê ya we, û heke hebe, rûpela ku hûn jê hatine.
 
 Pêşkêşkarê me yê hostingê, Cloudflare, van agahiyan bi kar tîne da ku malperê pêşkêş bike, wê berdest bihêle û ji êrîş û bikaranîna xerab biparêze, bo nimûne bi parzûnkirina trafîka zirardar. Em bi xwe tomarên serverê (log) naparêzin. Di hesabê me yê li Cloudflare de em dikarin statîstîkên giştî bibînin, wekî hejmara daxwazan û welatên ku ew jê tên, ku nasnameya we eşkere nakin.
+
+Her tiştê li ser zagrosian.com, tîpên nivîsê jî tê de, ji zagrosian.com bi xwe tê: tu rûpel tiştekî ji şirketeke din bar nake. Daxistina pirtûka Hevalo jî daxwazeke wek yên din e: em qeyd nakin ka kî wê dadixe.
 
 **Bingeha hiqûqî:** berjewendiya me ya rewa di xebitandina malpereke ewle û pêbawer de (xala 6(1)(f) ya GDPRê).
 

@@ -1,7 +1,7 @@
 ---
 title: Gizlilik Politikası
 description: zagrosian.com’u ziyaret ettiğinizde, bizimle iletişime geçtiğinizde veya sosyal medya profillerimizi ziyaret ettiğinizde Zagrosian’ın kişisel verileri nasıl işlediği.
-updated: 2026-11-30
+updated: 2026-12-08
 ---
 
 Bu politika, zagrosian.com’u ziyaret ettiğinizde, bizimle iletişime geçtiğinizde veya sosyal medya profillerimizi ziyaret ettiğinizde hangi kişisel verileri işlediğimizi, bunları neden işlediğimizi ve hangi haklara sahip olduğunuzu açıklar. Çok az veri topladığımız için kısadır.
@@ -17,11 +17,11 @@ Bu politika, zagrosian.com’u ziyaret ettiğinizde, bizimle iletişime geçtiğ
 
 ## Biz kimiz
 
-Hollanda merkezli Zagrosian, bu politikada açıklanan kişisel veri işleme faaliyetlerinden sorumludur (AB Genel Veri Koruma Tüzüğü, yani GDPR kapsamında “veri sorumlusu”).
+Zagrosian, bu politikada açıklanan kişisel veri işleme faaliyetlerinden sorumludur (AB Genel Veri Koruma Tüzüğü, yani GDPR kapsamında “veri sorumlusu”). Zagrosian, Hollanda Ticaret Odası’na (KvK) kayıtlı, Hevalo adıyla da faaliyet gösteren şahıs işletmesidir; adresi ve KvK numarası her sayfanın altında yer alır.
 
 Kişisel verilerinize ilişkin talepler de dahil olmak üzere bu politikayla ilgili her konuda [privacy@zagrosian.com](mailto:privacy@zagrosian.com) adresine yazabilirsiniz. Veri koruma görevlisi atamakla yükümlü değiliz ve atamadık.
 
-Bu politika yalnızca zagrosian.com için geçerlidir. Hevalo ve diğer ürünlerimizin kendi gizlilik politikaları vardır.
+Bu politika yalnızca zagrosian.com için geçerlidir. Hevalo’nun kendi gizlilik politikası vardır: [hevalo.app/privacy](https://hevalo.app/privacy).
 
 ## Neleri ve neden işliyoruz
 
@@ -30,6 +30,8 @@ Bu politika yalnızca zagrosian.com için geçerlidir. Hevalo ve diğer ürünle
 Bir sayfayı açtığınızda tarayıcınız, sayfanın sunulması için gereken teknik bilgileri otomatik olarak gönderir: IP adresiniz, isteğin tarihi ve saati, istenen sayfa, tarayıcınız ve işletim sisteminiz ve varsa sizi yönlendiren sayfa.
 
 Barındırma sağlayıcımız Cloudflare bu bilgileri web sitesini sunmak, erişilebilir tutmak ve saldırılara ve kötüye kullanıma karşı korumak için, örneğin kötü amaçlı trafiği filtreleyerek kullanır. Sunucu kayıtlarını biz kendimiz tutmayız. Cloudflare hesabımızda, istek sayısı ve isteklerin geldiği ülkeler gibi, kimliğinizi belirlemeye imkân vermeyen toplu istatistikleri görebiliriz.
+
+zagrosian.com’daki her şey, yazı tipleri dahil, zagrosian.com’un kendisinden gelir: hiçbir sayfa başka bir şirketten bir şey yüklemez. Hevalo’nun kitabını indirmek de diğerleri gibi bir istektir: kitabı kimin indirdiğini kaydetmeyiz.
 
 **Hukuki dayanak:** güvenli ve güvenilir bir web sitesi işletmeye yönelik meşru menfaatimiz (GDPR madde 6/1-f).
 

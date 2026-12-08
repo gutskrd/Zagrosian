@@ -13,7 +13,7 @@ export const en = {
     title: 'Zagrosian — Technology for everyday life',
     tagline: 'Technology for everyday life.',
     description:
-      'Zagrosian is an independent technology company based in the Netherlands. We design and build consumer products, starting with Hevalo, an app for learning Kurdish.',
+      'Zagrosian is an independent technology company in the Netherlands. We make Hevalo, where people learn Kurdish together, free in the browser.',
   },
   common: {
     skipToContent: 'Skip to content',
@@ -70,23 +70,38 @@ export const en = {
   hero: {
     /** One entry per headline line. */
     headline: ['Technology for', 'everyday life.'],
-    lead: 'Zagrosian is an independent technology company based in the Netherlands. We design and build consumer products, starting with Hevalo, an app for learning Kurdish.',
-    products: 'Our products',
+    lead: 'Zagrosian is an independent technology company in the Netherlands. We make Hevalo, where people learn Kurdish together, a few words at a time.',
+    products: 'Meet Hevalo',
     logoAlt: 'The Zagrosian logo: two hands reaching towards each other',
   },
   hevalo: {
     eyebrow: 'Products',
-    category: 'Kurdish language learning',
+    category: 'Learn Kurdish with a friend',
     description:
-      'An app for learning Kurdish through short lessons and games played with friends. Available first in Kurmanji, with more dialects planned.',
+      'Short lessons that lead to games, letters and conversations with the people you love. Free in your browser today; the iPhone and Android apps are on their way.',
     visit: 'Visit hevalo.app',
     /** Link from the products section to the book page. */
     readBook: 'Read Hevalo’s book, free',
     website: 'Website',
     comingSoon: 'Coming soon',
-    /** Facts under Hevalo's description: dialects, and native apps (shown with `comingSoon`). */
+    /**
+     * Facts under Hevalo's description: dialects, price, and native apps (shown with `comingSoon`).
+     * `website` labels the hevalo.app link in the Markdown version.
+     */
     dialectsLabel: 'Dialects',
     dialects: 'Kurmanji first, more planned',
+    priceLabel: 'Price',
+    price: 'Free to learn',
+    /** What's inside Hevalo, below its description: four features, as hevalo.app describes them. */
+    inside: [
+      {
+        title: 'Lessons that go somewhere',
+        text: 'Every word you learn has somewhere to go: a game with a friend, a letter, the next stop on your road.',
+      },
+      { title: 'Letters by pigeon', text: 'Write to friends and pen pals in Kurdish, and practise on someone who writes back.' },
+      { title: 'A tree to grow', text: 'Every lesson waters your tree. Miss a week and it wilts, but it never dies.' },
+      { title: 'Kurdish legends', text: 'Kawa the blacksmith, Şahmaran, Mem û Zîn: the old stories, with the hard words explained.' },
+    ],
     platformsLabel: 'iOS and Android',
     /**
      * Translation of the Kurmanji proverb (`kurdish.proverb` in src/site.ts, rendered by
@@ -115,12 +130,12 @@ export const en = {
   motto: 'Life is sweeter in Kurdish.',
   about: {
     eyebrow: 'About',
-    mission: 'Our mission is to build software people enjoy using every day: simple, private and clear.',
-    approach: 'Zagrosian is privately owned. We design and build our products in-house.',
+    mission: 'Good software should feel like a good neighbour: useful, discreet, and never in a hurry to sell you something.',
+    approach:
+      'Zagrosian is one small company, privately owned, with no investors to please. We design and build everything ourselves, and would rather make one thing well than ten things loudly.',
     headquartersLabel: 'Headquarters',
     headquarters: 'Netherlands',
     productsLabel: 'Products',
-    /** Local time at headquarters. */
   },
   /**
    * FAQ (Faq.astro), also used for the Markdown version and FAQPage structured data. Answers may
@@ -137,19 +152,31 @@ export const en = {
       {
         question: 'What does Zagrosian do?',
         answer:
-          'Zagrosian is an independent, privately owned technology company based in the Netherlands. We design and build consumer products in-house. Our first product is Hevalo, an app for learning Kurdish.',
+          'We make software for everyday life, and we start close to home: with Hevalo, where people learn Kurdish together. Zagrosian is independent, privately owned and based in the Netherlands.',
       },
       {
         question: 'What is Hevalo?',
-        answer: 'Hevalo is an app for learning Kurdish through short lessons and games played with friends. You can find it at {hevalo}.',
+        answer:
+          'A place to learn Kurdish with other people: short lessons, word games against your friends, letters by pigeon, a tree that grows as you learn, and Kurdish legends to read. It’s free, at {hevalo}.',
       },
       {
         question: 'Which Kurdish dialects does Hevalo teach?',
-        answer: 'Hevalo starts with Kurmanji. More dialects are planned.',
+        answer:
+          'Kurmanji first, in the Latin alphabet. Hevalo’s whole interface also comes in Sorani, and courses in more Kurdish varieties will follow.',
       },
       {
         question: 'Is Hevalo available on iOS and Android?',
-        answer: 'Not yet. The native apps are in development and will be available on the App Store and Google Play.',
+        answer:
+          'Soon. The apps aren’t in the stores yet, but there’s no need to wait: the lessons already work in your browser, on a phone as well as a computer, at {hevalo}.',
+      },
+      {
+        question: 'Why is there a rug on the homepage?',
+        answer: 'Because no Kurdish home is complete without one, and there’s always something hiding underneath. Lift a corner and see.',
+      },
+      {
+        question: 'Where does the name Zagrosian come from?',
+        answer:
+          'From the Zagros, the mountains Kurds have called home for thousands of years. The horse at the bottom of this page is still galloping through them.',
       },
       {
         question: 'Does zagrosian.com collect personal data?',
@@ -166,7 +193,7 @@ export const en = {
   contact: {
     eyebrow: 'Contact',
     title: 'Get in touch.',
-    lead: 'For general enquiries and partnerships, please contact us by email.',
+    lead: 'Questions, ideas, partnerships, or just a silav: write to us. We read every email.',
     general: 'General enquiries:',
     copy: 'Copy address',
     copied: 'Copied',
@@ -313,7 +340,7 @@ export const en = {
     title: 'Page not found',
     heading: 'This page doesn’t exist.',
     description: 'The page you were looking for could not be found.',
-    body: 'The link may be broken, or the page may have moved.',
+    body: 'The link may be broken, or the page has wandered off into the mountains.',
     back: 'Back to homepage',
   },
 };
