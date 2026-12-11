@@ -117,7 +117,7 @@ export const ku: Messages = {
   },
   faq: {
     eyebrow: 'Pirs û bersiv',
-    title: 'Pirsên ku pir tên pirsîn.',
+    title: 'Pirsên baş.',
     privacyLink: 'polîtîkaya me ya nepeniyê',
     more: 'Pirseke we ya din heye? E-nameyê ji {contact} re bişînin.',
     items: [
@@ -162,7 +162,7 @@ export const ku: Messages = {
   },
   contact: {
     eyebrow: 'Têkilî',
-    title: 'Bi me re têkilî daynin.',
+    title: 'Silavekê bişînin.',
     lead: 'Pirs, raman, hevkarî an jî tenê silavek: ji me re binivîsin. Em her e-nameyê dixwînin.',
     general: 'Pirsên giştî:',
     copy: 'Navnîşanê kopî bike',

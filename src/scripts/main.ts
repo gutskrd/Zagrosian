@@ -16,6 +16,7 @@ import { initText } from './motion/text';
 import { initDeepLink, initHeader, initMenu, initSectionNav } from './navigation';
 import { initRegistration } from './registration';
 import { initRug } from './rug';
+import { site } from '../site';
 import { initCopyButtons, initShare } from './share';
 import { initSound } from './sound';
 import { initTheme } from './theme';
@@ -40,3 +41,10 @@ initSound();
 initEyes();
 initDeer();
 initRug();
+
+// A hello for whoever opens the developer tools.
+console.info(
+  `%cSilav!%c\nLooking under the hood? We like you already. Say hello: ${site.emails.contact}`,
+  'font: 600 1.5em Georgia, serif',
+  'font: inherit',
+);

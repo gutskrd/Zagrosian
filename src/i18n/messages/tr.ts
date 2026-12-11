@@ -114,7 +114,7 @@ export const tr: Messages = {
   },
   faq: {
     eyebrow: 'SSS',
-    title: 'Sıkça sorulan sorular.',
+    title: 'Güzel sorular.',
     privacyLink: 'gizlilik politikamıza',
     more: 'Başka bir sorunuz mu var? {contact} adresine e-posta gönderin.',
     items: [
@@ -160,8 +160,8 @@ export const tr: Messages = {
   },
   contact: {
     eyebrow: 'İletişim',
-    title: 'Bize ulaşın.',
-    lead: 'Sorular, fikirler, iş birlikleri ya da sadece bir silav: bize yazın. Her e-postayı okuyoruz.',
+    title: 'Silav deyin.',
+    lead: 'Silav, Kurmancide merhaba demek. Sorular, fikirler, iş birlikleri: bize yazın. Her e-postayı okuyoruz.',
     general: 'Genel sorular:',
     copy: 'Adresi kopyala',
     copied: 'Kopyalandı',

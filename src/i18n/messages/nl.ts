@@ -111,7 +111,7 @@ export const nl: Messages = {
   },
   faq: {
     eyebrow: 'FAQ',
-    title: 'Veelgestelde vragen.',
+    title: 'Goede vragen.',
     privacyLink: 'privacyverklaring',
     more: 'Nog een vraag? Mail ons via {contact}.',
     items: [
@@ -158,8 +158,8 @@ export const nl: Messages = {
   },
   contact: {
     eyebrow: 'Contact',
-    title: 'Neem contact op.',
-    lead: 'Vragen, ideeën, samenwerkingen of gewoon een silav: schrijf ons. We lezen elke e-mail.',
+    title: 'Zeg silav.',
+    lead: 'Silav is Kurmanji voor hallo. Vragen, ideeën, samenwerkingen: schrijf ons. We lezen elke e-mail.',
     general: 'Algemene vragen:',
     copy: 'Adres kopiëren',
     copied: 'Gekopieerd',

@@ -147,7 +147,7 @@ export const en = {
    */
   faq: {
     eyebrow: 'FAQ',
-    title: 'Common questions.',
+    title: 'Good questions.',
     privacyLink: 'privacy policy',
     /** After the questions; {contact} becomes the email link. */
     more: 'Still have a question? Email us at {contact}.',
@@ -195,8 +195,8 @@ export const en = {
   },
   contact: {
     eyebrow: 'Contact',
-    title: 'Get in touch.',
-    lead: 'Questions, ideas, partnerships, or just a silav: write to us. We read every email.',
+    title: 'Say silav.',
+    lead: 'Silav is Kurmanji for hello. Questions, ideas, partnerships: write to us. We read every email.',
     general: 'General enquiries:',
     copy: 'Copy address',
     copied: 'Copied',
