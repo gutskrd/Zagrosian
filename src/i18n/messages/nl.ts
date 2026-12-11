@@ -80,8 +80,8 @@ export const nl: Messages = {
       },
       { title: 'Brieven per postduif', text: 'Schrijf vrienden en penvrienden in het Koerdisch, en oefen op iemand die terugschrijft.' },
       {
-        title: 'Een boom die groeit',
-        text: 'Elke les geeft uw boom water. Slaat u een week over, dan verwelkt hij, maar hij gaat nooit dood.',
+        title: 'Een tuin die groeit',
+        text: 'Lessen planten bloemen, gewassen en fruitbomen op uw eigen heuvel boven de wolken. Niets daarin gaat ooit dood.',
       },
       { title: 'Koerdische legenden', text: 'Kawa de smid, Şahmaran, Mem û Zîn: de oude verhalen, met uitleg bij de moeilijke woorden.' },
     ],
@@ -123,7 +123,7 @@ export const nl: Messages = {
       {
         question: 'Wat is Hevalo?',
         answer:
-          'Een plek om samen met anderen Koerdisch te leren: korte lessen, woordspelletjes tegen vrienden, brieven per postduif, een boom die groeit terwijl u leert, en Koerdische legenden om te lezen. Het is gratis, op {hevalo}.',
+          'Een plek om samen met anderen Koerdisch te leren: korte lessen, woordspelletjes tegen vrienden, brieven per postduif, een tuin die groeit terwijl u leert, en Koerdische legenden om te lezen. Het is gratis, op {hevalo}.',
       },
       {
         question: 'Welke Koerdische dialecten leert u met Hevalo?',

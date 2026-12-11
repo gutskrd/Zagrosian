@@ -82,7 +82,10 @@ export const tr: Messages = {
         title: 'Güvercinle mektuplar',
         text: 'Arkadaşlarınıza ve mektup arkadaşlarınıza Kürtçe yazın; size cevap veren biriyle pratik yapın.',
       },
-      { title: 'Büyüyen bir ağaç', text: 'Her ders ağacınızı sular. Bir hafta ara verirseniz solar ama asla ölmez.' },
+      {
+        title: 'Büyüyen bir bahçe',
+        text: 'Dersler, bulutların üstündeki kendi tepenize çiçekler, ekinler ve meyve ağaçları diker. Orada hiçbir şey ölmez.',
+      },
       { title: 'Kürt efsaneleri', text: 'Demirci Kawa, Şahmaran, Mem û Zîn: zor kelimeleri açıklanmış eski hikâyeler.' },
     ],
     platformsLabel: 'iOS ve Android',
@@ -123,7 +126,7 @@ export const tr: Messages = {
       {
         question: 'Hevalo nedir?',
         answer:
-          'Başkalarıyla birlikte Kürtçe öğrenilen bir yer: kısa dersler, arkadaşlarınıza karşı kelime oyunları, posta güvercinleriyle mektuplar, öğrendikçe büyüyen bir ağaç ve okunacak Kürt efsaneleri. Ücretsizdir: {hevalo}.',
+          'Başkalarıyla birlikte Kürtçe öğrenilen bir yer: kısa dersler, arkadaşlarınıza karşı kelime oyunları, posta güvercinleriyle mektuplar, öğrendikçe büyüyen bir bahçe ve okunacak Kürt efsaneleri. Ücretsizdir: {hevalo}.',
       },
       {
         question: 'Hevalo hangi Kürtçe lehçelerini öğretiyor?',

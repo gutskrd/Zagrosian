@@ -99,7 +99,10 @@ export const en = {
         text: 'Every word you learn has somewhere to go: a game with a friend, a letter, the next stop on your road.',
       },
       { title: 'Letters by pigeon', text: 'Write to friends and pen pals in Kurdish, and practise on someone who writes back.' },
-      { title: 'A tree to grow', text: 'Every lesson waters your tree. Miss a week and it wilts, but it never dies.' },
+      {
+        title: 'A garden to grow',
+        text: 'Lessons plant flowers, crops and fruit trees on your own hill above the clouds. Nothing in it ever dies.',
+      },
       { title: 'Kurdish legends', text: 'Kawa the blacksmith, Şahmaran, Mem û Zîn: the old stories, with the hard words explained.' },
     ],
     platformsLabel: 'iOS and Android',
@@ -157,7 +160,7 @@ export const en = {
       {
         question: 'What is Hevalo?',
         answer:
-          'A place to learn Kurdish with other people: short lessons, word games against your friends, letters by pigeon, a tree that grows as you learn, and Kurdish legends to read. It’s free, at {hevalo}.',
+          'A place to learn Kurdish with other people: short lessons, word games against your friends, letters by pigeon, a garden that grows as you learn, and Kurdish legends to read. It’s free, at {hevalo}.',
       },
       {
         question: 'Which Kurdish dialects does Hevalo teach?',

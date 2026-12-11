@@ -82,7 +82,10 @@ export const es: Messages = {
         title: 'Cartas por paloma',
         text: 'Escribe en kurdo a amigos y amigos por correspondencia, y practica con alguien que te contesta.',
       },
-      { title: 'Un árbol que crece', text: 'Cada lección riega tu árbol. Si faltas una semana se marchita, pero nunca muere.' },
+      {
+        title: 'Un jardín que crece',
+        text: 'Las lecciones plantan flores, cultivos y árboles frutales en tu propia colina sobre las nubes. Nada en él muere nunca.',
+      },
       {
         title: 'Leyendas kurdas',
         text: 'Kawa el herrero, Şahmaran, Mem û Zîn: las historias de siempre, con las palabras difíciles explicadas.',
@@ -126,7 +129,7 @@ export const es: Messages = {
       {
         question: '¿Qué es Hevalo?',
         answer:
-          'Un lugar para aprender kurdo con otras personas: lecciones cortas, juegos de palabras contra tus amigos, cartas por paloma mensajera, un árbol que crece mientras aprendes y leyendas kurdas para leer. Es gratis, en {hevalo}.',
+          'Un lugar para aprender kurdo con otras personas: lecciones cortas, juegos de palabras contra tus amigos, cartas por paloma mensajera, un jardín que crece mientras aprendes y leyendas kurdas para leer. Es gratis, en {hevalo}.',
       },
       {
         question: '¿Qué dialectos del kurdo enseña Hevalo?',

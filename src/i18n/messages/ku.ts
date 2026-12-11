@@ -84,7 +84,10 @@ export const ku: Messages = {
         title: 'Nameyên bi kevokan',
         text: 'Bi kurdî ji heval û hevalên xwe yên nameyan re binivîsin, û bi kesekî ku bersivê dide we re pratîkê bikin.',
       },
-      { title: 'Darek ku mezin dibe', text: 'Her ders dara we av dide. Heke hûn hefteyekê nebin, ew diçilmise, lê qet namire.' },
+      {
+        title: 'Baxçeyek ku mezin dibe',
+        text: 'Ders li ser girê we yê li jor ewran kulîlk, çandinî û darên fêkiyan diçînin. Tiştek tê de qet namire.',
+      },
       { title: 'Efsaneyên kurdî', text: 'Kawayê Hesinkar, Şahmaran, Mem û Zîn: çîrokên kevn, bi ravekirina peyvên dijwar.' },
     ],
     platformsLabel: 'iOS û Android',
@@ -126,7 +129,7 @@ export const ku: Messages = {
       {
         question: 'Hevalo çi ye?',
         answer:
-          'Cihek e ku mirov bi kesên din re kurdî hîn dibe: dersên kurt, lîstikên peyvan li hember hevalên we, nameyên bi kevokan, darek ku bi hînbûna we re mezin dibe, û efsaneyên kurdî ji bo xwendinê. Belaş e, li {hevalo}.',
+          'Cihek e ku mirov bi kesên din re kurdî hîn dibe: dersên kurt, lîstikên peyvan li hember hevalên we, nameyên bi kevokan, baxçeyek ku bi hînbûna we re mezin dibe, û efsaneyên kurdî ji bo xwendinê. Belaş e, li {hevalo}.',
       },
       {
         question: 'Hevalo kîjan zaravayên kurdî hîn dike?',
