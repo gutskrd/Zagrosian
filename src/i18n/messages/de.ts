@@ -117,7 +117,7 @@ export const de: Messages = {
   },
   faq: {
     eyebrow: 'FAQ',
-    title: 'Häufige Fragen.',
+    title: 'Gute Fragen.',
     privacyLink: 'Datenschutzerklärung',
     more: 'Noch Fragen? Schreiben Sie uns an {contact}.',
     items: [
@@ -165,8 +165,8 @@ export const de: Messages = {
   },
   contact: {
     eyebrow: 'Kontakt',
-    title: 'Schreiben Sie uns.',
-    lead: 'Fragen, Ideen, Partnerschaften oder einfach ein Silav: Schreiben Sie uns. Wir lesen jede E-Mail.',
+    title: 'Sagen Sie Silav.',
+    lead: 'Silav ist Kurmandschi für Hallo. Fragen, Ideen, Partnerschaften: Schreiben Sie uns. Wir lesen jede E-Mail.',
     general: 'Allgemeine Anfragen:',
     copy: 'Adresse kopieren',
     copied: 'Kopiert',

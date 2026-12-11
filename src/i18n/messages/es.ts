@@ -117,7 +117,7 @@ export const es: Messages = {
   },
   faq: {
     eyebrow: 'FAQ',
-    title: 'Preguntas frecuentes.',
+    title: 'Buenas preguntas.',
     privacyLink: 'política de privacidad',
     more: '¿Tienes otra pregunta? Escríbenos a {contact}.',
     items: [
@@ -164,8 +164,8 @@ export const es: Messages = {
   },
   contact: {
     eyebrow: 'Contacto',
-    title: 'Hablemos.',
-    lead: 'Preguntas, ideas, colaboraciones o simplemente un silav: escríbenos. Leemos todos los correos.',
+    title: 'Di silav.',
+    lead: 'Silav es «hola» en kurmanji. Preguntas, ideas, colaboraciones: escríbenos. Leemos todos los correos.',
     general: 'Consultas generales:',
     copy: 'Copiar dirección',
     copied: 'Copiada',
