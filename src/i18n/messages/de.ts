@@ -82,7 +82,10 @@ export const de: Messages = {
         title: 'Briefe per Brieftaube',
         text: 'Schreiben Sie Freunden und Brieffreunden auf Kurdisch, und üben Sie mit jemandem, der zurückschreibt.',
       },
-      { title: 'Ein Baum, der wächst', text: 'Jede Lektion gießt Ihren Baum. Fehlen Sie eine Woche, welkt er, aber er stirbt nie.' },
+      {
+        title: 'Ein Garten, der wächst',
+        text: 'Lektionen pflanzen Blumen, Feldfrüchte und Obstbäume auf Ihrem eigenen Hügel über den Wolken. Nichts darin stirbt je.',
+      },
       {
         title: 'Kurdische Legenden',
         text: 'Kawa der Schmied, Şahmaran, Mem û Zîn: die alten Geschichten, mit Erklärungen zu den schweren Wörtern.',
@@ -126,7 +129,7 @@ export const de: Messages = {
       {
         question: 'Was ist Hevalo?',
         answer:
-          'Ein Ort, um mit anderen Kurdisch zu lernen: kurze Lektionen, Wortspiele gegen Freunde, Briefe per Brieftaube, ein Baum, der mit jeder Lektion wächst, und kurdische Legenden zum Lesen. Es ist kostenlos, unter {hevalo}.',
+          'Ein Ort, um mit anderen Kurdisch zu lernen: kurze Lektionen, Wortspiele gegen Freunde, Briefe per Brieftaube, ein Garten, der mit jeder Lektion wächst, und kurdische Legenden zum Lesen. Es ist kostenlos, unter {hevalo}.',
       },
       {
         question: 'Welche kurdischen Dialekte lehrt Hevalo?',

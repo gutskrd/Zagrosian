@@ -83,7 +83,10 @@ export const fr: Messages = {
         title: 'Lettres par pigeon',
         text: 'Écrivez en kurde à vos amis et correspondants, et entraînez-vous avec quelqu’un qui vous répond.',
       },
-      { title: 'Un arbre qui pousse', text: 'Chaque leçon arrose votre arbre. Ratez une semaine et il fane, mais il ne meurt jamais.' },
+      {
+        title: 'Un jardin qui pousse',
+        text: 'Les leçons plantent des fleurs, des cultures et des arbres fruitiers sur votre colline, au-dessus des nuages. Rien n’y meurt jamais.',
+      },
       {
         title: 'Légendes kurdes',
         text: 'Kawa le forgeron, Şahmaran, Mem û Zîn : les vieilles histoires, avec les mots difficiles expliqués.',
@@ -127,7 +130,7 @@ export const fr: Messages = {
       {
         question: 'Qu’est-ce que Hevalo ?',
         answer:
-          'Un endroit pour apprendre le kurde avec d’autres : de courtes leçons, des jeux de mots contre vos amis, des lettres par pigeon voyageur, un arbre qui grandit à mesure que vous apprenez, et des légendes kurdes à lire. C’est gratuit, sur {hevalo}.',
+          'Un endroit pour apprendre le kurde avec d’autres : de courtes leçons, des jeux de mots contre vos amis, des lettres par pigeon voyageur, un jardin qui grandit à mesure que vous apprenez, et des légendes kurdes à lire. C’est gratuit, sur {hevalo}.',
       },
       {
         question: 'Quels dialectes kurdes Hevalo enseigne-t-il ?',
