@@ -1,5 +1,11 @@
 {
-  "extends": "astro/tsconfigs/strict",
-  "include": [".astro/types.d.ts", "**/*"],
+  "extends": "astro/tsconfigs/strictest",
+  "compilerOptions": {
+    // Off: the rug and plane simulations index typed arrays in tight loops, where every access
+    // would need a non-null assertion without making anything safer.
+    "noUncheckedIndexedAccess": false
+  },
+  // Wildcards skip dot directories, so .well-known is listed.
+  "include": [".astro/types.d.ts", "**/*", "src/pages/.well-known/*"],
   "exclude": ["dist"]
 }

@@ -25,7 +25,7 @@ test('sends the security headers', async ({ request }) => {
 // here.)
 test('redirects HTTP and www to https://zagrosian.com', async ({ request }) => {
   const { default: worker } = await import('../worker/index.ts');
-  const env = { ASSETS: { fetch: async () => new Response('page') } };
+  const env = { ASSETS: { fetch: () => Promise.resolve(new Response('page')) } };
   const visit = async (url: string, method = 'GET') => {
     const response = await worker.fetch(new Request(url, { method }), env);
     return [response.status, response.headers.get('location')];
@@ -45,7 +45,7 @@ test('redirects HTTP and www to https://zagrosian.com', async ({ request }) => {
 test('keeps security.txt from expiring between builds', async () => {
   const { default: worker } = await import('../worker/index.ts');
   const built = 'Contact: mailto:contact@zagrosian.com\nExpires: 2020-01-01T00:00:00.000Z\n';
-  const env = { ASSETS: { fetch: async () => new Response(built, { headers: { 'Content-Type': 'text/plain' } }) } };
+  const env = { ASSETS: { fetch: () => Promise.resolve(new Response(built, { headers: { 'Content-Type': 'text/plain' } })) } };
   const response = await worker.fetch(new Request('https://zagrosian.com/.well-known/security.txt'), env);
   const expires = new Date((await response.text()).match(/^Expires: (.*)$/m)?.[1] ?? 0).getTime();
   const days = (expires - Date.now()) / 864e5;

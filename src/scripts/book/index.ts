@@ -101,7 +101,7 @@ function setUp(root: HTMLElement) {
 
   const pages = [...pageList.querySelectorAll<HTMLLIElement>(':scope > .book__page')];
   const pageCount = pages.length;
-  const pageOf = (n: number) => pages[n - 1]!;
+  const pageOf = (n: number) => pages[n - 1];
   // Locale digits as rendered at build time, e.g. "٤١" for 41 in Sorani.
   const digits = [...(root.dataset.digits ?? '0123456789')];
   const n = (value: number) => String(value).replace(/\d/g, (d) => digits[Number(d)] ?? d);
@@ -192,9 +192,9 @@ function setUp(root: HTMLElement) {
     const numbers = view.filter((item): item is number => typeof item === 'number');
     const total = n(pageCount);
     if (numbers.length === 0) return root.dataset.endTitle ?? '';
-    if (short) return fill(root.dataset.counterShort ?? '', { a: n(numbers[0]!), total });
-    if (numbers.length === 2) return fill(root.dataset.counterSpread ?? '', { a: n(numbers[0]!), b: n(numbers[1]!), total });
-    return fill(root.dataset.counterPage ?? '', { a: n(numbers[0]!), total });
+    if (short) return fill(root.dataset.counterShort ?? '', { a: n(numbers[0]), total });
+    if (numbers.length === 2) return fill(root.dataset.counterSpread ?? '', { a: n(numbers[0]), b: n(numbers[1]), total });
+    return fill(root.dataset.counterPage ?? '', { a: n(numbers[0]), total });
   };
   const statusText = (view: View) => {
     if (!view.some((item) => typeof item === 'number')) return root.dataset.endTitle ?? '';
@@ -204,7 +204,7 @@ function setUp(root: HTMLElement) {
   let announce: number | undefined;
   /** Updates the toolbar labels: the open pages, or in a column the page being read. */
   const describe = () => {
-    const view: View = column ? [reading] : views[index]!;
+    const view: View = column ? [reading] : views[index];
     // Long and short forms; CSS shows whichever fits.
     counterShort.textContent = counterText(view, true);
     counterLong.textContent = counterText(view, false);
@@ -229,7 +229,7 @@ function setUp(root: HTMLElement) {
     window.clearTimeout(announce);
     // Columns announce nothing (the reader is scrolling); turns are announced through the live
     // region.
-    if (!column) announce = window.setTimeout(() => (status.textContent = statusText(views[index]!)), 500);
+    if (!column) announce = window.setTimeout(() => (status.textContent = statusText(views[index])), 500);
   };
 
   // --- Showing a view ---
@@ -238,7 +238,7 @@ function setUp(root: HTMLElement) {
   const show = (to: number, options: { address?: boolean } = {}) => {
     index = Math.max(0, Math.min(views.length - 1, to));
     heading = index;
-    const view = views[index]!;
+    const view = views[index];
     const next = new Set<HTMLElement>(view.map(itemElement));
     for (const element of shown) if (!next.has(element)) element.removeAttribute('data-shown');
     for (const element of next) element.toggleAttribute('data-shown', true);
@@ -256,7 +256,7 @@ function setUp(root: HTMLElement) {
    * adding history entries. The cover has no hash.
    */
   const address = () => {
-    const page = column ? reading : firstPage(views[index]!);
+    const page = column ? reading : firstPage(views[index]);
     const hash = !column && index === 0 ? '' : `#page-${Math.min(page, pageCount)}`;
     if (location.hash === hash) return;
     try {
@@ -274,7 +274,7 @@ function setUp(root: HTMLElement) {
   let prefetched = -1;
   const prefetch = () => {
     const at = index;
-    const images = views[at]!.filter((item): item is number => typeof item === 'number').map(imgOf);
+    const images = views[at].filter((item): item is number => typeof item === 'number').map(imgOf);
     void Promise.all(images.map((img) => (img.complete ? Promise.resolve() : img.decode().catch(() => undefined)))).then(() => {
       if (at !== index || prefetched === at) return;
       prefetched = at;
@@ -299,12 +299,12 @@ function setUp(root: HTMLElement) {
   /** Leaf configuration for a turn between views: one leaf, or three for a chapter jump. */
   const specFor = (from: number, to: number, leaves: 1 | 3): TurnSpec => {
     const direction: Direction = to > from ? 'forward' : 'back';
-    const a = sides(views[from]!);
-    const b = sides(views[to]!);
+    const a = sides(views[from]);
+    const b = sides(views[to]);
     const plain = { front: 'plain' as Source, back: 'plain' as Source };
     if (!twoPages) {
-      const current = sourceOf(views[from]![0]);
-      const target = sourceOf(views[to]![0]);
+      const current = sourceOf(views[from][0]);
+      const target = sourceOf(views[to][0]);
       if (direction === 'forward') {
         const list = [{ front: current, back: 'plain' as Source }, plain, plain].slice(0, leaves);
         return { direction, spread: false, leaves: list, reveal: target, hold: null };
@@ -461,7 +461,7 @@ function setUp(root: HTMLElement) {
   const valueToIndex = () => Number(range.value) - (twoPages ? 0 : 1);
   const placeBubble = () => {
     const i = valueToIndex();
-    const view = views[i] ?? views[0]!;
+    const view = views[i] ?? views[0];
     const page = typeof view[0] === 'number' ? view[0] : null;
     const first = page ? pageOf(page) : null;
     const chapter = first?.dataset.short?.split(' · ')[1];
@@ -478,7 +478,7 @@ function setUp(root: HTMLElement) {
   };
   const goToValue = () => {
     const i = Math.max(0, Math.min(views.length - 1, valueToIndex()));
-    if (column) columnGoTo(Math.min(pageCount, firstPage(views[i]!)), 'instant');
+    if (column) columnGoTo(Math.min(pageCount, firstPage(views[i])), 'instant');
     else void go(i, 'instant');
   };
   range.addEventListener('pointerdown', () => {
@@ -889,7 +889,7 @@ function setUp(root: HTMLElement) {
       let found = 0;
       while (low <= high) {
         const mid = (low + high) >> 1;
-        if (marks[mid]!.getBoundingClientRect().top <= line) {
+        if (marks[mid].getBoundingClientRect().top <= line) {
           found = mid;
           low = mid + 1;
         } else high = mid - 1;
@@ -910,7 +910,7 @@ function setUp(root: HTMLElement) {
       window.clearTimeout(gliding);
       gliding = window.setTimeout(landed, 1000);
     }
-    tops()[reading - 1]!.scrollIntoView({ block: 'start', behavior });
+    tops()[reading - 1].scrollIntoView({ block: 'start', behavior });
   };
 
   /**
@@ -920,7 +920,7 @@ function setUp(root: HTMLElement) {
   const setColumn = (kind: ColumnKind | null) => {
     if (kind === null ? !column : column && kind === columnKind) return;
     if (kind && root.hasAttribute('data-full')) setFull(false);
-    const page = column ? reading : Math.min(firstPage(views[index]!), pageCount);
+    const page = column ? reading : Math.min(firstPage(views[index]), pageCount);
     if (kind && zoom.level > 1) zoom.fit();
     cancelQueue();
     column = kind !== null;
@@ -934,7 +934,7 @@ function setUp(root: HTMLElement) {
     if (kind) {
       reading = page;
       addEventListener('scroll', followReading, { passive: true });
-      tops()[page - 1]!.scrollIntoView({ block: 'start', behavior: 'instant' });
+      tops()[page - 1].scrollIntoView({ block: 'start', behavior: 'instant' });
     } else {
       removeEventListener('scroll', followReading);
       show(viewIndexOf(reading));
@@ -1015,7 +1015,7 @@ function setUp(root: HTMLElement) {
   new ResizeObserver(() => {
     const two = readSpread();
     if (two === twoPages) return;
-    const page = firstPage(views[index]!);
+    const page = firstPage(views[index]);
     turner.stopAll();
     cancelQueue();
     twoPages = two;

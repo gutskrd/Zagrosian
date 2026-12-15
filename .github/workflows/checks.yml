@@ -1,6 +1,6 @@
-# Runs on every push: lint and formatting, then a production build (including type
-# checks) tested as it will be served, with production headers: the Playwright
-# suites in tests/ and Lighthouse. Any failure blocks the change before it
+# Runs on every push: lint, formatting and unused code, then a production build
+# (including type checks) tested as it will be served, with production headers: the
+# Playwright suites in tests/ and Lighthouse. Any failure blocks the change before it
 # reaches production.
 name: Checks
 
@@ -32,6 +32,7 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run format:check
+      - run: npm run knip
 
   tests:
     name: Tests

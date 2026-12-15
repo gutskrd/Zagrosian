@@ -70,7 +70,7 @@ test.describe('serving', () => {
     const slash = await request.get('/book/', { maxRedirects: 0 });
     expect(slash.status()).toBeGreaterThanOrEqual(301);
     expect(slash.status()).toBeLessThanOrEqual(308);
-    expect(new URL(slash.headers()['location']!, 'http://127.0.0.1:8788').pathname).toBe('/book');
+    expect(new URL(slash.headers()['location'], 'http://127.0.0.1:8788').pathname).toBe('/book');
   });
 
   test('serves every language’s PDF as a download, and redirects the old address to the English one', async ({ request }) => {
@@ -92,7 +92,7 @@ test.describe('serving', () => {
     }
     const old = await request.get('/book/reya-kurmanci.pdf', { maxRedirects: 0 });
     expect(old.status()).toBe(301);
-    expect(new URL(old.headers()['location']!, 'http://127.0.0.1:8788').pathname).toBe(`/book/${english.file}`);
+    expect(new URL(old.headers()['location'], 'http://127.0.0.1:8788').pathname).toBe(`/book/${english.file}`);
   });
 });
 
@@ -286,7 +286,7 @@ test.describe('desktop', () => {
       .locator('.book__page')
       .evaluateAll((items) => items.map((item) => item.getBoundingClientRect()).map(({ top, height, width }) => ({ top, height, width })));
     expect(boxes).toHaveLength(manifest.pageCount);
-    for (let i = 1; i < boxes.length; i++) expect(boxes[i]!.top).toBeGreaterThan(boxes[i - 1]!.top + boxes[i - 1]!.height - 1);
+    for (let i = 1; i < boxes.length; i++) expect(boxes[i].top).toBeGreaterThan(boxes[i - 1].top + boxes[i - 1].height - 1);
     // Each page has the right aspect ratio before its image loads and is no wider than the
     // viewport.
     for (const box of boxes) expect(box.height / box.width).toBeCloseTo(595.28 / 419.53, 1);
@@ -410,7 +410,7 @@ test.describe('desktop', () => {
     ]) {
       await page.goto(`/${code}/book`);
       const edition = editions.find((item) => item.lang === lang)!;
-      await expect(page.locator(`.book-intro .book-download__facts bdi[lang="${lang}"]`)).toHaveText(name!);
+      await expect(page.locator(`.book-intro .book-download__facts bdi[lang="${lang}"]`)).toHaveText(name);
       await expect(page.locator('.book-intro [data-book-download]')).toHaveAttribute('href', `/book/${edition.file}`);
       await expect(page.locator('.book-intro [data-book-download]')).toHaveAttribute('download', edition.file);
       await expect(page.locator('.book__bar [data-book-download]').first()).toHaveAttribute('download', edition.file);
@@ -606,11 +606,11 @@ test.describe('editions', () => {
       ['ar', 'ar'],
       ['ckb', 'ckb'],
     ]) {
-      const edition = manifestOf(lang!);
+      const edition = manifestOf(lang);
       await page.goto(code ? `/${code}/book` : '/book');
       await expect(reader(page)).toHaveAttribute('data-page-count', String(edition.pageCount));
       await expect(page.locator('.book__page')).toHaveCount(edition.pageCount);
-      await expect(page.locator('.book__text').first()).toHaveAttribute('lang', lang!);
+      await expect(page.locator('.book__text').first()).toHaveAttribute('lang', lang);
       await expect(page.locator('.book__text').first()).toHaveAttribute('dir', edition.dir);
       const five = edition.chapters.find((item) => item.number === 5)!;
       await expect(page.locator('.book-inside [data-book-chapter="5"]')).toHaveAttribute('data-start', String(five.start));
@@ -698,7 +698,7 @@ test.describe('without JavaScript', () => {
     const pages = page.locator('.book__page');
     await expect(pages).toHaveCount(manifest.pageCount);
     const tops = await pages.evaluateAll((items) => items.map((item) => item.getBoundingClientRect().top));
-    expect(tops.every((top, i) => i === 0 || top > tops[i - 1]!)).toBe(true);
+    expect(tops.every((top, i) => i === 0 || top > tops[i - 1])).toBe(true);
     await page.locator('.book-inside [data-book-chapter="5"]').click();
     expect(new URL(page.url()).hash).toBe(`#page-${chapter(5).start}`);
     await expect(page.locator(`#page-${chapter(5).start}`)).toBeInViewport();

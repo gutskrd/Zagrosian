@@ -126,7 +126,7 @@ function blocksMarkdown(blocks: TextBlock[]): string {
   const text = (block: TextBlock) => block.spans.map((span) => span.text).join('');
   const out: string[] = [];
   for (let i = 0; i < blocks.length; i++) {
-    const block = blocks[i]!;
+    const block = blocks[i];
     const next = blocks[i + 1];
     // Skip numbered badges, as on the page (BookPageText.astro).
     if (block.kind === 'label' && /^[\d\s]+$/.test(text(block))) continue;

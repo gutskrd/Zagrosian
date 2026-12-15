@@ -54,7 +54,7 @@ export interface TurnSpec {
   /** Kept on the landing side until the leaf lands: the old page. */
   hold: Source;
   /** Cover opening (the book glides from center to its resting position) or closing. */
-  glide?: 'open' | 'close';
+  glide?: 'open' | 'close' | undefined;
 }
 
 /** Rotation per leaf: 180 degrees in a spread, just past the edge (100) in single-page mode. */
@@ -199,7 +199,7 @@ export class Turner {
     this.holds[revealSide].append(reveal);
 
     leaves.forEach((leaf, i) => {
-      const { front, back } = spec.leaves[i]!;
+      const { front, back } = spec.leaves[i];
       lay(leaf.querySelector('[data-face="inner-front"]')!, front, 'leaf__page');
       lay(leaf.querySelector('[data-face="outer-front"]')!, front, 'leaf__page');
       lay(leaf.querySelector('[data-face="inner-back"]')!, back, 'leaf__page');
@@ -292,7 +292,7 @@ export class Turn {
       const outer = leaf.querySelector<HTMLElement>('[data-leaf-outer]')!;
       const fold = leaf.querySelector<HTMLElement>('[data-leaf-fold]')!;
       // On top on the start side, below later leaves on the landing side; swapped while edge-on.
-      const [before, after] = [String(1000 - this.order[i]!), String(1000 + this.order[i]!)];
+      const [before, after] = [String(1000 - this.order[i]), String(1000 + this.order[i])];
       const turn = inner.animate([{ transform: `rotateY(${from}deg)` }, { transform: `rotateY(${to}deg)` }], timing(delay));
       this.turns.push(turn);
       this.animations.push(
@@ -334,7 +334,7 @@ export class Turn {
 
     for (const animation of this.animations) animation.pause();
     this.turns.at(-1)!.addEventListener('finish', () => this.settle(this.falling ? 'canceled' : 'finished'));
-    this.turns[0]!.addEventListener('finish', () => {
+    this.turns[0].addEventListener('finish', () => {
       if (this.falling) this.settle('canceled');
     });
   }

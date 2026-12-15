@@ -339,7 +339,7 @@ function compile(gl: WebGL2RenderingContext, vertex: string, fragment: string) {
     if (!gl.getShaderParameter(made, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(made) ?? 'shader');
     return made;
   };
-  const program = gl.createProgram()!;
+  const program = gl.createProgram();
   gl.attachShader(program, shader(gl.VERTEX_SHADER, vertex));
   gl.attachShader(program, shader(gl.FRAGMENT_SHADER, fragment));
   gl.bindAttribLocation(program, 0, 'aUv');
@@ -373,7 +373,7 @@ function mesh(gl: WebGL2RenderingContext, across: number, along: number) {
       i += 6;
     }
   }
-  const vao = gl.createVertexArray()!;
+  const vao = gl.createVertexArray();
   gl.bindVertexArray(vao);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, points, gl.STATIC_DRAW);
@@ -435,7 +435,7 @@ export async function mountRug(stage: HTMLElement): Promise<boolean> {
     gl.texParameterf(
       gl.TEXTURE_2D,
       anisotropic.TEXTURE_MAX_ANISOTROPY_EXT,
-      Math.min(8, gl.getParameter(anisotropic.MAX_TEXTURE_MAX_ANISOTROPY_EXT)),
+      Math.min(8, gl.getParameter(anisotropic.MAX_TEXTURE_MAX_ANISOTROPY_EXT) as number),
     );
   }
 
@@ -480,14 +480,14 @@ export async function mountRug(stage: HTMLElement): Promise<boolean> {
   gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFramebuffer);
   gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, shadowTexture, 0);
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-  const compared = gl.createSampler()!;
+  const compared = gl.createSampler();
   gl.samplerParameteri(compared, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE);
   gl.samplerParameteri(compared, gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL);
   gl.samplerParameteri(compared, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
   gl.samplerParameteri(compared, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   gl.samplerParameteri(compared, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
   gl.samplerParameteri(compared, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  const raw = gl.createSampler()!;
+  const raw = gl.createSampler();
   gl.samplerParameteri(raw, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
   gl.samplerParameteri(raw, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
   gl.samplerParameteri(raw, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);

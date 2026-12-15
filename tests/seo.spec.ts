@@ -70,7 +70,10 @@ test('favicon follows the browser color scheme', async ({ page }) => {
 });
 
 test('describes the book with its PDFs, chapters and page count', () => {
-  const book = JSON.parse(readFileSync(new URL('../src/assets/book/en/book.json', import.meta.url), 'utf8'));
+  const book = JSON.parse(readFileSync(new URL('../src/assets/book/en/book.json', import.meta.url), 'utf8')) as {
+    pageCount: number;
+    chapters: { start: number; end: number }[];
+  };
   const editions = JSON.parse(readFileSync(new URL('../src/assets/book/editions.json', import.meta.url), 'utf8')) as {
     lang: string;
     file: string;
@@ -122,7 +125,9 @@ for (const file of built) {
     expect([...description].length, 'description').toBeLessThanOrEqual(170);
     expect(html.match(/<h1[\s>]/g)?.length, 'main headings').toBe(1);
     for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
-      expect(() => JSON.parse(json), 'structured data').not.toThrow();
+      expect(() => {
+        JSON.parse(json);
+      }, 'structured data').not.toThrow();
     }
 
     // The social image is a file the site serves.

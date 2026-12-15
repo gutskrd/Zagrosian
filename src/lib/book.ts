@@ -117,7 +117,7 @@ export const editions = editionsJson as BookEdition[];
 export const pdfPath = (edition: BookEdition) => `/book/${edition.file}`;
 
 /** The visitor's edition: the one in the site's language, or else English. */
-export const editionFor = (locale: Locale): BookEdition => editions.find((edition) => edition.lang === locale) ?? editions[0]!;
+export const editionFor = (locale: Locale): BookEdition => editions.find((edition) => edition.lang === locale) ?? editions[0];
 
 /** Social image of an edition's book page, rendered by scripts/book.mjs from its cover. */
 export const shareImageOf = (edition: BookEdition) => (edition.lang === 'en' ? bookSite.shareImage : `/og/book-${edition.lang}.jpg`);

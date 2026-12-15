@@ -28,13 +28,13 @@ export interface PageData {
   /** Homepage in the page's locale, as the first breadcrumb. */
   home: { name: string; url: string };
   /** Breadcrumb label; set for pages below the homepage. */
-  breadcrumb?: string;
+  breadcrumb?: string | undefined;
   /** Last material change (YYYY-MM-DD). */
-  dateModified?: string;
+  dateModified?: string | undefined;
   /** Extra nodes for the page's graph, e.g. the Book on /book. */
-  nodes?: Record<string, unknown>[];
+  nodes?: Record<string, unknown>[] | undefined;
   /** @id of the page's main entity. */
-  mainEntity?: string;
+  mainEntity?: string | undefined;
 }
 
 export function structuredData(page: PageData) {
