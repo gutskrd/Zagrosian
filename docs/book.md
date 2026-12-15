@@ -101,7 +101,9 @@ edition too. Everything is a plain link, so it works without JavaScript.
    - Each edition's pages, text and manifest in `src/assets/book/<language>/` are replaced only
      when they or its PDF changed (the edition name is a hash of all three); the script then
      reports the changed pages and redraws its social image (`public/og/book.jpg` for English,
-     `book-<language>.jpg` for the others).
+     `book-<language>.jpg` for the others) with `scripts/book-share.mjs`. That script also runs on
+     its own (`node scripts/book-share.mjs`) to redraw every edition's image, after a logo change
+     for instance.
    - Each language's PDF is copied to `public/book/` under its own name, and the previous
      edition's PDFs are removed. `src/assets/book/editions.json` and `public/_redirects` are
      rewritten to match.

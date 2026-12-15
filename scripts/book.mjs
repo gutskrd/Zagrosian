@@ -12,11 +12,9 @@
 //
 // Then installs what changed. An edition's pages, text and manifest in src/assets/book/<language>/
 // are replaced only when its pages, text or PDF did (the edition name includes a content hash of
-// all three, excluding the PDF's timestamp); the script then reports which pages changed and renders
-// the edition's social image (public/og/book.jpg for English, book-<language>.jpg for the others;
-// JPEG to stay well under messaging apps' preview size limits): the open book on the site's dark
-// background with the white logo, and no text in any language (the title is on the cover). Each PDF
-// is copied to public/book/ under its own name, and PDFs of earlier editions are removed.
+// all three, excluding the PDF's timestamp); the script then reports which pages changed and draws
+// the edition's social image (scripts/book-share.mjs). Each PDF is copied to public/book/ under its
+// own name, and PDFs of earlier editions are removed.
 // src/assets/book/editions.json lists the editions for the site, and public/_redirects sends links
 // to removed PDFs to the current edition in the same language. Editions already in the site are a
 // no-op.
@@ -27,8 +25,8 @@ import { createHash } from 'node:crypto';
 import { cp, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from '@playwright/test';
 import sharp from 'sharp';
+import { drawShareImages, shareImageOf } from './book-share.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const ASSETS = join(root, 'src/assets/book');
@@ -65,7 +63,6 @@ const present = async (file) =>
     () => false,
   );
 const assetsOf = (lang) => join(ASSETS, lang);
-const shareImageOf = (lang) => join(root, 'public/og', lang === 'en' ? 'book.jpg' : `book-${lang}.jpg`);
 /** "1–3, 7, 9–12". */
 const ranges = (numbers) =>
   numbers
@@ -268,42 +265,4 @@ if (drawn.length === 0) process.exit(0);
 
 // --- Social images ---
 
-// The open book as the reader shows it: the cover in front, slightly rotated, with the first spread
-// open behind it, on the dark background of the other social images, under a faint patch of
-// sunlight. A right-to-left book is drawn mirrored, its pages the right way round: the cover's
-// spine is on its right and the spread reads from the right.
-const logo = (await readFile(join(root, 'src/assets/brand/zagrosian-logo-light.svg'), 'utf8')).replace('<svg ', '<svg class="logo" ');
-const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 2 });
-for (const { lang, dir } of drawn) {
-  const dataUrl = async (file) => `data:image/webp;base64,${(await readFile(file)).toString('base64')}`;
-  const [cover, left, right] = await Promise.all([1, 2, 3].map((n) => dataUrl(join(assetsOf(lang), 'pages', pageFile(n, 1440)))));
-  const mirror = dir === 'rtl' ? '.scene, .scene img { transform: scaleX(-1); }' : '';
-  await page.setContent(`<!doctype html><style>
-  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #0a0a0a; color: #fff; }
-  .sun { position: absolute; inset: 0; background: radial-gradient(ellipse 46% 60% at 66% 46%, rgb(241 178 102 / 0.16), transparent 70%); }
-  .logo { position: absolute; left: 80px; top: 78px; width: 74px; height: auto; }
-  .scene { position: absolute; left: 330px; top: 70px; width: 780px; height: 490px; perspective: 2200px; }
-  .spread { position: absolute; left: 0; top: 34px; width: 640px; height: 454px; display: flex; transform: rotateX(16deg) rotateZ(-4deg); transform-origin: 50% 100%; box-shadow: 0 40px 70px -20px rgb(0 0 0 / 0.9); }
-  .spread img { width: 320px; height: 454px; display: block; filter: brightness(0.82); }
-  .spread::after { content: ''; position: absolute; left: 300px; width: 40px; top: 0; bottom: 0; background: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.28), transparent); }
-  .cover { position: absolute; left: 440px; top: 0; width: 340px; height: 482px; transform: rotateY(-14deg) rotateZ(3deg); transform-origin: 0 50%; box-shadow: -18px 30px 60px -10px rgb(0 0 0 / 0.85); border-radius: 2px 6px 6px 2px; overflow: hidden; }
-  .cover img { width: 100%; height: 100%; display: block; }
-  .cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgb(255 255 255 / 0.16), transparent 30%, transparent 80%, rgb(0 0 0 / 0.12)); }
-  ${mirror}
-</style>
-<div class="sun"></div>${logo}
-<div class="scene">
-  <div class="spread"><img src="${left}" alt=""><img src="${right}" alt=""></div>
-  <div class="cover"><img src="${cover}" alt=""></div>
-</div>`);
-  await page.evaluate(() => Promise.all([...document.images].map((image) => image.decode())));
-  const png = await page.screenshot({ type: 'png' });
-  const target = shareImageOf(lang);
-  await mkdir(join(root, 'public/og'), { recursive: true });
-  await sharp(png).resize(1200, 630).jpeg({ quality: 85, mozjpeg: true, chromaSubsampling: '4:4:4' }).toFile(target);
-  console.log(`${target.slice(root.length)} (${Math.round((await stat(target)).size / 1000)} kB)`);
-}
-await browser.close();
-// The share image used to be a PNG.
-await rm(join(root, 'public/og/book.png'), { force: true });
+await drawShareImages(drawn);
