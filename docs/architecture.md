@@ -65,7 +65,7 @@ apply throughout:
 half viewport heights of scrolling. It has four acts:
 
 1. **Values:** the glass logo settles beside them.
-2. **Dive:** the camera flies into the logo.
+2. **Open:** the logo faces the viewer, and its glass tile opens like an app into the scene.
 3. **Sun:** a glass sun rises over the Kurdish motto.
 4. **Iris:** the scene closes into the sun.
 

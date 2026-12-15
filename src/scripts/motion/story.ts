@@ -6,10 +6,11 @@
  * pinned:
  *
  * 1. The values flip in one by one; the logo rotates a step with each.
- * 2. The values exit; the logo centers, faces the viewer, and the camera dollies through the front
- *    pane while the block's layers spread apart in perspective.
- * 3. The logo's ink expands into an inverted-theme scene where the glass sun (GlassSun.astro) rises
- *    and settles, and the motto reveals word by word.
+ * 2. The values exit; the logo centers and faces the viewer. Its glass tile then opens like an app:
+ *    the tile's outline becomes a window that grows to fill the screen, and the logo dissolves into
+ *    the inverted-theme scene behind it.
+ * 3. In that scene the glass sun (GlassSun.astro) rises and settles, and the motto reveals word by
+ *    word.
  * 4. The scene irises closed around the sun, leaving the sun and motto in the page theme; the stage
  *    unpins.
  *
@@ -23,8 +24,7 @@
  * to a larger layout. Nothing reflows during the sequence, so there is no layout shift. Layers keep
  * `will-change` and are re-rasterized (`redraw`) only when their on-screen scale crosses a sqrt(2)
  * step (`rung`), so each texture stays within 1.41x of its display size. Edge layers are culled
- * once the logo faces the viewer; twenty full-screen translucent layers would make the fly-in
- * stutter.
+ * once the logo faces the viewer, where they can't be seen.
  *
  * theme-init.js reserves space for the story (`data-story`) before first paint when motion is
  * allowed; this module activates it. Without JS or with reduced motion, the story is a static
@@ -46,9 +46,6 @@ const rung = (base: number, size: number) => Math.round(2 * Math.log2(size / bas
 const REST_PITCH = 12;
 const REST_YAW = -18;
 
-/** The logo sits 45% of the way into a glass block 7% of its width deep. */
-const LOGO_DEPTH = 0.45 * 0.07;
-
 /* Timeline, as fractions of the pinned scroll range. */
 /** Start of each value's flip-in, and its duration. */
 const VALUES = [-0.02, 0.1, 0.21];
@@ -56,8 +53,13 @@ const RISE = 0.07;
 /** All three values highlighted together, then exiting. */
 const STATEMENT = 0.31;
 const LIFT = [0.38, 0.44];
-/** Logo centers and faces the viewer; camera dollies into the ink; the ink becomes the scene. */
-const DIVE = [0.38, 0.46, 0.58];
+/** Logo centers and faces the viewer. */
+const FACE = [0.38, 0.46];
+/** Its tile opens into the scene: the scene fades in, and the logo out, over the first part. */
+const OPEN = [0.46, 0.58];
+const DISSOLVE = 0.06;
+/** The glass tile's corner radius, as a fraction of its width (LiftedLogo.astro). */
+const TILE_RADIUS = 0.23;
 /** Sun rises to center, then settles above the motto. */
 const SUN = [0.57, 0.69, 0.77];
 /** Motto reveals word by word, then its translation. */
@@ -65,16 +67,6 @@ const WORDS = [0.71, 0.8];
 const TRANSLATION = [0.77, 0.82];
 /** Scene irises closed around the sun. */
 const IRIS = [0.84, 0.97];
-
-/**
- * Camera target in the logo's 1290-unit tile: the point deepest inside its ink (smoked shapes in
- * light mode, frosted in dark), and the ink's extent around it. Precomputed with a distance
- * transform.
- */
-const INK = {
-  light: { x: 762, y: 786, reach: 143 },
-  dark: { x: 1020, y: 1020, reach: 187 },
-};
 
 /** Element offset from layout only (ignores transforms). */
 const place = (element: HTMLElement) => {
@@ -153,8 +145,9 @@ export function initStory() {
   let pinned = 1;
   let rest = { x: 0, y: 0, size: 1 };
   let sunAt = { x: 0, y: 0, size: 1 };
-  let dive = 1;
+  let facingSize = 1;
   let cover = 1;
+  let headerHeight = 0;
   let large = 1;
   // Layout key from the last measure, to detect resizes that change it.
   let measuredAs = '';
@@ -168,15 +161,15 @@ export function initStory() {
     stageHeight = stage.offsetHeight;
     view = stage.clientHeight - parseFloat(getComputedStyle(stage).paddingBottom);
     start = { x: hero.x + hero.width / 2, y: hero.y + hero.width / 2, size: hero.width };
-    const header = document.querySelector<HTMLElement>('[data-site-header]')?.offsetHeight ?? 0;
-    heroTop = Math.max(0, place(from.closest<HTMLElement>('.hero') ?? from).y - header);
+    headerHeight = document.querySelector<HTMLElement>('[data-site-header]')?.offsetHeight ?? 0;
+    heroTop = Math.max(0, place(from.closest<HTMLElement>('.hero') ?? from).y - headerHeight);
     storyTop = place(story).y;
     pinned = Math.max(1, story.offsetHeight - stageHeight);
     rest = { x: spot.x - top.x + spot.width / 2, y: spot.y - top.y + spot.width / 2, size: spot.width || hero.width };
     sunAt = { x: disc.x - top.x + disc.width / 2, y: disc.y - top.y + disc.height / 2, size: disc.width };
     // Facing the viewer, the logo fills most of the shorter viewport side (and never shrinks to get
-    // there); the scene's circle starts large enough to cover the stage.
-    dive = Math.max(rest.size * 1.15, Math.min(width, view) * 0.62);
+    // there); the closing circle starts large enough to cover the stage.
+    facingSize = Math.max(rest.size * 1.15, Math.min(width, view) * 0.62);
     cover = Math.hypot(Math.max(sunAt.x, width - sunAt.x), Math.max(sunAt.y, stageHeight - sunAt.y)) + 2;
     // Sun size at its largest, while rising.
     large = Math.min(width, view) * 0.44;
@@ -210,13 +203,6 @@ export function initStory() {
     drawn.clear();
   };
 
-  /** Scale at which the logo's ink covers the viewport, accounting for perspective. */
-  const deepest = (reach: number) => {
-    const needed = ((Math.hypot(width, stageHeight) / 2) * 1.15 * 1290) / reach;
-    const room = perspective - LOGO_DEPTH * needed;
-    return room > perspective * 0.1 ? (needed * perspective) / room : needed * 10;
-  };
-
   const written = new Map<string, string>();
   const style = (element: HTMLElement | SVGElement, name: string, value: string, key = name) => {
     if (written.get(key) === value) return;
@@ -243,13 +229,13 @@ export function initStory() {
     const middleY = view / 2;
 
     // --- Glass logo ---
-    // Hero -> beside the values -> center -> dive. If content precedes the hero, the logo scrolls
-    // up with it until the hero reaches the top.
+    // Hero -> beside the values -> center, facing the viewer -> opens into the scene. If content
+    // precedes the hero, the logo scrolls up with it until the hero reaches the top.
     const glide = smoothstep(heroTop, storyTop, scroll);
     const risen = VALUES.map((at) => smoothstep(at, at + RISE, q));
     const turned = risen.reduce((sum, value) => sum + value, 0);
-    const faced = smoothstep(DIVE[0], DIVE[1], q);
-    const flight = smoothstep(DIVE[1], DIVE[2], q);
+    const faced = smoothstep(FACE[0], FACE[1], q);
+    const opened = smoothstep(OPEN[0], OPEN[1], q);
 
     let x = mix(start.x, rest.x, glide);
     let y = mix(start.y - Math.min(scroll, heroTop), rest.y, glide);
@@ -258,38 +244,25 @@ export function initStory() {
     let yaw = REST_YAW + turned * 14;
     x = mix(x, middleX, faced);
     y = mix(y, middleY, faced);
-    size = mix(size, dive, faced);
+    size = mix(size, facingSize, faced);
     pitch = mix(pitch, 0, faced);
     yaw = mix(yaw, 0, faced);
+    // As its tile opens into the scene, the logo settles back a little behind the growing window.
+    size *= mix(1, 0.9, opened);
 
-    // Dolly: scale the logo while keeping the camera target centered. The target lies on the logo
-    // plane, which perspective renders smaller than the block's front face as the block grows.
-    if (q > DIVE[1]) {
-      const ink = root.dataset.theme === 'dark' ? INK.dark : INK.light;
-      const aim = smoothstep(DIVE[1], DIVE[1] + 0.05, q);
-      const aimX = mix(0.5, ink.x / 1290, aim);
-      const aimY = mix(0.5, ink.y / 1290, aim);
-      size = zoom(dive, deepest(ink.reach), flight);
-      const seen = perspective / (perspective + LOGO_DEPTH * size);
-      x = middleX - seen * (aimX - 0.5) * size;
-      y = middleY - seen * (aimY - 0.5) * size;
-    }
-
-    // Progress through the front pane, which slides past the camera.
-    const through = smoothstep(DIVE[1], DIVE[1] + 0.05, q);
-    const inScene = smoothstep(DIVE[2] - 0.04, DIVE[2], q);
-    const traveling = inScene < 1;
+    const inScene = smoothstep(OPEN[0], OPEN[0] + DISSOLVE, q);
+    const traveling = opened < 1;
     // While rotating, lay out at the current size; once facing the viewer, lay out at the facing
     // size and scale from there with proportionally shorter perspective (see the header). Pixel
     // sizes inside the logo (edge lines, lean) are multiplied by the same factor so they render
     // unchanged when scaled.
-    const facing = q >= DIVE[0];
-    const box = facing ? dive : size;
+    const facing = q >= FACE[0];
+    const box = facing ? facingSize : size;
     if (traveling) {
       style(art, 'width', `${box.toFixed(2)}px`, 'art-w');
       style(art, 'height', `${box.toFixed(2)}px`, 'art-h');
-      style(art, '--grow', facing ? (dive / rest.size).toFixed(4) : '1', 'art-grow');
-      if (facing) redraw(art, rung(dive, size));
+      style(art, '--grow', facing ? (facingSize / rest.size).toFixed(4) : '1', 'art-grow');
+      if (facing) redraw(art, rung(facingSize, size));
       else drawn.delete(art);
       style(art, 'perspective', `${((perspective * box) / size).toFixed(1)}px`, 'art-p');
       style(
@@ -301,15 +274,13 @@ export function initStory() {
       style(layer, '--tilt', `${(pitch - REST_PITCH).toFixed(2)}deg`);
       style(layer, '--turn', `${(yaw - REST_YAW).toFixed(2)}deg`);
       style(layer, '--lean', (1 - faced).toFixed(3));
-      // Front pane slides past as the camera passes through.
-      style(layer, '--front', (1 - through).toFixed(3));
+      // Face-on and flat by now, so fading the perspective root doesn't flatten anything visible.
+      style(art, 'opacity', (1 - smoothstep(OPEN[0] + 0.01, OPEN[0] + 0.01 + DISSOLVE, q)).toFixed(3), 'art-o');
     }
     layer.toggleAttribute('data-hidden', !traveling);
     layer.toggleAttribute('data-facing', facing && traveling);
-    // Face-on, the block edge is invisible: skip drawing it, and the front pane once the camera is
-    // through.
+    // Face-on, the block edge is invisible: skip drawing it.
     layer.toggleAttribute('data-flat', faced > 0.5);
-    layer.toggleAttribute('data-through', through === 1);
 
     // --- Values ---
     // Each flips in from behind its mask; the newest is highlighted and the others dimmed, until
@@ -326,18 +297,28 @@ export function initStory() {
     style(heading, 'transform', `translate3d(0, ${(-lift * 6).toFixed(2)}vh, 0)`, 'heading-t');
     style(heading, 'opacity', (1 - lift).toFixed(3), 'heading-o');
 
-    // --- Scene: the ink, then the sun and motto, then the iris. ---
+    // --- Scene: opened from the logo's tile, then the sun and motto, then the iris. ---
+    // The window starts as the tile's outline (facing the viewer, centered) and grows to the stage.
+    const half = facingSize / 2;
+    const frame = {
+      top: mix(middleY - half, 0, opened),
+      right: mix(width - middleX - half, 0, opened),
+      bottom: mix(stageHeight - middleY - half, 0, opened),
+      left: mix(middleX - half, 0, opened),
+      round: mix(facingSize * TILE_RADIUS, 0, opened),
+    };
     const closing = smoothstep(IRIS[0], IRIS[1], q);
     const radius = mix(cover, 0, closing);
     const inView = inScene > 0 && q < IRIS[1];
     shown(scene, inView, 'scene');
     style(scene, 'opacity', inScene.toFixed(3), 'scene-o');
-    style(
-      scene,
-      'clip-path',
-      closing > 0 ? `circle(${radius.toFixed(1)}px at ${sunAt.x.toFixed(1)}px ${sunAt.y.toFixed(1)}px)` : '',
-      'scene-clip',
-    );
+    let clip = '';
+    if (closing > 0) clip = `circle(${radius.toFixed(1)}px at ${sunAt.x.toFixed(1)}px ${sunAt.y.toFixed(1)}px)`;
+    else if (opened < 1) {
+      const { top, right, bottom, left, round } = frame;
+      clip = `inset(${top.toFixed(1)}px ${right.toFixed(1)}px ${bottom.toFixed(1)}px ${left.toFixed(1)}px round ${round.toFixed(1)}px)`;
+    }
+    style(scene, 'clip-path', clip, 'scene-clip');
     shown(motto, q >= IRIS[0] - 0.02, 'motto');
 
     // The glass sun rises from below, large and tumbling, to center, then settles facing the viewer
@@ -396,8 +377,11 @@ export function initStory() {
     const bar = progress.parentElement as HTMLElement;
     style(progress, 'transform', `scaleX(${clamp(q).toFixed(4)})`, 'progress');
     style(bar, 'opacity', q > 0 && q < 1 ? '1' : '0', 'progress-o');
-    bar.toggleAttribute('data-inverse', inView && inScene >= 0.5 && radius > view - sunAt.y);
-    header?.toggleAttribute('data-inverse', inView && inScene >= 0.5 && radius > sunAt.y);
+    // The scene is behind the header once the window reaches it, until the iris passes it again.
+    const coversTop = closing > 0 ? radius > sunAt.y : frame.top < headerHeight / 2;
+    const coversBottom = closing > 0 ? radius > view - sunAt.y : stageHeight - frame.bottom > view - 8;
+    bar.toggleAttribute('data-inverse', inView && inScene >= 0.5 && coversBottom);
+    header?.toggleAttribute('data-inverse', inView && inScene >= 0.5 && coversTop);
   };
 
   let queued = false;

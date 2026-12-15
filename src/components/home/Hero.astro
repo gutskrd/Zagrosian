@@ -245,7 +245,7 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
      (`data-story`), and story.ts activates it once the logo is cloned into this layer
      (`data-story='on'`). The hero logo then stays in place, invisible, for screen readers while the
      clone travels: fixed to the viewport below the hero text, it settles beside the story's values
-     and the camera dollies into it (`data-hidden` once the scene takes over). With a mouse it still
+     and its tile opens into the scene (`data-hidden` once the scene takes over). With a mouse it still
      leans toward the pointer (motion/index.ts). */
   .journey {
     display: none;
@@ -272,11 +272,6 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
 
   /* Face-on, the block edge is invisible, so skip drawing it (story.ts). */
   .journey[data-flat] :global(.lifted-logo__slice) {
-    visibility: hidden;
-  }
-
-  /* Once the camera passes the front pane, skip drawing it. */
-  .journey[data-through] :global(.lifted-logo__front) {
     visibility: hidden;
   }
 

@@ -9,9 +9,9 @@
  *
  * 1. Values: the glass logo arrives from the hero and settles beside them; each value flips in and
  *    the logo rotates a step with each.
- * 2. Dive: the logo centers and faces the viewer, and the camera dollies through the front pane
- *    into the logo's ink, the block's layers spreading apart in perspective.
- * 3. Sun: inside the ink, an inverted-theme scene (`.story__scene`) where the Kurdish sun rises as
+ * 2. Open: the logo centers and faces the viewer, and its glass tile opens like an app: the tile's
+ *    outline grows into a window over the whole screen as the logo dissolves into the scene.
+ * 3. Sun: in that window, an inverted-theme scene (`.story__scene`) where the Kurdish sun rises as
  *    a thick piece of glass (GlassSun.astro), tumbling and catching the light, then settles facing
  *    the viewer while the motto reveals word by word.
  * 4. Iris: the scene closes around the sun like an iris, leaving the sun and motto in the page
@@ -275,12 +275,12 @@ const words = kurdish.motto.split(' ');
     visibility: hidden;
   }
 
-  /* Sun act: an inverted-theme scene, revealed and closed by the script with a circular `clip-path`
-     around the sun. */
+  /* Sun act: an inverted-theme scene, opened by the script from the logo's tile (an `inset()`
+     clip-path) and closed with a circular one around the sun. */
   :global(:root[data-story='on']) .story__scene {
     position: absolute;
     inset: 0;
-    /* Above the traveling glass logo (Hero.astro), which dives into it. */
+    /* Above the traveling glass logo (Hero.astro), which it opens out of. */
     z-index: 2;
     display: block;
     background: var(--color-ink);
