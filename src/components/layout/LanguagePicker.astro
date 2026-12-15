@@ -11,8 +11,9 @@ import Globe from '../ui/Globe.astro';
 const { locale, info, t, base } = i18n(Astro.url);
 
 // The button shows the locale code (DE); its accessible name spells out the language and includes
-// the visible code for voice control users.
-const buttonLabel = `${t.language.label}: ${info.name} (${locale.toUpperCase()})`;
+// the visible code for voice control users. Not in brackets: text in brackets doesn't count as part
+// of the name for the label-in-name check.
+const buttonLabel = `${t.language.label}: ${info.name}, ${locale.toUpperCase()}`;
 ---
 
 <div class="language">
