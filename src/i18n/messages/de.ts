@@ -10,7 +10,6 @@ export const de: Messages = {
   common: {
     skipToContent: 'Zum Inhalt springen',
     homeLink: 'Zagrosian, Startseite',
-    primaryNav: 'Hauptnavigation',
     footerNav: 'Fußzeile',
     socialNav: 'Soziale Medien',
     legalNav: 'Rechtliches',

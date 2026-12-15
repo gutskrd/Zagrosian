@@ -1,8 +1,9 @@
 // Splits Hevalo's app icon into the layers of the 3D deer in the products section
 // (HevaloDeer.astro), where the icon is a hole in the page with the deer emerging: the cast shadow,
 // the neck (inside the hole), the antlers, each ear, the head (with the Christmas scarf) and the
-// nose, plus the Christmas snowflakes behind it. The purple backdrop is drawn by the page. Uses the
-// eyeless sources, since the pupils are drawn by the page too.
+// nose, plus the Christmas snowflakes behind it. The backdrop is drawn by the page, in today's
+// green; the source art is the earlier purple icon. Uses the eyeless sources, since the pupils are
+// drawn by the page too.
 //
 // Each layer contains only the deer's pixels, with edge pixels unmixed from the purple, and layers
 // behind the head extend slightly underneath it in their own color, so no gaps open when they move

@@ -18,7 +18,6 @@ export const en = {
   common: {
     skipToContent: 'Skip to content',
     homeLink: 'Zagrosian, home',
-    primaryNav: 'Primary',
     footerNav: 'Footer',
     socialNav: 'Social media',
     legalNav: 'Legal',
