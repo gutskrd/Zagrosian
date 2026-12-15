@@ -5,25 +5,32 @@ source changes, regenerate its outputs with the commands below.
 
 ## Logo
 
-The logo is a horse galloping across a four-pointed star, through the pass between its two halves.
-The master is `zagrosian-logo-source.png`: 1024 px, white on black.
+The logo is a four-pointed star cut into a Z. It is constructed, not traced:
+[`scripts/logo.mjs`](../scripts/logo.mjs) draws it from its measurements and writes the SVGs.
 
+- **Construction** (on a height of 1000, centred):
+  - points at top and bottom on the vertical axis; side points 412 out, 27.5 off the horizontal;
+  - the curved sides are arcs of a circle of radius 680;
+  - the diagonal of the Z runs at 13 degrees;
+  - each cut turns at a right angle, its inner edge at 56 degrees;
+  - sharp points outside, the four corners inside the cuts rounded at 22;
+  - it looks the same turned upside down.
 - **Black and white** (`zagrosian-logo-dark.svg`, `zagrosian-logo-light.svg`)
-  - Vector traces of the master, about 4.5 KB each, filled with `currentColor`.
-  - Tracing: 8× upscale, light blur and a 50% threshold; the outline between the horse and the
-    star redrawn at one even width (7.3 px at the master's size); then potrace and SVGO.
-  - The white version is drawn 0.35 px finer all round (at the master's size), because white on
-    black reads heavier.
+  - The same solid mark, filled with `currentColor`, under 0.5 KB.
   - [`Logo.astro`](../src/components/ui/Logo.astro) inlines whichever one matches the theme.
 - **Lifted** (`zagrosian-logo-lifted.svg`)
-  - The star and horse set in a block of glass, at 78% of its height, built in CSS 3D by
+  - The mark set in a block of glass, at 78% of its height, built in CSS 3D by
     [`LiftedLogo.astro`](../src/components/home/LiftedLogo.astro).
   - Its soft shadows and inner shading are pre-rendered WebP images, because blurred box shadows
     are too costly to redraw while the block moves. Regenerate them with
     `node scripts/logo-shadows.mjs`.
+- **In use**
+  - Beside the wordmark, the mark is 2rem wide where the wordmark is set in the header.
+  - Keep clear space around it of at least the depth of one cut, and don't show it below 16 px.
+  - Black or white only.
 
-When the logo changes, regenerate the icons with `node scripts/icons.mjs` and the book's social
-images with `node scripts/book-share.mjs`.
+When the logo changes, run `node scripts/logo.mjs`, then regenerate the icons with
+`node scripts/icons.mjs` and the book's social images with `node scripts/book-share.mjs`.
 
 ## Footer landscape
 

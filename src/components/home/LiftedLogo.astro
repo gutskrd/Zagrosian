@@ -1,20 +1,19 @@
 ---
 /**
- * The lifted Zagrosian logo: the star and the horse set in a block of clear glass, in 3D, for the
- * homepage hero (and from there into the story below it).
+ * The lifted Zagrosian logo: the Z star set in a block of clear glass, in 3D, for the homepage hero
+ * (and from there into the story below it).
  *
- * The logo is vector, so it stays sharp at any size. The shapes are traced from the master
- * (src/assets/brand/zagrosian-logo-source.png), centred in the block at 78% of its height, and
- * float inside it between its back and front faces; the edge is a stack of thin slices, so the
- * block has real thickness when it rotates. The back face tints the glass and casts the shadow; the
- * front face only catches light (bevel, glare and a streak), keeping the logo crisp. There's
- * deliberately no backdrop blur: it's expensive to repaint as the block rotates, and the background
- * is already soft.
+ * The logo is vector, so it stays sharp at any size. The mark (scripts/logo.mjs) is centred in the
+ * block at 78% of its height and floats inside it between its back and front faces; the edge is a
+ * stack of thin slices, so the block has real thickness when it rotates. The back face tints the
+ * glass and casts the shadow; the front face only catches light (bevel, glare and a streak),
+ * keeping the logo crisp. There's deliberately no backdrop blur: it's expensive to repaint as the
+ * block rotates, and the background is already soft.
  *
  * Soft elements (the shadow and the inner shading of the front face) are pre-rendered images
  * (scripts/logo-shadows.mjs generates them from the box-shadows they replaced), each on its own
  * layer. Scaled, they look identical at any size and rasterize instantly, whereas a box-shadow blur
- * is recomputed whenever the logo re-rasterizes at a new size, as during the story's fly-in. (As a
+ * is recomputed whenever the logo re-rasterizes at a new size, as on its way into the story. (As a
  * background on a face rotating in 3D, an image would repaint every frame, hence the separate
  * layers.)
  *

@@ -57,7 +57,7 @@ export const nl: Messages = {
     headline: ['Technologie', 'voor elke dag.'],
     lead: 'Zagrosian is een onafhankelijk technologiebedrijf in Nederland. Wij maken Hevalo, waar mensen samen Koerdisch leren, een paar woorden per keer.',
     products: 'Maak kennis met Hevalo',
-    logoAlt: 'Het logo van Zagrosian: een paard dat over een vierpuntige ster galoppeert',
+    logoAlt: 'Het logo van Zagrosian: een vierpuntige ster, ingesneden tot een Z',
   },
   hevalo: {
     eyebrow: 'Producten',
