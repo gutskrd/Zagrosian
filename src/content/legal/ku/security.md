@@ -2,10 +2,10 @@
 title: Ewlekarî
 eyebrow: Ragihandina berpirsiyar
 description: Meriv çawa qelşeke ewlekariyê di zagrosian.com, Hevalo an xizmetên din ên Zagrosian de ragihîne.
-updated: 2026-09-28
+updated: 2026-12-15
 ---
 
-Em ewlekariya malper û berhemên xwe cidî digirin. Heke hûn bawer dikin ku we qelşeke ewlekariyê di zagrosian.com, Hevalo an xizmeteke din a Zagrosian de dîtiye, em dixwazin jê agahdar bibin, û em ê bi we re bixebitin da ku wê çareser bikin.
+Heke hûn bawer dikin ku we qelşeke ewlekariyê di zagrosian.com, Hevalo an xizmeteke din a Zagrosian de dîtiye, em dixwazin jê agahdar bibin, û em ê bi we re bixebitin da ku wê çareser bikin.
 
 ## Çawa ragihînin
 

@@ -1,10 +1,10 @@
 ---
 title: Privacyverklaring
 description: Hoe Zagrosian omgaat met persoonsgegevens wanneer u zagrosian.com bezoekt, contact met ons opneemt of onze socialemediaprofielen bekijkt.
-updated: 2026-12-08
+updated: 2026-12-15
 ---
 
-Deze verklaring legt uit welke persoonsgegevens wij verwerken wanneer u zagrosian.com bezoekt, contact met ons opneemt of onze socialemediaprofielen bekijkt, waarom wij dat doen en welke rechten u heeft. Omdat wij heel weinig gegevens verzamelen, is deze verklaring kort.
+Deze verklaring legt uit welke persoonsgegevens wij verwerken wanneer u zagrosian.com bezoekt, contact met ons opneemt of onze socialemediaprofielen bekijkt, waarom wij dat doen en welke rechten u heeft. Wij verzamelen heel weinig gegevens.
 
 ## Samenvatting
 
@@ -58,7 +58,7 @@ Als u onze profielen bezoekt, volgt of er interactie mee heeft, verwerkt het pla
 - **Instagram** wordt in de Europese Unie aangeboden door Meta Platforms Ireland Limited. Zie het [privacybeleid van Instagram](https://privacycenter.instagram.com/policy).
 - **TikTok** wordt in de Europese Economische Ruimte aangeboden door TikTok Technology Limited, Ierland. Zie het [privacybeleid van TikTok](https://www.tiktok.com/legal/page/eea/privacy-policy/en).
 
-Beide platforms tonen ons geaggregeerde statistieken over onze profielen en berichten, zoals het aantal weergaven en volgers en de landen waar zij vandaan komen. Met deze statistieken bent u niet te identificeren, en wij hebben geen invloed op hoe de platforms ze samenstellen. Voor Instagram zijn Meta en wij gezamenlijk verantwoordelijk voor deze statistieken; dat is vastgelegd in het [Controller Addendum](https://www.facebook.com/legal/terms/page_controller_addendum) van Meta. Meta heeft daarvoor de primaire verantwoordelijkheid op zich genomen, ook voor het afhandelen van verzoeken over uw rechten, maar u kunt ook contact met ons opnemen.
+Beide platforms tonen ons geaggregeerde statistieken over onze profielen en berichten, zoals het aantal weergaven en volgers en de landen waar zij vandaan komen. Met deze statistieken bent u niet te identificeren, en wij hebben geen invloed op hoe de platforms ze samenstellen. Voor zover wij en een platform gezamenlijk verantwoordelijk zijn voor deze statistieken, bepaalt het platform hoe ze worden gemaakt en beheert het de gegevens waarop ze berusten; het kan verzoeken daarover dus het best beantwoorden. U kunt ook ons schrijven; wij sturen uw verzoek dan door.
 
 Als u op deze platforms reageert op onze berichten of ons een bericht stuurt, zien wij uw gebruikersnaam, uw openbare profiel en uw bericht, en gebruiken wij die alleen om te antwoorden. Wij gaan met zulke berichten op dezelfde manier om als met e-mail.
 
@@ -77,7 +77,7 @@ Cloudflare kan een strikt noodzakelijke cookie plaatsen, zoals `__cf_bm` of `cf_
 Wij verkopen of verhuren geen persoonsgegevens. Wij delen ze alleen met dienstverleners die ons helpen de website te laten draaien en e-mail af te handelen, en alleen voor zover zij ze nodig hebben:
 
 - **Cloudflare, Inc.** host de website en verzorgt de contentlevering en beveiliging. Cloudflare verwerkt gegevens namens ons op grond van zijn [verwerkersovereenkomst](https://www.cloudflare.com/cloudflare-customer-dpa/) (Data Processing Addendum). Zie ook het [privacybeleid van Cloudflare](https://www.cloudflare.com/privacypolicy/).
-- **E-mailproviders** ontvangen, bewaren en verzenden onze e-mail.
+- **Resend, Inc.** ontvangt, bewaart en verzendt onze e-mail. Resend verwerkt die namens ons op grond van zijn [verwerkersovereenkomst](https://resend.com/legal/dpa) (Data Processing Addendum). Zie ook het [privacybeleid van Resend](https://resend.com/legal/privacy-policy).
 
 Daarnaast kunnen wij persoonsgegevens verstrekken als de wet dat vereist, bijvoorbeeld op een rechtmatig verzoek van een overheidsinstantie, of als dat nodig is om rechtsvorderingen in te stellen, uit te oefenen of te verdedigen.
 
@@ -85,7 +85,7 @@ Daarnaast kunnen wij persoonsgegevens verstrekken als de wet dat vereist, bijvoo
 
 Cloudflare heeft een wereldwijd netwerk, waardoor technische gegevens ook buiten de Europese Economische Ruimte (EER) kunnen worden verwerkt, onder meer in de Verenigde Staten. Cloudflare is gecertificeerd onder het EU-VS-gegevensprivacykader (EU-U.S. Data Privacy Framework) en maakt daarnaast gebruik van de modelcontractbepalingen van de Europese Commissie.
 
-Wij gebruiken alleen e-mailproviders die gelijkwaardige waarborgen bieden voor elke doorgifte buiten de EER.
+Resend, dat onze e-mail verwerkt, is gevestigd in de Verenigde Staten. Ook Resend is gecertificeerd onder het EU-VS-gegevensprivacykader, en zijn verwerkersovereenkomst bevat de modelcontractbepalingen van de Europese Commissie.
 
 ## Hoe lang wij gegevens bewaren
 

@@ -2,10 +2,10 @@
 title: Sicherheit
 eyebrow: Verantwortungsvolle Offenlegung
 description: So melden Sie eine Sicherheitslücke in zagrosian.com, Hevalo oder anderen Diensten von Zagrosian.
-updated: 2026-09-28
+updated: 2026-12-15
 ---
 
-Wir nehmen die Sicherheit unserer Websites und Produkte ernst. Wenn Sie glauben, eine Sicherheitslücke in zagrosian.com, Hevalo oder einem anderen Dienst von Zagrosian gefunden zu haben, möchten wir davon erfahren und sie gemeinsam mit Ihnen beheben.
+Wenn Sie glauben, eine Sicherheitslücke in zagrosian.com, Hevalo oder einem anderen Dienst von Zagrosian gefunden zu haben, möchten wir davon erfahren und sie gemeinsam mit Ihnen beheben.
 
 ## So melden Sie eine Schwachstelle
 

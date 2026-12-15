@@ -2,10 +2,10 @@
 title: Beveiliging
 eyebrow: Kwetsbaarheden melden
 description: Hoe u een kwetsbaarheid in zagrosian.com, Hevalo of andere diensten van Zagrosian meldt.
-updated: 2026-09-28
+updated: 2026-12-15
 ---
 
-Wij nemen de beveiliging van onze websites en producten serieus. Denkt u een kwetsbaarheid te hebben gevonden in zagrosian.com, Hevalo of een andere dienst van Zagrosian, dan horen wij dat graag, en werken wij samen met u aan een oplossing.
+Denkt u een kwetsbaarheid te hebben gevonden in zagrosian.com, Hevalo of een andere dienst van Zagrosian, dan horen wij dat graag, en werken wij samen met u aan een oplossing.
 
 ## Hoe u een melding doet
 

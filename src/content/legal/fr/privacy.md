@@ -1,10 +1,10 @@
 ---
 title: Politique de confidentialité
 description: Comment Zagrosian traite les données personnelles lorsque vous visitez zagrosian.com, nous contactez ou consultez nos profils sur les réseaux sociaux.
-updated: 2026-12-08
+updated: 2026-12-15
 ---
 
-Cette politique explique quelles données personnelles nous traitons lorsque vous visitez zagrosian.com, nous contactez ou consultez nos profils sur les réseaux sociaux, pourquoi nous les traitons et quels sont vos droits. Comme nous collectons très peu de données, elle est courte.
+Cette politique explique quelles données personnelles nous traitons lorsque vous visitez zagrosian.com, nous contactez ou consultez nos profils sur les réseaux sociaux, pourquoi nous les traitons et quels sont vos droits. Nous collectons très peu de données.
 
 ## En bref
 
@@ -58,7 +58,7 @@ Lorsque vous consultez nos profils, vous y abonnez ou interagissez avec eux, la 
 - **Instagram** est fourni dans l’Union européenne par Meta Platforms Ireland Limited. Consultez la [Politique de confidentialité d’Instagram](https://privacycenter.instagram.com/policy).
 - **TikTok** est fourni dans l’Espace économique européen par TikTok Technology Limited, Irlande. Consultez la [Politique de confidentialité de TikTok](https://www.tiktok.com/legal/page/eea/privacy-policy/en).
 
-Les deux plateformes nous communiquent des statistiques agrégées sur nos profils et nos publications, comme le nombre de vues et d’abonnés et les pays dont ils proviennent. Ces statistiques ne permettent pas de vous identifier, et nous n’avons aucune influence sur la manière dont les plateformes les établissent. Pour Instagram, Meta et nous sommes responsables conjoints de ces statistiques, en vertu de l’[avenant relatif au responsable du traitement](https://www.facebook.com/legal/terms/page_controller_addendum) (Controller Addendum) de Meta. Meta en assume la responsabilité principale, y compris le traitement des demandes relatives à vos droits, mais vous pouvez également nous contacter.
+Les deux plateformes nous communiquent des statistiques agrégées sur nos profils et nos publications, comme le nombre de vues et d’abonnés et les pays dont ils proviennent. Ces statistiques ne permettent pas de vous identifier, et nous n’avons aucune influence sur la manière dont les plateformes les établissent. Dans la mesure où une plateforme et nous sommes responsables conjoints de ces statistiques, c’est la plateforme qui décide de la manière dont elles sont établies et qui détient les données sur lesquelles elles reposent : elle est donc la mieux placée pour répondre aux demandes qui les concernent. Vous pouvez aussi nous écrire, et nous lui transmettrons votre demande.
 
 Si vous commentez nos publications ou nous envoyez un message sur ces plateformes, nous voyons votre nom d’utilisateur, votre profil public et votre message, et nous les utilisons uniquement pour vous répondre. Nous traitons ces messages de la même manière que les e-mails.
 
@@ -77,7 +77,7 @@ Cloudflare peut déposer un cookie strictement nécessaire, comme `__cf_bm` ou `
 Nous ne vendons ni ne louons de données personnelles. Nous les partageons uniquement avec des prestataires qui nous aident à faire fonctionner le site et à gérer nos e-mails, et seulement dans la mesure où ils en ont besoin :
 
 - **Cloudflare, Inc.** héberge le site et fournit des services de diffusion de contenu et de sécurité. Cloudflare traite des données pour notre compte en vertu de son [accord de traitement des données](https://www.cloudflare.com/cloudflare-customer-dpa/) (Data Processing Addendum). Consultez également la [politique de confidentialité de Cloudflare](https://www.cloudflare.com/privacypolicy/).
-- **Nos prestataires de messagerie** reçoivent, stockent et envoient nos e-mails.
+- **Resend, Inc.** reçoit, stocke et envoie nos e-mails. Resend les traite pour notre compte en vertu de son [accord de traitement des données](https://resend.com/legal/dpa) (Data Processing Addendum). Consultez également la [politique de confidentialité de Resend](https://resend.com/legal/privacy-policy).
 
 Nous pouvons également communiquer des données personnelles lorsque la loi l’exige, par exemple en réponse à une demande légitime d’une autorité publique, ou lorsque cela est nécessaire à la constatation, à l’exercice ou à la défense de droits en justice.
 
@@ -85,7 +85,7 @@ Nous pouvons également communiquer des données personnelles lorsque la loi l�
 
 Cloudflare exploite un réseau mondial ; des données techniques peuvent donc être traitées en dehors de l’Espace économique européen (EEE), y compris aux États-Unis. Cloudflare est certifiée au titre du cadre de protection des données UE-États-Unis (EU-U.S. Data Privacy Framework) et s’appuie également sur les clauses contractuelles types de la Commission européenne.
 
-Nous n’utilisons que des prestataires de messagerie offrant des garanties équivalentes pour tout transfert en dehors de l’EEE.
+Resend, qui gère nos e-mails, est établie aux États-Unis. Elle est elle aussi certifiée au titre du cadre de protection des données UE-États-Unis, et son accord de traitement des données comprend les clauses contractuelles types de la Commission européenne.
 
 ## Durée de conservation
 

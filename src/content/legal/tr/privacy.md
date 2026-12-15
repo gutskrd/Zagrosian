@@ -1,10 +1,10 @@
 ---
 title: Gizlilik Politikası
 description: zagrosian.com’u ziyaret ettiğinizde, bizimle iletişime geçtiğinizde veya sosyal medya profillerimizi ziyaret ettiğinizde Zagrosian’ın kişisel verileri nasıl işlediği.
-updated: 2026-12-08
+updated: 2026-12-15
 ---
 
-Bu politika, zagrosian.com’u ziyaret ettiğinizde, bizimle iletişime geçtiğinizde veya sosyal medya profillerimizi ziyaret ettiğinizde hangi kişisel verileri işlediğimizi, bunları neden işlediğimizi ve hangi haklara sahip olduğunuzu açıklar. Çok az veri topladığımız için kısadır.
+Bu politika, zagrosian.com’u ziyaret ettiğinizde, bizimle iletişime geçtiğinizde veya sosyal medya profillerimizi ziyaret ettiğinizde hangi kişisel verileri işlediğimizi, bunları neden işlediğimizi ve hangi haklara sahip olduğunuzu açıklar. Çok az veri topluyoruz.
 
 ## Özet
 
@@ -58,7 +58,7 @@ Profillerimizi ziyaret ettiğinizde, takip ettiğinizde veya onlarla etkileşime
 - **Instagram**, Avrupa Birliği’nde Meta Platforms Ireland Limited tarafından sunulur. Bkz. [Instagram Gizlilik İlkesi](https://privacycenter.instagram.com/policy).
 - **TikTok**, Avrupa Ekonomik Alanı’nda İrlanda merkezli TikTok Technology Limited tarafından sunulur. Bkz. [TikTok Gizlilik Politikası](https://www.tiktok.com/legal/page/eea/privacy-policy/en).
 
-Her iki platform da bize profillerimiz ve gönderilerimiz hakkında görüntülenme ve takipçi sayıları ile bunların geldiği ülkeler gibi toplu istatistikler gösterir. Bu istatistikler kimliğinizi belirlemeye imkân vermez ve platformların bunları nasıl oluşturduğunu etkileyemeyiz. Instagram için bu istatistiklerden Meta’nın [Controller Addendum](https://www.facebook.com/legal/terms/page_controller_addendum) belgesi uyarınca Meta ile birlikte ortak sorumluyuz. Haklarınızla ilgili taleplerin yanıtlanması da dahil olmak üzere asıl sorumluluğu Meta üstlenmiştir; ancak bizimle de iletişime geçebilirsiniz.
+Her iki platform da bize profillerimiz ve gönderilerimiz hakkında görüntülenme ve takipçi sayıları ile bunların geldiği ülkeler gibi toplu istatistikler gösterir. Bu istatistikler kimliğinizi belirlemeye imkân vermez ve platformların bunları nasıl oluşturduğunu etkileyemeyiz. Bu istatistiklerden bir platformla birlikte ortak sorumlu olduğumuz ölçüde, bunların nasıl oluşturulacağına platform karar verir ve dayandıkları veriler de platformdadır; bu nedenle bunlarla ilgili talepleri en iyi platform yanıtlayabilir. Bize de yazabilirsiniz; talebinizi platforma iletiriz.
 
 Bu platformlarda gönderilerimize yorum yaparsanız veya bize mesaj gönderirseniz kullanıcı adınızı, herkese açık profilinizi ve mesajınızı görürüz ve bunları yalnızca yanıt vermek için kullanırız. Bu mesajları e-postalarla aynı şekilde ele alırız.
 
@@ -77,7 +77,7 @@ Cloudflare, insanları otomatik trafikten ayırt etmesi gerektiğinde veya bir g
 Kişisel verileri satmayız veya kiralamayız. Bunları yalnızca web sitesini işletmemize ve e-postalarımızı yönetmemize yardımcı olan hizmet sağlayıcılarla ve yalnızca ihtiyaç duydukları ölçüde paylaşırız:
 
 - **Cloudflare, Inc.** web sitesini barındırır; içerik dağıtımı ve güvenlik hizmetleri sağlar. Cloudflare, verileri bizim adımıza [Veri İşleme Ek Sözleşmesi](https://www.cloudflare.com/cloudflare-customer-dpa/) (Data Processing Addendum) kapsamında işler. Ayrıca bkz. [Cloudflare gizlilik politikası](https://www.cloudflare.com/privacypolicy/).
-- **E-posta hizmet sağlayıcıları** e-postalarımızı alır, saklar ve gönderir.
+- **Resend, Inc.** e-postalarımızı alır, saklar ve gönderir. Resend bu verileri bizim adımıza [Veri İşleme Ek Sözleşmesi](https://resend.com/legal/dpa) (Data Processing Addendum) kapsamında işler. Ayrıca bkz. [Resend gizlilik politikası](https://resend.com/legal/privacy-policy).
 
 Ayrıca kanunun gerektirdiği durumlarda, örneğin bir kamu makamının hukuka uygun talebi üzerine veya hukuki taleplerin tespiti, kullanılması ya da savunulması için gerekli olduğunda kişisel verileri açıklayabiliriz.
 
@@ -85,7 +85,7 @@ Ayrıca kanunun gerektirdiği durumlarda, örneğin bir kamu makamının hukuka 
 
 Cloudflare küresel bir ağ işlettiğinden teknik veriler, Amerika Birleşik Devletleri de dahil olmak üzere Avrupa Ekonomik Alanı (AEA) dışında işlenebilir. Cloudflare, AB-ABD Veri Gizliliği Çerçevesi (EU-U.S. Data Privacy Framework) kapsamında sertifikalıdır ve ayrıca Avrupa Komisyonu’nun Standart Sözleşme Hükümlerine dayanır.
 
-AEA dışına yapılan her aktarım için eşdeğer güvenceler sunan e-posta sağlayıcılarını kullanırız.
+E-postalarımızı yöneten Resend, Amerika Birleşik Devletleri’nde yerleşiktir. Resend de AB-ABD Veri Gizliliği Çerçevesi kapsamında sertifikalıdır ve Veri İşleme Ek Sözleşmesi, Avrupa Komisyonu’nun Standart Sözleşme Hükümlerini içerir.
 
 ## Verileri ne kadar süre saklıyoruz
 

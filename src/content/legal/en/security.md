@@ -2,10 +2,10 @@
 title: Security
 eyebrow: Responsible disclosure
 description: How to report a security vulnerability in zagrosian.com, Hevalo or other Zagrosian services.
-updated: 2026-09-28
+updated: 2026-12-15
 ---
 
-We take the security of our websites and products seriously. If you believe you have found a vulnerability in zagrosian.com, Hevalo or any other Zagrosian service, we want to hear from you, and we will work with you to fix it.
+If you believe you have found a vulnerability in zagrosian.com, Hevalo or any other Zagrosian service, we want to hear from you, and we will work with you to fix it.
 
 ## How to report
 

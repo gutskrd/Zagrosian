@@ -1,10 +1,10 @@
 ---
 title: Polîtîkaya nepeniyê
 description: Zagrosian çawa daneyên kesane pêvajo dike dema ku hûn serdana zagrosian.com dikin, bi me re têkilî datînin an serdana profîlên me yên medyaya civakî dikin.
-updated: 2026-12-08
+updated: 2026-12-15
 ---
 
-Ev polîtîka rave dike ka em kîjan daneyên kesane pêvajo dikin dema ku hûn serdana zagrosian.com dikin, bi me re têkilî datînin an serdana profîlên me yên medyaya civakî dikin, em çima wan pêvajo dikin û mafên we çi ne. Em pir hindik dane berhev dikin, ji ber vê yekê ev polîtîka kurt e.
+Ev polîtîka rave dike ka em kîjan daneyên kesane pêvajo dikin dema ku hûn serdana zagrosian.com dikin, bi me re têkilî datînin an serdana profîlên me yên medyaya civakî dikin, em çima wan pêvajo dikin û mafên we çi ne. Em pir hindik dane berhev dikin.
 
 ## Kurte
 
@@ -58,7 +58,7 @@ Dema ku hûn serdana profîlên me dikin, wan dişopînin an bi wan re têkildar
 - **Instagram** li Yekîtiya Ewropayê ji aliyê Meta Platforms Ireland Limited ve tê pêşkêşkirin. Li [Polîtîkaya nepeniyê ya Instagramê](https://privacycenter.instagram.com/policy) binêrin.
 - **TikTok** li Herêma Aborî ya Ewropayê ji aliyê TikTok Technology Limited, Îrlanda, ve tê pêşkêşkirin. Li [Polîtîkaya nepeniyê ya TikTokê](https://www.tiktok.com/legal/page/eea/privacy-policy/en) binêrin.
 
-Her du platform statîstîkên giştî yên li ser profîl û şandiyên me nîşanî me didin, wekî hejmara temaşeyan û şopîneran û welatên ku ew jê tên. Ev statîstîk nasnameya we eşkere nakin, û em nikarin bandorê li awayê ku platform wan amade dikin bikin. Ji bo Instagramê, em û Meta bi hev re ji van statîstîkan berpirsiyar in, li gorî [Controller Addendum](https://www.facebook.com/legal/terms/page_controller_addendum) a Metayê. Meta berpirsiyariya sereke ya wan girtiye ser xwe, di nav de bersivdana daxwazên li ser mafên we, lê hûn dikarin bi me re jî têkilî daynin.
+Her du platform statîstîkên giştî yên li ser profîl û şandiyên me nîşanî me didin, wekî hejmara temaşeyan û şopîneran û welatên ku ew jê tên. Ev statîstîk nasnameya we eşkere nakin, û em nikarin bandorê li awayê ku platform wan amade dikin bikin. Heta ku em û platformek bi hev re ji van statîstîkan berpirsiyar bin, platform biryar dide ka ew çawa têne amadekirin û daneyên li pişt wan li cem wê ne; loma ew dikare herî baş bersiva daxwazên li ser wan bide. Hûn dikarin ji me re jî binivîsin, û em ê daxwaza we bigihînin wê.
 
 Heke hûn li ser van platforman şîroveyekê li ser şandiyên me binivîsin an peyamekê ji me re bişînin, em navê we yê bikarhêner, profîla we ya giştî û peyama we dibînin, û wan tenê ji bo bersivdanê bi kar tînin. Em bi van peyaman re wekî e-nameyan tevdigerin.
 
@@ -77,7 +77,7 @@ Dibe ku Cloudflare kukiyeke bi tevahî pêwîst, wekî `__cf_bm` an `cf_clearanc
 Em daneyên kesane nafiroşin û bi kirê nadin. Em wan tenê bi pêşkêşkarên xizmetê re parve dikin ku di xebitandina malperê û birêvebirina e-nameyan de alîkariya me dikin, û tenê bi qasî ku ew hewce dikin:
 
 - **Cloudflare, Inc.** malperê host dike û xizmetên belavkirina naverokê û ewlekariyê pêşkêş dike. Cloudflare li ser navê me û li gorî [peymana xwe ya pêvajokirina daneyan](https://www.cloudflare.com/cloudflare-customer-dpa/) (Data Processing Addendum) daneyan pêvajo dike. Her wiha li [polîtîkaya nepeniyê ya Cloudflare](https://www.cloudflare.com/privacypolicy/) binêrin.
-- **Pêşkêşkarên xizmeta e-nameyê** e-nameyên me distînin, tomar dikin û dişînin.
+- **Resend, Inc.** e-nameyên me distîne, tomar dike û dişîne. Resend li ser navê me û li gorî [peymana xwe ya pêvajokirina daneyan](https://resend.com/legal/dpa) (Data Processing Addendum) wan pêvajo dike. Her wiha li [polîtîkaya nepeniyê ya Resend](https://resend.com/legal/privacy-policy) binêrin.
 
 Dibe ku em daneyên kesane eşkere jî bikin dema ku qanûn wê dixwaze, bo nimûne wekî bersiva daxwazeke qanûnî ya ji desthilateke giştî, an jî dema ku ji bo diyarkirin, bikaranîn an parastina mafên hiqûqî pêwîst be.
 
@@ -85,7 +85,7 @@ Dibe ku em daneyên kesane eşkere jî bikin dema ku qanûn wê dixwaze, bo nim�
 
 Cloudflare torek cîhanî dixebitîne, ji ber vê yekê dibe ku daneyên teknîkî li derveyî Herêma Aborî ya Ewropayê (EEA) werin pêvajokirin, di nav de li Dewletên Yekbûyî yên Amerîkayê. Cloudflare di çarçoveya EU-U.S. Data Privacy Framework (Çarçoveya Nepeniya Daneyan a YE–DYA) de sertîfîkakirî ye û her wiha xwe dispêre bendên peymanê yên standard ên Komîsyona Ewropayê.
 
-Em tenê pêşkêşkarên e-nameyê bi kar tînin ku ji bo her veguhastineke li derveyî EEAyê garantiyên wekhev pêşkêş dikin.
+Resend, ku e-nameyên me bi rê ve dibe, li Dewletên Yekbûyî yên Amerîkayê ye. Ew jî di çarçoveya EU-U.S. Data Privacy Framework de sertîfîkakirî ye, û peymana wê ya pêvajokirina daneyan bendên peymanê yên standard ên Komîsyona Ewropayê dihewîne.
 
 ## Em daneyan çiqas dirêj diparêzin
 

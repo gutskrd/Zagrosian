@@ -1,10 +1,10 @@
 ---
 title: Datenschutzerklärung
 description: Wie Zagrosian personenbezogene Daten verarbeitet, wenn Sie zagrosian.com besuchen, uns kontaktieren oder unsere Social-Media-Profile aufrufen.
-updated: 2026-12-08
+updated: 2026-12-15
 ---
 
-Diese Erklärung beschreibt, welche personenbezogenen Daten wir verarbeiten, wenn Sie zagrosian.com besuchen, uns kontaktieren oder unsere Social-Media-Profile aufrufen, zu welchem Zweck wir das tun und welche Rechte Sie haben. Da wir nur sehr wenige Daten erheben, ist sie kurz.
+Diese Erklärung beschreibt, welche personenbezogenen Daten wir verarbeiten, wenn Sie zagrosian.com besuchen, uns kontaktieren oder unsere Social-Media-Profile aufrufen, zu welchem Zweck wir das tun und welche Rechte Sie haben. Wir erheben nur sehr wenige Daten.
 
 ## Zusammenfassung
 
@@ -58,7 +58,7 @@ Wenn Sie unsere Profile besuchen, ihnen folgen oder mit ihnen interagieren, vera
 - **Instagram** wird in der Europäischen Union von der Meta Platforms Ireland Limited bereitgestellt. Siehe die [Datenschutzrichtlinie von Instagram](https://privacycenter.instagram.com/policy).
 - **TikTok** wird im Europäischen Wirtschaftsraum von der TikTok Technology Limited, Irland, bereitgestellt. Siehe die [Datenschutzrichtlinie von TikTok](https://www.tiktok.com/legal/page/eea/privacy-policy/en).
 
-Beide Plattformen stellen uns zusammengefasste Statistiken zu unseren Profilen und Beiträgen bereit, etwa die Zahl der Aufrufe und Follower und die Länder, aus denen sie stammen. Diese Statistiken lassen keinen Rückschluss auf Ihre Person zu, und wir haben keinen Einfluss darauf, wie die Plattformen sie erstellen. Für Instagram sind Meta und wir für diese Statistiken gemeinsam verantwortlich; die Einzelheiten regelt Metas [Controller Addendum](https://www.facebook.com/legal/terms/page_controller_addendum). Meta hat dafür die primäre Verantwortung übernommen, auch für die Bearbeitung von Anfragen zu Ihren Rechten; Sie können sich aber auch an uns wenden.
+Beide Plattformen stellen uns zusammengefasste Statistiken zu unseren Profilen und Beiträgen bereit, etwa die Zahl der Aufrufe und Follower und die Länder, aus denen sie stammen. Diese Statistiken lassen keinen Rückschluss auf Ihre Person zu, und wir haben keinen Einfluss darauf, wie die Plattformen sie erstellen. Soweit wir und eine Plattform für diese Statistiken gemeinsam verantwortlich sind, bestimmt die Plattform, wie sie erstellt werden, und verfügt über die Daten dahinter; sie kann Anfragen dazu daher am besten beantworten. Sie können sich auch an uns wenden; wir leiten Ihre Anfrage dann weiter.
 
 Wenn Sie unsere Beiträge auf diesen Plattformen kommentieren oder uns dort eine Nachricht senden, sehen wir Ihren Benutzernamen, Ihr öffentliches Profil und Ihre Nachricht und nutzen sie nur, um zu antworten. Nachrichten behandeln wir genauso wie E-Mails.
 
@@ -77,7 +77,7 @@ Cloudflare kann ein technisch notwendiges Cookie wie `__cf_bm` oder `cf_clearanc
 Wir verkaufen oder vermieten keine personenbezogenen Daten. Wir geben sie nur an Dienstleister weiter, die uns beim Betrieb der Website und bei der Abwicklung von E-Mails unterstützen, und nur so weit, wie diese sie benötigen:
 
 - **Cloudflare, Inc.** hostet die Website und stellt Content-Delivery- und Sicherheitsdienste bereit. Cloudflare verarbeitet Daten in unserem Auftrag auf Grundlage seines [Auftragsverarbeitungsvertrags](https://www.cloudflare.com/cloudflare-customer-dpa/) (Data Processing Addendum). Siehe auch die [Datenschutzrichtlinie von Cloudflare](https://www.cloudflare.com/privacypolicy/).
-- **E-Mail-Dienstleister** empfangen, speichern und versenden unsere E-Mails.
+- **Resend, Inc.** empfängt, speichert und versendet unsere E-Mails. Resend verarbeitet sie in unserem Auftrag auf Grundlage seines [Auftragsverarbeitungsvertrags](https://resend.com/legal/dpa) (Data Processing Addendum). Siehe auch die [Datenschutzrichtlinie von Resend](https://resend.com/legal/privacy-policy).
 
 Darüber hinaus können wir personenbezogene Daten offenlegen, wenn das Gesetz es verlangt, etwa auf rechtmäßige Anfrage einer Behörde, oder wenn es zur Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen erforderlich ist.
 
@@ -85,7 +85,7 @@ Darüber hinaus können wir personenbezogene Daten offenlegen, wenn das Gesetz e
 
 Cloudflare betreibt ein weltweites Netzwerk, daher können technische Daten auch außerhalb des Europäischen Wirtschaftsraums (EWR) verarbeitet werden, unter anderem in den Vereinigten Staaten. Cloudflare ist nach dem EU-US-Datenschutzrahmen (EU-U.S. Data Privacy Framework) zertifiziert und stützt sich zusätzlich auf die Standardvertragsklauseln der Europäischen Kommission.
 
-Wir nutzen nur E-Mail-Anbieter, die für jede Übermittlung außerhalb des EWR gleichwertige Garantien bieten.
+Resend, das unsere E-Mails verarbeitet, hat seinen Sitz in den Vereinigten Staaten. Auch Resend ist nach dem EU-US-Datenschutzrahmen zertifiziert, und sein Auftragsverarbeitungsvertrag enthält die Standardvertragsklauseln der Europäischen Kommission.
 
 ## Wie lange wir Daten speichern
 

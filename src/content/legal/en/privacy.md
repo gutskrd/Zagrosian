@@ -1,10 +1,10 @@
 ---
 title: Privacy Policy
 description: How Zagrosian handles personal data when you visit zagrosian.com, contact us or visit our social media profiles.
-updated: 2026-12-08
+updated: 2026-12-15
 ---
 
-This policy explains what personal data we process when you visit zagrosian.com, contact us or visit our social media profiles, why we process it, and what rights you have. We collect very little, so it is short.
+This policy explains what personal data we process when you visit zagrosian.com, contact us or visit our social media profiles, why we process it, and what rights you have. We collect very little.
 
 ## Summary
 
@@ -58,7 +58,7 @@ When you visit, follow or interact with our profiles, the platform processes you
 - **Instagram** is provided in the European Union by Meta Platforms Ireland Limited. See the [Instagram Privacy Policy](https://privacycenter.instagram.com/policy).
 - **TikTok** is provided in the European Economic Area by TikTok Technology Limited, Ireland. See the [TikTok Privacy Policy](https://www.tiktok.com/legal/page/eea/privacy-policy/en).
 
-Both platforms show us aggregated statistics about our profiles and posts, such as the number of views and followers and the countries they come from. These statistics do not identify you, and we cannot influence how the platforms compile them. For Instagram, we and Meta are jointly responsible for these statistics under Meta's [Controller Addendum](https://www.facebook.com/legal/terms/page_controller_addendum). Meta has taken primary responsibility for them, including for handling requests about your rights, but you can also contact us.
+Both platforms show us aggregated statistics about our profiles and posts, such as the number of views and followers and the countries they come from. These statistics do not identify you, and we cannot influence how the platforms compile them. As far as we and a platform are jointly responsible for these statistics, the platform decides how they are made and holds the data behind them, so it is best placed to answer requests about them. You can also write to us, and we will pass your request on.
 
 If you comment on our posts or send us a message on these platforms, we see your username, your public profile and your message, and use them only to reply. We handle messages the same way as email.
 
@@ -77,7 +77,7 @@ Cloudflare may set a strictly necessary cookie, such as `__cf_bm` or `cf_clearan
 We do not sell or rent personal data. We share it only with service providers that help us run the website and handle email, and only as far as they need it:
 
 - **Cloudflare, Inc.** hosts the website and provides content delivery and security. Cloudflare processes data on our behalf under its [Data Processing Addendum](https://www.cloudflare.com/cloudflare-customer-dpa/). See also [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/).
-- **Email service providers** receive, store and send our email.
+- **Resend, Inc.** receives, stores and sends our email. Resend processes it on our behalf under its [Data Processing Addendum](https://resend.com/legal/dpa). See also [Resend's privacy policy](https://resend.com/legal/privacy-policy).
 
 We may also disclose personal data where the law requires it, for example in response to a lawful request from a public authority, or where it is needed to establish, exercise or defend legal claims.
 
@@ -85,7 +85,7 @@ We may also disclose personal data where the law requires it, for example in res
 
 Cloudflare operates a global network, so technical data may be processed outside the European Economic Area (EEA), including in the United States. Cloudflare is certified under the EU-U.S. Data Privacy Framework and also relies on the European Commission's Standard Contractual Clauses.
 
-We only use email providers that offer equivalent safeguards for any transfer outside the EEA.
+Resend, which handles our email, is based in the United States. It is also certified under the EU-U.S. Data Privacy Framework, and its Data Processing Addendum includes the Standard Contractual Clauses.
 
 ## How long we keep data
 

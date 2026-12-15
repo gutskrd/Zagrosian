@@ -2,10 +2,10 @@
 title: Sécurité
 eyebrow: Divulgation responsable
 description: Comment signaler une vulnérabilité dans zagrosian.com, Hevalo ou d’autres services de Zagrosian.
-updated: 2026-09-28
+updated: 2026-12-15
 ---
 
-Nous prenons au sérieux la sécurité de nos sites et de nos produits. Si vous pensez avoir découvert une vulnérabilité dans zagrosian.com, Hevalo ou tout autre service de Zagrosian, nous voulons en être informés et nous travaillerons avec vous pour la corriger.
+Si vous pensez avoir découvert une vulnérabilité dans zagrosian.com, Hevalo ou tout autre service de Zagrosian, nous voulons en être informés et nous travaillerons avec vous pour la corriger.
 
 ## Comment signaler une vulnérabilité
 
