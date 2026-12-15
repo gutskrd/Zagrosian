@@ -11,7 +11,7 @@
     "build": "astro check && astro build",
     "preview": "wrangler dev",
     "check": "astro check",
-    "lint": "eslint .",
+    "lint": "astro sync && eslint .",
     "knip": "knip",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

@@ -26,7 +26,7 @@ npm run dev    # http://localhost:4321
 | `npm run build`    | Type-check (`astro check`), then build to `dist/`                             |
 | `npm run preview`  | Build, then serve on port 8787 with Wrangler as in production (headers, 404s) |
 | `npm test`         | Playwright suite against the built site (run `npm run build` first)           |
-| `npm run lint`     | ESLint                                                                        |
+| `npm run lint`     | ESLint, after generating Astro's types (its type-aware rules need them)       |
 | `npm run knip`     | Unused files, exports and dependencies (Knip)                                 |
 | `npm run format`   | Prettier; `npm run format:check` verifies formatting without writing          |
 | `npm run check`    | Type-check only                                                               |
