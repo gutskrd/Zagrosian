@@ -102,7 +102,7 @@ export const ku: Messages = {
     eyebrow: 'Derbarê me de',
     mission: 'Nermalava baş divê wek cîranekî baş be: alîkar, hêmin û qet ne bi lez ku tiştekî bi we bifroşe.',
     approach:
-      'Zagrosian şirketeke biçûk û taybet e, bê veberhênerên ku divê bên razîkirin. Em her tiştî bi xwe disêwirînin û çêdikin, û em tercîh dikin ku tiştekî baş bikin, ne ku deh tiştan bi qerebalixê.',
+      'Zagrosian şirketeke biçûk û taybet e, bê veberhênerên ku divê bên razîkirin. Em berhemên xwe bi xwe disêwirînin û çêdikin, û em tercîh dikin ku tiştekî baş bikin, ne ku deh tiştan bi qerebalixê.',
     headquartersLabel: 'Navend',
     headquarters: 'Holenda',
     productsLabel: 'Berhem',
@@ -128,7 +128,7 @@ export const ku: Messages = {
       {
         question: 'Hevalo çi ye?',
         answer:
-          'Cihek e ku mirov bi kesên din re kurdî hîn dibe: dersên kurt, lîstikên peyvan li hember hevalên we, nameyên bi kevokan, baxçeyek ku bi hînbûna we re mezin dibe, û efsaneyên kurdî ji bo xwendinê. Belaş e, li {hevalo}.',
+          'Cihek e ku mirov bi kesên din re kurdî hîn dibe: dersên kurt, lîstikên peyvan li hember hevalên we, nameyên bi kevokan, baxçeyek ku bi hînbûna we re mezin dibe, û efsaneyên kurdî ji bo xwendinê. Hînbûn belaş e, li {hevalo}.',
       },
       {
         question: 'Hevalo kîjan zaravayên kurdî hîn dike?',
@@ -208,7 +208,7 @@ export const ku: Messages = {
     pageCount: { one: '{n} rûpel', other: '{n} rûpel' },
     edition: 'Çapa {date}',
     licence: 'Ji bo fêrbûnê belaş e: daxe, çap bike û parve bike. Ne ji bo firotinê ye.',
-    hearHamo: 'Di Hevalo de her rêzê ji devê Hamo bibihîze',
+    inHevalo: 'Heman ders, bi lîstik û hevalan, di Hevalo de',
     inside: 'Di pirtûkê de çi heye',
     readerTitle: 'Pirtûkê bixwîne',
     slider: 'Rûpel',

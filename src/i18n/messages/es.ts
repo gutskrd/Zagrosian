@@ -102,7 +102,7 @@ export const es: Messages = {
     eyebrow: 'Nosotros',
     mission: 'El buen software debería ser como un buen vecino: útil, discreto y sin ninguna prisa por venderte nada.',
     approach:
-      'Zagrosian es una empresa pequeña y de propiedad privada, sin inversores a los que contentar. Diseñamos y construimos todo nosotros mismos, y preferimos hacer una cosa bien que diez a bombo y platillo.',
+      'Zagrosian es una empresa pequeña y de propiedad privada, sin inversores a los que contentar. Diseñamos y construimos nuestros productos nosotros mismos, y preferimos hacer una cosa bien que diez a bombo y platillo.',
     headquartersLabel: 'Sede',
     headquarters: 'Países Bajos',
     productsLabel: 'Productos',
@@ -128,7 +128,7 @@ export const es: Messages = {
       {
         question: '¿Qué es Hevalo?',
         answer:
-          'Un lugar para aprender kurdo con otras personas: lecciones cortas, juegos de palabras contra tus amigos, cartas por paloma mensajera, un jardín que crece mientras aprendes y leyendas kurdas para leer. Es gratis, en {hevalo}.',
+          'Un lugar para aprender kurdo con otras personas: lecciones cortas, juegos de palabras contra tus amigos, cartas por paloma mensajera, un jardín que crece mientras aprendes y leyendas kurdas para leer. Aprender es gratis, en {hevalo}.',
       },
       {
         question: '¿Qué dialectos del kurdo enseña Hevalo?',
@@ -210,7 +210,7 @@ export const es: Messages = {
     pageCount: { one: '{n} página', many: '{n} de páginas', other: '{n} páginas' },
     edition: 'Edición del {date}',
     licence: 'Gratis para descargar, imprimir y compartir para aprender, pero no para vender.',
-    hearHamo: 'Escucha a Hamo decir cada línea en Hevalo',
+    inHevalo: 'Las mismas lecciones, con juegos y amigos, en Hevalo',
     inside: 'Dentro del libro',
     readerTitle: 'Leer el libro',
     slider: 'Página',

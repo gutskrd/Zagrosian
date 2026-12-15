@@ -95,7 +95,7 @@ export const en = {
     inside: [
       {
         title: 'Lessons that go somewhere',
-        text: 'Every word you learn has somewhere to go: a game with a friend, a letter, the next stop on your road.',
+        text: 'Every word you learn has somewhere to go: a game with a friend, a letter to a pen pal, the next stop on your path.',
       },
       { title: 'Letters by pigeon', text: 'Write to friends and pen pals in Kurdish, and practise on someone who writes back.' },
       {
@@ -134,7 +134,7 @@ export const en = {
     eyebrow: 'About',
     mission: 'Good software should feel like a good neighbour: useful, discreet, and never in a hurry to sell you something.',
     approach:
-      'Zagrosian is one small company, privately owned, with no investors to please. We design and build everything ourselves, and would rather make one thing well than ten things loudly.',
+      'Zagrosian is one small company, privately owned, with no investors to please. We design and build our products ourselves, and would rather make one thing well than ten things loudly.',
     headquartersLabel: 'Headquarters',
     headquarters: 'Netherlands',
     productsLabel: 'Products',
@@ -159,7 +159,7 @@ export const en = {
       {
         question: 'What is Hevalo?',
         answer:
-          'A place to learn Kurdish with other people: short lessons, word games against your friends, letters by pigeon, a garden that grows as you learn, and Kurdish legends to read. It’s free, at {hevalo}.',
+          'A place to learn Kurdish with other people: short lessons, word games against your friends, letters by pigeon, a garden that grows as you learn, and Kurdish legends to read. Learning is free, at {hevalo}.',
       },
       {
         question: 'Which Kurdish dialects does Hevalo teach?',
@@ -187,8 +187,7 @@ export const en = {
       },
       {
         question: 'How can I contact Zagrosian?',
-        answer:
-          'Email {contact} for general enquiries, partnerships and press enquiries. To report a security issue, please see our {security}.',
+        answer: 'Email {contact} for general enquiries, partnerships and the press. To report a security issue, please see our {security}.',
       },
     ],
   },
@@ -262,7 +261,8 @@ export const en = {
     pageCount: { one: '{n} page', other: '{n} pages' } as Plural,
     edition: 'Edition of {date}',
     licence: 'Free to download, print and share for learning, but not for sale.',
-    hearHamo: 'Hear Hamo say every line in Hevalo',
+    /** Link to hevalo.app below the book: its chapters are lessons on Hevalo's path. */
+    inHevalo: 'The same lessons, with games and friends, in Hevalo',
     inside: 'Inside the book',
     /** Reader heading, for screen readers. */
     readerTitle: 'Read the book',

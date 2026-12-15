@@ -45,11 +45,11 @@ The items below need a decision, a person or access that the repository doesn't 
 1. **Native speakers.** No native speaker has reviewed the translations. Review every language,
    Kurmanji and Sorani first. The newest strings are Hevalo's (`hevalo.category`,
    `hevalo.description`, `hevalo.price`, `hevalo.inside`), `hero.lead`, `hero.products`,
-   `about.mission`, `about.approach`, the FAQ, `contact.title`, `contact.lead` and `notFound.body`,
-   and the legal pages of 8 December 2026. Before them came the Arabic and Sorani book strings,
-   with the characters' names in script and smoother phrasing (`book.lead`,
-   `book.metaDescription`, `book.hearHamo`, `book.sections.letter`, `book.keysHint`,
-   `book.swipeHint`; in Arabic also `book.inside` and `book.zoomHint`, in Sorani `book.licence`),
+   `about.mission`, `about.approach`, the FAQ, `contact.title`, `contact.lead`, `notFound.body` and
+   `book.inHevalo`, and the changes to the legal pages of 8 and 15 December 2026. Before them came
+   the Arabic and Sorani book strings, with the characters' names in script and smoother phrasing
+   (`book.lead`, `book.metaDescription`, `book.sections.letter`, `book.keysHint`, `book.swipeHint`;
+   in Arabic also `book.inside` and `book.zoomHint`, in Sorani `book.licence`),
    `book.otherLanguages` and `book.sections.reference`; before them `footer.vat`, `share`, all
    `book.*` strings (`book.slider`, `book.zoomHint`, `book.loadFailed`) and `book.chapters`.
 2. **A lawyer.** No lawyer has reviewed the privacy policy, terms or security policy.

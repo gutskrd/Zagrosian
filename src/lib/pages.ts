@@ -171,7 +171,7 @@ ${t.book.lead}
 - ${t.book.otherLanguages}: ${others.join(' · ')}
 - ${format(t.book.edition, { date: editionDate(locale) })}
 - ${t.book.licence}
-- [${t.book.hearHamo}](${hevalo.url})
+- [${t.book.inHevalo}](${hevalo.url})
 
 ## ${t.book.inside}
 

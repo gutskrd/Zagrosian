@@ -99,7 +99,7 @@ export const tr: Messages = {
     eyebrow: 'Hakkımızda',
     mission: 'İyi bir yazılım iyi bir komşu gibi olmalı: yardımsever, ağzı sıkı ve size bir şey satmak için hiç acelesi olmayan.',
     approach:
-      'Zagrosian küçük, özel bir şirket; memnun edilecek yatırımcısı yok. Her şeyi kendimiz tasarlayıp geliştiriyoruz ve on şeyi gürültüyle yapmaktansa tek bir şeyi iyi yapmayı tercih ediyoruz.',
+      'Zagrosian küçük, özel bir şirket; memnun edilecek yatırımcısı yok. Ürünlerimizi kendimiz tasarlayıp geliştiriyoruz ve on şeyi gürültüyle yapmaktansa tek bir şeyi iyi yapmayı tercih ediyoruz.',
     headquartersLabel: 'Merkez',
     headquarters: 'Hollanda',
     productsLabel: 'Ürünler',
@@ -125,7 +125,7 @@ export const tr: Messages = {
       {
         question: 'Hevalo nedir?',
         answer:
-          'Başkalarıyla birlikte Kürtçe öğrenilen bir yer: kısa dersler, arkadaşlarınıza karşı kelime oyunları, posta güvercinleriyle mektuplar, öğrendikçe büyüyen bir bahçe ve okunacak Kürt efsaneleri. Ücretsizdir: {hevalo}.',
+          'Başkalarıyla birlikte Kürtçe öğrenilen bir yer: kısa dersler, arkadaşlarınıza karşı kelime oyunları, posta güvercinleriyle mektuplar, öğrendikçe büyüyen bir bahçe ve okunacak Kürt efsaneleri. Öğrenmek ücretsizdir: {hevalo}.',
       },
       {
         question: 'Hevalo hangi Kürtçe lehçelerini öğretiyor?',
@@ -206,7 +206,7 @@ export const tr: Messages = {
     pageCount: { one: '{n} sayfa', other: '{n} sayfa' },
     edition: '{date} baskısı',
     licence: 'Öğrenmek için ücretsiz indirilebilir, yazdırılabilir ve paylaşılabilir; satılamaz.',
-    hearHamo: 'Hevalo’da her satırı Hamo’nun sesinden dinleyin',
+    inHevalo: 'Aynı dersler, oyunlar ve arkadaşlarla, Hevalo’da',
     inside: 'Kitabın içinde',
     readerTitle: 'Kitabı okuyun',
     slider: 'Sayfa',

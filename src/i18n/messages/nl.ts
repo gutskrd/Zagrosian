@@ -96,7 +96,7 @@ export const nl: Messages = {
     eyebrow: 'Over ons',
     mission: 'Goede software is als een goede buur: behulpzaam, discreet en nooit gehaast om u iets te verkopen.',
     approach:
-      'Zagrosian is één klein bedrijf, in particuliere handen, zonder investeerders om tevreden te houden. We ontwerpen en bouwen alles zelf, en maken liever één ding goed dan tien dingen luidruchtig.',
+      'Zagrosian is één klein bedrijf, in particuliere handen, zonder investeerders om tevreden te houden. We ontwerpen en bouwen onze producten zelf, en maken liever één ding goed dan tien dingen luidruchtig.',
     headquartersLabel: 'Hoofdkantoor',
     headquarters: 'Nederland',
     productsLabel: 'Producten',
@@ -122,7 +122,7 @@ export const nl: Messages = {
       {
         question: 'Wat is Hevalo?',
         answer:
-          'Een plek om samen met anderen Koerdisch te leren: korte lessen, woordspelletjes tegen vrienden, brieven per postduif, een tuin die groeit terwijl u leert, en Koerdische legenden om te lezen. Het is gratis, op {hevalo}.',
+          'Een plek om samen met anderen Koerdisch te leren: korte lessen, woordspelletjes tegen vrienden, brieven per postduif, een tuin die groeit terwijl u leert, en Koerdische legenden om te lezen. Leren is gratis, op {hevalo}.',
       },
       {
         question: 'Welke Koerdische dialecten leert u met Hevalo?',
@@ -204,7 +204,7 @@ export const nl: Messages = {
     pageCount: { one: '{n} pagina', other: '{n} pagina’s' },
     edition: 'Editie van {date}',
     licence: 'Gratis te downloaden, te printen en te delen om te leren, maar niet om te verkopen.',
-    hearHamo: 'Hoor Hamo elke regel uitspreken in Hevalo',
+    inHevalo: 'Dezelfde lessen, met spelletjes en vrienden, in Hevalo',
     inside: 'Wat er in het boek staat',
     readerTitle: 'Lees het boek',
     slider: 'Pagina',
