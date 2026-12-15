@@ -71,7 +71,7 @@ export const en = {
     headline: ['Technology for', 'everyday life.'],
     lead: 'Zagrosian is an independent technology company in the Netherlands. We make Hevalo, where people learn Kurdish together, a few words at a time.',
     products: 'Meet Hevalo',
-    logoAlt: 'The Zagrosian logo: two hands reaching towards each other',
+    logoAlt: 'The Zagrosian logo: a horse galloping across a four-pointed star',
   },
   hevalo: {
     eyebrow: 'Products',

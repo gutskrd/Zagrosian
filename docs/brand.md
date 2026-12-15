@@ -5,22 +5,25 @@ source changes, regenerate its outputs with the commands below.
 
 ## Logo
 
-The logo is a Z whose two halves are hands reaching toward each other. Each variant has a source
-PNG (`zagrosian-logo-*-source.png`).
+The logo is a horse galloping across a four-pointed star, through the pass between its two halves.
+The master is `zagrosian-logo-source.png`: 1024 px, white on black.
 
 - **Black and white** (`zagrosian-logo-dark.svg`, `zagrosian-logo-light.svg`)
-  - These are vector traces, about 2 KB each, filled with `currentColor`.
-  - Tracing: 6× upscale, light blur, 50% threshold, potrace, SVGO.
-  - The white version is drawn slightly finer, because white on black reads heavier.
+  - Vector traces of the master, about 4.5 KB each, filled with `currentColor`.
+  - Tracing: 8× upscale, light blur and a 50% threshold; the outline between the horse and the
+    star redrawn at one even width (7.3 px at the master's size); then potrace and SVGO.
+  - The white version is drawn 0.35 px finer all round (at the master's size), because white on
+    black reads heavier.
   - [`Logo.astro`](../src/components/ui/Logo.astro) inlines whichever one matches the theme.
 - **Lifted** (`zagrosian-logo-lifted.svg`)
-  - The hands set in a block of glass, built in CSS 3D by
+  - The star and horse set in a block of glass, at 78% of its height, built in CSS 3D by
     [`LiftedLogo.astro`](../src/components/home/LiftedLogo.astro).
   - Its soft shadows and inner shading are pre-rendered WebP images, because blurred box shadows
     are too costly to redraw while the block moves. Regenerate them with
     `node scripts/logo-shadows.mjs`.
 
-When the logo changes, also regenerate the favicons, app icons and social images.
+When the logo changes, regenerate the icons with `node scripts/icons.mjs` and the book's social
+images with `node scripts/book-share.mjs`.
 
 ## Footer landscape
 
@@ -34,14 +37,17 @@ positions and speeds, with `node scripts/footer-landscape.mjs` (it takes a few m
 
 ## Icons and social images
 
+The icons, `logo.png` included, are drawn from the logo's SVGs by `scripts/icons.mjs`.
+
 | File                                                   | Notes                                                                                                  |
 | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
 | `public/favicon.svg`                                   | Black on light browsers, white on dark ones (`prefers-color-scheme` inside the SVG)                    |
 | `public/favicon-96.png`, `favicon-96-dark.png`         | PNG fallbacks, chosen with `media` queries                                                             |
 | `public/favicon.ico`                                   | 16, 32 and 48 px, black. Declared as `32x32`, so Chrome prefers the SVG                                |
-| `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | Black logo on white, inside the maskable safe zone                                                     |
+| `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | White logo on black, as in the master, inside the maskable safe zone (`icon-512` is also `maskable`)   |
 | `public/og.jpg`, `public/og/<locale>.jpg`              | The footer's scene at night as a still, with the headline; one per language, drawn by `scripts/og.mjs` |
-| `public/og/book.jpg`                                   | Drawn by `scripts/book.mjs`                                                                            |
+| `public/logo.png`                                      | Black logo on transparent, 512 px, for search engines (`logo` in the structured data)                  |
+| `public/og/book.jpg`, `public/og/book-<language>.jpg`  | The open book with the white logo, drawn by `scripts/book-share.mjs`                                   |
 
 ## Color
 

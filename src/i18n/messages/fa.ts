@@ -59,7 +59,7 @@ export const fa: Messages = {
     headline: ['فناوری برای', 'زندگی روزمره.'],
     lead: 'Zagrosian یک شرکت فناوری مستقل در هلند است. ما Hevalo را می‌سازیم، جایی که مردم با هم کردی یاد می‌گیرند، هر بار چند کلمه.',
     products: 'با Hevalo آشنا شوید',
-    logoAlt: 'لوگوی Zagrosian: دو دست که به سوی هم دراز شده‌اند',
+    logoAlt: 'لوگوی Zagrosian: اسبی که بر فراز ستاره‌ای چهارپر می‌تازد',
   },
   hevalo: {
     eyebrow: 'محصولات',

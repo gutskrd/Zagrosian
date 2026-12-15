@@ -59,7 +59,7 @@ export const ar: Messages = {
     headline: ['تقنية', 'للحياة اليومية.'],
     lead: 'Zagrosian شركة تقنية مستقلة في هولندا. نصنع Hevalo، حيث يتعلّم الناس الكردية معًا، بضع كلمات في كل مرة.',
     products: 'تعرّف على Hevalo',
-    logoAlt: 'شعار Zagrosian: يدان ممدودتان إحداهما نحو الأخرى',
+    logoAlt: 'شعار Zagrosian: حصان يعدو فوق نجمة رباعية الرؤوس',
   },
   hevalo: {
     eyebrow: 'المنتجات',
