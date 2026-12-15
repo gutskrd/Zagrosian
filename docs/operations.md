@@ -67,9 +67,15 @@ also served at `public/<key>.txt`. Google doesn't support IndexNow and relies on
 
 ## Email and accounts
 
-- **Email:** make sure every address on the domain receives mail, for example through Cloudflare
-  Email Routing. Publish SPF, DKIM and DMARC records, so that nobody can send mail as
-  zagrosian.com.
+- **Email:** Resend receives and sends the mail for every address on the domain, in its EU region
+  (Ireland), with open and click tracking off. The privacy policy names it; update it if that
+  changes. DKIM (`resend._domainkey`) and SPF for the sending subdomain (`send.zagrosian.com`) are
+  in place. Still to do in DNS:
+  - publish a DMARC record, starting with `v=DMARC1; p=none; rua=mailto:contact@zagrosian.com`
+    and moving to `p=quarantine` once the reports look clean;
+  - drop `include:_spf.mx.cloudflare.net` from the SPF record on the bare domain, which dates from
+    Cloudflare Email Routing. If nothing else sends mail as zagrosian.com, `v=spf1 -all` is right
+    there.
 - **Accounts:** use two-factor authentication on Cloudflare, GitHub and the domain registrar, and
   turn on the registrar lock.
 - **HSTS preload:** the header and redirects are ready. Submitting at

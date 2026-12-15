@@ -1,8 +1,8 @@
 # zagrosian.com
 
 The website of Zagrosian, the company behind [Hevalo](https://hevalo.app). It is a static
-[Astro](https://astro.build) site served from Cloudflare Workers in ten languages. There are no
-cookies, no analytics and no third-party requests.
+[Astro](https://astro.build) site served from Cloudflare Workers in ten languages. It sets no
+cookies, has no analytics and makes no third-party requests.
 
 - **Stack:** Astro 7, strict TypeScript and plain CSS. The browser gets no UI framework and no
   client-side libraries.
