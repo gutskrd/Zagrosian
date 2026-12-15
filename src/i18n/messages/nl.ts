@@ -10,7 +10,6 @@ export const nl: Messages = {
   common: {
     skipToContent: 'Direct naar de inhoud',
     homeLink: 'Zagrosian, homepage',
-    primaryNav: 'Hoofdnavigatie',
     footerNav: 'Voettekst',
     socialNav: 'Sociale media',
     legalNav: 'Juridisch',

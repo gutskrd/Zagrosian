@@ -12,7 +12,6 @@ export const ar: Messages = {
   common: {
     skipToContent: 'تخطَّ إلى المحتوى',
     homeLink: 'Zagrosian، الصفحة الرئيسية',
-    primaryNav: 'التنقل الرئيسي',
     footerNav: 'تذييل الصفحة',
     socialNav: 'وسائل التواصل الاجتماعي',
     legalNav: 'معلومات قانونية',

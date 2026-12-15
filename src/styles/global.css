@@ -386,10 +386,8 @@ svg {
   padding-block: var(--section-space);
 }
 
-/* Section labels and other small captions: spaced capitals. Arabic script has no case and keeps
-   its own size, unspaced. */
-.eyebrow,
-.caption {
+/* Section labels: spaced capitals. Arabic script has no case and keeps its own size, unspaced. */
+.eyebrow {
   font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.4;
@@ -398,7 +396,7 @@ svg {
   color: var(--color-muted);
 }
 
-:root:is([lang='ar'], [lang='ckb'], [lang='fa']) :is(.eyebrow, .caption) {
+:root:is([lang='ar'], [lang='ckb'], [lang='fa']) .eyebrow {
   font-size: var(--text-sm);
 }
 

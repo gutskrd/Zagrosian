@@ -12,7 +12,6 @@ export const ku: Messages = {
   common: {
     skipToContent: 'Biçe naverokê',
     homeLink: 'Zagrosian, rûpela sereke',
-    primaryNav: 'Navîgasyona sereke',
     footerNav: 'Binê rûpelê',
     socialNav: 'Medyaya civakî',
     legalNav: 'Hiqûqî',

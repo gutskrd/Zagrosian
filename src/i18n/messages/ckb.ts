@@ -14,7 +14,6 @@ export const ckb: Messages = {
   common: {
     skipToContent: 'بڕۆ بۆ ناوەڕۆک',
     homeLink: 'Zagrosian، پەڕەی سەرەکی',
-    primaryNav: 'ڕێڕەوی سەرەکی',
     footerNav: 'بنی پەڕە',
     socialNav: 'تۆڕە کۆمەڵایەتییەکان',
     legalNav: 'یاسایی',

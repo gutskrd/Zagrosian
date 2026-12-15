@@ -12,7 +12,6 @@ export const fa: Messages = {
   common: {
     skipToContent: 'رفتن به محتوای اصلی',
     homeLink: 'Zagrosian، صفحهٔ اصلی',
-    primaryNav: 'ناوبری اصلی',
     footerNav: 'پایین صفحه',
     socialNav: 'شبکه‌های اجتماعی',
     legalNav: 'اطلاعات حقوقی',

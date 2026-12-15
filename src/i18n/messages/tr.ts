@@ -10,7 +10,6 @@ export const tr: Messages = {
   common: {
     skipToContent: 'İçeriğe geç',
     homeLink: 'Zagrosian, ana sayfa',
-    primaryNav: 'Ana gezinme',
     footerNav: 'Alt bilgi',
     socialNav: 'Sosyal medya',
     legalNav: 'Yasal',

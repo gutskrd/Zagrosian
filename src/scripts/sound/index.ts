@@ -36,8 +36,6 @@ function soundPreference(): 'on' | 'off' | undefined {
 
 let enabled = soundPreference() === 'on';
 
-export const soundEnabled = () => enabled;
-
 // --- Audio: the context up front, the synthesizer on demand ---
 
 let context: AudioContext | undefined;
