@@ -87,9 +87,11 @@ function choose(preference: Preference, origin: { x: number; y: number }) {
       // Transition skipped; the theme has still changed.
     });
 
-  transition.finished.finally(() => {
+  // However the transition ends: it is rejected if render() throws.
+  const settle = () => {
     delete root.dataset.themeSwitching;
-  });
+  };
+  transition.finished.then(settle, settle);
 }
 
 export function initTheme() {

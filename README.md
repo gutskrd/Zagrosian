@@ -9,7 +9,7 @@ cookies, no analytics and no third-party requests.
 - **Hosting:** Cloudflare Workers static assets, behind a small Worker that handles redirects
   ([`worker/`](worker/)).
 - **Quality:** Playwright end-to-end, layout and accessibility tests (axe, WCAG 2.2 AA),
-  Lighthouse CI, ESLint and Prettier, all run on every push.
+  Lighthouse CI, type-aware ESLint, Prettier and Knip, all run on every push.
 
 ## Getting started
 
@@ -27,6 +27,7 @@ npm run dev    # http://localhost:4321
 | `npm run preview`  | Build, then serve on port 8787 with Wrangler as in production (headers, 404s) |
 | `npm test`         | Playwright suite against the built site (run `npm run build` first)           |
 | `npm run lint`     | ESLint                                                                        |
+| `npm run knip`     | Unused files, exports and dependencies (Knip)                                 |
 | `npm run format`   | Prettier; `npm run format:check` verifies formatting without writing          |
 | `npm run check`    | Type-check only                                                               |
 | `npm run deploy`   | Build and deploy with Wrangler (production normally deploys from GitHub)      |
@@ -142,10 +143,10 @@ npx playwright test tests/seo.spec.ts  # one file
 | `plane.spec.ts`         | The paper plane's flight and landing on desktop and mobile                                                        |
 | `book.spec.ts`          | The book reader: navigation, gestures, zoom, views, RTL, no-JS and failure modes                                  |
 
-CI ([`.github/workflows/checks.yml`](.github/workflows/checks.yml)) runs lint, the test suite and
-Lighthouse on every push. Lighthouse requires 100 for accessibility, best practices and SEO
-([`lighthouserc.json`](lighthouserc.json)). Performance below 90 is reported as a warning, because
-CI runners vary in speed.
+CI ([`.github/workflows/checks.yml`](.github/workflows/checks.yml)) runs lint, formatting, Knip, the
+test suite and Lighthouse on every push. Lighthouse requires 100 for accessibility, best practices
+and SEO ([`lighthouserc.json`](lighthouserc.json)). Performance below 90 is reported as a warning,
+because CI runners vary in speed.
 
 ## Deployment
 

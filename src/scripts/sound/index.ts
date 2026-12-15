@@ -260,7 +260,7 @@ function initInterfaceSounds() {
 
   // Menu open/close sounds.
   for (const popover of document.querySelectorAll<HTMLElement>(POPOVER)) {
-    popover.addEventListener('toggle', (event) => play((event as ToggleEvent).newState === 'open' ? 'open' : 'close'));
+    popover.addEventListener('toggle', (event) => play(event.newState === 'open' ? 'open' : 'close'));
   }
 }
 
