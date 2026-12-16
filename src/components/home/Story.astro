@@ -5,12 +5,14 @@
  * Without JS, with reduced motion and in print it's a static section: the values as a heading, with
  * the sun and motto below.
  *
- * With motion it becomes a pinned, scroll-driven sequence (src/scripts/motion/story.ts). Four acts:
+ * With motion it follows the letter in the hero, whose sheet of paper has become the page by the
+ * time the values reach the screen: they come up that page with the scroll, and the section then
+ * becomes a pinned, scroll-driven sequence (src/scripts/motion/story.ts). Four acts:
  *
- * 1. Values: the glass logo arrives from the hero and settles beside them; each value flips in and
- *    the logo rotates a step with each.
- * 2. Open: the logo centers and faces the viewer, and its glass tile opens like an app: the tile's
- *    outline grows into a window over the whole screen as the logo dissolves into the scene.
+ * 1. Values: each is read in its turn, at full strength while the others are dimmed, then all
+ *    three together.
+ * 2. Open: the values exit and a round window opens in the middle of the screen and grows over
+ *    the whole of it.
  * 3. Sun: in that window, an inverted-theme scene (`.story__scene`) where the Kurdish sun rises as
  *    a thick piece of glass (GlassSun.astro), tumbling and catching the light, then settles facing
  *    the viewer while the motto reveals word by word.
@@ -18,7 +20,8 @@
  *    theme as the section scrolls on.
  *
  * theme-init.js reserves space before first paint (`data-story`), so nothing shifts when the script
- * starts.
+ * starts. That space includes a stretch of empty page above the section, which is the scroll the
+ * letter is opened over.
  */
 import { i18n } from '../../i18n';
 import { kurdish } from '../../site';
@@ -47,7 +50,6 @@ const words = kurdish.motto.split(' ');
           </>
         ))}
       </h2>
-      <div class="story__slot" aria-hidden="true" data-story-slot></div>
     </div>
 
     <div class="story__motto" data-story-motto>
@@ -131,18 +133,10 @@ const words = kurdish.motto.split(' ');
     font-size: min(var(--text-display), 9cqi);
   }
 
-  /* Each value on its own line, behind a mask it flips in from. */
-  .story__value {
-    display: block;
-    overflow: clip;
-    padding-block: 0.08em 0.14em;
-    margin-block: -0.08em -0.1em;
-    perspective: 8em;
-  }
-
+  /* Each value on its own line. */
+  .story__value,
   .story__value-text {
     display: block;
-    transform-origin: 50% 100%;
   }
 
   .story__motto {
@@ -177,7 +171,6 @@ const words = kurdish.motto.split(' ');
     color: var(--color-muted);
   }
 
-  .story__slot,
   .story__scene,
   .story__progress {
     display: none;
@@ -189,10 +182,15 @@ const words = kurdish.motto.split(' ');
      mobile, browser chrome collapses on scroll down and expands on scroll up: the stage uses the
      large viewport height (100lvh) so its background always reaches the bottom edge, while its
      content stays within the small viewport (100svh), so nothing moves as the chrome toggles.
-     Elsewhere both are the same. */
+     Elsewhere both are the same.
+
+     Above the section lies a stretch of empty page: the letter in the hero is opened while it
+     scrolls by, so that the values reach the screen just as the letter's sheet has become the
+     page (story.ts times the opening to that). */
   :global(:root[data-story]) .story {
     height: 560svh;
     padding: 0;
+    margin-top: 60svh;
   }
 
   :global(:root[data-story]) .story__stage {
@@ -207,32 +205,15 @@ const words = kurdish.motto.split(' ');
     overflow: clip;
   }
 
-  /* Values above the logo's slot on phones, beside it on wide screens, as in the hero. */
+  /* The values stand in the middle of the stage, clear of the header. */
   :global(:root[data-story='on']) .story__grid {
     height: 100%;
-    grid-template-rows: auto minmax(0, 1fr);
     align-content: center;
     padding-block: calc(var(--header-height) + 1.5rem) 2rem;
   }
 
-  :global(:root[data-story='on']) .story__slot {
-    display: block;
-    align-self: center;
-    justify-self: center;
-    width: min(100%, 22rem, 34svh);
-    aspect-ratio: 1;
-  }
-
   @media (min-width: 64rem) {
-    :global(:root[data-story='on']) .story__grid {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      grid-template-rows: none;
-      column-gap: 2rem;
-      align-items: center;
-    }
-
     :global(:root[data-story]) .story__values {
-      grid-column: 1 / span 7;
       font-size: min(var(--text-display), 17vw, 15svh);
       font-size: min(var(--text-display), 17cqi, 15svh);
     }
@@ -250,11 +231,6 @@ const words = kurdish.motto.split(' ');
     :global(:root[data-story]) .story__values--xs {
       font-size: min(var(--text-display), 9vw, 10svh);
       font-size: min(var(--text-display), 9cqi, 10svh);
-    }
-
-    :global(:root[data-story='on']) .story__slot {
-      grid-column: 8 / span 5;
-      width: min(100%, 22rem);
     }
   }
 
@@ -275,13 +251,11 @@ const words = kurdish.motto.split(' ');
     visibility: hidden;
   }
 
-  /* Sun act: an inverted-theme scene, opened by the script from the logo's tile (an `inset()`
-     clip-path) and closed with a circular one around the sun. */
+  /* Sun act: an inverted-theme scene, opened by the script as a round window from the middle of
+     the screen (a circular clip-path) and closed with one around the sun. */
   :global(:root[data-story='on']) .story__scene {
     position: absolute;
     inset: 0;
-    /* Above the traveling glass logo (Hero.astro), which it opens out of. */
-    z-index: 2;
     display: block;
     background: var(--color-ink);
     color: var(--color-paper);
@@ -377,6 +351,7 @@ const words = kurdish.motto.split(' ');
     :global(:root[data-story]) .story {
       height: auto;
       padding-block: var(--section-space);
+      margin-top: 0;
     }
 
     :global(:root[data-story]) .story__stage {

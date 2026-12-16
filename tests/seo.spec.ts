@@ -8,6 +8,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
+import sharp from 'sharp';
 import { registration } from '../src/site';
 import { locales, pages, settled } from './support';
 
@@ -48,25 +49,45 @@ test('shows registration details in every footer but keeps them out of crawlable
   }
 });
 
-test('favicon follows the browser color scheme', async ({ page }) => {
+test('favicon is the red wax seal on nothing, the same in either color scheme', async () => {
   const html = readFileSync(join(dist, 'index.html'), 'utf8');
   const icons = [...html.matchAll(/<link rel="icon"[^>]*>/g)].map(([link]) => link);
-  // Declared as 16x16, the black-only ICO is an exact match and Chrome prefers it over the SVG,
-  // showing a black logo on dark tab strips.
+  // The seal is a lit picture: an ICO and a PNG, and no vector icon.
   expect(icons.find((link) => link.includes('/favicon.ico'))).toContain('sizes="32x32"');
-  expect(icons.find((link) => link.includes('/favicon.svg'))).toContain('type="image/svg+xml"');
-  expect(icons.find((link) => link.includes('/favicon-96-dark.png'))).toContain('media="(prefers-color-scheme: dark)"');
+  expect(icons.find((link) => link.includes('/favicon-96.png'))).toContain('sizes="96x96"');
+  expect(icons.filter((link) => link.includes('svg'))).toEqual([]);
+  expect(existsSync(join(dist, 'favicon.svg'))).toBe(false);
+  // One picture serves light and dark tab strips, so no icon is tied to a color scheme.
+  expect(icons.filter((link) => link.includes('media='))).toEqual([]);
 
-  for (const colorScheme of ['light', 'dark'] as const) {
-    await page.emulateMedia({ colorScheme });
-    await page.goto('/favicon.svg');
-    const shown = await page.evaluate(() =>
-      [...document.querySelectorAll('path')]
-        .filter((path) => getComputedStyle(path).display !== 'none')
-        .map((path) => path.getAttribute('fill')),
-    );
-    expect(shown, colorScheme).toEqual([colorScheme === 'dark' ? '#fff' : '#000']);
+  // The ICO holds the three sizes browsers ask for, each a PNG.
+  const ico = readFileSync(join(dist, 'favicon.ico'));
+  const pictures = Array.from({ length: ico.readUInt16LE(4) }, (_, i) => {
+    const entry = 6 + 16 * i;
+    return ico.subarray(ico.readUInt32LE(entry + 12), ico.readUInt32LE(entry + 12) + ico.readUInt32LE(entry + 8));
+  });
+  pictures.push(readFileSync(join(dist, 'favicon-96.png')));
+  const sizes: number[] = [];
+  for (const picture of pictures) {
+    const { data, info } = await sharp(picture).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    expect(info.height).toBe(info.width);
+    sizes.push(info.width);
+    const pixel = (x: number, y: number) => [...data.subarray((y * info.width + x) * 4, (y * info.width + x) * 4 + 4)];
+    // Nothing in the corners, so the tab strip shows around the wax.
+    for (const [x, y] of [
+      [0, 0],
+      [info.width - 1, 0],
+      [0, info.height - 1],
+      [info.width - 1, info.height - 1],
+    ]) {
+      expect(pixel(x, y)[3], `corner of the ${info.width} px icon`).toBe(0);
+    }
+    // Red wax, solid, a quarter of the way in from the left: beside the star, on the pressed disc.
+    const [red, green, blue, alpha] = pixel(Math.round(info.width / 4), Math.round(info.height / 2));
+    expect(alpha, `wax of the ${info.width} px icon`).toBe(255);
+    expect(red, `wax of the ${info.width} px icon`).toBeGreaterThan(2 * Math.max(green, blue));
   }
+  expect(sizes).toEqual([16, 32, 48, 96]);
 });
 
 test('describes the book with its PDFs, chapters and page count', () => {

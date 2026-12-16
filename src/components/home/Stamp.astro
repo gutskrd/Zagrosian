@@ -1,0 +1,235 @@
+---
+/**
+ * The logo as it is pressed on the homepage: the seal (SealLogo.astro), and the stamper that
+ * presses it once as the page arrives.
+ *
+ * The component's box is the seal's. Before the stamper comes down the wax is a smooth drop; the
+ * stamper lands on it, the drop spreads under the die into the seal, and the stamper lifts away
+ * up and to the right, where it came from. Its shadow slides in under it as it comes down, the
+ * way a shadow meets what throws it. All of it is one set of animations of the same length, so
+ * the moments stay in step.
+ *
+ * The wax is never shown half transparent, which would make its red a pale one: the drop wells
+ * up from a bead once the letter under it has come in, and changes into the seal in one step,
+ * hidden by the die.
+ *
+ * Without motion, and once the animation is over, only the seal is there. While it plays, the
+ * keyframes show the drop and the stamper with `visibility: inherit` rather than `visible`: a
+ * visible child shows through a hidden parent, and the story hides the layer they play in once
+ * the seal is gone (story.ts), which a visitor who is already further down the page finds it to
+ * be from the start.
+ *
+ * - The stamper's pictures are drawn by scripts/stamper.mjs, in units of the pressed disc's
+ *   radius (41.45% of the box): 7.2 wide and 6.2 high, with the die's foot 1.45 from the left and
+ *   4.15 from the top, which is where the pictures are hung from the middle of the box.
+ * - The drop is drawn by scripts/seal.mjs and laid out as the seal's picture is.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import wax from '../../assets/brand/zagrosian-wax.webp?url';
+import shadow from '../../assets/letter/stamper-shadow.webp?url';
+import stamper from '../../assets/letter/stamper.webp?url';
+import SealLogo from './SealLogo.astro';
+
+interface Props extends HTMLAttributes<'span'> {
+  /** Describes the logo; empty when it is decorative. */
+  alt?: string;
+}
+
+const { alt = '', class: className, ...attributes } = Astro.props;
+const picture = { alt: '', decoding: 'async', draggable: 'false' } as const;
+---
+
+<span class:list={['stamp', className]} {...attributes}>
+  <img class="stamp__drop" src={wax} width="400" height="407" {...picture} />
+  <SealLogo class="stamp__seal" alt={alt} />
+  <img class="stamp__tool stamp__shadow" src={shadow} width="792" height="682" {...picture} />
+  <img class="stamp__tool stamp__stamper" src={stamper} width="792" height="682" {...picture} />
+</span>
+
+<style>
+  .stamp {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+    user-select: none;
+  }
+
+  /* Laid out as the seal's picture is (SealLogo.astro). */
+  .stamp__drop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 150%;
+    max-width: none;
+    height: auto;
+    translate: -15.76% -13.69%;
+    /* It spreads from the middle of the wax, which is not quite the middle of its picture. */
+    transform-origin: 49.09% 46.43%;
+    visibility: hidden;
+  }
+
+  /* The stamper turns and grows about the foot of its die. */
+  .stamp__tool {
+    position: absolute;
+    top: -122.02%;
+    left: -10.1%;
+    width: 298.44%;
+    max-width: none;
+    height: auto;
+    transform-origin: 20.14% 66.94%;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  @media print {
+    .stamp__drop,
+    .stamp__tool {
+      display: none;
+    }
+  }
+
+  /* Each fills `backwards` and releases when done (see the entrance in Hero.astro). Held while
+     the page's pictures load, and skipped when the page slides in from another page of the site
+     (theme-init.js sets both flags). */
+  @media (prefers-reduced-motion: no-preference) {
+    .stamp__drop {
+      animation: stamp-drop 2.6s linear 0.5s backwards;
+    }
+
+    .stamp :global(.stamp__seal) {
+      animation: stamp-seal 2.6s linear 0.5s backwards;
+    }
+
+    .stamp__stamper {
+      animation: stamp-press 2.6s var(--ease-out) 0.5s backwards;
+    }
+
+    .stamp__shadow {
+      animation: stamp-shadow 2.6s var(--ease-out) 0.5s backwards;
+    }
+  }
+
+  :global(:root[data-entrance='waiting']) .stamp__drop,
+  :global(:root[data-entrance='waiting']) .stamp :global(.stamp__seal),
+  :global(:root[data-entrance='waiting']) .stamp__tool {
+    animation-play-state: paused;
+  }
+
+  :global(:root[data-arrival='slide']) .stamp__drop,
+  :global(:root[data-arrival='slide']) .stamp :global(.stamp__seal),
+  :global(:root[data-arrival='slide']) .stamp__tool {
+    animation: none;
+  }
+
+  /* The drop wells up from a bead, lies there until the die lands (half way), spreads under it to
+     the seal's outline and is gone, the moment the seal is there. */
+  @keyframes stamp-drop {
+    from,
+    10% {
+      visibility: inherit;
+      opacity: 1;
+      scale: 0;
+      animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    26%,
+    50% {
+      visibility: inherit;
+      opacity: 1;
+      scale: 1;
+    }
+
+    56% {
+      visibility: inherit;
+      opacity: 1;
+      scale: 1.2;
+      animation-timing-function: step-end;
+    }
+
+    56.1%,
+    to {
+      visibility: inherit;
+      opacity: 0;
+      scale: 1.2;
+    }
+  }
+
+  /* The seal appears under the die, all at once. (Held at 1% rather than 0 until then, as the
+     hero's fades start, so that its picture is drawn and ready.) */
+  @keyframes stamp-seal {
+    from {
+      opacity: 0.01;
+      animation-timing-function: step-end;
+    }
+
+    56% {
+      opacity: 1;
+    }
+  }
+
+  /* Down from the upper right and nearer than it will stand, a press, a moment's hold, and away. */
+  @keyframes stamp-press {
+    from,
+    14% {
+      visibility: inherit;
+      opacity: 0;
+      transform: translate(26%, -31%) scale(1.32) rotate(7deg);
+    }
+
+    28% {
+      opacity: 1;
+    }
+
+    50% {
+      transform: none;
+      animation-timing-function: ease-in-out;
+    }
+
+    54% {
+      transform: scale(0.972);
+      animation-timing-function: ease-in-out;
+    }
+
+    66% {
+      transform: none;
+      animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0.4);
+    }
+
+    90% {
+      opacity: 1;
+    }
+
+    to {
+      visibility: inherit;
+      opacity: 0;
+      transform: translate(31%, -38%) scale(1.36) rotate(8deg);
+    }
+  }
+
+  /* The shadow comes from further right than the stamper and meets it as it lands. */
+  @keyframes stamp-shadow {
+    from,
+    14% {
+      visibility: inherit;
+      opacity: 0;
+      transform: translate(53%, -7%) scale(1.3) rotate(7deg);
+    }
+
+    50% {
+      opacity: 1;
+      transform: none;
+    }
+
+    66% {
+      opacity: 1;
+      transform: none;
+      animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0.4);
+    }
+
+    to {
+      visibility: inherit;
+      opacity: 0;
+      transform: translate(60%, -9%) scale(1.34) rotate(8deg);
+    }
+  }
+</style>

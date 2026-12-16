@@ -61,24 +61,35 @@ apply throughout:
 
 ### The homepage story
 
-[`motion/story.ts`](../src/scripts/motion/story.ts) drives a pinned stage over roughly four and a
-half viewport heights of scrolling. It has four acts:
+[`motion/story.ts`](../src/scripts/motion/story.ts) first opens the letter that lies in the hero,
+over the stretch of empty page between the hero and the story: the seal is torn off it and falls
+out of the screen, its flap swings open, and a blank sheet of paper comes out of it while the view
+closes in, until the sheet covers the screen in the page's colour. The sheet has become the page.
+The opening is timed to end as the story's values reach the foot of the screen, so from there the
+page simply scrolls on and the values come up it.
 
-1. **Values:** the glass logo settles beside them.
-2. **Open:** the logo faces the viewer, and its glass tile opens like an app into the scene.
+It then drives a pinned stage over roughly four and a half viewport heights of scrolling. It has
+four acts:
+
+1. **Values:** each is read in its turn, then all three together.
+2. **Open:** a round window opens in the middle of the screen, onto the scene.
 3. **Sun:** a glass sun rises over the Kurdish motto.
 4. **Iris:** the scene closes into the sun.
 
 Every frame is a pure function of scroll position, so scrolling back replays the story exactly in
 reverse.
 
-- **The traveling logo** is a clone in a fixed layer. The original stays in the hero for assistive
-  technology.
-- **Sharpness without relayout:** facing the viewer, the logo is laid out once at its largest size
-  and only scaled. A layer is re-rasterized when its scale crosses a √2 step, so it is never drawn
-  at more than 1.41× or less than 1/1.41× its displayed size.
-- **Cheap redraws:** soft shadows and shading are pre-rendered images rather than blurred box
-  shadows, because a blur is recomputed at every new size.
+- **The letter and its seal** are clones in a fixed layer. The originals stay in the hero for
+  assistive technology. The seal is not shown again once it has fallen out of the screen.
+- **A sheet without an end:** the sheet is cut off just inside the envelope's lower edge and made
+  as long as the way out needs, so its end is never on screen. The letter is one layer that is
+  only moved and scaled, about the point that the last frame leaves in place, so the envelope
+  leaves by the foot of the screen.
+- **Sharpness without relayout:** the glass sun is laid out once at its largest size and only
+  scaled. Its layer is re-rasterized when its scale crosses a √2 step, so it is never drawn at
+  more than 1.41× or less than 1/1.41× its displayed size.
+- **Cheap redraws:** the seal is one pre-rendered picture, light and shadow included, so moving
+  and turning it costs no repaint.
 
 ### Interactive pieces
 

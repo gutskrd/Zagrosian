@@ -58,7 +58,7 @@ export const fr: Messages = {
     headline: ['La technologie', 'au quotidien.'],
     lead: 'Zagrosian est une entreprise technologique indépendante aux Pays-Bas. Nous faisons Hevalo, où l’on apprend le kurde ensemble, quelques mots à la fois.',
     products: 'Découvrir Hevalo',
-    logoAlt: 'Le logo de Zagrosian : une étoile à quatre branches découpée en Z',
+    logoAlt: 'Le logo de Zagrosian : une étoile à quatre branches',
   },
   hevalo: {
     eyebrow: 'Produits',

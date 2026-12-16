@@ -42,12 +42,6 @@
   ! Content-Security-Policy
   Content-Security-Policy: sandbox; default-src 'none'; style-src 'unsafe-inline'
 
-# The SVG favicon switches between the black and white logo via an internal
-# <style> (prefers-color-scheme). It contains no script.
-/favicon.svg
-  ! Content-Security-Policy
-  Content-Security-Policy: sandbox; default-src 'none'; style-src 'unsafe-inline'
-
 # Registration details for the footer (src/pages/registration.json.ts): shown
 # to visitors, kept out of search. Also disallowed in robots.txt.
 /registration.json

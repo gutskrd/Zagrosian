@@ -1,48 +1,52 @@
-// Renders every icon from the vector logo (src/assets/brand/zagrosian-logo-dark.svg and the finer
-// white version, zagrosian-logo-light.svg) into public/:
+// Renders every icon from the logo, the star pressed into a seal of red wax (scripts/seal.mjs),
+// into public/:
 //
-// - favicon.svg: black on light browsers, white on dark ones (prefers-color-scheme inside the SVG);
-// - favicon.ico (16, 32 and 48 px) and favicon-96.png: black, transparent;
-// - favicon-96-dark.png: white, transparent;
-// - apple-touch-icon.png (180 px), icon-192.png and icon-512.png: the white logo on black, as in
-//   the master, small enough that the star's points stay inside the maskable safe zone (a circle
-//   80% of the icon wide);
-// - logo.png (512 px): black on transparent, for search engines' knowledge panels.
+// - favicon.ico (16, 32 and 48 px) and favicon-96.png: the seal's bold cut on nothing, without its
+//   shadow, the wax to the icon's edges;
+// - apple-touch-icon.png (180 px), icon-192.png, icon-512.png and logo.png (512 px, for search
+//   engines' knowledge panels): the seal lying on white with its shadow, small enough that the wax
+//   stays inside the maskable safe zone (a circle 80% of the icon wide).
 //
-// Usage: node scripts/icons.mjs
-import { readFile, writeFile } from 'node:fs/promises';
+// The seal is a lit picture, so there is no vector favicon: the red shows on light and dark tab
+// strips alike, and one picture serves both.
+//
+// Usage: node scripts/icons.mjs (after node scripts/logo.mjs)
+import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { SEAL, sealImage } from './seal.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const brand = (name) => readFile(join(root, 'src/assets/brand', name), 'utf8');
 const out = (name) => join(root, 'public', name);
+const [centreX, centreY] = SEAL.centre;
 
-const dark = await brand('zagrosian-logo-dark.svg');
-const light = await brand('zagrosian-logo-light.svg');
-const viewBox = (svg) =>
-  svg
-    .match(/viewBox="([^"]+)"/)[1]
-    .split(/[\s,]+/)
-    .map(Number);
-const pathOf = (svg) => svg.match(/ d="([^"]+)"/)[1];
-const [, , width, height] = viewBox(dark);
+// The wax alone, cropped to the square its edge just fits in.
+const reach = Math.ceil(SEAL.reach);
+const alone = await (
+  await sealImage({ bold: true, shadow: false })
+)
+  .extract({ left: centreX - reach, top: centreY - reach, width: 2 * reach, height: 2 * reach })
+  .png()
+  .toBuffer();
+const favicon = (size) => sharp(alone).resize(size, size, { kernel: 'lanczos3' }).png({ compressionLevel: 9 }).toBuffer();
 
-/** The logo in `color`, centred in a square `size` px wide, `scale` of its height; `background` or transparent. */
-async function icon(svg, { size, color, scale = 1, background }) {
-  const side = height / scale;
-  const square = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${(width - side) / 2} ${(height - side) / 2} ${side} ${side}">${
-    background ? `<rect x="${(width - side) / 2}" y="${(height - side) / 2}" width="${side}" height="${side}" fill="${background}"/>` : ''
-  }<path fill="${color}" fill-rule="evenodd" d="${pathOf(svg)}"/></svg>`;
-  // Drawn at 8x and scaled down, for even antialiasing at small sizes.
-  const big = await sharp(Buffer.from(square), { density: (72 * size * 8) / side })
-    .resize(size * 8, size * 8)
+// The seal on white: the wax reaches 36% of the icon's width from its centre, inside the maskable
+// safe zone's 40%. The bold cut serves the home screen sizes, the fine one the large pictures.
+const sheet = Math.round(SEAL.reach / 0.36);
+const lying = async (bold) =>
+  sharp({ create: { width: sheet, height: sheet, channels: 3, background: '#fff' } })
+    .composite([
+      {
+        input: await (await sealImage({ bold })).png().toBuffer(),
+        left: Math.round(sheet / 2 - centreX),
+        top: Math.round(sheet / 2 - centreY),
+      },
+    ])
     .png()
     .toBuffer();
-  const image = sharp(big).resize(size, size, { kernel: 'lanczos3' });
-  return (background ? image.flatten({ background }) : image).png({ compressionLevel: 9 }).toBuffer();
-}
+const sheets = { bold: await lying(true), fine: await lying(false) };
+const appIcon = (size, cut) => sharp(sheets[cut]).resize(size, size, { kernel: 'lanczos3' }).png({ compressionLevel: 9 }).toBuffer();
 
 /** An ICO file holding PNG images, which every browser since IE 11 reads. */
 function ico(images) {
@@ -64,28 +68,17 @@ function ico(images) {
   return Buffer.concat([header, ...images.map(({ png }) => png)]);
 }
 
-// The favicon SVG: square, the logo at full height. Its CSP (public/_headers) allows the inline style.
-const side = height;
-const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${+((width - side) / 2).toFixed(2)} 0 ${side} ${side}"><style>.w{display:none}@media (prefers-color-scheme:dark){.b{display:none}.w{display:inline}}</style><path class="b" fill="#000" fill-rule="evenodd" d="${pathOf(dark)}"/><path class="w" fill="#fff" fill-rule="evenodd" d="${pathOf(light)}"/></svg>\n`;
-await writeFile(out('favicon.svg'), favicon);
-
-const sizes = [16, 32, 48];
-const icoImages = await Promise.all(sizes.map(async (size) => ({ size, png: await icon(dark, { size, color: '#000' }) })));
+const icoImages = await Promise.all([16, 32, 48].map(async (size) => ({ size, png: await favicon(size) })));
 await writeFile(out('favicon.ico'), ico(icoImages));
-await writeFile(out('favicon-96.png'), await icon(dark, { size: 96, color: '#000' }));
-await writeFile(out('favicon-96-dark.png'), await icon(light, { size: 96, color: '#fff' }));
+await writeFile(out('favicon-96.png'), await favicon(96));
 
-// App icons: at 72% of the icon's height, the star's points are 36% from its centre, inside the
-// maskable safe zone's 40%.
-for (const [name, size] of [
-  ['apple-touch-icon.png', 180],
-  ['icon-192.png', 192],
-  ['icon-512.png', 512],
+for (const [name, size, cut] of [
+  ['apple-touch-icon.png', 180, 'bold'],
+  ['icon-192.png', 192, 'bold'],
+  ['icon-512.png', 512, 'fine'],
+  ['logo.png', 512, 'fine'],
 ]) {
-  await writeFile(out(name), await icon(light, { size, color: '#fff', scale: 0.72, background: '#000' }));
+  await writeFile(out(name), await appIcon(size, cut));
 }
-await writeFile(out('logo.png'), await icon(dark, { size: 512, color: '#000', scale: 0.86 }));
 
-console.log(
-  'public/: favicon.svg, favicon.ico, favicon-96.png, favicon-96-dark.png, apple-touch-icon.png, icon-192.png, icon-512.png, logo.png',
-);
+console.log('public/: favicon.ico, favicon-96.png, apple-touch-icon.png, icon-192.png, icon-512.png, logo.png');

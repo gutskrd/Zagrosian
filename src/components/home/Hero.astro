@@ -1,7 +1,8 @@
 ---
 import { i18n } from '../../i18n';
 import Cta from '../ui/Cta.astro';
-import LiftedLogo from './LiftedLogo.astro';
+import Letter from './Letter.astro';
+import Stamp from './Stamp.astro';
 
 const { t } = i18n(Astro.url);
 
@@ -36,17 +37,19 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
 
     <figure class="hero__mark intro" data-journey-from>
       <div class="hero__art">
-        <LiftedLogo class="hero__logo" alt={t.hero.logoAlt} />
+        <Letter class="hero__letter" />
+        <Stamp class="hero__stamp" alt={t.hero.logoAlt} />
       </div>
     </figure>
   </div>
 </section>
 
-{/* The layer the logo travels in on its way into the story below
-     (Story.astro, src/scripts/motion/story.ts), fixed to the screen. The script
-     copies the logo into it; it is unused without JavaScript or with reduced
-     motion. */}
+{/* The layer the letter is opened in and the logo travels in on its way into
+     the story below (Story.astro, src/scripts/motion/story.ts), fixed to the
+     screen. The script copies the letter and the logo into it; it is unused
+     without JavaScript or with reduced motion. */}
 <div class="journey" aria-hidden="true" data-journey-layer>
+  <div class="journey__letter" data-journey-letter></div>
   <div class="journey__art" data-lean>
     <div class="journey__tilt"></div>
   </div>
@@ -72,7 +75,7 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
     }
   }
 
-  /* Window light on the wall behind the logo: two broad soft beams and a narrow one, the same light
+  /* Window light on the wall behind the letter: two broad soft beams and a narrow one, the same light
      the rug lies in further down and that crosses the footer wordmark. Static, so it costs nothing
      while scrolling. */
   .hero__sun {
@@ -109,8 +112,8 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
   }
 
   /* The headline scales with its column ("Technology for" is about 6.5em wide) and stays above the
-     traveling logo, which may pass behind it. Each `cqi` size is preceded by a `--cq` equivalent
-     (global.css) for browsers without container query units. */
+     letter as it opens, which may pass behind it. Each `cqi` size is preceded by a `--cq`
+     equivalent (global.css) for browsers without container query units. */
   .hero__text {
     position: relative;
     z-index: 2;
@@ -165,93 +168,54 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
     margin-top: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
   }
 
-  /* Glass logo in 3D over two soft lights that show through the glass. The lights are radial
-     gradients shaped like a disc blurred by 1.75rem rather than actual blurs: a large blur behind
-     3D glass is expensive to repaint while the logo moves. (No filter or opacity may be set on the
-     logo's ancestors once it's in place; they would flatten the 3D.) */
-  .hero__mark,
-  .journey {
-    --glow: 0 0 0;
-    --glow-a: 0.09;
-    --glow-b: 0.05;
-  }
-
-  :global(:root[data-theme='dark']) .hero__mark,
-  :global(:root[data-theme='dark']) .journey {
-    --glow: 255 255 255;
-    --glow-a: 0.22;
-    --glow-b: 0.11;
-  }
-
+  /* The letter, sealed. The figure's box is a square: the envelope is wider than it and reaches
+     past its sides, and the seal sits on the tip of the flap, a good third of the box wide and in
+     its bolder cut, which reads at that size. Both are laid out from the box's corner by
+     percentages, so they keep their places at every size and in either writing direction. */
   .hero__mark {
     position: relative;
     justify-self: center;
     width: min(64vw, 18rem);
     margin: 0;
-    perspective: 80rem;
-  }
-
-  .hero__mark::before,
-  .hero__mark::after,
-  .journey__art::before,
-  .journey__art::after {
-    content: '';
-    position: absolute;
-    aspect-ratio: 1;
-    pointer-events: none;
-  }
-
-  /* Disc 64% of the logo width, centered near its top-right corner. */
-  .hero__mark::before,
-  .journey__art::before {
-    top: -26.5%;
-    right: -28.5%;
-    width: 105%;
-    background: radial-gradient(
-      closest-side,
-      rgb(var(--glow) / var(--glow-a)) 29%,
-      rgb(var(--glow) / calc(var(--glow-a) * 0.84)) 45%,
-      rgb(var(--glow) / calc(var(--glow-a) * 0.5)) 60%,
-      rgb(var(--glow) / calc(var(--glow-a) * 0.16)) 76%,
-      rgb(var(--glow) / calc(var(--glow-a) * 0.02)) 92%,
-      rgb(var(--glow) / 0)
-    );
-  }
-
-  /* Disc 52% of the logo width, centered near its bottom-left corner. */
-  .hero__mark::after,
-  .journey__art::after {
-    bottom: -26.75%;
-    left: -28.75%;
-    width: 93.5%;
-    background: radial-gradient(
-      closest-side,
-      rgb(var(--glow) / var(--glow-b)) 20%,
-      rgb(var(--glow) / calc(var(--glow-b) * 0.84)) 38%,
-      rgb(var(--glow) / calc(var(--glow-b) * 0.5)) 55%,
-      rgb(var(--glow) / calc(var(--glow-b) * 0.16)) 73%,
-      rgb(var(--glow) / calc(var(--glow-b) * 0.02)) 91%,
-      rgb(var(--glow) / 0)
-    );
   }
 
   .hero__art {
     position: relative;
     z-index: 1;
-    transform-style: preserve-3d;
+    aspect-ratio: 1;
+    direction: ltr;
+  }
+
+  /* Below the text, on narrow screens, the letter sits higher in its box, so that the seal on it
+     shows above the foot of a phone's screen when the page arrives. */
+  .hero__mark :global(.hero__letter) {
+    position: absolute;
+    top: -12%;
+    left: -16%;
+    width: 132%;
+  }
+
+  .hero__mark :global(.hero__stamp) {
+    --seal-bold: 1;
+
+    position: absolute;
+    top: 25%;
+    left: 32%;
+    width: 36%;
   }
 
   /* Transition into the story. theme-init.js reserves the story's space before first paint
-     (`data-story`), and story.ts activates it once the logo is cloned into this layer
-     (`data-story='on'`). The hero logo then stays in place, invisible, for screen readers while the
-     clone travels: fixed to the viewport below the hero text, it settles beside the story's values
-     and its tile opens into the scene (`data-hidden` once the scene takes over). With a mouse it still
-     leans toward the pointer (motion/index.ts). */
+     (`data-story`), and story.ts activates it once the letter and the logo are cloned into this
+     layer (`data-story='on'`). The hero's own stay in place, invisible, for screen readers while
+     the clones play, fixed to the viewport: the seal is torn off the letter and falls away, the
+     letter opens and its sheet becomes the page (`data-hidden` from then on). With a mouse the
+     seal leans toward the pointer while it is on the letter (motion/index.ts). */
   .journey {
+    /* On the letter the seal wears its bolder cut (SealLogo.astro). */
+    --seal-bold: 1;
+
     display: none;
-    /* Always LTR: while rotating, the logo is laid out at its on-screen size, growing from its
-       top-left corner. In RTL the browser would anchor it at the top-right corner, which moves, and
-       count that as layout shift. It's artwork positioned from the left by story.ts. */
+    /* Always LTR: it's artwork positioned from the left by story.ts. */
     direction: ltr;
   }
 
@@ -270,17 +234,6 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
     visibility: hidden;
   }
 
-  /* Face-on, the block edge is invisible, so skip drawing it (story.ts). */
-  .journey[data-flat] :global(.lifted-logo__slice) {
-    visibility: hidden;
-  }
-
-  /* Facing the viewer: laid out once and only translated and scaled on the compositor; story.ts
-     triggers a sharp re-raster whenever the scale crosses a sqrt(2) step. */
-  .journey[data-facing] .journey__art {
-    will-change: transform;
-  }
-
   .journey__art {
     position: absolute;
     top: 0;
@@ -289,8 +242,17 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
     transform-origin: 50% 50%;
   }
 
+  /* The letter is laid out once, at the size it has in the hero, and only moved and scaled
+     afterwards, from its corner. */
+  .journey__letter {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+  }
+
   /* Pointer lean (motion/index.ts sets --lean-x and --lean-y from -1 to 1, plus the angle), which
-     the story fades out (--lean, 1 to 0) as the logo faces the viewer. */
+     the story fades out (--lean, 1 to 0) as the seal is torn off. */
   .journey__tilt {
     --lean-x: 0;
     --lean-y: 0;
@@ -300,30 +262,22 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
     z-index: 1;
     transform-style: preserve-3d;
     rotate: calc(var(--lean-y) * -1) var(--lean-x) 0 calc(var(--lean, 1) * var(--lean-angle));
-    translate: calc(var(--lean, 1) * var(--lean-x) * 12px * var(--grow, 1)) calc(var(--lean, 1) * var(--lean-y) * 8px * var(--grow, 1));
+    translate: calc(var(--lean, 1) * var(--lean-x) * 12px) calc(var(--lean, 1) * var(--lean-y) * 8px);
   }
 
-  :global(:root[data-story='on']) .hero__art,
-  :global(:root[data-story='on']) .hero__mark::before,
-  :global(:root[data-story='on']) .hero__mark::after {
+  :global(:root[data-story='on']) .hero__art {
     opacity: 0;
   }
 
-  /* Print: the logo stays in the hero. */
+  /* Print: the letter and the logo stay in the hero. */
   @media print {
     :global(:root[data-story='on']) .journey {
       display: none;
     }
 
-    :global(:root[data-story='on']) .hero__art,
-    :global(:root[data-story='on']) .hero__mark::before,
-    :global(:root[data-story='on']) .hero__mark::after {
+    :global(:root[data-story='on']) .hero__art {
       opacity: 1;
     }
-  }
-
-  .hero__mark :global(.hero__logo) {
-    width: 100%;
   }
 
   @media (min-width: 64rem) {
@@ -339,17 +293,28 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
       --cq: calc((min(100vw - 2 * var(--gutter), var(--container)) - 22rem) * 7 / 1200 + 0.12rem);
     }
 
+    /* The envelope reaches past the figure's box by 16% on either side. The box is narrow enough
+       for the envelope to stay half a rem inside the screen's edge, in the page's gutter. */
     .hero__mark {
       grid-column: 8 / span 5;
       align-self: center;
       width: 100%;
-      max-width: 22rem;
+      max-width: min(22rem, calc((50% + var(--gutter) - 0.5rem) / 0.66));
+    }
+
+    /* Beside the text the letter is centred in its box. */
+    .hero__mark :global(.hero__letter) {
+      top: 3.5%;
+    }
+
+    .hero__mark :global(.hero__stamp) {
+      top: 40.5%;
     }
   }
 
   /* Entrance. Each animation fills `backwards` (holds its first frame through the delay) and
      releases when done, so nothing stays animated: a finished animation holding its last frame
-     would keep the glass logo on its own compositor layer, repainted on every frame of the scroll
+     would keep the logo on its own compositor layer, repainted on every frame of the scroll
      story below. */
   @media (prefers-reduced-motion: no-preference) {
     .hero__line > span {
@@ -376,15 +341,11 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
       animation-delay: 0.4s;
     }
 
+    /* (On the letter inside its holder, not on the holder: story.ts moves that one.) */
     .hero__mark,
+    .journey__letter > :global(.letter),
     .journey__tilt {
       animation: logo-in 1.4s var(--ease-out) 0.3s backwards;
-    }
-
-    /* The two soft lights travel with the logo. */
-    .journey__art::before,
-    .journey__art::after {
-      animation: glow-in 1.4s var(--ease-out) 0.3s backwards;
     }
 
     /* On the homepage the header enters with everything else, so nothing is ever shown in the
@@ -394,14 +355,13 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
     }
   }
 
-  /* Held on its first frame while the font and logo images load (theme-init.js), so the entrance
-     plays once, complete. */
+  /* Held on its first frame while the font and the hero's pictures load (theme-init.js), so the
+     entrance plays once, complete. */
   :global(:root[data-entrance='waiting']) .hero__line > span,
   :global(:root[data-entrance='waiting']) .intro,
   :global(:root[data-entrance='waiting']) .hero__mark,
+  :global(:root[data-entrance='waiting']) .journey__letter > :global(.letter),
   :global(:root[data-entrance='waiting']) .journey__tilt,
-  :global(:root[data-entrance='waiting']) .journey__art::before,
-  :global(:root[data-entrance='waiting']) .journey__art::after,
   :global(:root[data-entrance='waiting'] .site-header__inner) {
     animation-play-state: paused;
   }
@@ -411,9 +371,8 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
   :global(:root[data-arrival='slide']) .hero__line > span,
   :global(:root[data-arrival='slide']) .intro,
   :global(:root[data-arrival='slide']) .hero__mark,
+  :global(:root[data-arrival='slide']) .journey__letter > :global(.letter),
   :global(:root[data-arrival='slide']) .journey__tilt,
-  :global(:root[data-arrival='slide']) .journey__art::before,
-  :global(:root[data-arrival='slide']) .journey__art::after,
   :global(:root[data-arrival='slide'] .site-header__inner) {
     animation: none;
   }
@@ -440,7 +399,7 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
     }
   }
 
-  /* The logo rises into place as it comes into focus. */
+  /* The letter and its seal rise into place as they come into focus. */
   @keyframes logo-in {
     from {
       opacity: 0.01;

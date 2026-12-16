@@ -9,19 +9,25 @@ import ProductShowcase from '../components/home/ProductShowcase.astro';
 import Proverb from '../components/home/Proverb.astro';
 import Story from '../components/home/Story.astro';
 import Underneath from '../components/home/Underneath.astro';
-import shading from '../assets/brand/lifted-logo-shading.webp?url';
-import shadowLight from '../assets/brand/lifted-logo-shadow-light.webp?url';
-import shadowDark from '../assets/brand/lifted-logo-shadow-dark.webp?url';
+import seal from '../assets/brand/zagrosian-seal.webp?url';
+import wax from '../assets/brand/zagrosian-wax.webp?url';
+import back from '../assets/letter/back.webp?url';
+import flap from '../assets/letter/flap.webp?url';
+import pocket from '../assets/letter/pocket.webp?url';
+import shadow from '../assets/letter/stamper-shadow.webp?url';
+import stamper from '../assets/letter/stamper.webp?url';
+
+// What the hero's entrance shows: the closed letter, the wax, the stamper and the seal it leaves.
+const entrance = [back, pocket, flap, wax, stamper, shadow, seal];
 ---
 
 <BaseLayout>
-  {/* The hero logo's soft shading and shadow are CSS backgrounds, found only
-       once the stylesheet is read; fetched at once instead, they are there
-       when the logo first appears (theme-init.js waits a moment for them). */}
+  {/* The hero's letter and seal are pictures. Fetched at once, they are there when the entrance
+       plays (theme-init.js waits a moment for them). */}
   <Fragment slot="head">
-    <link rel="preload" as="image" href={shading} />
-    <link rel="preload" as="image" href={shadowLight} media="(prefers-color-scheme: light)" />
-    <link rel="preload" as="image" href={shadowDark} media="(prefers-color-scheme: dark)" />
+    {entrance.map((href) => (
+      <link rel="preload" as="image" href={href} />
+    ))}
   </Fragment>
   {/* Order: who we are, then the story, Hevalo and the studio; then the rug with the paper plane
      underneath, and the sheet it unfolds into. */}

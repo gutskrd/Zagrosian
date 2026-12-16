@@ -1,17 +1,18 @@
 ---
 /**
- * The Zagrosian logo: a four-pointed star cut into a Z, constructed by scripts/logo.mjs and inlined,
- * so it's sharp at any size and costs no request. Both versions use currentColor.
+ * The Zagrosian logo at the size of a mark: the star pressed into a seal of red wax. It is a
+ * picture (drawn by scripts/seal.mjs, in the bolder cut that still reads this small), the same in
+ * both themes and inside inverted regions: the red carries on white and on black alike.
  *
- * The black version shows in the light theme and the white one in the dark theme. The mark is solid,
- * so both are the same drawing.
+ * `--logo-size` is the side of the mark's box. The pressed disc all but fills it; the wax around
+ * the disc and the seal's soft shadow reach past it, as the hero's seal does (SealLogo.astro), so
+ * the mark lines up by its disc and takes no more room in a row than the box.
  *
  * Decorative next to the name, so it's aria-hidden; other attributes (such as `data-*`) go on the
  * wrapper.
  */
 import type { HTMLAttributes } from 'astro/types';
-import DarkLogo from '../../assets/brand/zagrosian-logo-dark.svg';
-import LightLogo from '../../assets/brand/zagrosian-logo-light.svg';
+import seal from '../../assets/brand/zagrosian-seal-small.webp?url';
 
 type Props = HTMLAttributes<'span'>;
 
@@ -19,52 +20,30 @@ const { class: className, ...attributes } = Astro.props;
 ---
 
 <span class:list={['logo', className]} aria-hidden="true" {...attributes}>
-  <DarkLogo class="logo__shape logo__shape--dark" focusable="false" />
-  <LightLogo class="logo__shape logo__shape--light" focusable="false" />
+  <img class="logo__wax" src={seal} width="216" height="220" alt="" decoding="async" draggable="false" />
 </span>
 
 <style>
   .logo {
-    display: inline-grid;
+    --logo-size: 2.25rem;
+
+    position: relative;
+    display: inline-block;
     flex: none;
+    width: var(--logo-size);
+    height: var(--logo-size);
     user-select: none;
   }
 
-  .logo :global(.logo__shape) {
-    grid-area: 1 / 1;
-    display: block;
-    width: 100%;
+  /* The picture is one and a half times the box wide, laid out from the box's corner and moved so
+     that the seal's centre is the box's centre. Printed, it stays: it is content, not a background. */
+  .logo__wax {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 150%;
+    max-width: none;
     height: auto;
-  }
-
-  .logo :global(.logo__shape--light),
-  :global(:root[data-theme='dark']) .logo :global(.logo__shape--dark) {
-    display: none;
-  }
-
-  :global(:root[data-theme='dark']) .logo :global(.logo__shape--light) {
-    display: block;
-  }
-
-  /* Inside an inverted-theme region (`data-inverse`, global.css), show the other version. */
-  :global(:root:not([data-theme='dark']) [data-inverse]:not(:has(:popover-open))) .logo :global(.logo__shape--dark),
-  :global(:root[data-theme='dark'] [data-inverse]:not(:has(:popover-open))) .logo :global(.logo__shape--light) {
-    display: none;
-  }
-
-  :global(:root:not([data-theme='dark']) [data-inverse]:not(:has(:popover-open))) .logo :global(.logo__shape--light),
-  :global(:root[data-theme='dark'] [data-inverse]:not(:has(:popover-open))) .logo :global(.logo__shape--dark) {
-    display: block;
-  }
-
-  /* Print is always light. */
-  @media print {
-    :global(:root[data-theme='dark']) .logo :global(.logo__shape--dark) {
-      display: block;
-    }
-
-    :global(:root[data-theme='dark']) .logo :global(.logo__shape--light) {
-      display: none;
-    }
+    translate: -15.76% -13.69%;
   }
 </style>

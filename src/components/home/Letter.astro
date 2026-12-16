@@ -1,0 +1,146 @@
+---
+/**
+ * The letter on the homepage: a classic envelope seen from its flap side, which the seal closes
+ * (Hero.astro lays the seal on the tip of the flap).
+ *
+ * It is built from the layers scripts/letter.mjs draws, so that the story can open it as the page
+ * scrolls (src/scripts/motion/story.ts): the flap swings up on the envelope's top edge, and a
+ * sheet of paper slides out from between the far side and the pocket and becomes the page.
+ * From back to front: the far side, the opened flap, the sheet, the pocket and the closed flap.
+ * The two flaps are the two faces of one: the script shows the outside until the flap stands on
+ * its edge and the inside from there on.
+ *
+ * The sheet is blank, and it never shows where it ends: it is the page to be, so it only ever
+ * comes further out of the envelope. Its lower end stays in the pocket, where the script may make
+ * it as long as the way out needs.
+ *
+ * At rest, without the script, it is the closed envelope: the sheet and the opened flap are
+ * there, hidden behind the pocket and the closed flap.
+ *
+ * Decorative, so it's aria-hidden; other attributes go on the wrapper.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import back from '../../assets/letter/back.webp?url';
+import flapOpen from '../../assets/letter/flap-open.webp?url';
+import flap from '../../assets/letter/flap.webp?url';
+import pocket from '../../assets/letter/pocket.webp?url';
+
+type Props = HTMLAttributes<'span'>;
+
+const { class: className, ...attributes } = Astro.props;
+const picture = { alt: '', decoding: 'async', draggable: 'false' } as const;
+---
+
+<span class:list={['letter', className]} aria-hidden="true" {...attributes}>
+  <span class="letter__part">
+    <img class="letter__layer" src={back} width="1200" height="916" {...picture} />
+    <span class="letter__flap letter__flap--open" data-letter-flap-open>
+      <img class="letter__layer" src={flapOpen} width="1200" height="646" {...picture} />
+    </span>
+  </span>
+  <span class="letter__slot">
+    <span class="letter__sheet" data-letter-sheet>
+      <span class="letter__page" data-letter-page></span>
+    </span>
+  </span>
+  <span class="letter__part">
+    <img class="letter__layer" src={pocket} width="1200" height="916" {...picture} />
+    <span class="letter__flap letter__flap--shut" data-letter-flap>
+      <img class="letter__layer" src={flap} width="1200" height="646" {...picture} />
+    </span>
+  </span>
+</span>
+
+<style>
+  .letter {
+    --letter-paper: #fbf7ee;
+
+    position: relative;
+    display: block;
+    aspect-ratio: 960 / 676;
+    user-select: none;
+  }
+
+  /* On a dark page the sheet is dark too, as the page it becomes is. */
+  :global(:root[data-theme='dark']) .letter {
+    --letter-paper: #262320;
+  }
+
+  .letter__part {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+
+  /* Every picture keeps a margin of an eighth of the envelope's width around the part it shows,
+     for its shadow. */
+  .letter__layer {
+    position: absolute;
+    top: -17.751%;
+    left: -12.5%;
+    width: 125%;
+    max-width: none;
+    height: auto;
+  }
+
+  /* The flap is three fifths of the envelope high and hinged on the envelope's top edge: the
+     closed one hangs down from it, the opened one stands up from it. */
+  .letter__flap {
+    position: absolute;
+    left: 0;
+    display: block;
+    width: 100%;
+    height: 60.059%;
+  }
+
+  .letter__flap .letter__layer {
+    top: -29.557%;
+  }
+
+  .letter__flap--shut {
+    top: 0;
+    transform-origin: 50% 0;
+  }
+
+  .letter__flap--open {
+    bottom: 100%;
+    transform-origin: 50% 100%;
+    visibility: hidden;
+  }
+
+  /* What holds the sheet cuts it off just inside the envelope's lower edge, however long the
+     script makes it, so that its end is never seen: above that line it may reach as far out as it
+     likes, with its shadow. */
+  .letter__slot {
+    position: absolute;
+    inset: 0;
+    display: block;
+    clip-path: inset(-1000% -25% 7% -25%);
+  }
+
+  /* The sheet: a little narrower than the envelope it lies in. It is blank paper of its own
+     colour under a layer of the page's colour, which the script fades in as the sheet becomes the
+     page. */
+  .letter__sheet {
+    position: absolute;
+    top: 7%;
+    left: 5%;
+    display: block;
+    width: 90%;
+    height: 86%;
+    overflow: hidden;
+    border-radius: 0.125rem;
+    background: var(--letter-paper);
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 0.05),
+      0 0.125rem 0.5rem rgb(0 0 0 / 0.16);
+    transform-origin: 0 0;
+  }
+
+  .letter__page {
+    position: absolute;
+    inset: 0;
+    background: var(--color-paper);
+    opacity: 0;
+  }
+</style>
