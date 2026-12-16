@@ -66,6 +66,9 @@ part ([`motion/story.ts`](../src/scripts/motion/story.ts)).
 - **Stamper** (`stamper.webp`, `stamper-shadow.webp`)
   - A brass die on a turned walnut handle, modelled and lit by
     [`scripts/stamper.mjs`](../scripts/stamper.mjs) (it takes about half a minute).
+  - It belongs to the sealed letter. Where the seal is gone, over the open letter and on the rest
+    of the page, neither it nor the drop is shown, even to a visitor who gets there while it is
+    still pressing.
 - **Wax drop** (`src/assets/brand/zagrosian-wax.webp`)
   - The seal's wax before it is pressed, drawn by `scripts/seal.mjs`.
 - The wax is never shown faded, tinted or half transparent: a thinned red reads as pink. The drop

@@ -3,7 +3,9 @@
  * scrolling opens it. The seal is torn off and does not come back. The sheet that comes out is
  * blank and is the page to be, so at no point may it show where it ends; once it covers the
  * screen the letter is gone and the next part of the page scrolls up it. Scrolling back closes
- * the letter again. Without motion it stays as it lies, sealed.
+ * the letter again. Without motion it stays as it lies, sealed. The stamper that pressed the seal
+ * belongs to the sealed letter only: where the seal is gone, none of the stamping is seen, even
+ * for a visitor who gets there while it still plays.
  */
 import { type Page, expect, test } from '@playwright/test';
 import { settled } from './support';
@@ -40,6 +42,39 @@ const letter = (page: Page) =>
       screen: { width: document.documentElement.clientWidth, height: innerHeight },
     };
   });
+
+/**
+ * Stops the stamping the moment the story starts to play it, a second in, with the stamper down
+ * on the wax: the page can then be moved under a stamper that would still be seen. Stopped by its
+ * rate rather than paused, so that the entrance being released (theme-init.js) does not start it
+ * again.
+ */
+const holdStamping = (page: Page) =>
+  page.addInitScript(() => {
+    const watcher = new MutationObserver(() => {
+      if (document.documentElement.dataset.story !== 'on') return;
+      watcher.disconnect();
+      const held = document.querySelector('[data-journey-layer]')!.getAnimations({ subtree: true });
+      let count = 0;
+      for (const animation of held) {
+        const target = animation.effect instanceof KeyframeEffect ? animation.effect.target : null;
+        if (!target?.matches('.stamp__tool, .stamp__drop')) continue;
+        animation.playbackRate = 0;
+        animation.currentTime = 1500;
+        count++;
+      }
+      document.documentElement.dataset.held = String(count);
+    });
+    watcher.observe(document, { subtree: true, attributes: true, attributeFilter: ['data-story'] });
+  });
+
+/** Whether the stamper, its shadow and the wax drop of the letter that is opened can be seen. */
+const stamping = (page: Page) =>
+  page.evaluate(() =>
+    [...document.querySelectorAll('[data-journey-layer] .stamp__tool, [data-journey-layer] .stamp__drop')].map(
+      (part) => getComputedStyle(part).visibility,
+    ),
+  );
 
 /** Scrolls to a share of the way from the top of the page to the story, and lets a frame draw. */
 async function scrollAlong(page: Page, way: number) {
@@ -115,6 +150,33 @@ for (const { name, viewport } of [
     });
   });
 }
+
+test.describe('while the stamper is still on the wax', () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+
+  test('none of the stamping is seen where the seal is gone: over the open letter, or further down the page', async ({ page }) => {
+    await holdStamping(page);
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await expect(page.locator('html'), 'the stamper, its shadow and the drop are held').toHaveAttribute('data-held', '3');
+    expect(await stamping(page), 'on the sealed letter they are seen').toEqual(['visible', 'visible', 'visible']);
+
+    // Half way, as above: the letter is open and the seal has fallen away.
+    await scrollAlong(page, 0.5);
+    const open = await letter(page);
+    expect(open.shown && open.opened && !open.seal, 'the letter is open without its seal').toBe(true);
+    expect(await stamping(page), 'and the stamping went with the seal').toEqual(['hidden', 'hidden', 'hidden']);
+
+    await page.evaluate(async () => {
+      scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    });
+    expect((await letter(page)).shown, 'down the page the letter is gone').toBe(false);
+    expect(await stamping(page), 'and nothing of the stamping lies over the page').toEqual(['hidden', 'hidden', 'hidden']);
+
+    await scrollAlong(page, 0);
+    expect(await stamping(page), 'back on the sealed letter it goes on').toEqual(['visible', 'visible', 'visible']);
+  });
+});
 
 test.describe('with reduced motion', () => {
   test.use({ viewport: { width: 1280, height: 800 }, contextOptions: { reducedMotion: 'reduce' } });

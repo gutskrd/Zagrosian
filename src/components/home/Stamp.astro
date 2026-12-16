@@ -13,7 +13,11 @@
  * up from a bead once the letter under it has come in, and changes into the seal in one step,
  * hidden by the die.
  *
- * Without motion, and once the animation is over, only the seal is there.
+ * Without motion, and once the animation is over, only the seal is there. While it plays, the
+ * keyframes show the drop and the stamper with `visibility: inherit` rather than `visible`: a
+ * visible child shows through a hidden parent, and the story hides the layer they play in once
+ * the seal is gone (story.ts), which a visitor who is already further down the page finds it to
+ * be from the start.
  *
  * - The stamper's pictures are drawn by scripts/stamper.mjs, in units of the pressed disc's
  *   radius (41.45% of the box): 7.2 wide and 6.2 high, with the die's foot 1.45 from the left and
@@ -122,7 +126,7 @@ const picture = { alt: '', decoding: 'async', draggable: 'false' } as const;
   @keyframes stamp-drop {
     from,
     10% {
-      visibility: visible;
+      visibility: inherit;
       opacity: 1;
       scale: 0;
       animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
@@ -130,13 +134,13 @@ const picture = { alt: '', decoding: 'async', draggable: 'false' } as const;
 
     26%,
     50% {
-      visibility: visible;
+      visibility: inherit;
       opacity: 1;
       scale: 1;
     }
 
     56% {
-      visibility: visible;
+      visibility: inherit;
       opacity: 1;
       scale: 1.2;
       animation-timing-function: step-end;
@@ -144,7 +148,7 @@ const picture = { alt: '', decoding: 'async', draggable: 'false' } as const;
 
     56.1%,
     to {
-      visibility: visible;
+      visibility: inherit;
       opacity: 0;
       scale: 1.2;
     }
@@ -167,7 +171,7 @@ const picture = { alt: '', decoding: 'async', draggable: 'false' } as const;
   @keyframes stamp-press {
     from,
     14% {
-      visibility: visible;
+      visibility: inherit;
       opacity: 0;
       transform: translate(26%, -31%) scale(1.32) rotate(7deg);
     }
@@ -196,7 +200,7 @@ const picture = { alt: '', decoding: 'async', draggable: 'false' } as const;
     }
 
     to {
-      visibility: visible;
+      visibility: inherit;
       opacity: 0;
       transform: translate(31%, -38%) scale(1.36) rotate(8deg);
     }
@@ -206,7 +210,7 @@ const picture = { alt: '', decoding: 'async', draggable: 'false' } as const;
   @keyframes stamp-shadow {
     from,
     14% {
-      visibility: visible;
+      visibility: inherit;
       opacity: 0;
       transform: translate(53%, -7%) scale(1.3) rotate(7deg);
     }
@@ -223,7 +227,7 @@ const picture = { alt: '', decoding: 'async', draggable: 'false' } as const;
     }
 
     to {
-      visibility: visible;
+      visibility: inherit;
       opacity: 0;
       transform: translate(60%, -9%) scale(1.34) rotate(8deg);
     }
