@@ -5,28 +5,33 @@ source changes, regenerate its outputs with the commands below.
 
 ## Logo
 
-The logo is a four-pointed star cut into a Z. It is constructed, not traced:
-[`scripts/logo.mjs`](../scripts/logo.mjs) draws it from its measurements and writes the SVGs.
+The logo is a four-pointed star: soft, heavy and all in one piece. On a light ground it sits in a
+black tile; on a dark ground the white star stands on its own.
+[`scripts/logo.mjs`](../scripts/logo.mjs) holds its outline and writes the SVGs.
 
-- **Construction** (on a height of 1000, centred):
-  - points at top and bottom on the vertical axis; side points 412 out, 27.5 off the horizontal;
-  - the curved sides are arcs of a circle of radius 680;
-  - the diagonal of the Z runs at 13 degrees;
-  - each cut turns at a right angle, its inner edge at 56 degrees;
-  - sharp points outside, the four corners inside the cuts rounded at 22;
+- **Drawing** (in a box 660 wide and 952 high, centred):
+  - a cross: an upright stem 210 wide, and two arms 210 deep that reach 330 to either side;
+  - two fins: the right arm sweeps down to the foot of the stem along an ellipse 350 across and
+    374 down, and the left arm sweeps up to its head the same way;
+  - two notches: on its other side, each arm is cut back where it meets the stem;
+  - every corner is soft and nothing comes to a point;
   - it looks the same turned upside down.
-- **Black and white** (`zagrosian-logo-dark.svg`, `zagrosian-logo-light.svg`)
-  - The same solid mark, filled with `currentColor`, under 0.5 KB.
-  - [`Logo.astro`](../src/components/ui/Logo.astro) inlines whichever one matches the theme.
+- **Tile and star** (`zagrosian-logo-dark.svg`, `zagrosian-logo-light.svg`)
+  - For light grounds, the tile: a square with corners rounded at 23%, the star cut out of it at
+    74% of its height. For dark grounds, the star alone. Both are filled with `currentColor` and
+    under 1 KB.
+  - [`Logo.astro`](../src/components/ui/Logo.astro) inlines both and shows the one that matches
+    the theme.
 - **Lifted** (`zagrosian-logo-lifted.svg`)
-  - The mark set in a block of glass, at 78% of its height, built in CSS 3D by
+  - The star set in a block of glass, at 78% of its height, built in CSS 3D by
     [`LiftedLogo.astro`](../src/components/home/LiftedLogo.astro).
   - Its soft shadows and inner shading are pre-rendered WebP images, because blurred box shadows
     are too costly to redraw while the block moves. Regenerate them with
     `node scripts/logo-shadows.mjs`.
 - **In use**
-  - Beside the wordmark, the mark is 2rem wide where the wordmark is set in the header.
-  - Keep clear space around it of at least the depth of one cut, and don't show it below 16 px.
+  - Beside the wordmark, the tile is 2.25rem wide; the star alone stands a ninth taller than the
+    tile, so the two carry the same weight.
+  - Keep clear space around it of at least the width of one notch, and don't show it below 16 px.
   - Black or white only.
 
 When the logo changes, run `node scripts/logo.mjs`, then regenerate the icons with
@@ -48,13 +53,13 @@ The icons, `logo.png` included, are drawn from the logo's SVGs by `scripts/icons
 
 | File                                                   | Notes                                                                                                  |
 | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
-| `public/favicon.svg`                                   | Black on light browsers, white on dark ones (`prefers-color-scheme` inside the SVG)                    |
+| `public/favicon.svg`                                   | The black tile on light browsers, the white star on dark ones (`prefers-color-scheme` inside the SVG)  |
 | `public/favicon-96.png`, `favicon-96-dark.png`         | PNG fallbacks, chosen with `media` queries                                                             |
-| `public/favicon.ico`                                   | 16, 32 and 48 px, black. Declared as `32x32`, so Chrome prefers the SVG                                |
-| `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | White logo on black, as in the master, inside the maskable safe zone (`icon-512` is also `maskable`)   |
+| `public/favicon.ico`                                   | 16, 32 and 48 px, the black tile. Declared as `32x32`, so Chrome prefers the SVG                       |
+| `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | White star on black to the edges, inside the maskable safe zone (`icon-512` is also `maskable`)        |
 | `public/og.jpg`, `public/og/<locale>.jpg`              | The footer's scene at night as a still, with the headline; one per language, drawn by `scripts/og.mjs` |
-| `public/logo.png`                                      | Black logo on transparent, 512 px, for search engines (`logo` in the structured data)                  |
-| `public/og/book.jpg`, `public/og/book-<language>.jpg`  | The open book with the white logo, drawn by `scripts/book-share.mjs`                                   |
+| `public/logo.png`                                      | The black tile with the white star, 512 px, for search engines (`logo` in the structured data)         |
+| `public/og/book.jpg`, `public/og/book-<language>.jpg`  | The open book with the white star, drawn by `scripts/book-share.mjs`                                   |
 
 ## Color
 

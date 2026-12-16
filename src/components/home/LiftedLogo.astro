@@ -1,6 +1,6 @@
 ---
 /**
- * The lifted Zagrosian logo: the Z star set in a block of clear glass, in 3D, for the homepage hero
+ * The lifted Zagrosian logo: the star set in a block of clear glass, in 3D, for the homepage hero
  * (and from there into the story below it).
  *
  * The logo is vector, so it stays sharp at any size. The mark (scripts/logo.mjs) is centred in the
@@ -34,7 +34,7 @@ interface Props extends HTMLAttributes<'span'> {
 const { alt = '', class: className, ...attributes } = Astro.props;
 const label = alt ? { role: 'img' as const, 'aria-label': alt } : { 'aria-hidden': 'true' as const };
 
-// Traced light shapes; the dark shapes are the tile minus these.
+// The star is the light shape; the dark shape is the tile minus the star.
 const light = source.match(/ d="([^"]+)"/)?.[1] ?? '';
 const dark = `M0 0H1290V1290H0Z${light}`;
 

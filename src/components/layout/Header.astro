@@ -80,12 +80,6 @@ const { t, localize } = i18n(Astro.url);
     text-decoration: none;
   }
 
-  /* The star's thin points carry little weight, so the mark is drawn larger than the wordmark's
-     cap height suggests. */
-  .site-header__home :global(.site-header__mark) {
-    width: 2rem;
-  }
-
   /* The footer's large wordmark already names the site: while it's on screen, the header keeps
      only the logo mark (navigation.ts). Only after scrolling, so a short page never changes on
      load; the link keeps its accessible name either way. */

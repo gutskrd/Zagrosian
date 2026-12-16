@@ -1,10 +1,14 @@
 ---
 /**
- * The Zagrosian logo: a four-pointed star cut into a Z, constructed by scripts/logo.mjs and inlined,
- * so it's sharp at any size and costs no request. Both versions use currentColor.
+ * The Zagrosian logo: a four-pointed star, drawn by scripts/logo.mjs and inlined, so it's sharp at
+ * any size and costs no request. Both versions use currentColor.
  *
- * The black version shows in the light theme and the white one in the dark theme. The mark is solid,
- * so both are the same drawing.
+ * On a light ground the star sits in its tile: the tile takes the text colour and the star is a
+ * hole in it, so the ground shows through as the star. On a dark ground the star stands on its
+ * own. The tile version therefore shows in the light theme and the bare star in the dark theme.
+ *
+ * `--logo-size` is the side of the tile. The bare star is sized from it as well, so the two
+ * carry the same weight beside the wordmark.
  *
  * Decorative next to the name, so it's aria-hidden; other attributes (such as `data-*`) go on the
  * wrapper.
@@ -25,6 +29,8 @@ const { class: className, ...attributes } = Astro.props;
 
 <style>
   .logo {
+    --logo-size: 2.25rem;
+
     display: inline-grid;
     flex: none;
     user-select: none;
@@ -33,8 +39,21 @@ const { class: className, ...attributes } = Astro.props;
   .logo :global(.logo__shape) {
     grid-area: 1 / 1;
     display: block;
-    width: 100%;
     height: auto;
+  }
+
+  /* The tile, lifted off the page by a soft shadow. The box is rounded like the drawing (23%), so
+     the shadow follows the tile and none of it falls inside the star. */
+  .logo :global(.logo__shape--dark) {
+    width: var(--logo-size);
+    border-radius: 23%;
+    box-shadow: 0 calc(var(--logo-size) / 12) calc(var(--logo-size) / 4.5) rgb(0 0 0 / 0.32);
+  }
+
+  /* With no tile around it the star would look slight at the size it has inside one, so it stands
+     a ninth taller than the tile: 77% of the tile's width. */
+  .logo :global(.logo__shape--light) {
+    width: calc(var(--logo-size) * 0.77);
   }
 
   .logo :global(.logo__shape--light),
