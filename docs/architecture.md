@@ -68,13 +68,13 @@ closes in, until the sheet covers the screen in the page's colour. The sheet has
 The opening is timed to end as the story's values reach the foot of the screen, so from there the
 page simply scrolls on and the values come up it.
 
-It then drives a pinned stage over roughly four and a half viewport heights of scrolling. It has
-four acts:
+It then drives a pinned stage over roughly three and a half viewport heights of scrolling. It has
+two acts, both on the page's own ground: nothing is laid over the page, and neither it nor the
+header changes colour on the way.
 
 1. **Values:** each is read in its turn, then all three together.
-2. **Open:** a round window opens in the middle of the screen, onto the scene.
-3. **Sun:** a glass sun rises over the Kurdish motto.
-4. **Iris:** the scene closes into the sun.
+2. **Sun:** the values leave, and a glass sun rises and settles over the Kurdish motto, which is
+   revealed word by word. They stay as the page scrolls on.
 
 Every frame is a pure function of scroll position, so scrolling back replays the story exactly in
 reverse.

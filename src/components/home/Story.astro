@@ -7,17 +7,18 @@
  *
  * With motion it follows the letter in the hero, whose sheet of paper has become the page by the
  * time the values reach the screen: they come up that page with the scroll, and the section then
- * becomes a pinned, scroll-driven sequence (src/scripts/motion/story.ts). Four acts:
+ * becomes a pinned, scroll-driven sequence (src/scripts/motion/story.ts). Two acts, on the page's
+ * own ground from start to end, with nothing laid over it and no change of colours:
  *
  * 1. Values: each is read in its turn, at full strength while the others are dimmed, then all
  *    three together.
- * 2. Open: the values exit and a round window opens in the middle of the screen and grows over
- *    the whole of it.
- * 3. Sun: in that window, an inverted-theme scene (`.story__scene`) where the Kurdish sun rises as
- *    a thick piece of glass (GlassSun.astro), tumbling and catching the light, then settles facing
- *    the viewer while the motto reveals word by word.
- * 4. Iris: the scene closes around the sun like an iris, leaving the sun and motto in the page
- *    theme as the section scrolls on.
+ * 2. Sun: the values exit, and the Kurdish sun rises as a thick piece of glass (GlassSun.astro),
+ *    tumbling and catching the light, then settles facing the viewer while the motto reveals word
+ *    by word. They stay as the section scrolls on.
+ *
+ * The sun and the motto are there twice. The first copy is the static one. With motion it stays in
+ * the layout unseen, and its sun marks the place the glass sun settles at; the second copy
+ * (`.story__scene`) is the one that moves, and the one that is read.
  *
  * theme-init.js reserves space before first paint (`data-story`), so nothing shifts when the script
  * starts. That space includes a stretch of empty page above the section, which is the scroll the
@@ -62,7 +63,7 @@ const words = kurdish.motto.split(' ');
       {t.motto && <p class="story__translation lead">{t.motto}</p>}
     </div>
 
-    <div class="story__scene" aria-hidden="true" data-story-scene>
+    <div class="story__scene" data-story-scene>
       <div class="story__motto">
         <div class="story__sun">
           <span class="story__glow" data-story-glow></span>
@@ -178,7 +179,7 @@ const words = kurdish.motto.split(' ');
 
   /* --- Scroll sequence ---
 
-     The stage is pinned to the viewport while the section (5.5 screens tall) scrolls past. On
+     The stage is pinned to the viewport while the section (4.6 screens tall) scrolls past. On
      mobile, browser chrome collapses on scroll down and expands on scroll up: the stage uses the
      large viewport height (100lvh) so its background always reaches the bottom edge, while its
      content stays within the small viewport (100svh), so nothing moves as the chrome toggles.
@@ -188,7 +189,7 @@ const words = kurdish.motto.split(' ');
      scrolls by, so that the values reach the screen just as the letter's sheet has become the
      page (story.ts times the opening to that). */
   :global(:root[data-story]) .story {
-    height: 560svh;
+    height: 460svh;
     padding: 0;
     margin-top: 60svh;
   }
@@ -247,28 +248,23 @@ const words = kurdish.motto.split(' ');
     padding-inline: var(--gutter);
   }
 
+  /* The static copy keeps its place in the layout, which the script measures, and is not shown:
+     the copy in the scene is. */
   :global(:root[data-story='on']) .story__motto[data-story-motto] {
     visibility: hidden;
   }
 
-  /* Sun act: an inverted-theme scene, opened by the script as a round window from the middle of
-     the screen (a circular clip-path) and closed with one around the sun. */
+  /* Sun act: the copy that moves, on the page's own ground and in its own colours. It lies over
+     the values, so the pointer passes through it until the script says they have gone. */
   :global(:root[data-story='on']) .story__scene {
     position: absolute;
     inset: 0;
     display: block;
-    background: var(--color-ink);
-    color: var(--color-paper);
-    visibility: hidden;
+    pointer-events: none;
   }
 
-  .story__scene .story__translation {
-    color: inherit;
-    opacity: 0.62;
-  }
-
-  /* The glass sun takes the flat sun's slot in the layout and is sized by the script; a soft glow
-     sits behind it. */
+  /* The glass sun takes the flat sun's slot in the layout and is sized by the script; its light
+     lies behind it. */
   .story__scene .story__sun {
     position: relative;
     width: 1em;
@@ -295,19 +291,15 @@ const words = kurdish.motto.split(' ');
     will-change: transform;
   }
 
-  /* Soft enough that the compositor can scale the cached raster as the sun settles, without
-     re-rasterizing. */
+  /* The sun's light is the site's one accent, the late sun of the hero, the rug and the footer, as a
+     faint wash around the glass: the page stays the page's colour under it. Soft enough that the
+     compositor can scale the cached raster as the sun settles, without re-rasterizing. */
   .story__glow {
-    width: 6em;
+    width: 4.4em;
     aspect-ratio: 1;
     border-radius: 50%;
     will-change: transform;
-    background: radial-gradient(
-      closest-side,
-      color-mix(in srgb, currentColor 22%, transparent),
-      color-mix(in srgb, currentColor 6%, transparent) 55%,
-      transparent
-    );
+    background: radial-gradient(closest-side, rgb(var(--sun) / 0.2), rgb(var(--sun) / 0.07) 50%, transparent);
     opacity: 0;
   }
 

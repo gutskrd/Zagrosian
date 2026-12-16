@@ -14,16 +14,13 @@
  * scrolls on: the values come up it to their place, where the stage is pinned:
  *
  * 1. The values are read one at a time, each at full strength in its turn, then all together.
- * 2. The values exit, and a round window opens in the middle of the screen and grows to fill it,
- *    onto the inverted-theme scene.
- * 3. In that scene the glass sun (GlassSun.astro) rises and settles, and the motto reveals word by
- *    word.
- * 4. The scene irises closed around the sun, leaving the sun and motto in the page theme; the stage
- *    unpins.
+ * 2. The values exit, and on the same page the glass sun (GlassSun.astro) rises and settles while
+ *    the motto reveals word by word. They stay as they are when the stage unpins: the page keeps
+ *    its own colours throughout, and nothing is laid over it.
  *
  * Every frame is a pure function of scroll position, so scrolling back reverses it. Layout is
- * measured on load and resize only; per-frame updates set transforms, opacity, custom properties
- * and a clip path through the CSSOM (CSP-safe).
+ * measured on load and resize only; per-frame updates set transforms, opacity and custom properties
+ * through the CSSOM (CSP-safe).
  *
  * Rendering: everything animates with compositor-only transforms. The letter and the seal are laid
  * out once, at the size they have in the hero, and the sun once at its largest; they are only
@@ -69,23 +66,25 @@ const SHEET = { left: 0.05, top: 0.07, width: 0.9, height: 0.86 };
 const MOUTH = 318 / 676;
 /** The seal comes toward the viewer as it is torn off, by this much of its size. */
 const NEARER = 0.16;
+/**
+ * The envelope and the shadow under it, in its own heights; and how much of that may lie below the
+ * foot of the screen where the opening starts. That much comes up into view as it is opened.
+ */
+const DEEP = 1.06;
+const SUNK = 1 / 3;
 
 /* The story's timeline, as fractions of the pinned scroll range. */
 /** From each of these on one value is read, it alone at full strength; and how long a turn takes. */
-const READ = [0.04, 0.13, 0.22];
-const TURN = 0.04;
+const READ = [0.05, 0.17, 0.28];
+const TURN = 0.05;
 /** All three values at full strength together, then exiting. */
-const STATEMENT = 0.31;
-const LIFT = [0.38, 0.44];
-/** A round window opens in the middle of the screen, onto the scene. */
-const OPEN = [0.44, 0.58];
+const STATEMENT = 0.4;
+const LIFT = [0.48, 0.56];
 /** Sun rises to center, then settles above the motto. */
-const SUN = [0.57, 0.69, 0.77];
-/** Motto reveals word by word, then its translation. */
-const WORDS = [0.71, 0.8];
-const TRANSLATION = [0.77, 0.82];
-/** Scene irises closed around the sun. */
-const IRIS = [0.84, 0.97];
+const SUN = [0.5, 0.68, 0.8];
+/** Motto reveals word by word, then its translation. The rest of the range holds them still. */
+const WORDS = [0.72, 0.85];
+const TRANSLATION = [0.82, 0.89];
 
 /** Element offset from layout only (ignores transforms). */
 const place = (element: HTMLElement) => {
@@ -127,7 +126,7 @@ export function initStory() {
   const find = (selector: string) => story.querySelector<HTMLElement>(selector);
   const heading = find('.story__values');
   const values = [...story.querySelectorAll<HTMLElement>('[data-story-value] > span')];
-  const motto = find('[data-story-motto]');
+  // The motto's own sun stays unseen in the layout: it marks where the glass sun settles.
   const sun = find('[data-story-sun]');
   const scene = find('[data-story-scene]');
   const sunrise = find('[data-story-sunrise]');
@@ -138,8 +137,7 @@ export function initStory() {
   const words = [...story.querySelectorAll<HTMLElement>('[data-story-word]')];
   const translation = find('[data-story-translation]');
   const progress = find('[data-story-progress]');
-  const header = document.querySelector<HTMLElement>('[data-site-header]');
-  if (!heading || !motto || !sun || !scene || !sunrise || !sunBody || !band || !glow || !progress) return;
+  if (!heading || !sun || !scene || !sunrise || !sunBody || !band || !glow || !progress) return;
 
   // The copy that is torn off is decorative; the original keeps the accessible label.
   const copy = logo.cloneNode(true) as HTMLElement;
@@ -170,14 +168,13 @@ export function initStory() {
   let start = { x: 0, y: 0, size: 1 };
   /** The letter in the hero: its corner on the page and its size. */
   let letter = { x: 0, y: 0, width: 1, height: 1 };
-  /** Scroll offset at which the hero reaches the top (below the header); the letter opens from there. */
-  let heroTop = 0;
+  /** Scroll offset from which the letter is opened; up to there it scrolls with the hero. */
+  let openFrom = 0;
   /** Scroll offset at which the story's values reach the foot of the screen; the letter is open by then. */
   let arrive = 1;
   let storyTop = 0;
   let pinned = 1;
   let sunAt = { x: 0, y: 0, size: 1 };
-  let cover = 1;
   let headerHeight = 0;
   let large = 1;
   /**
@@ -199,15 +196,18 @@ export function initStory() {
     view = stage.clientHeight - parseFloat(getComputedStyle(stage).paddingBottom);
     start = { x: seal.x + seal.width / 2, y: seal.y + seal.width / 2, size: seal.width };
     headerHeight = document.querySelector<HTMLElement>('[data-site-header]')?.offsetHeight ?? 0;
-    heroTop = Math.max(0, place(from.closest<HTMLElement>('.hero') ?? from).y - headerHeight);
+    // The letter is opened from where the hero reaches the top, below the header. On a screen too
+    // short to show the letter there, as a phone held sideways is, the page first scrolls it up
+    // like the rest of the hero, until no more than a third of it is left below the foot of the
+    // screen: opened from the top, it would come up faster than the text above it, and into it.
+    const heroTop = Math.max(0, place(from.closest<HTMLElement>('.hero') ?? from).y - headerHeight);
+    openFrom = Math.max(heroTop, letter.y + (DEEP - SUNK) * letter.height - view);
     storyTop = place(story).y;
     pinned = Math.max(1, story.offsetHeight - stageHeight);
     // The values come into view from below as the stage scrolls up to where it is pinned. The
     // opening of the letter always has at least half a screen of scrolling.
-    arrive = Math.max(heroTop + view / 2, storyTop + lines.y - top.y - view);
+    arrive = Math.max(openFrom + view / 2, storyTop + lines.y - top.y - view);
     sunAt = { x: disc.x - top.x + disc.width / 2, y: disc.y - top.y + disc.height / 2, size: disc.width };
-    // The closing circle starts large enough to cover the stage.
-    cover = Math.hypot(Math.max(sunAt.x, width - sunAt.x), Math.max(sunAt.y, stageHeight - sunAt.y)) + 2;
     // Sun size at its largest, while rising.
     large = Math.min(width, view) * 0.44;
     // The opening closes with the sheet a tenth wider than the screen, the pocket's edge and the
@@ -226,7 +226,7 @@ export function initStory() {
       width,
       stageHeight,
       view,
-      heroTop,
+      openFrom,
       arrive,
       storyTop,
       pinned,
@@ -265,7 +265,31 @@ export function initStory() {
     written.set(key, value);
     element.style.setProperty(name, value);
   };
-  const shown = (element: HTMLElement, visible: boolean, key: string) => style(element, 'visibility', visible ? 'visible' : '', key);
+
+  // The stamper presses the seal once, as the page arrives (Stamp.astro). A seal that is being torn
+  // off is no longer being pressed: if the visitor scrolls on before the stamping is over, it ends
+  // there and then, for good. The wax is the pressed seal at once, as it is never shown half there;
+  // the stamper and its shadow, if they are in sight, fade where they are rather than vanish.
+  let stamped = false;
+  const endStamping = () => {
+    if (stamped) return;
+    stamped = true;
+    const tools = [...art.querySelectorAll<HTMLElement>('.stamp__tool')].map((tool) => ({ tool, was: getComputedStyle(tool) }));
+    const fades = tools
+      .filter(({ was }) => was.visibility === 'visible' && Number(was.opacity) > 0)
+      .map(({ tool, was }) => ({ tool, opacity: was.opacity, transform: was.transform }));
+    layer.setAttribute('data-stamped', '');
+    for (const { tool, opacity, transform } of fades) {
+      // Shown by `inherit`, as in Stamp.astro, so that they go unseen with the seal if it is hidden.
+      tool.animate(
+        [
+          { visibility: 'inherit', opacity, transform },
+          { visibility: 'inherit', opacity: 0, transform },
+        ],
+        { duration: 220, easing: 'ease-out' },
+      );
+    }
+  };
 
   // Last rung each layer was rasterized at. On a rung change (or first sight), `will-change` is
   // dropped for one frame so the compositor re-rasterizes at the current size, then restored for
@@ -285,9 +309,9 @@ export function initStory() {
     const middleY = view / 2;
 
     // --- Letter ---
-    // It lies where the hero shows it and is opened as the hero scrolls away. If content precedes
-    // the hero, it scrolls up with it until the hero reaches the top.
-    const way = clamp((scroll - heroTop) / Math.max(1, arrive - heroTop));
+    // It lies where the hero shows it and is opened as the hero scrolls away. Until the opening
+    // starts, it scrolls up with the hero.
+    const way = clamp((scroll - openFrom) / Math.max(1, arrive - openFrom));
     const tear = clamp((way - TEAR[0]) / (TEAR[1] - TEAR[0]));
     const swung = smoothstep(SWING[0], SWING[1], way);
     const pulled = smoothstep(DRAW[0], DRAW[1], way);
@@ -297,8 +321,8 @@ export function initStory() {
     // Where the envelope reaches below the screen, as it does under the text on a phone, it first
     // comes up into view. It moves down as it opens if the sheet would otherwise slide up under
     // the header, as far as the screen has room below it.
-    const hidden = Math.max(0, letter.y - Math.min(scroll, heroTop) + 1.06 * letter.height - view);
-    const letterTop = letter.y - Math.min(scroll, heroTop) - hidden * smoothstep(0, SWING[0] + 0.1, way);
+    const hidden = Math.max(0, letter.y - Math.min(scroll, openFrom) + DEEP * letter.height - view);
+    const letterTop = letter.y - Math.min(scroll, openFrom) - hidden * smoothstep(0, SWING[0] + 0.1, way);
     const needed = headerHeight + 16 + rise - SHEET.top * letter.height - letterTop;
     const room = view - 12 - letter.height - letterTop;
     const letterX = letter.x;
@@ -338,6 +362,7 @@ export function initStory() {
     // --- Seal ---
     // Torn off, it comes away from the flap toward the viewer, its lower edge first, then falls
     // out by the foot of the screen, turning as it goes. It is not shown again.
+    if (tear > 0) endStamping();
     const lifted = smoothstep(0, 0.3, tear);
     const fallen = clamp((tear - 0.12) / 0.88) ** 2;
     const size = start.size * (1 + NEARER * lifted);
@@ -374,27 +399,22 @@ export function initStory() {
     style(heading, 'transform', `translate3d(0, ${(-lift * 6).toFixed(2)}vh, 0)`, 'heading-t');
     style(heading, 'opacity', (1 - lift).toFixed(3), 'heading-o');
 
-    // --- Scene: a round window from the middle of the screen, then the sun and motto, then the
-    // iris. ---
-    const opened = smoothstep(OPEN[0], OPEN[1], q);
-    const wide = (Math.hypot(Math.max(middleX, width - middleX), Math.max(middleY, stageHeight - middleY)) + 2) * opened;
-    const closing = smoothstep(IRIS[0], IRIS[1], q);
-    const radius = mix(cover, 0, closing);
-    const inView = opened > 0 && q < IRIS[1];
-    shown(scene, inView, 'scene');
-    let clip = '';
-    if (closing > 0) clip = `circle(${radius.toFixed(1)}px at ${sunAt.x.toFixed(1)}px ${sunAt.y.toFixed(1)}px)`;
-    else if (opened < 1) clip = `circle(${wide.toFixed(1)}px at ${middleX.toFixed(1)}px ${middleY.toFixed(1)}px)`;
-    style(scene, 'clip-path', clip, 'scene-clip');
-    shown(motto, q >= IRIS[0] - 0.02, 'motto');
+    // --- Sun and motto, on the page itself ---
+    // Their layer lies over the values, so it lets the pointer through until they have gone.
+    style(scene, 'pointer-events', lift < 1 ? '' : 'auto', 'scene-pe');
 
-    // The glass sun rises from below, large and tumbling, to center, then settles facing the viewer
-    // above the motto, rotating with scroll like the motto's own sun.
+    // The glass sun rises from below, large and turned well away, to center, turning to face the
+    // viewer as it comes, then settles above the motto, spinning with the scroll. It never turns
+    // as far as edge-on, where a sheet of glass is two hairlines and the sun would be gone for a
+    // moment. Settled, it is drawn once more at exactly its size, so that it stands sharp while
+    // the motto is read.
     const up = smoothstep(SUN[0], SUN[1], q);
     const settle = smoothstep(SUN[1], SUN[2], q);
     const sunSize = zoom(large, sunAt.size, settle);
     const sunBox = large;
-    if (inView) redraw(sunrise, rung(large, sunSize));
+    // Until it rises it waits below the foot of the stage, and is not drawn at all.
+    style(sunrise, 'visibility', up > 0 ? '' : 'hidden', 'sun-v');
+    if (up > 0) redraw(sunrise, settle < 1 ? rung(large, sunSize) : Infinity);
     const sunX = mix(middleX, sunAt.x, settle);
     const sunY = mix(mix(stageHeight + large / 2, middleY, up), sunAt.y, settle);
     const spin = q * 160;
@@ -411,13 +431,12 @@ export function initStory() {
     style(
       sunBody,
       'transform',
-      `rotateX(${(tumble * mix(48, 14, up)).toFixed(2)}deg) rotateY(${(tumble * mix(-220, -24, up)).toFixed(2)}deg) rotateZ(${spin.toFixed(2)}deg)`,
+      `rotateX(${(tumble * mix(54, 14, up)).toFixed(2)}deg) rotateY(${(tumble * mix(-74, -24, up)).toFixed(2)}deg) rotateZ(${spin.toFixed(2)}deg)`,
       'sun-pose',
     );
     // Specular glint sweeps across the face as the sun settles: the strip is 3x the sun's width and
     // travels 2x that width (400 of the sun's 200 units), from just past one edge to the other.
     style(band, 'transform', `translateX(${(mix(1.1, -0.1, smoothstep(SUN[0], SUN[2], q)) * -400).toFixed(2)}px)`, 'sun-glint');
-    style(sun, 'transform', `rotate(${spin.toFixed(2)}deg)`, 'sun');
 
     // Soft back light, strongest as the sun reaches center.
     const light = up * (1 - 0.6 * settle);
@@ -437,19 +456,13 @@ export function initStory() {
     if (translation) {
       const rise = smoothstep(TRANSLATION[0], TRANSLATION[1], q);
       style(translation, 'transform', `translate3d(0, ${((1 - rise) * 0.75).toFixed(3)}rem, 0)`, 'translation-t');
-      style(translation, 'opacity', (rise * 0.62).toFixed(3), 'translation-o');
+      style(translation, 'opacity', rise.toFixed(3), 'translation-o');
     }
 
-    // --- Progress bar, and the header in the scene's colors while the scene is behind it. ---
+    // --- Progress bar ---
     const bar = progress.parentElement as HTMLElement;
     style(progress, 'transform', `scaleX(${clamp(q).toFixed(4)})`, 'progress');
     style(bar, 'opacity', q > 0 && q < 1 ? '1' : '0', 'progress-o');
-    // The scene is behind the header once the window has grown past both its ends, until the iris
-    // passes it again; likewise the bar at the foot of the stage.
-    const coversTop = closing > 0 ? radius > sunAt.y : wide > Math.hypot(middleX, middleY - headerHeight / 2);
-    const coversBottom = closing > 0 ? radius > view - sunAt.y : wide > Math.hypot(middleX, view - 8 - middleY);
-    bar.toggleAttribute('data-inverse', inView && coversBottom);
-    header?.toggleAttribute('data-inverse', inView && coversTop);
   };
 
   let queued = false;

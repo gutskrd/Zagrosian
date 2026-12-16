@@ -121,6 +121,14 @@ const picture = { alt: '', decoding: 'async', draggable: 'false' } as const;
     animation: none;
   }
 
+  /* Over for good once the seal is being torn off, even if the visitor scrolled on while it still
+     played (story.ts marks the layer): a seal that is leaving the letter is not being pressed. */
+  :global([data-stamped]) .stamp__drop,
+  :global([data-stamped]) .stamp :global(.stamp__seal),
+  :global([data-stamped]) .stamp__tool {
+    animation: none;
+  }
+
   /* The drop wells up from a bead, lies there until the die lands (half way), spreads under it to
      the seal's outline and is gone, the moment the seal is there. */
   @keyframes stamp-drop {

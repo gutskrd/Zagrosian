@@ -4,8 +4,8 @@
  * blank and is the page to be, so at no point may it show where it ends; once it covers the
  * screen the letter is gone and the next part of the page scrolls up it. Scrolling back closes
  * the letter again. Without motion it stays as it lies, sealed. The stamper that pressed the seal
- * belongs to the sealed letter only: where the seal is gone, none of the stamping is seen, even
- * for a visitor who gets there while it still plays.
+ * belongs to the sealed letter only: a visitor who scrolls on while it still plays finds the seal
+ * pressed and the stamping over, for good, and none of it is seen where the seal is gone.
  */
 import { type Page, expect, test } from '@playwright/test';
 import { settled } from './support';
@@ -75,6 +75,18 @@ const stamping = (page: Page) =>
       (part) => getComputedStyle(part).visibility,
     ),
   );
+
+/** The seal of the letter that is opened: whether its wax is there in full, and what still plays on it. */
+const pressed = (page: Page) =>
+  page.evaluate(() => {
+    const layer = document.querySelector<HTMLElement>('[data-journey-layer]')!;
+    const seal = layer.querySelector<HTMLElement>('.stamp__seal')!;
+    return {
+      over: layer.hasAttribute('data-stamped'),
+      wax: getComputedStyle(seal).visibility === 'visible' && getComputedStyle(seal).opacity === '1',
+      playing: layer.querySelector('.stamp')!.getAnimations({ subtree: true }).length,
+    };
+  });
 
 /** Scrolls to a share of the way from the top of the page to the story, and lets a frame draw. */
 async function scrollAlong(page: Page, way: number) {
@@ -154,13 +166,39 @@ for (const { name, viewport } of [
 test.describe('while the stamper is still on the wax', () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
+  test('scrolling on ends the stamping for good: the seal is pressed, and the stamper fades and stays away', async ({ page }) => {
+    await holdStamping(page);
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await expect(page.locator('html'), 'the stamper, its shadow and the drop are held').toHaveAttribute('data-held', '3');
+    expect(await stamping(page), 'on the sealed letter they are seen').toEqual(['visible', 'visible', 'visible']);
+    expect((await pressed(page)).over).toBe(false);
+
+    // A little way: the seal has only begun to come off the flap, and is still on screen.
+    await scrollAlong(page, 0.1);
+    const begun = await letter(page);
+    expect(begun.shown && begun.shut && begun.seal, 'the letter is shut and its seal is on screen').toBe(true);
+    const early = await pressed(page);
+    expect(early.over, 'the stamping is over').toBe(true);
+    expect(early.wax, 'the wax is the pressed seal, in full').toBe(true);
+    expect((await stamping(page))[0], 'the drop went at once').toBe('hidden');
+    // The stamper and its shadow fade where they were, and nothing plays on the seal after that.
+    await expect.poll(() => stamping(page)).toEqual(['hidden', 'hidden', 'hidden']);
+    expect((await pressed(page)).playing, 'nothing is left playing').toBe(0);
+
+    await scrollAlong(page, 0);
+    const back = await pressed(page);
+    expect(back.over && back.wax && back.playing === 0, 'back at the top the seal lies pressed').toBe(true);
+    expect(await stamping(page), 'and the stamper does not come back').toEqual(['hidden', 'hidden', 'hidden']);
+  });
+
   test('none of the stamping is seen where the seal is gone: over the open letter, or further down the page', async ({ page }) => {
     await holdStamping(page);
     await page.goto('/', { waitUntil: 'networkidle' });
     await expect(page.locator('html'), 'the stamper, its shadow and the drop are held').toHaveAttribute('data-held', '3');
     expect(await stamping(page), 'on the sealed letter they are seen').toEqual(['visible', 'visible', 'visible']);
 
-    // Half way, as above: the letter is open and the seal has fallen away.
+    // Half way, as above: the letter is open and the seal has fallen away. This is the frame the
+    // visitor gets there in, so nothing has had time to fade.
     await scrollAlong(page, 0.5);
     const open = await letter(page);
     expect(open.shown && open.opened && !open.seal, 'the letter is open without its seal').toBe(true);
@@ -174,7 +212,51 @@ test.describe('while the stamper is still on the wax', () => {
     expect(await stamping(page), 'and nothing of the stamping lies over the page').toEqual(['hidden', 'hidden', 'hidden']);
 
     await scrollAlong(page, 0);
-    expect(await stamping(page), 'back on the sealed letter it goes on').toEqual(['visible', 'visible', 'visible']);
+    expect(await stamping(page), 'back on the sealed letter it is over').toEqual(['hidden', 'hidden', 'hidden']);
+    expect((await pressed(page)).wax, 'and the seal lies pressed').toBe(true);
+  });
+});
+
+test.describe('on a phone held sideways', () => {
+  test.use({ viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true });
+
+  test('the letter lies below the first screen, comes up with the page and is never laid under the hero’s text', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await expect(page.locator('html')).toHaveAttribute('data-story', 'on');
+    // What of the hero's text the letter that is opened lies under, and whether its seal has been seen.
+    const now = () =>
+      page.evaluate(() => {
+        const holder = document.querySelector<HTMLElement>('[data-journey-letter]')!;
+        const parts = [holder.querySelector('.letter')!, holder.querySelector('[data-letter-flap-open]')!]
+          .filter((part) => getComputedStyle(part).visibility === 'visible')
+          .map((part) => part.getBoundingClientRect());
+        const wax = document.querySelector('[data-journey-layer] .seal-logo')!;
+        const seal = wax.getBoundingClientRect();
+        return {
+          under: [...document.querySelectorAll('.hero__title, .hero__lead, .hero__actions a')]
+            .filter((piece) => {
+              const text = piece.getBoundingClientRect();
+              const seen = text.bottom > 0 && text.top < innerHeight;
+              return (
+                seen &&
+                parts.some((part) => text.left < part.right && text.right > part.left && text.top < part.bottom && text.bottom > part.top)
+              );
+            })
+            .map((piece) => piece.className.split(' ')[0]),
+          shut: getComputedStyle(holder.querySelector('[data-letter-flap]')!).visibility === 'visible',
+          sealed: getComputedStyle(wax).visibility === 'visible' && seal.top >= 0 && seal.bottom <= innerHeight,
+        };
+      });
+
+    let sealed = false;
+    for (let step = 0; step <= 60; step++) {
+      await scrollAlong(page, step / 60);
+      const here = await now();
+      expect(here.under, `the letter lies under none of the text at ${step}/60`).toEqual([]);
+      // The whole seal is on screen at some point before the flap opens.
+      sealed ||= here.shut && here.sealed;
+    }
+    expect(sealed, 'the seal was seen whole on the shut letter').toBe(true);
   });
 });
 
