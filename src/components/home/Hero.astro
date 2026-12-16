@@ -1,7 +1,7 @@
 ---
 import { i18n } from '../../i18n';
 import Cta from '../ui/Cta.astro';
-import LiftedLogo from './LiftedLogo.astro';
+import SealLogo from './SealLogo.astro';
 
 const { t } = i18n(Astro.url);
 
@@ -36,7 +36,7 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
 
     <figure class="hero__mark intro" data-journey-from>
       <div class="hero__art">
-        <LiftedLogo class="hero__logo" alt={t.hero.logoAlt} />
+        <SealLogo class="hero__logo" alt={t.hero.logoAlt} />
       </div>
     </figure>
   </div>
@@ -165,10 +165,10 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
     margin-top: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
   }
 
-  /* Glass logo in 3D over two soft lights that show through the glass. The lights are radial
-     gradients shaped like a disc blurred by 1.75rem rather than actual blurs: a large blur behind
-     3D glass is expensive to repaint while the logo moves. (No filter or opacity may be set on the
-     logo's ancestors once it's in place; they would flatten the 3D.) */
+  /* The wax seal over two soft lights that show around its edge. The lights are radial gradients
+     shaped like a disc blurred by 1.75rem rather than actual blurs: a large blur behind the logo is
+     expensive to repaint while it moves. (No filter or opacity may be set on the logo's ancestors
+     once it's in place; they would flatten its turn in 3D.) */
   .hero__mark,
   .journey {
     --glow: 0 0 0;
@@ -245,8 +245,8 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
      (`data-story`), and story.ts activates it once the logo is cloned into this layer
      (`data-story='on'`). The hero logo then stays in place, invisible, for screen readers while the
      clone travels: fixed to the viewport below the hero text, it settles beside the story's values
-     and its tile opens into the scene (`data-hidden` once the scene takes over). With a mouse it still
-     leans toward the pointer (motion/index.ts). */
+     and its pressed disc opens into the scene (`data-hidden` once the scene takes over). With a mouse
+     it still leans toward the pointer (motion/index.ts). */
   .journey {
     display: none;
     /* Always LTR: while rotating, the logo is laid out at its on-screen size, growing from its
@@ -267,11 +267,6 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
   }
 
   .journey[data-hidden] {
-    visibility: hidden;
-  }
-
-  /* Face-on, the block edge is invisible, so skip drawing it (story.ts). */
-  .journey[data-flat] :global(.lifted-logo__slice) {
     visibility: hidden;
   }
 
@@ -349,7 +344,7 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
 
   /* Entrance. Each animation fills `backwards` (holds its first frame through the delay) and
      releases when done, so nothing stays animated: a finished animation holding its last frame
-     would keep the glass logo on its own compositor layer, repainted on every frame of the scroll
+     would keep the logo on its own compositor layer, repainted on every frame of the scroll
      story below. */
   @media (prefers-reduced-motion: no-preference) {
     .hero__line > span {

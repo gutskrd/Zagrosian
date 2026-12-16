@@ -5,38 +5,43 @@ source changes, regenerate its outputs with the commands below.
 
 ## Logo
 
-The logo is a four-pointed star: soft, heavy and all in one piece. It is white and sits in a green
-tile, on light and dark grounds alike.
-[`scripts/logo.mjs`](../scripts/logo.mjs) holds its outline and writes the SVGs.
+The logo is a four-pointed star pressed into a seal of red wax. The seal is the logo on light and
+dark grounds alike. [`scripts/logo.mjs`](../scripts/logo.mjs) holds the star's outline and writes it
+as an SVG; [`scripts/seal.mjs`](../scripts/seal.mjs) presses it into the wax and writes the pictures.
 
-- **Drawing** (in a box 660 wide and 952 high, centred):
+- **Star** (`zagrosian-star.svg`, in a box 660 wide and 952 high, centred):
   - a cross: an upright stem 210 wide, and two arms 210 deep that reach 330 to either side;
   - two fins: the right arm sweeps down to the foot of the stem along an ellipse 350 across and
     374 down, and the left arm sweeps up to its head the same way;
   - two notches: on its other side, each arm is cut back where it meets the stem;
   - every corner is soft and nothing comes to a point;
   - it looks the same turned upside down.
-- **Tile and star** (`zagrosian-logo.svg`, `zagrosian-star.svg`)
-  - The tile is a square with corners rounded at 23%. Its green runs from `#0f9d4f` at the top to
-    `#006b32` at the foot, leaning 20 degrees off upright. The white star stands in it at 74% of
-    its height.
-  - `zagrosian-logo.svg` is the whole logo as a picture; `zagrosian-star.svg` is the star alone,
-    filled with `currentColor`. Both are under 1 KB.
-  - [`Logo.astro`](../src/components/ui/Logo.astro) paints the tile in CSS and inlines the star.
-- **Lifted** (`zagrosian-logo-lifted.svg`)
-  - The white star set in a block of green glass, at 78% of its height, built in CSS 3D by
-    [`LiftedLogo.astro`](../src/components/home/LiftedLogo.astro).
-  - Its soft shadows and inner shading are pre-rendered WebP images, because blurred box shadows
-    are too costly to redraw while the block moves. Regenerate them with
-    `node scripts/logo-shadows.mjs`.
+- **Seal** (`zagrosian-seal.webp`, `zagrosian-seal-small.webp`)
+  - A blob of wax (`#7a1620` before the light falls on it) with an uneven, rounded edge. The stamp
+    has pressed a disc into it, with a lip squeezed up around the disc and a thin ridge ring just
+    inside. The star stands up from the disc's floor, and the floor around it is finely stippled.
+  - It is modelled as heights and lit from the upper left, with a weaker light from the lower
+    right. It throws a soft shadow down and to the right.
+  - `zagrosian-seal.webp` is the seal for large sizes: 1100 by 1120 px, on nothing.
+    [`SealLogo.astro`](../src/components/home/SealLogo.astro) shows it in the homepage hero.
+  - `zagrosian-seal-small.webp` is cut bolder for small sizes: a larger star that stands higher,
+    without the ring and the stipple. [`Logo.astro`](../src/components/ui/Logo.astro) shows it
+    beside the wordmark.
+  - The seal is always drawn by the script, so it is the same seal everywhere: nothing in it is
+    random at run time.
 - **In use**
-  - Beside the wordmark, the tile is 2.25rem wide.
-  - Keep clear space around it of at least the width of one notch, and don't show it below 16 px.
-  - The star is always white and the tile always this green: no other colours, and no star
-    without its tile.
+  - Beside the wordmark, the pressed disc is about 2.25rem wide; the wax around it reaches a
+    little past that.
+  - Keep clear space around the wax of at least the width of its rim, and don't show it below
+    16 px.
+  - The seal is always this red and always lit this way: no other colours, no flat red copy of
+    it, and nothing laid over it.
+  - Where only one flat colour can be printed (a stamp, an engraving), use the star alone
+    (`zagrosian-star.svg`) in black or white.
 
-When the logo changes, run `node scripts/logo.mjs`, then regenerate the icons with
-`node scripts/icons.mjs` and the book's social images with `node scripts/book-share.mjs`.
+When the star changes, run `node scripts/logo.mjs`. Then, or when the seal changes, run
+`node scripts/seal.mjs`, regenerate the icons with `node scripts/icons.mjs` and the book's social
+images with `node scripts/book-share.mjs`.
 
 ## Footer landscape
 
@@ -50,22 +55,21 @@ positions and speeds, with `node scripts/footer-landscape.mjs` (it takes a few m
 
 ## Icons and social images
 
-The icons, `logo.png` included, are drawn from the logo's SVGs by `scripts/icons.mjs`.
+The icons, `logo.png` included, are drawn from the seal by `scripts/icons.mjs`.
 
 | File                                                   | Notes                                                                                                  |
 | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
-| `public/favicon.svg`                                   | The logo, the same on light and dark browsers                                                          |
-| `public/favicon-96.png`                                | PNG fallback                                                                                           |
-| `public/favicon.ico`                                   | 16, 32 and 48 px. Declared as `32x32`, so Chrome prefers the SVG                                       |
-| `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | White star on green to the edges, inside the maskable safe zone (`icon-512` is also `maskable`)        |
+| `public/favicon.ico`                                   | 16, 32 and 48 px: the seal's bold cut on nothing, the wax to the icon's edges                          |
+| `public/favicon-96.png`                                | The same picture for dense screens. There is no SVG favicon: the seal is a lit picture                 |
+| `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | The seal lying on white, its wax inside the maskable safe zone (`icon-512` is also `maskable`)         |
 | `public/og.jpg`, `public/og/<locale>.jpg`              | The footer's scene at night as a still, with the headline; one per language, drawn by `scripts/og.mjs` |
-| `public/logo.png`                                      | The logo, 512 px, for search engines (`logo` in the structured data)                                   |
-| `public/og/book.jpg`, `public/og/book-<language>.jpg`  | The open book with the logo, drawn by `scripts/book-share.mjs`                                         |
+| `public/logo.png`                                      | The seal on white, 512 px, for search engines (`logo` in the structured data)                          |
+| `public/og/book.jpg`, `public/og/book-<language>.jpg`  | The open book with the seal, drawn by `scripts/book-share.mjs`                                         |
 
 ## Color
 
-The palette is black and white. The logo is the one green thing: its tile, the icons made from it
-and the hero's glass block. Nothing else on the site takes that green.
+The palette is black and white. The logo is the one red thing: the wax seal and the icons made
+from it. Nothing else on the site takes that red.
 
 The one accent is late sunlight (`--color-sun` and `--sun` in `global.css`), taken from photographs
 of Hevalo's kilims. It appears in five places:

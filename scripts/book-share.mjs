@@ -22,7 +22,8 @@ export const shareImageOf = (lang) => join(root, 'public/og', lang === 'en' ? 'b
 
 /** Draws the social image of each edition ({ lang, dir }) from its installed pages. */
 export async function drawShareImages(editions) {
-  const logo = (await readFile(join(root, 'src/assets/brand/zagrosian-logo.svg'), 'utf8')).replace('<svg ', '<svg class="logo" ');
+  const seal = (await readFile(join(root, 'src/assets/brand/zagrosian-seal-small.webp'))).toString('base64');
+  const logo = `<img class="logo" src="data:image/webp;base64,${seal}" alt="">`;
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 2 });
   for (const { lang, dir } of editions) {
@@ -32,7 +33,7 @@ export async function drawShareImages(editions) {
     await page.setContent(`<!doctype html><style>
     html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #0a0a0a; color: #fff; }
     .sun { position: absolute; inset: 0; background: radial-gradient(ellipse 46% 60% at 66% 46%, rgb(241 178 102 / 0.16), transparent 70%); }
-    .logo { position: absolute; left: 80px; top: 78px; width: 84px; height: auto; }
+    .logo { position: absolute; left: 58px; top: 58px; width: 128px; height: auto; }
     .scene { position: absolute; left: 330px; top: 70px; width: 780px; height: 490px; perspective: 2200px; }
     .spread { position: absolute; left: 0; top: 34px; width: 640px; height: 454px; display: flex; transform: rotateX(16deg) rotateZ(-4deg); transform-origin: 50% 100%; box-shadow: 0 40px 70px -20px rgb(0 0 0 / 0.9); }
     .spread img { width: 320px; height: 454px; display: block; filter: brightness(0.82); }

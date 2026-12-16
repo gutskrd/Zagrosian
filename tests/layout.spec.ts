@@ -30,7 +30,7 @@ for (const viewport of sizes) {
           if (overflow > 0) out.push(`the page is ${overflow}px too wide`);
           // Excluded: decorative art that intentionally bleeds, visually hidden text, and closed
           // popovers.
-          const exempt = '.visually-hidden, [popover], .site-footer__mark, .lifted-logo, .showcase__art';
+          const exempt = '.visually-hidden, [popover], .site-footer__mark, .seal-logo, .showcase__art';
           for (const element of document.querySelectorAll<HTMLElement>('h1, h2, h3, p, a, button, li, dd, dt, span')) {
             const style = getComputedStyle(element);
             if (style.display === 'none' || style.visibility === 'hidden' || element.closest(exempt)) continue;

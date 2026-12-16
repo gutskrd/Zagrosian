@@ -42,11 +42,6 @@
   ! Content-Security-Policy
   Content-Security-Policy: sandbox; default-src 'none'; style-src 'unsafe-inline'
 
-# The SVG favicon is two filled shapes: no script, no style and nothing to load.
-/favicon.svg
-  ! Content-Security-Policy
-  Content-Security-Policy: sandbox; default-src 'none'
-
 # Registration details for the footer (src/pages/registration.json.ts): shown
 # to visitors, kept out of search. Also disallowed in robots.txt.
 /registration.json

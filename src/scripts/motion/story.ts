@@ -1,14 +1,14 @@
 /**
- * Scroll-driven homepage story (Story.astro) and the glass logo's transition into it from the hero
- * (Hero.astro).
+ * Scroll-driven homepage story (Story.astro) and the logo's transition into it from the hero
+ * (Hero.astro). The logo is the wax seal (SealLogo.astro).
  *
  * Once the hero scrolls away, the logo stays on screen beside the story's values while the stage is
  * pinned:
  *
- * 1. The values flip in one by one; the logo rotates a step with each.
- * 2. The values exit; the logo centers and faces the viewer. Its glass tile then opens like an app:
- *    the tile's outline becomes a window that grows to fill the screen, and the logo dissolves into
- *    the inverted-theme scene behind it.
+ * 1. The values flip in one by one; the logo turns a step with each.
+ * 2. The values exit; the logo centers and faces the viewer. Its pressed disc then opens like a
+ *    window: the disc's rim becomes a round opening that grows to fill the screen, and the logo
+ *    dissolves into the inverted-theme scene behind it.
  * 3. In that scene the glass sun (GlassSun.astro) rises and settles, and the motto reveals word by
  *    word.
  * 4. The scene irises closed around the sun, leaving the sun and motto in the page theme; the stage
@@ -23,8 +23,7 @@
  * and scaled afterwards, with the perspective shortened proportionally, which is visually identical
  * to a larger layout. Nothing reflows during the sequence, so there is no layout shift. Layers keep
  * `will-change` and are re-rasterized (`redraw`) only when their on-screen scale crosses a sqrt(2)
- * step (`rung`), so each texture stays within 1.41x of its display size. Edge layers are culled
- * once the logo faces the viewer, where they can't be seen.
+ * step (`rung`), so each texture stays within 1.41x of its display size.
  *
  * theme-init.js reserves space for the story (`data-story`) before first paint when motion is
  * allowed; this module activates it. Without JS or with reduced motion, the story is a static
@@ -42,10 +41,6 @@ const zoom = (from: number, to: number, t: number) => from * (to / from) ** t;
  */
 const rung = (base: number, size: number) => Math.round(2 * Math.log2(size / base));
 
-/** Rest pose, matching LiftedLogo.astro. */
-const REST_PITCH = 12;
-const REST_YAW = -18;
-
 /* Timeline, as fractions of the pinned scroll range. */
 /** Start of each value's flip-in, and its duration. */
 const VALUES = [-0.02, 0.1, 0.21];
@@ -55,11 +50,11 @@ const STATEMENT = 0.31;
 const LIFT = [0.38, 0.44];
 /** Logo centers and faces the viewer. */
 const FACE = [0.38, 0.46];
-/** Its tile opens into the scene: the scene fades in, and the logo out, over the first part. */
+/** Its disc opens into the scene: the scene fades in, and the logo out, over the first part. */
 const OPEN = [0.46, 0.58];
 const DISSOLVE = 0.06;
-/** The glass tile's corner radius, as a fraction of its width (LiftedLogo.astro). */
-const TILE_RADIUS = 0.23;
+/** The seal's pressed disc, as a fraction of the logo's width (SealLogo.astro). */
+const DISC = 0.83;
 /** Sun rises to center, then settles above the motto. */
 const SUN = [0.57, 0.69, 0.77];
 /** Motto reveals word by word, then its translation. */
@@ -84,7 +79,7 @@ export function initStory() {
   const story = document.querySelector<HTMLElement>('[data-story-section]');
   const stage = story?.firstElementChild;
   const from = document.querySelector<HTMLElement>('[data-journey-from]');
-  const logo = from?.querySelector<HTMLElement>('.lifted-logo');
+  const logo = from?.querySelector<HTMLElement>('.seal-logo');
   const layer = document.querySelector<HTMLElement>('[data-journey-layer]');
   const art = layer?.querySelector<HTMLElement>('.journey__art');
   const tilt = art?.firstElementChild;
@@ -228,7 +223,7 @@ export function initStory() {
     const middleX = width / 2;
     const middleY = view / 2;
 
-    // --- Glass logo ---
+    // --- Logo ---
     // Hero -> beside the values -> center, facing the viewer -> opens into the scene. If content
     // precedes the hero, the logo scrolls up with it until the hero reaches the top.
     const glide = smoothstep(heroTop, storyTop, scroll);
@@ -240,22 +235,23 @@ export function initStory() {
     let x = mix(start.x, rest.x, glide);
     let y = mix(start.y - Math.min(scroll, heroTop), rest.y, glide);
     let size = mix(start.size, rest.size, glide);
-    let pitch = REST_PITCH - turned * 2;
-    let yaw = REST_YAW + turned * 14;
+    // At rest the seal faces the viewer; these are the angles SealLogo.astro turns it by.
+    let pitch = -turned * 2;
+    let yaw = turned * 14;
     x = mix(x, middleX, faced);
     y = mix(y, middleY, faced);
     size = mix(size, facingSize, faced);
     pitch = mix(pitch, 0, faced);
     yaw = mix(yaw, 0, faced);
-    // As its tile opens into the scene, the logo settles back a little behind the growing window.
+    // As its disc opens into the scene, the logo settles back a little behind the growing window.
     size *= mix(1, 0.9, opened);
 
     const inScene = smoothstep(OPEN[0], OPEN[0] + DISSOLVE, q);
     const traveling = opened < 1;
     // While rotating, lay out at the current size; once facing the viewer, lay out at the facing
-    // size and scale from there with proportionally shorter perspective (see the header). Pixel
-    // sizes inside the logo (edge lines, lean) are multiplied by the same factor so they render
-    // unchanged when scaled.
+    // size and scale from there with proportionally shorter perspective (see the header). The
+    // pointer lean's pixel offsets are multiplied by the same factor so they render unchanged when
+    // scaled.
     const facing = q >= FACE[0];
     const box = facing ? facingSize : size;
     if (traveling) {
@@ -271,16 +267,14 @@ export function initStory() {
         `translate3d(${(x - box / 2).toFixed(2)}px, ${(y - box / 2).toFixed(2)}px, 0) scale(${(size / box).toFixed(4)})`,
         'art-t',
       );
-      style(layer, '--tilt', `${(pitch - REST_PITCH).toFixed(2)}deg`);
-      style(layer, '--turn', `${(yaw - REST_YAW).toFixed(2)}deg`);
+      style(layer, '--tilt', `${pitch.toFixed(2)}deg`);
+      style(layer, '--turn', `${yaw.toFixed(2)}deg`);
       style(layer, '--lean', (1 - faced).toFixed(3));
       // Face-on and flat by now, so fading the perspective root doesn't flatten anything visible.
       style(art, 'opacity', (1 - smoothstep(OPEN[0] + 0.01, OPEN[0] + 0.01 + DISSOLVE, q)).toFixed(3), 'art-o');
     }
     layer.toggleAttribute('data-hidden', !traveling);
     layer.toggleAttribute('data-facing', facing && traveling);
-    // Face-on, the block edge is invisible: skip drawing it.
-    layer.toggleAttribute('data-flat', faced > 0.5);
 
     // --- Values ---
     // Each flips in from behind its mask; the newest is highlighted and the others dimmed, until
@@ -297,15 +291,16 @@ export function initStory() {
     style(heading, 'transform', `translate3d(0, ${(-lift * 6).toFixed(2)}vh, 0)`, 'heading-t');
     style(heading, 'opacity', (1 - lift).toFixed(3), 'heading-o');
 
-    // --- Scene: opened from the logo's tile, then the sun and motto, then the iris. ---
-    // The window starts as the tile's outline (facing the viewer, centered) and grows to the stage.
-    const half = facingSize / 2;
+    // --- Scene: opened from the logo's disc, then the sun and motto, then the iris. ---
+    // The window starts as the disc's rim, a circle (the logo facing the viewer, centered), and
+    // grows to the stage, squaring off as it goes.
+    const half = (facingSize * DISC) / 2;
     const frame = {
       top: mix(middleY - half, 0, opened),
       right: mix(width - middleX - half, 0, opened),
       bottom: mix(stageHeight - middleY - half, 0, opened),
       left: mix(middleX - half, 0, opened),
-      round: mix(facingSize * TILE_RADIUS, 0, opened),
+      round: mix(half, 0, opened),
     };
     const closing = smoothstep(IRIS[0], IRIS[1], q);
     const radius = mix(cover, 0, closing);

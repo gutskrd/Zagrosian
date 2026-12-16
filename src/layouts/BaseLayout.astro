@@ -99,13 +99,11 @@ const jsonLd = noindex
 
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
-    {/* The favicon is the logo, the white star in its green tile, which shows on light and dark tab
-       strips alike. Browsers without SVG favicons get the PNG, and the oldest the ICO. The ICO is
-       declared as 32x32 only: declaring 16x16 makes Chrome prefer it over the SVG as an exact
-       match, and the SVG is the sharper of the two. */}
+    {/* The favicon is the logo, the red wax seal, which shows on light and dark tab strips alike.
+       It is a lit picture, so there is no vector one: the PNG serves dense screens, and the ICO
+       (16, 32 and 48 px) the rest. */}
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     {/* Home screen label (the title is too long for it). */}

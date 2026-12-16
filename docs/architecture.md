@@ -64,8 +64,8 @@ apply throughout:
 [`motion/story.ts`](../src/scripts/motion/story.ts) drives a pinned stage over roughly four and a
 half viewport heights of scrolling. It has four acts:
 
-1. **Values:** the glass logo settles beside them.
-2. **Open:** the logo faces the viewer, and its glass tile opens like an app into the scene.
+1. **Values:** the logo, the wax seal, settles beside them.
+2. **Open:** the logo faces the viewer, and its pressed disc opens like a window into the scene.
 3. **Sun:** a glass sun rises over the Kurdish motto.
 4. **Iris:** the scene closes into the sun.
 
@@ -77,8 +77,8 @@ reverse.
 - **Sharpness without relayout:** facing the viewer, the logo is laid out once at its largest size
   and only scaled. A layer is re-rasterized when its scale crosses a √2 step, so it is never drawn
   at more than 1.41× or less than 1/1.41× its displayed size.
-- **Cheap redraws:** soft shadows and shading are pre-rendered images rather than blurred box
-  shadows, because a blur is recomputed at every new size.
+- **Cheap redraws:** the seal is one pre-rendered picture, light and shadow included, so moving
+  and turning it costs no repaint.
 
 ### Interactive pieces
 

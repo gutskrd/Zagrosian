@@ -1,19 +1,18 @@
 ---
 /**
- * The Zagrosian logo: a white four-pointed star in a green tile. The star is drawn by
- * scripts/logo.mjs and inlined, so it's sharp at any size and costs no request; the tile is painted
- * here, in the two greens that script gives the logo's picture (zagrosian-logo.svg).
+ * The Zagrosian logo at the size of a mark: the star pressed into a seal of red wax. It is a
+ * picture (drawn by scripts/seal.mjs, in the bolder cut that still reads this small), the same in
+ * both themes and inside inverted regions: the red carries on white and on black alike.
  *
- * The logo is the same in both themes and inside inverted regions: the green carries on white and
- * on black alike, and the star in it is always white.
- *
- * `--logo-size` is the side of the tile.
+ * `--logo-size` is the side of the mark's box. The pressed disc all but fills it; the wax around
+ * the disc and the seal's soft shadow reach past it, as the hero's seal does (SealLogo.astro), so
+ * the mark lines up by its disc and takes no more room in a row than the box.
  *
  * Decorative next to the name, so it's aria-hidden; other attributes (such as `data-*`) go on the
  * wrapper.
  */
 import type { HTMLAttributes } from 'astro/types';
-import Star from '../../assets/brand/zagrosian-star.svg';
+import seal from '../../assets/brand/zagrosian-seal-small.webp?url';
 
 type Props = HTMLAttributes<'span'>;
 
@@ -21,37 +20,30 @@ const { class: className, ...attributes } = Astro.props;
 ---
 
 <span class:list={['logo', className]} aria-hidden="true" {...attributes}>
-  <Star class="logo__star" focusable="false" />
+  <img class="logo__wax" src={seal} width="216" height="220" alt="" decoding="async" draggable="false" />
 </span>
 
 <style>
-  /* The tile, lifted off the page by a soft shadow in its own green, with a hairline of light along
-     its top edge. Printed, it keeps its green: without it the white star would have nothing to
-     stand on. */
   .logo {
     --logo-size: 2.25rem;
 
-    display: inline-grid;
+    position: relative;
+    display: inline-block;
     flex: none;
-    place-items: center;
     width: var(--logo-size);
     height: var(--logo-size);
-    border-radius: 23%;
-    background: linear-gradient(160deg, #0f9d4f, #006b32);
-    box-shadow:
-      0 calc(var(--logo-size) * 0.13) calc(var(--logo-size) * 0.2) calc(var(--logo-size) * -0.06) rgb(0 107 50 / 0.55),
-      0 calc(var(--logo-size) * 0.03) calc(var(--logo-size) * 0.06) rgb(0 0 0 / 0.16),
-      inset 0 1px 0 rgb(255 255 255 / 0.22);
-    color: #fff;
     user-select: none;
-    print-color-adjust: exact;
   }
 
-  /* The star stands 74% of the tile high, as in the drawing. (Where forced colours take the tile's
-     green away, they also give the star the text colour, so it still shows.) */
-  .logo :global(.logo__star) {
-    display: block;
-    width: auto;
-    height: 74%;
+  /* The picture is one and a half times the box wide, laid out from the box's corner and moved so
+     that the seal's centre is the box's centre. Printed, it stays: it is content, not a background. */
+  .logo__wax {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 150%;
+    max-width: none;
+    height: auto;
+    translate: -15.76% -13.69%;
   }
 </style>

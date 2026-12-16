@@ -1,0 +1,71 @@
+---
+/**
+ * The Zagrosian logo at full size: the star pressed into a seal of red wax, for the homepage hero
+ * (and from there into the story below it).
+ *
+ * The seal is a picture (scripts/seal.mjs draws it, with its soft shadow), the same on light and
+ * dark pages. The component's box is a square; the picture is wider than the box, so the wax
+ * itself is a little larger than the square and its shadow falls outside it. The pressed disc sits
+ * in the middle of the box, 83% of its width across, which is where the story opens its scene from
+ * (src/scripts/motion/story.ts).
+ *
+ * On the homepage it travels into the story as the page scrolls. The story drives its pose through
+ * custom properties on an ancestor (`--turn` and `--tilt`); without them it faces the viewer. A
+ * picture has no thickness, so it turns less than those angles ask for and partly in its own plane,
+ * the way a seal is turned in the hand, and never far enough to look like a card.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import seal from '../../assets/brand/zagrosian-seal.webp?url';
+
+interface Props extends HTMLAttributes<'span'> {
+  /** Empty when the logo is decorative. */
+  alt?: string;
+}
+
+const { alt = '', class: className, ...attributes } = Astro.props;
+const label = alt ? { role: 'img' as const, 'aria-label': alt } : { 'aria-hidden': 'true' as const };
+---
+
+<span class:list={['seal-logo', className]} {...label} {...attributes}>
+  <span class="seal-logo__body">
+    <img class="seal-logo__wax" src={seal} width="1100" height="1120" alt="" decoding="async" draggable="false" />
+  </span>
+</span>
+
+<style>
+  .seal-logo {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+    transform-style: preserve-3d;
+    user-select: none;
+  }
+
+  /* Pose comes from src/scripts/motion/story.ts: rotation (--turn) and lean (--tilt). */
+  .seal-logo__body {
+    position: absolute;
+    inset: 0;
+    transform: rotateX(var(--tilt, 0deg)) rotateY(calc(var(--turn, 0deg) * 0.4)) rotate(calc(var(--turn, 0deg) * -0.35));
+  }
+
+  /* The picture is 150% of the box wide, placed so the seal's centre (49.1% across the picture and
+     46.4% down) is the box's centre. It is laid out from the box's corner and translated into
+     place, so when story.ts lays the box out larger the picture grows from that corner with no
+     shift. */
+  .seal-logo__wax {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 150%;
+    max-width: none;
+    height: auto;
+    translate: -15.76% -13.69%;
+  }
+
+  /* Print: always at rest. */
+  @media print {
+    .seal-logo__body {
+      transform: none;
+    }
+  }
+</style>

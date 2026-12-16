@@ -1,54 +1,52 @@
-// Renders every icon from the vector logo (src/assets/brand/zagrosian-logo.svg, the white star in
-// its green tile, and zagrosian-star.svg, the star on its own) into public/:
+// Renders every icon from the logo, the star pressed into a seal of red wax (scripts/seal.mjs),
+// into public/:
 //
-// - favicon.svg: the logo as it is, the tile to the icon's edges;
-// - favicon.ico (16, 32 and 48 px), favicon-96.png and logo.png (512 px, for search engines'
-//   knowledge panels): the same picture;
-// - apple-touch-icon.png (180 px), icon-192.png and icon-512.png: the white star on the tile's green
-//   to the icon's edges, small enough that the star stays inside the maskable safe zone (a circle
-//   80% of the icon wide).
+// - favicon.ico (16, 32 and 48 px) and favicon-96.png: the seal's bold cut on nothing, without its
+//   shadow, the wax to the icon's edges;
+// - apple-touch-icon.png (180 px), icon-192.png, icon-512.png and logo.png (512 px, for search
+//   engines' knowledge panels): the seal lying on white with its shadow, small enough that the wax
+//   stays inside the maskable safe zone (a circle 80% of the icon wide).
 //
-// The green tile shows on light and dark tab strips alike, so one picture serves both.
+// The seal is a lit picture, so there is no vector favicon: the red shows on light and dark tab
+// strips alike, and one picture serves both.
 //
-// Usage: node scripts/icons.mjs
-import { readFile, writeFile } from 'node:fs/promises';
+// Usage: node scripts/icons.mjs (after node scripts/logo.mjs)
+import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { SEAL, sealImage } from './seal.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const brand = (name) => readFile(join(root, 'src/assets/brand', name), 'utf8');
 const out = (name) => join(root, 'public', name);
+const [centreX, centreY] = SEAL.centre;
 
-const logo = await brand('zagrosian-logo.svg');
-const star = await brand('zagrosian-star.svg');
-const viewBox = (svg) =>
-  svg
-    .match(/viewBox="([^"]+)"/)[1]
-    .split(/[\s,]+/)
-    .map(Number);
-const inside = (svg) => svg.match(/<svg[^>]*>(.*)<\/svg>/s)[1];
-const [, , side] = viewBox(logo);
-const [, , width, height] = viewBox(star);
-// The tile's green sweep, to paint other shapes with.
-const [sweep] = logo.match(/<defs>.*<\/defs>/s);
-const green = logo.match(/stop-color="([^"]+)"/)[1];
+// The wax alone, cropped to the square its edge just fits in.
+const reach = Math.ceil(SEAL.reach);
+const alone = await (
+  await sealImage({ bold: true, shadow: false })
+)
+  .extract({ left: centreX - reach, top: centreY - reach, width: 2 * reach, height: 2 * reach })
+  .png()
+  .toBuffer();
+const favicon = (size) => sharp(alone).resize(size, size, { kernel: 'lanczos3' }).png({ compressionLevel: 9 }).toBuffer();
 
-/** The white star, centred in the tile's square at `scale` of its height. */
-const whiteStar = (scale) =>
-  `<path fill="#fff" transform="translate(${side / 2} ${side / 2}) scale(${+((scale * side) / height).toFixed(4)}) translate(${-width / 2} ${-height / 2})" d="${star.match(/ d="([^"]+)"/)[1]}"/>`;
-
-/** A square icon `size` px wide, drawn from `shapes` in the tile's square. */
-async function icon(shapes, { size, background }) {
-  const square = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${side} ${side}">${shapes}</svg>`;
-  // Drawn at 8x and scaled down, for even antialiasing at small sizes.
-  const big = await sharp(Buffer.from(square), { density: (72 * size * 8) / side })
-    .resize(size * 8, size * 8)
+// The seal on white: the wax reaches 36% of the icon's width from its centre, inside the maskable
+// safe zone's 40%. The bold cut serves the home screen sizes, the fine one the large pictures.
+const sheet = Math.round(SEAL.reach / 0.36);
+const lying = async (bold) =>
+  sharp({ create: { width: sheet, height: sheet, channels: 3, background: '#fff' } })
+    .composite([
+      {
+        input: await (await sealImage({ bold })).png().toBuffer(),
+        left: Math.round(sheet / 2 - centreX),
+        top: Math.round(sheet / 2 - centreY),
+      },
+    ])
     .png()
     .toBuffer();
-  const image = sharp(big).resize(size, size, { kernel: 'lanczos3' });
-  return (background ? image.flatten({ background }) : image).png({ compressionLevel: 9 }).toBuffer();
-}
+const sheets = { bold: await lying(true), fine: await lying(false) };
+const appIcon = (size, cut) => sharp(sheets[cut]).resize(size, size, { kernel: 'lanczos3' }).png({ compressionLevel: 9 }).toBuffer();
 
 /** An ICO file holding PNG images, which every browser since IE 11 reads. */
 function ico(images) {
@@ -70,25 +68,17 @@ function ico(images) {
   return Buffer.concat([header, ...images.map(({ png }) => png)]);
 }
 
-await writeFile(out('favicon.svg'), logo);
-
-const sizes = [16, 32, 48];
-const icoImages = await Promise.all(sizes.map(async (size) => ({ size, png: await icon(inside(logo), { size }) })));
+const icoImages = await Promise.all([16, 32, 48].map(async (size) => ({ size, png: await favicon(size) })));
 await writeFile(out('favicon.ico'), ico(icoImages));
-await writeFile(out('favicon-96.png'), await icon(inside(logo), { size: 96 }));
-await writeFile(out('logo.png'), await icon(inside(logo), { size: 512 }));
+await writeFile(out('favicon-96.png'), await favicon(96));
 
-// App icons: at 72% of the icon's height, the star's ends are 36% from its centre, inside the
-// maskable safe zone's 40%.
-for (const [name, size] of [
-  ['apple-touch-icon.png', 180],
-  ['icon-192.png', 192],
-  ['icon-512.png', 512],
+for (const [name, size, cut] of [
+  ['apple-touch-icon.png', 180, 'bold'],
+  ['icon-192.png', 192, 'bold'],
+  ['icon-512.png', 512, 'fine'],
+  ['logo.png', 512, 'fine'],
 ]) {
-  await writeFile(
-    out(name),
-    await icon(`${sweep}<rect width="${side}" height="${side}" fill="url(#g)"/>${whiteStar(0.72)}`, { size, background: green }),
-  );
+  await writeFile(out(name), await appIcon(size, cut));
 }
 
-console.log('public/: favicon.svg, favicon.ico, favicon-96.png, apple-touch-icon.png, icon-192.png, icon-512.png, logo.png');
+console.log('public/: favicon.ico, favicon-96.png, apple-touch-icon.png, icon-192.png, icon-512.png, logo.png');

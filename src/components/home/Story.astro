@@ -7,10 +7,10 @@
  *
  * With motion it becomes a pinned, scroll-driven sequence (src/scripts/motion/story.ts). Four acts:
  *
- * 1. Values: the glass logo arrives from the hero and settles beside them; each value flips in and
- *    the logo rotates a step with each.
- * 2. Open: the logo centers and faces the viewer, and its glass tile opens like an app: the tile's
- *    outline grows into a window over the whole screen as the logo dissolves into the scene.
+ * 1. Values: the logo, the wax seal, arrives from the hero and settles beside them; each value
+ *    flips in and the logo turns a step with each.
+ * 2. Open: the logo centers and faces the viewer, and its pressed disc opens like a window: the
+ *    disc's rim grows into an opening over the whole screen as the logo dissolves into the scene.
  * 3. Sun: in that window, an inverted-theme scene (`.story__scene`) where the Kurdish sun rises as
  *    a thick piece of glass (GlassSun.astro), tumbling and catching the light, then settles facing
  *    the viewer while the motto reveals word by word.
@@ -275,12 +275,12 @@ const words = kurdish.motto.split(' ');
     visibility: hidden;
   }
 
-  /* Sun act: an inverted-theme scene, opened by the script from the logo's tile (an `inset()`
-     clip-path) and closed with a circular one around the sun. */
+  /* Sun act: an inverted-theme scene, opened by the script from the logo's pressed disc (an
+     `inset()` clip-path, round at first) and closed with a circular one around the sun. */
   :global(:root[data-story='on']) .story__scene {
     position: absolute;
     inset: 0;
-    /* Above the traveling glass logo (Hero.astro), which it opens out of. */
+    /* Above the traveling logo (Hero.astro), which it opens out of. */
     z-index: 2;
     display: block;
     background: var(--color-ink);
