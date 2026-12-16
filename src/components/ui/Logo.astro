@@ -1,21 +1,19 @@
 ---
 /**
- * The Zagrosian logo: a four-pointed star, drawn by scripts/logo.mjs and inlined, so it's sharp at
- * any size and costs no request. Both versions use currentColor.
+ * The Zagrosian logo: a white four-pointed star in a green tile. The star is drawn by
+ * scripts/logo.mjs and inlined, so it's sharp at any size and costs no request; the tile is painted
+ * here, in the two greens that script gives the logo's picture (zagrosian-logo.svg).
  *
- * On a light ground the star sits in its tile: the tile takes the text colour and the star is a
- * hole in it, so the ground shows through as the star. On a dark ground the star stands on its
- * own. The tile version therefore shows in the light theme and the bare star in the dark theme.
+ * The logo is the same in both themes and inside inverted regions: the green carries on white and
+ * on black alike, and the star in it is always white.
  *
- * `--logo-size` is the side of the tile. The bare star is sized from it as well, so the two
- * carry the same weight beside the wordmark.
+ * `--logo-size` is the side of the tile.
  *
  * Decorative next to the name, so it's aria-hidden; other attributes (such as `data-*`) go on the
  * wrapper.
  */
 import type { HTMLAttributes } from 'astro/types';
-import DarkLogo from '../../assets/brand/zagrosian-logo-dark.svg';
-import LightLogo from '../../assets/brand/zagrosian-logo-light.svg';
+import Star from '../../assets/brand/zagrosian-star.svg';
 
 type Props = HTMLAttributes<'span'>;
 
@@ -23,67 +21,37 @@ const { class: className, ...attributes } = Astro.props;
 ---
 
 <span class:list={['logo', className]} aria-hidden="true" {...attributes}>
-  <DarkLogo class="logo__shape logo__shape--dark" focusable="false" />
-  <LightLogo class="logo__shape logo__shape--light" focusable="false" />
+  <Star class="logo__star" focusable="false" />
 </span>
 
 <style>
+  /* The tile, lifted off the page by a soft shadow in its own green, with a hairline of light along
+     its top edge. Printed, it keeps its green: without it the white star would have nothing to
+     stand on. */
   .logo {
     --logo-size: 2.25rem;
 
     display: inline-grid;
     flex: none;
-    user-select: none;
-  }
-
-  .logo :global(.logo__shape) {
-    grid-area: 1 / 1;
-    display: block;
-    height: auto;
-  }
-
-  /* The tile, lifted off the page by a soft shadow. The box is rounded like the drawing (23%), so
-     the shadow follows the tile and none of it falls inside the star. */
-  .logo :global(.logo__shape--dark) {
+    place-items: center;
     width: var(--logo-size);
+    height: var(--logo-size);
     border-radius: 23%;
-    box-shadow: 0 calc(var(--logo-size) / 12) calc(var(--logo-size) / 4.5) rgb(0 0 0 / 0.32);
+    background: linear-gradient(160deg, #0f9d4f, #006b32);
+    box-shadow:
+      0 calc(var(--logo-size) * 0.13) calc(var(--logo-size) * 0.2) calc(var(--logo-size) * -0.06) rgb(0 107 50 / 0.55),
+      0 calc(var(--logo-size) * 0.03) calc(var(--logo-size) * 0.06) rgb(0 0 0 / 0.16),
+      inset 0 1px 0 rgb(255 255 255 / 0.22);
+    color: #fff;
+    user-select: none;
+    print-color-adjust: exact;
   }
 
-  /* With no tile around it the star would look slight at the size it has inside one, so it stands
-     a ninth taller than the tile: 77% of the tile's width. */
-  .logo :global(.logo__shape--light) {
-    width: calc(var(--logo-size) * 0.77);
-  }
-
-  .logo :global(.logo__shape--light),
-  :global(:root[data-theme='dark']) .logo :global(.logo__shape--dark) {
-    display: none;
-  }
-
-  :global(:root[data-theme='dark']) .logo :global(.logo__shape--light) {
+  /* The star stands 74% of the tile high, as in the drawing. (Where forced colours take the tile's
+     green away, they also give the star the text colour, so it still shows.) */
+  .logo :global(.logo__star) {
     display: block;
-  }
-
-  /* Inside an inverted-theme region (`data-inverse`, global.css), show the other version. */
-  :global(:root:not([data-theme='dark']) [data-inverse]:not(:has(:popover-open))) .logo :global(.logo__shape--dark),
-  :global(:root[data-theme='dark'] [data-inverse]:not(:has(:popover-open))) .logo :global(.logo__shape--light) {
-    display: none;
-  }
-
-  :global(:root:not([data-theme='dark']) [data-inverse]:not(:has(:popover-open))) .logo :global(.logo__shape--light),
-  :global(:root[data-theme='dark'] [data-inverse]:not(:has(:popover-open))) .logo :global(.logo__shape--dark) {
-    display: block;
-  }
-
-  /* Print is always light. */
-  @media print {
-    :global(:root[data-theme='dark']) .logo :global(.logo__shape--dark) {
-      display: block;
-    }
-
-    :global(:root[data-theme='dark']) .logo :global(.logo__shape--light) {
-      display: none;
-    }
+    width: auto;
+    height: 74%;
   }
 </style>

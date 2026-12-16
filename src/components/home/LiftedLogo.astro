@@ -17,8 +17,8 @@
  * background on a face rotating in 3D, an image would repaint every frame, hence the separate
  * layers.)
  *
- * Light theme: the logo's dark parts are smoked glass and the rest is clear. Dark theme: the light
- * parts are frosted and the rest is clear.
+ * The glass is the green of the logo's tile and the star in it is white, in both themes. The dark
+ * theme lights the block from behind and gives it lighter edges, so it stands out from the black.
  *
  * On the homepage it travels into the story as the page scrolls (src/scripts/motion/story.ts),
  * which drives its pose through custom properties on an ancestor; without them it renders at rest.
@@ -34,7 +34,7 @@ interface Props extends HTMLAttributes<'span'> {
 const { alt = '', class: className, ...attributes } = Astro.props;
 const label = alt ? { role: 'img' as const, 'aria-label': alt } : { 'aria-hidden': 'true' as const };
 
-// The star is the light shape; the dark shape is the tile minus the star.
+// The star is the light shape; the dark shape, the glass's green, is the tile minus the star.
 const light = source.match(/ d="([^"]+)"/)?.[1] ?? '';
 const dark = `M0 0H1290V1290H0Z${light}`;
 
@@ -65,11 +65,11 @@ const slices = Array.from({ length: 10 }, (_, index) => index + 1);
     --radius: 23%;
     --body: rgb(255 255 255 / 0.08);
     --haze: rgb(255 255 255 / 0);
-    --edge: rgb(0 0 0 / 0.1);
-    --dark: rgb(10 10 12 / 0.72);
-    --light: rgb(255 255 255 / 0.3);
-    --rim: rgb(0 0 0 / 0.16);
-    --seam: rgb(0 0 0 / 0.3);
+    --edge: rgb(0 84 40 / 0.2);
+    --dark: rgb(4 128 62 / 0.88);
+    --light: rgb(255 255 255 / 0.94);
+    --rim: rgb(0 70 33 / 0.3);
+    --seam: rgb(0 60 28 / 0.35);
 
     position: relative;
     display: block;
@@ -82,11 +82,11 @@ const slices = Array.from({ length: 10 }, (_, index) => index + 1);
   :global(:root[data-theme='dark']) .lifted-logo {
     --body: rgb(255 255 255 / 0.05);
     --haze: rgb(255 255 255 / 0.15);
-    --edge: rgb(255 255 255 / 0.11);
-    --dark: rgb(255 255 255 / 0.04);
-    --light: rgb(255 255 255 / 0.8);
+    --edge: rgb(150 235 185 / 0.16);
+    --dark: rgb(8 140 68 / 0.82);
+    --light: rgb(255 255 255 / 0.94);
     --rim: rgb(255 255 255 / 0.22);
-    --seam: rgb(255 255 255 / 0.1);
+    --seam: rgb(255 255 255 / 0.14);
   }
 
   /* Rotated slightly at rest so the glass shows its depth. It rotates about its own center, halfway

@@ -1,15 +1,14 @@
-// Renders every icon from the vector logo (src/assets/brand/zagrosian-logo-dark.svg, the tile with
-// the star cut out of it, and zagrosian-logo-light.svg, the star on its own) into public/:
+// Renders every icon from the vector logo (src/assets/brand/zagrosian-logo.svg, the white star in
+// its green tile, and zagrosian-star.svg, the star on its own) into public/:
 //
-// - favicon.svg: the black tile on light browsers, the white star on dark ones (prefers-color-scheme
-//   inside the SVG);
-// - favicon.ico (16, 32 and 48 px) and favicon-96.png: the black tile with the star filled white,
-//   so the star still shows where a browser puts the icon on a dark tab strip;
-// - favicon-96-dark.png: the white star, transparent;
-// - apple-touch-icon.png (180 px), icon-192.png and icon-512.png: the white star on black to the
-//   icon's edges, small enough that the star stays inside the maskable safe zone (a circle 80% of
-//   the icon wide);
-// - logo.png (512 px): the black tile with the white star, for search engines' knowledge panels.
+// - favicon.svg: the logo as it is, the tile to the icon's edges;
+// - favicon.ico (16, 32 and 48 px), favicon-96.png and logo.png (512 px, for search engines'
+//   knowledge panels): the same picture;
+// - apple-touch-icon.png (180 px), icon-192.png and icon-512.png: the white star on the tile's green
+//   to the icon's edges, small enough that the star stays inside the maskable safe zone (a circle
+//   80% of the icon wide).
+//
+// The green tile shows on light and dark tab strips alike, so one picture serves both.
 //
 // Usage: node scripts/icons.mjs
 import { readFile, writeFile } from 'node:fs/promises';
@@ -21,22 +20,23 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const brand = (name) => readFile(join(root, 'src/assets/brand', name), 'utf8');
 const out = (name) => join(root, 'public', name);
 
-const tile = await brand('zagrosian-logo-dark.svg');
-const star = await brand('zagrosian-logo-light.svg');
+const logo = await brand('zagrosian-logo.svg');
+const star = await brand('zagrosian-star.svg');
 const viewBox = (svg) =>
   svg
     .match(/viewBox="([^"]+)"/)[1]
     .split(/[\s,]+/)
     .map(Number);
-const pathOf = (svg) => svg.match(/ d="([^"]+)"/)[1];
-const [, , side] = viewBox(tile);
+const inside = (svg) => svg.match(/<svg[^>]*>(.*)<\/svg>/s)[1];
+const [, , side] = viewBox(logo);
 const [, , width, height] = viewBox(star);
-// The star's share of the tile's height in the tile drawing.
-const IN_TILE = height / side;
+// The tile's green sweep, to paint other shapes with.
+const [sweep] = logo.match(/<defs>.*<\/defs>/s);
+const green = logo.match(/stop-color="([^"]+)"/)[1];
 
-/** The star in `color`, centred in the tile's square at `scale` of its height. */
-const starPath = (color, scale, attributes = '') =>
-  `<path${attributes} fill="${color}" transform="translate(${side / 2} ${side / 2}) scale(${+((scale * side) / height).toFixed(4)}) translate(${-width / 2} ${-height / 2})" d="${pathOf(star)}"/>`;
+/** The white star, centred in the tile's square at `scale` of its height. */
+const whiteStar = (scale) =>
+  `<path fill="#fff" transform="translate(${side / 2} ${side / 2}) scale(${+((scale * side) / height).toFixed(4)}) translate(${-width / 2} ${-height / 2})" d="${star.match(/ d="([^"]+)"/)[1]}"/>`;
 
 /** A square icon `size` px wide, drawn from `shapes` in the tile's square. */
 async function icon(shapes, { size, background }) {
@@ -70,18 +70,13 @@ function ico(images) {
   return Buffer.concat([header, ...images.map(({ png }) => png)]);
 }
 
-// The favicon SVG: the tile to the edges, or the star alone at full height. Its CSP
-// (public/_headers) allows the inline style.
-const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${side} ${side}"><style>.w{display:none}@media (prefers-color-scheme:dark){.b{display:none}.w{display:inline}}</style><path class="b" fill="#000" fill-rule="evenodd" d="${pathOf(tile)}"/>${starPath('#fff', 1, ' class="w"')}</svg>\n`;
-await writeFile(out('favicon.svg'), favicon);
+await writeFile(out('favicon.svg'), logo);
 
-// The tile as an image: the star is filled rather than left open, so it shows on any ground.
-const blackTile = `<path fill="#000" d="${pathOf(tile)}"/>${starPath('#fff', IN_TILE)}`;
 const sizes = [16, 32, 48];
-const icoImages = await Promise.all(sizes.map(async (size) => ({ size, png: await icon(blackTile, { size }) })));
+const icoImages = await Promise.all(sizes.map(async (size) => ({ size, png: await icon(inside(logo), { size }) })));
 await writeFile(out('favicon.ico'), ico(icoImages));
-await writeFile(out('favicon-96.png'), await icon(blackTile, { size: 96 }));
-await writeFile(out('favicon-96-dark.png'), await icon(starPath('#fff', 1), { size: 96 }));
+await writeFile(out('favicon-96.png'), await icon(inside(logo), { size: 96 }));
+await writeFile(out('logo.png'), await icon(inside(logo), { size: 512 }));
 
 // App icons: at 72% of the icon's height, the star's ends are 36% from its centre, inside the
 // maskable safe zone's 40%.
@@ -92,11 +87,8 @@ for (const [name, size] of [
 ]) {
   await writeFile(
     out(name),
-    await icon(`<rect width="${side}" height="${side}" fill="#000"/>${starPath('#fff', 0.72)}`, { size, background: '#000' }),
+    await icon(`${sweep}<rect width="${side}" height="${side}" fill="url(#g)"/>${whiteStar(0.72)}`, { size, background: green }),
   );
 }
-await writeFile(out('logo.png'), await icon(blackTile, { size: 512 }));
 
-console.log(
-  'public/: favicon.svg, favicon.ico, favicon-96.png, favicon-96-dark.png, apple-touch-icon.png, icon-192.png, icon-512.png, logo.png',
-);
+console.log('public/: favicon.svg, favicon.ico, favicon-96.png, apple-touch-icon.png, icon-192.png, icon-512.png, logo.png');

@@ -1,8 +1,9 @@
-// Draws the Zagrosian logo and writes the SVGs in src/assets/brand/, each filled with currentColor:
+// Draws the Zagrosian logo and writes the SVGs in src/assets/brand/:
 //
-// - zagrosian-logo-dark.svg, for light grounds: the tile, with the star cut out of it;
-// - zagrosian-logo-light.svg, for dark grounds: the star on its own;
-// - zagrosian-logo-lifted.svg: the star centred in the 1290-unit tile of the hero's glass block.
+// - zagrosian-logo.svg: the logo as a picture, the white star in its green tile;
+// - zagrosian-star.svg: the star on its own, filled with currentColor;
+// - zagrosian-logo-lifted.svg: the star centred in the 1290-unit tile of the hero's glass block,
+//   filled with currentColor.
 //
 // The mark is a four-pointed star. It is drawn in a box 660 wide and 952 high, centred on the origin
 // with y pointing down, and it looks the same turned upside down: half of its outline is drawn and
@@ -66,16 +67,20 @@ function tile(side) {
   return `M${r} 0H${far}A${r} ${r} 0 0 1 ${side} ${r}V${far}A${r} ${r} 0 0 1 ${far} ${side}H${r}A${r} ${r} 0 0 1 0 ${far}V${r}A${r} ${r} 0 0 1 ${r} 0Z`;
 }
 
-const svg = (width, height, d, rule = '') =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}"><path fill="currentColor"${rule} d="${d}"/></svg>\n`;
+const svg = (width, height, shapes) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}">${shapes}</svg>\n`;
+const shape = (fill, d) => `<path fill="${fill}" d="${d}"/>`;
 
 const brand = fileURLToPath(new URL('../src/assets/brand/', import.meta.url));
 const TILE = 1290;
 const centre = [TILE / 2, TILE / 2];
-// In its tile the star keeps its own size, 74% of the tile's height. It is a hole in the tile, so
-// whatever the tile lies on shows through as the star.
-await writeFile(join(brand, 'zagrosian-logo-dark.svg'), svg(TILE, TILE, tile(TILE) + star(1, centre), ' fill-rule="evenodd"'));
-await writeFile(join(brand, 'zagrosian-logo-light.svg'), svg(WIDTH, HEIGHT, star(1, [WIDTH / 2, HEIGHT / 2])));
+// The tile's green runs from the lighter one at its top to the deeper one at its foot, leaning 20
+// degrees off upright: the sweep Logo.astro paints as linear-gradient(160deg, ...). Across a square,
+// that line starts and ends a little outside the box.
+const GREEN = ['#0f9d4f', '#006b32'];
+const sweep = `<defs><linearGradient id="g" x1=".281" y1="-.102" x2=".719" y2="1.102"><stop stop-color="${GREEN[0]}"/><stop offset="1" stop-color="${GREEN[1]}"/></linearGradient></defs>`;
+// In its tile the star keeps its own size, 74% of the tile's height, and is always white.
+await writeFile(join(brand, 'zagrosian-logo.svg'), svg(TILE, TILE, sweep + shape('url(#g)', tile(TILE)) + shape('#fff', star(1, centre))));
+await writeFile(join(brand, 'zagrosian-star.svg'), svg(WIDTH, HEIGHT, shape('currentColor', star(1, [WIDTH / 2, HEIGHT / 2]))));
 // In the glass block: centred, 78% of its height.
-await writeFile(join(brand, 'zagrosian-logo-lifted.svg'), svg(TILE, TILE, star((0.78 * TILE) / HEIGHT, centre)));
-console.log('src/assets/brand/: zagrosian-logo-dark.svg, zagrosian-logo-light.svg, zagrosian-logo-lifted.svg');
+await writeFile(join(brand, 'zagrosian-logo-lifted.svg'), svg(TILE, TILE, shape('currentColor', star((0.78 * TILE) / HEIGHT, centre))));
+console.log('src/assets/brand/: zagrosian-logo.svg, zagrosian-star.svg, zagrosian-logo-lifted.svg');

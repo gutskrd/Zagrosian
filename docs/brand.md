@@ -5,8 +5,8 @@ source changes, regenerate its outputs with the commands below.
 
 ## Logo
 
-The logo is a four-pointed star: soft, heavy and all in one piece. On a light ground it sits in a
-black tile; on a dark ground the white star stands on its own.
+The logo is a four-pointed star: soft, heavy and all in one piece. It is white and sits in a green
+tile, on light and dark grounds alike.
 [`scripts/logo.mjs`](../scripts/logo.mjs) holds its outline and writes the SVGs.
 
 - **Drawing** (in a box 660 wide and 952 high, centred):
@@ -16,23 +16,24 @@ black tile; on a dark ground the white star stands on its own.
   - two notches: on its other side, each arm is cut back where it meets the stem;
   - every corner is soft and nothing comes to a point;
   - it looks the same turned upside down.
-- **Tile and star** (`zagrosian-logo-dark.svg`, `zagrosian-logo-light.svg`)
-  - For light grounds, the tile: a square with corners rounded at 23%, the star cut out of it at
-    74% of its height. For dark grounds, the star alone. Both are filled with `currentColor` and
-    under 1 KB.
-  - [`Logo.astro`](../src/components/ui/Logo.astro) inlines both and shows the one that matches
-    the theme.
+- **Tile and star** (`zagrosian-logo.svg`, `zagrosian-star.svg`)
+  - The tile is a square with corners rounded at 23%. Its green runs from `#0f9d4f` at the top to
+    `#006b32` at the foot, leaning 20 degrees off upright. The white star stands in it at 74% of
+    its height.
+  - `zagrosian-logo.svg` is the whole logo as a picture; `zagrosian-star.svg` is the star alone,
+    filled with `currentColor`. Both are under 1 KB.
+  - [`Logo.astro`](../src/components/ui/Logo.astro) paints the tile in CSS and inlines the star.
 - **Lifted** (`zagrosian-logo-lifted.svg`)
-  - The star set in a block of glass, at 78% of its height, built in CSS 3D by
+  - The white star set in a block of green glass, at 78% of its height, built in CSS 3D by
     [`LiftedLogo.astro`](../src/components/home/LiftedLogo.astro).
   - Its soft shadows and inner shading are pre-rendered WebP images, because blurred box shadows
     are too costly to redraw while the block moves. Regenerate them with
     `node scripts/logo-shadows.mjs`.
 - **In use**
-  - Beside the wordmark, the tile is 2.25rem wide; the star alone stands a ninth taller than the
-    tile, so the two carry the same weight.
+  - Beside the wordmark, the tile is 2.25rem wide.
   - Keep clear space around it of at least the width of one notch, and don't show it below 16 px.
-  - Black or white only.
+  - The star is always white and the tile always this green: no other colours, and no star
+    without its tile.
 
 When the logo changes, run `node scripts/logo.mjs`, then regenerate the icons with
 `node scripts/icons.mjs` and the book's social images with `node scripts/book-share.mjs`.
@@ -53,18 +54,21 @@ The icons, `logo.png` included, are drawn from the logo's SVGs by `scripts/icons
 
 | File                                                   | Notes                                                                                                  |
 | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
-| `public/favicon.svg`                                   | The black tile on light browsers, the white star on dark ones (`prefers-color-scheme` inside the SVG)  |
-| `public/favicon-96.png`, `favicon-96-dark.png`         | PNG fallbacks, chosen with `media` queries                                                             |
-| `public/favicon.ico`                                   | 16, 32 and 48 px, the black tile. Declared as `32x32`, so Chrome prefers the SVG                       |
-| `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | White star on black to the edges, inside the maskable safe zone (`icon-512` is also `maskable`)        |
+| `public/favicon.svg`                                   | The logo, the same on light and dark browsers                                                          |
+| `public/favicon-96.png`                                | PNG fallback                                                                                           |
+| `public/favicon.ico`                                   | 16, 32 and 48 px. Declared as `32x32`, so Chrome prefers the SVG                                       |
+| `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | White star on green to the edges, inside the maskable safe zone (`icon-512` is also `maskable`)        |
 | `public/og.jpg`, `public/og/<locale>.jpg`              | The footer's scene at night as a still, with the headline; one per language, drawn by `scripts/og.mjs` |
-| `public/logo.png`                                      | The black tile with the white star, 512 px, for search engines (`logo` in the structured data)         |
-| `public/og/book.jpg`, `public/og/book-<language>.jpg`  | The open book with the white star, drawn by `scripts/book-share.mjs`                                   |
+| `public/logo.png`                                      | The logo, 512 px, for search engines (`logo` in the structured data)                                   |
+| `public/og/book.jpg`, `public/og/book-<language>.jpg`  | The open book with the logo, drawn by `scripts/book-share.mjs`                                         |
 
 ## Color
 
-The palette is black and white. The one accent is late sunlight (`--color-sun` and `--sun` in
-`global.css`), taken from photographs of Hevalo's kilims. It appears in five places:
+The palette is black and white. The logo is the one green thing: its tile, the icons made from it
+and the hero's glass block. Nothing else on the site takes that green.
+
+The one accent is late sunlight (`--color-sun` and `--sun` in `global.css`), taken from photographs
+of Hevalo's kilims. It appears in five places:
 
 - behind the hero logo;
 - behind the book;

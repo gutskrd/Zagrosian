@@ -48,24 +48,28 @@ test('shows registration details in every footer but keeps them out of crawlable
   }
 });
 
-test('favicon follows the browser color scheme', async ({ page }) => {
+test('favicon is the green tile with the white star in either color scheme', async ({ page }) => {
   const html = readFileSync(join(dist, 'index.html'), 'utf8');
   const icons = [...html.matchAll(/<link rel="icon"[^>]*>/g)].map(([link]) => link);
-  // Declared as 16x16, the black-only ICO is an exact match and Chrome prefers it over the SVG,
-  // showing a black logo on dark tab strips.
+  // Declared as 16x16, the ICO is an exact match and Chrome prefers it over the sharper SVG.
   expect(icons.find((link) => link.includes('/favicon.ico'))).toContain('sizes="32x32"');
   expect(icons.find((link) => link.includes('/favicon.svg'))).toContain('type="image/svg+xml"');
-  expect(icons.find((link) => link.includes('/favicon-96-dark.png'))).toContain('media="(prefers-color-scheme: dark)"');
+  // One picture serves light and dark tab strips, so no icon is tied to a color scheme.
+  expect(icons.filter((link) => link.includes('media='))).toEqual([]);
 
   for (const colorScheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme });
     await page.goto('/favicon.svg');
     const shown = await page.evaluate(() =>
-      [...document.querySelectorAll('path')]
-        .filter((path) => getComputedStyle(path).display !== 'none')
-        .map((path) => path.getAttribute('fill')),
+      [...document.querySelectorAll('path')].map((path) => {
+        const { display, fill } = getComputedStyle(path);
+        return display === 'none' ? 'hidden' : fill;
+      }),
     );
-    expect(shown, colorScheme).toEqual([colorScheme === 'dark' ? '#fff' : '#000']);
+    // The tile is painted with the green sweep (under the icon's own CSP), the star white.
+    expect(shown, colorScheme).toEqual(['url("#g")', 'rgb(255, 255, 255)']);
+    const greens = await page.evaluate(() => [...document.querySelectorAll('stop')].map((stop) => getComputedStyle(stop).stopColor));
+    expect(greens, colorScheme).toEqual(['rgb(15, 157, 79)', 'rgb(0, 107, 50)']);
   }
 });
 
