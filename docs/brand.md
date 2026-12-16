@@ -6,8 +6,9 @@ source changes, regenerate its outputs with the commands below.
 ## Logo
 
 The logo is a four-pointed star pressed into a seal of red wax. The seal is the logo on light and
-dark grounds alike. [`scripts/logo.mjs`](../scripts/logo.mjs) holds the star's outline and writes it
-as an SVG; [`scripts/seal.mjs`](../scripts/seal.mjs) presses it into the wax and writes the pictures.
+dark grounds alike. At the size of a mark, beside the wordmark, it is the same star in white in a
+black tile. [`scripts/logo.mjs`](../scripts/logo.mjs) holds the star's outline and writes it as an
+SVG; [`scripts/seal.mjs`](../scripts/seal.mjs) presses it into the wax and writes the pictures.
 
 - **Star** (`zagrosian-star.svg`, in a box 660 wide and 952 high, centred):
   - a cross: an upright stem 210 wide, and two arms 210 deep that reach 330 to either side;
@@ -25,13 +26,18 @@ as an SVG; [`scripts/seal.mjs`](../scripts/seal.mjs) presses it into the wax and
   - `zagrosian-seal.webp` is the seal for large sizes: 1100 by 1120 px, on nothing.
     [`SealLogo.astro`](../src/components/home/SealLogo.astro) shows it in the homepage hero.
   - `zagrosian-seal-small.webp` is cut bolder for small sizes: a larger star that stands higher,
-    without the ring and the stipple. [`Logo.astro`](../src/components/ui/Logo.astro) shows it
-    beside the wordmark.
+    without the ring and the stipple. The letter on the homepage wears it, and the book's social
+    images carry it.
   - The seal is always drawn by the script, so it is the same seal everywhere: nothing in it is
     random at run time.
+- **Mark** ([`Logo.astro`](../src/components/ui/Logo.astro))
+  - The star in white in a black tile, beside the wordmark in the header and the menu. That
+    small, the seal's star is red on red and hard to make out.
+  - The tile is 2.25rem wide with corners rounded at 23%, black (`#232323` at the top to `#000`
+    at the foot), with a soft shadow under it. The star stands 74% of the tile high.
+  - It is the same in both themes. A hairline of light inside the tile's edge keeps its shape on
+    a dark ground.
 - **In use**
-  - Beside the wordmark, the pressed disc is about 2.25rem wide; the wax around it reaches a
-    little past that.
   - Keep clear space around the wax of at least the width of its rim, and don't show it below
     16 px.
   - The seal is always this red and always lit this way: no other colours, no flat red copy of

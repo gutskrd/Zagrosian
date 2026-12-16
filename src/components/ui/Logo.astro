@@ -1,18 +1,24 @@
 ---
 /**
- * The Zagrosian logo at the size of a mark: the star pressed into a seal of red wax. It is a
- * picture (drawn by scripts/seal.mjs, in the bolder cut that still reads this small), the same in
- * both themes and inside inverted regions: the red carries on white and on black alike.
+ * The Zagrosian logo at the size of a mark, beside the wordmark in the header and the menu: the
+ * white four-pointed star in a black tile. The wax seal (SealLogo.astro) is the logo where it has
+ * room; this small, its star is red on red and hard to make out, so the mark is the star in black
+ * and white.
  *
- * `--logo-size` is the side of the mark's box. The pressed disc all but fills it; the wax around
- * the disc and the seal's soft shadow reach past it, as the hero's seal does (SealLogo.astro), so
- * the mark lines up by its disc and takes no more room in a row than the box.
+ * The star is drawn by scripts/logo.mjs and inlined, so it's sharp at any size and costs no
+ * request; the tile is painted here.
+ *
+ * The mark is the same in both themes and inside inverted regions. On a light ground the tile
+ * stands out by its black and a soft shadow; on a dark one, where it is as black as the ground, by
+ * the hairline of light around it and the white star.
+ *
+ * `--logo-size` is the side of the tile.
  *
  * Decorative next to the name, so it's aria-hidden; other attributes (such as `data-*`) go on the
  * wrapper.
  */
 import type { HTMLAttributes } from 'astro/types';
-import seal from '../../assets/brand/zagrosian-seal-small.webp?url';
+import Star from '../../assets/brand/zagrosian-star.svg';
 
 type Props = HTMLAttributes<'span'>;
 
@@ -20,30 +26,37 @@ const { class: className, ...attributes } = Astro.props;
 ---
 
 <span class:list={['logo', className]} aria-hidden="true" {...attributes}>
-  <img class="logo__wax" src={seal} width="216" height="220" alt="" decoding="async" draggable="false" />
+  <Star class="logo__star" focusable="false" />
 </span>
 
 <style>
+  /* The tile, a shade lighter at the top than at the foot, lifted off the page by a soft shadow.
+     The hairline inside its edge is what shows of it on a dark ground. Printed, it keeps its
+     black: without it the white star would have nothing to stand on. */
   .logo {
     --logo-size: 2.25rem;
 
-    position: relative;
-    display: inline-block;
+    display: inline-grid;
     flex: none;
+    place-items: center;
     width: var(--logo-size);
     height: var(--logo-size);
+    border-radius: 23%;
+    background: linear-gradient(160deg, #232323, #000);
+    box-shadow:
+      0 calc(var(--logo-size) / 12) calc(var(--logo-size) / 4.5) rgb(0 0 0 / 0.28),
+      inset 0 0 0 1px rgb(255 255 255 / 0.14),
+      inset 0 1px 0 rgb(255 255 255 / 0.1);
+    color: #fff;
     user-select: none;
+    print-color-adjust: exact;
   }
 
-  /* The picture is one and a half times the box wide, laid out from the box's corner and moved so
-     that the seal's centre is the box's centre. Printed, it stays: it is content, not a background. */
-  .logo__wax {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 150%;
-    max-width: none;
-    height: auto;
-    translate: -15.76% -13.69%;
+  /* The star stands 74% of the tile high. (Where forced colours take the tile's black away, they
+     also give the star the text colour, so it still shows.) */
+  .logo :global(.logo__star) {
+    display: block;
+    width: auto;
+    height: 74%;
   }
 </style>
