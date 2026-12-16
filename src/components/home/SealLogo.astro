@@ -9,12 +9,17 @@
  * in the middle of the box, 83% of its width across, which is where the story opens its scene from
  * (src/scripts/motion/story.ts).
  *
+ * Shown small, as on the letter, the seal wears its bolder cut over the fine one: `--seal-bold`
+ * (0 to 1) on an ancestor says how much of it. The bolder cut covers the pressed disc and the lip
+ * round it; the wax's edge and its shadow are the fine picture's in either case.
+ *
  * On the homepage it travels into the story as the page scrolls. The story drives its pose through
- * custom properties on an ancestor (`--turn` and `--tilt`); without them it faces the viewer. A
- * picture has no thickness, so it turns less than those angles ask for and partly in its own plane,
- * the way a seal is turned in the hand, and never far enough to look like a card.
+ * custom properties on an ancestor (`--turn`, `--tilt` and `--spin`); without them it faces the
+ * viewer. A picture has no thickness, so it turns less than those angles ask for and partly in its
+ * own plane, the way a seal is turned in the hand, and never far enough to look like a card.
  */
 import type { HTMLAttributes } from 'astro/types';
+import bold from '../../assets/brand/zagrosian-seal-small.webp?url';
 import seal from '../../assets/brand/zagrosian-seal.webp?url';
 
 interface Props extends HTMLAttributes<'span'> {
@@ -29,6 +34,7 @@ const label = alt ? { role: 'img' as const, 'aria-label': alt } : { 'aria-hidden
 <span class:list={['seal-logo', className]} {...label} {...attributes}>
   <span class="seal-logo__body">
     <img class="seal-logo__wax" src={seal} width="1100" height="1120" alt="" decoding="async" draggable="false" />
+    <img class="seal-logo__wax seal-logo__wax--bold" src={bold} width="216" height="220" alt="" decoding="async" draggable="false" />
   </span>
 </span>
 
@@ -41,17 +47,16 @@ const label = alt ? { role: 'img' as const, 'aria-label': alt } : { 'aria-hidden
     user-select: none;
   }
 
-  /* Pose comes from src/scripts/motion/story.ts: rotation (--turn) and lean (--tilt). */
+  /* Pose comes from src/scripts/motion/story.ts: rotation (--turn), lean (--tilt) and a turn in its
+     own plane (--spin). */
   .seal-logo__body {
     position: absolute;
     inset: 0;
-    transform: rotateX(var(--tilt, 0deg)) rotateY(calc(var(--turn, 0deg) * 0.4)) rotate(calc(var(--turn, 0deg) * -0.35));
+    transform: rotateX(var(--tilt, 0deg)) rotateY(calc(var(--turn, 0deg) * 0.4)) rotate(calc(var(--turn, 0deg) * -0.35 + var(--spin, 0deg)));
   }
 
-  /* The picture is 150% of the box wide, placed so the seal's centre (49.1% across the picture and
-     46.4% down) is the box's centre. It is laid out from the box's corner and translated into
-     place, so when story.ts lays the box out larger the picture grows from that corner with no
-     shift. */
+  /* The picture is one and a half times the box wide, laid out from the box's corner and moved so
+     that the seal's centre is the box's centre: nothing here depends on the writing direction. */
   .seal-logo__wax {
     position: absolute;
     top: 0;
@@ -62,7 +67,12 @@ const label = alt ? { role: 'img' as const, 'aria-label': alt } : { 'aria-hidden
     translate: -15.76% -13.69%;
   }
 
-  /* Print: always at rest. */
+  /* The bolder cut, faded out toward the wax's edge, which the two cuts share. */
+  .seal-logo__wax--bold {
+    opacity: var(--seal-bold, 0);
+    mask-image: radial-gradient(ellipse 36% 35.36% at 49.09% 46.43%, #000 90%, transparent);
+  }
+
   @media print {
     .seal-logo__body {
       transform: none;

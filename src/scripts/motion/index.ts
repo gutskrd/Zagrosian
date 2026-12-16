@@ -222,7 +222,7 @@ function initPointerDepth() {
 
   // The logo eases toward the pointer across the whole window. The lean uses the individual
   // `rotate` and `translate` properties so it composes with the entrance animation on `transform`.
-  // (On the homepage this is the traveling logo from story.ts.)
+  // (On the homepage this is the copy of the seal that story.ts tears off the letter.)
   const depth = document.querySelector<HTMLElement>('[data-lean]');
   const layer = depth?.firstElementChild;
   if (depth && layer instanceof HTMLElement) {
@@ -241,7 +241,7 @@ function initPointerDepth() {
       x += (targetX - x) * 0.07;
       y += (targetY - y) * 0.07;
       // Exposed as custom properties that the layer's styles map to `rotate` and `translate`
-      // (Hero.astro), so the story can fade the lean out (`--lean`) once the logo faces the viewer.
+      // (Hero.astro), so the story can fade the lean out (`--lean`) as the seal is torn off.
       layer.style.setProperty('--lean-x', x.toFixed(3));
       layer.style.setProperty('--lean-y', y.toFixed(3));
       layer.style.setProperty('--lean-angle', `${(Math.hypot(x, y) * 7).toFixed(2)}deg`);

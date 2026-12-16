@@ -1,14 +1,21 @@
 /**
- * Scroll-driven homepage story (Story.astro) and the logo's transition into it from the hero
- * (Hero.astro). The logo is the wax seal (SealLogo.astro).
+ * Scroll-driven homepage story (Story.astro) and the way into it from the hero (Hero.astro), where
+ * a letter lies closed by the logo, the wax seal (Letter.astro, Stamp.astro, SealLogo.astro).
  *
- * Once the hero scrolls away, the logo stays on screen beside the story's values while the stage is
- * pinned:
+ * As the hero scrolls away the letter is opened, fixed to the screen:
  *
- * 1. The values flip in one by one; the logo turns a step with each.
- * 2. The values exit; the logo centers and faces the viewer. Its pressed disc then opens like a
- *    window: the disc's rim becomes a round opening that grows to fill the screen, and the logo
- *    dissolves into the inverted-theme scene behind it.
+ * - the seal is torn off the flap and falls out of the screen. It does not come back;
+ * - the flap swings up on the envelope's top edge;
+ * - a blank sheet of paper slides up out of the envelope and keeps coming, its lower end never
+ *   leaving the pocket, while the view closes in on it: the envelope grows past the edges of the
+ *   screen until the sheet is all there is, in the page's colour. It has become the page.
+ *
+ * The opening ends as the story's values reach the foot of the screen. From there the page just
+ * scrolls on: the values come up it to their place, where the stage is pinned:
+ *
+ * 1. The values are read one at a time, each at full strength in its turn, then all together.
+ * 2. The values exit, and a round window opens in the middle of the screen and grows to fill it,
+ *    onto the inverted-theme scene.
  * 3. In that scene the glass sun (GlassSun.astro) rises and settles, and the motto reveals word by
  *    word.
  * 4. The scene irises closed around the sun, leaving the sun and motto in the page theme; the stage
@@ -18,16 +25,15 @@
  * measured on load and resize only; per-frame updates set transforms, opacity, custom properties
  * and a clip path through the CSSOM (CSP-safe).
  *
- * Rendering: everything animates with compositor-only transforms. From the moment the logo faces
- * the viewer it is laid out once at that size (and the sun once at its largest) and only translated
- * and scaled afterwards, with the perspective shortened proportionally, which is visually identical
- * to a larger layout. Nothing reflows during the sequence, so there is no layout shift. Layers keep
- * `will-change` and are re-rasterized (`redraw`) only when their on-screen scale crosses a sqrt(2)
- * step (`rung`), so each texture stays within 1.41x of its display size.
+ * Rendering: everything animates with compositor-only transforms. The letter and the seal are laid
+ * out once, at the size they have in the hero, and the sun once at its largest; they are only
+ * translated and scaled afterwards. Nothing reflows during the sequence, so there is no layout
+ * shift. The sun keeps `will-change` and is re-rasterized (`redraw`) only when its on-screen scale
+ * crosses a sqrt(2) step (`rung`), so its texture stays within 1.41x of its display size.
  *
  * theme-init.js reserves space for the story (`data-story`) before first paint when motion is
  * allowed; this module activates it. Without JS or with reduced motion, the story is a static
- * section and the logo stays in the hero.
+ * section and the letter stays in the hero, sealed.
  */
 
 import { clamp, mix, smoothstep } from '../utils/math';
@@ -41,20 +47,38 @@ const zoom = (from: number, to: number, t: number) => from * (to / from) ** t;
  */
 const rung = (base: number, size: number) => Math.round(2 * Math.log2(size / base));
 
-/* Timeline, as fractions of the pinned scroll range. */
-/** Start of each value's flip-in, and its duration. */
-const VALUES = [-0.02, 0.1, 0.21];
-const RISE = 0.07;
-/** All three values highlighted together, then exiting. */
+/*
+ * The letter's timeline, as fractions of the scroll from the hero to the moment the story's values
+ * reach the foot of the screen.
+ */
+/** The seal is torn off the flap and falls out of the screen. */
+const TEAR = [0.03, 0.36];
+/** The flap swings open. */
+const SWING = [0.14, 0.44];
+/** The sheet slides out, at first by this much of the envelope's height. */
+const DRAW = [0.36, 0.68];
+const DRAWN = 0.5;
+/** The view closes in on the sheet, which keeps coming, until it covers the screen: the page. */
+const GROW = [0.54, 1];
+/** The sheet in its envelope, as fractions of the envelope's width and height (Letter.astro). */
+const SHEET = { left: 0.05, top: 0.07, width: 0.9, height: 0.86 };
+/**
+ * The lowest point of the pocket's opening, likewise: its edge runs there in a V from the
+ * envelope's upper corners (scripts/letter.mjs).
+ */
+const MOUTH = 318 / 676;
+/** The seal comes toward the viewer as it is torn off, by this much of its size. */
+const NEARER = 0.16;
+
+/* The story's timeline, as fractions of the pinned scroll range. */
+/** From each of these on one value is read, it alone at full strength; and how long a turn takes. */
+const READ = [0.04, 0.13, 0.22];
+const TURN = 0.04;
+/** All three values at full strength together, then exiting. */
 const STATEMENT = 0.31;
 const LIFT = [0.38, 0.44];
-/** Logo centers and faces the viewer. */
-const FACE = [0.38, 0.46];
-/** Its disc opens into the scene: the scene fades in, and the logo out, over the first part. */
-const OPEN = [0.46, 0.58];
-const DISSOLVE = 0.06;
-/** The seal's pressed disc, as a fraction of the logo's width (SealLogo.astro). */
-const DISC = 0.83;
+/** A round window opens in the middle of the screen, onto the scene. */
+const OPEN = [0.44, 0.58];
 /** Sun rises to center, then settles above the motto. */
 const SUN = [0.57, 0.69, 0.77];
 /** Motto reveals word by word, then its translation. */
@@ -79,8 +103,10 @@ export function initStory() {
   const story = document.querySelector<HTMLElement>('[data-story-section]');
   const stage = story?.firstElementChild;
   const from = document.querySelector<HTMLElement>('[data-journey-from]');
-  const logo = from?.querySelector<HTMLElement>('.seal-logo');
+  const logo = from?.querySelector<HTMLElement>('.stamp');
+  const sealed = from?.querySelector<HTMLElement>('.letter');
   const layer = document.querySelector<HTMLElement>('[data-journey-layer]');
+  const desk = layer?.querySelector<HTMLElement>('[data-journey-letter]');
   const art = layer?.querySelector<HTMLElement>('.journey__art');
   const tilt = art?.firstElementChild;
   if (
@@ -89,7 +115,9 @@ export function initStory() {
     !(stage instanceof HTMLElement) ||
     !from ||
     !logo ||
+    !sealed ||
     !layer ||
+    !desk ||
     !art ||
     !(tilt instanceof HTMLElement)
   ) {
@@ -97,7 +125,6 @@ export function initStory() {
   }
 
   const find = (selector: string) => story.querySelector<HTMLElement>(selector);
-  const slot = find('[data-story-slot]');
   const heading = find('.story__values');
   const values = [...story.querySelectorAll<HTMLElement>('[data-story-value] > span')];
   const motto = find('[data-story-motto]');
@@ -112,18 +139,28 @@ export function initStory() {
   const translation = find('[data-story-translation]');
   const progress = find('[data-story-progress]');
   const header = document.querySelector<HTMLElement>('[data-site-header]');
-  if (!slot || !heading || !motto || !sun || !scene || !sunrise || !sunBody || !band || !glow || !progress) return;
+  if (!heading || !motto || !sun || !scene || !sunrise || !sunBody || !band || !glow || !progress) return;
 
-  // The traveling copy is decorative; the original keeps the accessible label.
+  // The copy that is torn off is decorative; the original keeps the accessible label.
   const copy = logo.cloneNode(true) as HTMLElement;
-  copy.removeAttribute('role');
-  copy.removeAttribute('aria-label');
-  copy.setAttribute('aria-hidden', 'true');
+  const named = copy.querySelector('[role="img"]');
+  named?.removeAttribute('role');
+  named?.removeAttribute('aria-label');
   tilt.append(copy);
 
-  // Measurements: viewport, the logo's hero position, the story's start and pinned length, and the
-  // logo and sun targets on the stage. The stage fills the large viewport even when mobile browser
-  // chrome collapses; its content stays within the small viewport (`view`).
+  // The copy of the letter that is opened, and its parts.
+  const envelope = sealed.cloneNode(true) as HTMLElement;
+  const part = (name: string) => envelope.querySelector<HTMLElement>(`[data-letter-${name}]`);
+  const flap = part('flap');
+  const flapOpen = part('flap-open');
+  const sheet = part('sheet');
+  const page = part('page');
+  if (!flap || !flapOpen || !sheet || !page) return;
+  desk.append(envelope);
+
+  // Measurements: viewport, the seal's and the letter's places in the hero, the story's start and
+  // pinned length, and the sun's target on the stage. The stage fills the large viewport even when
+  // mobile browser chrome collapses; its content stays within the small viewport (`view`).
   let width = 0;
   let stageHeight = 0;
   let view = 0;
@@ -131,43 +168,57 @@ export function initStory() {
   const perspective = parseFloat(getComputedStyle(art).perspective) || 1280;
   const sunPerspective = parseFloat(getComputedStyle(sunrise).perspective) || 960;
   let start = { x: 0, y: 0, size: 1 };
-  /**
-   * Scroll offset at which the hero reaches the top (below the header); the logo starts traveling
-   * there.
-   */
+  /** The letter in the hero: its corner on the page and its size. */
+  let letter = { x: 0, y: 0, width: 1, height: 1 };
+  /** Scroll offset at which the hero reaches the top (below the header); the letter opens from there. */
   let heroTop = 0;
+  /** Scroll offset at which the story's values reach the foot of the screen; the letter is open by then. */
+  let arrive = 1;
   let storyTop = 0;
   let pinned = 1;
-  let rest = { x: 0, y: 0, size: 1 };
   let sunAt = { x: 0, y: 0, size: 1 };
-  let facingSize = 1;
   let cover = 1;
   let headerHeight = 0;
   let large = 1;
+  /**
+   * The close of the letter's opening: the scale at which its sheet covers the screen, where the
+   * envelope's corner then is, and how far the sheet has come out of it by then.
+   */
+  let close = { scale: 2, x: 0, y: 0, reach: 1 };
   // Layout key from the last measure, to detect resizes that change it.
   let measuredAs = '';
 
   const measure = () => {
     width = root.clientWidth;
-    const hero = place(from);
+    const seal = place(logo);
+    letter = place(sealed);
     const top = place(stage);
-    const spot = place(slot);
+    const lines = place(heading);
     const disc = place(sun);
     stageHeight = stage.offsetHeight;
     view = stage.clientHeight - parseFloat(getComputedStyle(stage).paddingBottom);
-    start = { x: hero.x + hero.width / 2, y: hero.y + hero.width / 2, size: hero.width };
+    start = { x: seal.x + seal.width / 2, y: seal.y + seal.width / 2, size: seal.width };
     headerHeight = document.querySelector<HTMLElement>('[data-site-header]')?.offsetHeight ?? 0;
     heroTop = Math.max(0, place(from.closest<HTMLElement>('.hero') ?? from).y - headerHeight);
     storyTop = place(story).y;
     pinned = Math.max(1, story.offsetHeight - stageHeight);
-    rest = { x: spot.x - top.x + spot.width / 2, y: spot.y - top.y + spot.width / 2, size: spot.width || hero.width };
+    // The values come into view from below as the stage scrolls up to where it is pinned. The
+    // opening of the letter always has at least half a screen of scrolling.
+    arrive = Math.max(heroTop + view / 2, storyTop + lines.y - top.y - view);
     sunAt = { x: disc.x - top.x + disc.width / 2, y: disc.y - top.y + disc.height / 2, size: disc.width };
-    // Facing the viewer, the logo fills most of the shorter viewport side (and never shrinks to get
-    // there); the closing circle starts large enough to cover the stage.
-    facingSize = Math.max(rest.size * 1.15, Math.min(width, view) * 0.62);
+    // The closing circle starts large enough to cover the stage.
     cover = Math.hypot(Math.max(sunAt.x, width - sunAt.x), Math.max(sunAt.y, stageHeight - sunAt.y)) + 2;
     // Sun size at its largest, while rising.
     large = Math.min(width, view) * 0.44;
+    // The opening closes with the sheet a tenth wider than the screen, the pocket's edge and the
+    // shadow it throws just below the foot of the screen at either side, and the sheet's top edge
+    // above the screen: nothing but paper is left in view.
+    const sheetWidth = SHEET.width * letter.width;
+    const near = Math.max(1.2, (1.1 * width) / sheetWidth);
+    const side = SHEET.left * letter.width + (sheetWidth - width / near) / 2;
+    const lip = MOUTH * letter.height * ((2 * side) / letter.width) - 0.03 * letter.height;
+    const low = stageHeight - near * lip;
+    close = { scale: near, x: -near * side, y: low, reach: SHEET.top * letter.height + (low + 0.06 * stageHeight) / near };
     // Mobile browser chrome collapsing or expanding resizes the window without changing these
     // values (the stage is sized for it), so keep the current rasters instead of redrawing as the
     // user changes scroll direction.
@@ -176,14 +227,16 @@ export function initStory() {
       stageHeight,
       view,
       heroTop,
+      arrive,
       storyTop,
       pinned,
       start.x,
       start.y,
       start.size,
-      rest.x,
-      rest.y,
-      rest.size,
+      letter.x,
+      letter.y,
+      letter.width,
+      close.reach,
       sunAt.x,
       sunAt.y,
       sunAt.size,
@@ -193,8 +246,16 @@ export function initStory() {
     if (as === measuredAs) return;
     measuredAs = as;
     written.clear();
-    // Lay the sun out once, at its largest; afterwards it is only translated and scaled.
+    // Lay the sun out once, at its largest; afterwards it is only translated and scaled. The same
+    // goes for the seal, at the size it is nearest the viewer, and for the letter, at the size it
+    // has in the hero, with a sheet as long as it will show and a little longer, so that its end
+    // stays well inside the envelope.
     style(sunrise, 'width', `${large.toFixed(2)}px`, 'sun-w');
+    style(art, 'width', `${(start.size * (1 + NEARER)).toFixed(2)}px`, 'art-w');
+    style(art, 'height', `${(start.size * (1 + NEARER)).toFixed(2)}px`, 'art-h');
+    style(desk, 'width', `${letter.width.toFixed(2)}px`, 'letter-w');
+    const longest = Math.max(close.reach, DRAWN * letter.height);
+    style(sheet, 'height', `${((SHEET.height + 0.1) * letter.height + longest).toFixed(2)}px`, 'sheet-h');
     drawn.clear();
   };
 
@@ -223,43 +284,68 @@ export function initStory() {
     const middleX = width / 2;
     const middleY = view / 2;
 
-    // --- Logo ---
-    // Hero -> beside the values -> center, facing the viewer -> opens into the scene. If content
-    // precedes the hero, the logo scrolls up with it until the hero reaches the top.
-    const glide = smoothstep(heroTop, storyTop, scroll);
-    const risen = VALUES.map((at) => smoothstep(at, at + RISE, q));
-    const turned = risen.reduce((sum, value) => sum + value, 0);
-    const faced = smoothstep(FACE[0], FACE[1], q);
-    const opened = smoothstep(OPEN[0], OPEN[1], q);
+    // --- Letter ---
+    // It lies where the hero shows it and is opened as the hero scrolls away. If content precedes
+    // the hero, it scrolls up with it until the hero reaches the top.
+    const way = clamp((scroll - heroTop) / Math.max(1, arrive - heroTop));
+    const tear = clamp((way - TEAR[0]) / (TEAR[1] - TEAR[0]));
+    const swung = smoothstep(SWING[0], SWING[1], way);
+    const pulled = smoothstep(DRAW[0], DRAW[1], way);
+    const grown = smoothstep(GROW[0], GROW[1], way);
 
-    let x = mix(start.x, rest.x, glide);
-    let y = mix(start.y - Math.min(scroll, heroTop), rest.y, glide);
-    let size = mix(start.size, rest.size, glide);
-    // At rest the seal faces the viewer; these are the angles SealLogo.astro turns it by.
-    let pitch = -turned * 2;
-    let yaw = turned * 14;
-    x = mix(x, middleX, faced);
-    y = mix(y, middleY, faced);
-    size = mix(size, facingSize, faced);
-    pitch = mix(pitch, 0, faced);
-    yaw = mix(yaw, 0, faced);
-    // As its disc opens into the scene, the logo settles back a little behind the growing window.
-    size *= mix(1, 0.9, opened);
+    const rise = DRAWN * letter.height;
+    // Where the envelope reaches below the screen, as it does under the text on a phone, it first
+    // comes up into view. It moves down as it opens if the sheet would otherwise slide up under
+    // the header, as far as the screen has room below it.
+    const hidden = Math.max(0, letter.y - Math.min(scroll, heroTop) + 1.06 * letter.height - view);
+    const letterTop = letter.y - Math.min(scroll, heroTop) - hidden * smoothstep(0, SWING[0] + 0.1, way);
+    const needed = headerHeight + 16 + rise - SHEET.top * letter.height - letterTop;
+    const room = view - 12 - letter.height - letterTop;
+    const letterX = letter.x;
+    const letterY = letterTop + swung * clamp(needed, 0, Math.max(0, room));
+    // Open, the sheet covers the screen in the page's colour, so the letter can go unseen.
+    const open = way < 1;
+    layer.toggleAttribute('data-hidden', !open);
+    if (open) {
+      // The view closes in: the letter grows about the one point of it that the close leaves where
+      // it is, so the envelope leaves by the foot of the screen and takes the sheet's end with it.
+      const scale = zoom(1, close.scale, grown);
+      const still = (1 - scale) / (close.scale - 1);
+      style(
+        desk,
+        'transform',
+        `translate3d(${(letterX + (letterX - close.x) * still).toFixed(2)}px, ${(letterY + (letterY - close.y) * still).toFixed(2)}px, 0) scale(${scale.toFixed(4)})`,
+        'letter-t',
+      );
+      // The flap turns on the envelope's top edge: its outside shows until it stands on its edge,
+      // its inside from there on.
+      const angle = swung * 180;
+      const depth = (letter.width * 2.4).toFixed(0);
+      style(flap, 'visibility', angle < 90 ? '' : 'hidden', 'flap-v');
+      style(flapOpen, 'visibility', angle < 90 ? '' : 'visible', 'flap-open-v');
+      style(flap, 'transform', `perspective(${depth}px) rotateX(${Math.min(angle, 90).toFixed(2)}deg)`, 'flap-t');
+      style(flapOpen, 'transform', `perspective(${depth}px) rotateX(${(Math.max(angle, 90) - 180).toFixed(2)}deg)`, 'flap-open-t');
+      // The sheet slides up out of the envelope and keeps coming as the view closes in, until its
+      // top edge has left the screen. It takes the page's colour on the way.
+      const out = mix(pulled * rise, Math.max(close.reach, rise), grown);
+      style(sheet, 'transform', `translate3d(0, ${(-out).toFixed(2)}px, 0)`, 'sheet-t');
+      style(page, 'opacity', smoothstep(GROW[0] + 0.08, GROW[1] - 0.06, way).toFixed(3), 'page-o');
+    } else {
+      // The opened flap is shown by name, which would show through the hidden letter around it.
+      style(flapOpen, 'visibility', '', 'flap-open-v');
+    }
 
-    const inScene = smoothstep(OPEN[0], OPEN[0] + DISSOLVE, q);
-    const traveling = opened < 1;
-    // While rotating, lay out at the current size; once facing the viewer, lay out at the facing
-    // size and scale from there with proportionally shorter perspective (see the header). The
-    // pointer lean's pixel offsets are multiplied by the same factor so they render unchanged when
-    // scaled.
-    const facing = q >= FACE[0];
-    const box = facing ? facingSize : size;
-    if (traveling) {
-      style(art, 'width', `${box.toFixed(2)}px`, 'art-w');
-      style(art, 'height', `${box.toFixed(2)}px`, 'art-h');
-      style(art, '--grow', facing ? (facingSize / rest.size).toFixed(4) : '1', 'art-grow');
-      if (facing) redraw(art, rung(facingSize, size));
-      else drawn.delete(art);
+    // --- Seal ---
+    // Torn off, it comes away from the flap toward the viewer, its lower edge first, then falls
+    // out by the foot of the screen, turning as it goes. It is not shown again.
+    const lifted = smoothstep(0, 0.3, tear);
+    const fallen = clamp((tear - 0.12) / 0.88) ** 2;
+    const size = start.size * (1 + NEARER * lifted);
+    const box = start.size * (1 + NEARER);
+    const x = letterX + start.x - letter.x + 0.12 * letter.width * fallen;
+    const y = mix(letterY + start.y - letter.y - 0.05 * letter.height * lifted, stageHeight + size, fallen);
+    style(art, 'visibility', tear < 1 ? '' : 'hidden', 'art-v');
+    if (tear < 1) {
       style(art, 'perspective', `${((perspective * box) / size).toFixed(1)}px`, 'art-p');
       style(
         art,
@@ -267,52 +353,38 @@ export function initStory() {
         `translate3d(${(x - box / 2).toFixed(2)}px, ${(y - box / 2).toFixed(2)}px, 0) scale(${(size / box).toFixed(4)})`,
         'art-t',
       );
-      style(layer, '--tilt', `${pitch.toFixed(2)}deg`);
-      style(layer, '--turn', `${yaw.toFixed(2)}deg`);
-      style(layer, '--lean', (1 - faced).toFixed(3));
-      // Face-on and flat by now, so fading the perspective root doesn't flatten anything visible.
-      style(art, 'opacity', (1 - smoothstep(OPEN[0] + 0.01, OPEN[0] + 0.01 + DISSOLVE, q)).toFixed(3), 'art-o');
+      // These are the angles SealLogo.astro turns the seal by.
+      style(layer, '--tilt', `${(lifted * 18).toFixed(2)}deg`);
+      style(layer, '--turn', `${(fallen * 20).toFixed(2)}deg`);
+      style(layer, '--spin', `${(-6 * lifted - 38 * fallen).toFixed(2)}deg`);
+      style(layer, '--lean', (1 - lifted).toFixed(3));
     }
-    layer.toggleAttribute('data-hidden', !traveling);
-    layer.toggleAttribute('data-facing', facing && traveling);
 
     // --- Values ---
-    // Each flips in from behind its mask; the newest is highlighted and the others dimmed, until
-    // all three highlight together and exit.
+    // They come up the page with the scroll. Pinned, each is read in its turn: the others are
+    // dimmed while it is, until all three stand together and exit.
+    const read = READ.map((at) => smoothstep(at, at + TURN, q));
     const together = smoothstep(STATEMENT, STATEMENT + 0.03, q);
     values.forEach((value, index) => {
-      const next = index < VALUES.length - 1 ? risen[index + 1] : 0;
-      const opacity = mix(1, 0.26, next * (1 - together));
-      const down = 1 - risen[index];
-      style(value, 'transform', `translate3d(0, ${(down * 100).toFixed(2)}%, 0) rotateX(${(down * -70).toFixed(2)}deg)`, `value-t${index}`);
-      style(value, 'opacity', opacity.toFixed(3), `value-o${index}`);
+      const early = index > 0 ? read[0] * (1 - read[index]) : 0;
+      const late = index < READ.length - 1 ? read[index + 1] : 0;
+      style(value, 'opacity', mix(1, 0.26, Math.max(early, late) * (1 - together)).toFixed(3), `value-o${index}`);
     });
     const lift = smoothstep(LIFT[0], LIFT[1], q);
     style(heading, 'transform', `translate3d(0, ${(-lift * 6).toFixed(2)}vh, 0)`, 'heading-t');
     style(heading, 'opacity', (1 - lift).toFixed(3), 'heading-o');
 
-    // --- Scene: opened from the logo's disc, then the sun and motto, then the iris. ---
-    // The window starts as the disc's rim, a circle (the logo facing the viewer, centered), and
-    // grows to the stage, squaring off as it goes.
-    const half = (facingSize * DISC) / 2;
-    const frame = {
-      top: mix(middleY - half, 0, opened),
-      right: mix(width - middleX - half, 0, opened),
-      bottom: mix(stageHeight - middleY - half, 0, opened),
-      left: mix(middleX - half, 0, opened),
-      round: mix(half, 0, opened),
-    };
+    // --- Scene: a round window from the middle of the screen, then the sun and motto, then the
+    // iris. ---
+    const opened = smoothstep(OPEN[0], OPEN[1], q);
+    const wide = (Math.hypot(Math.max(middleX, width - middleX), Math.max(middleY, stageHeight - middleY)) + 2) * opened;
     const closing = smoothstep(IRIS[0], IRIS[1], q);
     const radius = mix(cover, 0, closing);
-    const inView = inScene > 0 && q < IRIS[1];
+    const inView = opened > 0 && q < IRIS[1];
     shown(scene, inView, 'scene');
-    style(scene, 'opacity', inScene.toFixed(3), 'scene-o');
     let clip = '';
     if (closing > 0) clip = `circle(${radius.toFixed(1)}px at ${sunAt.x.toFixed(1)}px ${sunAt.y.toFixed(1)}px)`;
-    else if (opened < 1) {
-      const { top, right, bottom, left, round } = frame;
-      clip = `inset(${top.toFixed(1)}px ${right.toFixed(1)}px ${bottom.toFixed(1)}px ${left.toFixed(1)}px round ${round.toFixed(1)}px)`;
-    }
+    else if (opened < 1) clip = `circle(${wide.toFixed(1)}px at ${middleX.toFixed(1)}px ${middleY.toFixed(1)}px)`;
     style(scene, 'clip-path', clip, 'scene-clip');
     shown(motto, q >= IRIS[0] - 0.02, 'motto');
 
@@ -372,11 +444,12 @@ export function initStory() {
     const bar = progress.parentElement as HTMLElement;
     style(progress, 'transform', `scaleX(${clamp(q).toFixed(4)})`, 'progress');
     style(bar, 'opacity', q > 0 && q < 1 ? '1' : '0', 'progress-o');
-    // The scene is behind the header once the window reaches it, until the iris passes it again.
-    const coversTop = closing > 0 ? radius > sunAt.y : frame.top < headerHeight / 2;
-    const coversBottom = closing > 0 ? radius > view - sunAt.y : stageHeight - frame.bottom > view - 8;
-    bar.toggleAttribute('data-inverse', inView && inScene >= 0.5 && coversBottom);
-    header?.toggleAttribute('data-inverse', inView && inScene >= 0.5 && coversTop);
+    // The scene is behind the header once the window has grown past both its ends, until the iris
+    // passes it again; likewise the bar at the foot of the stage.
+    const coversTop = closing > 0 ? radius > sunAt.y : wide > Math.hypot(middleX, middleY - headerHeight / 2);
+    const coversBottom = closing > 0 ? radius > view - sunAt.y : wide > Math.hypot(middleX, view - 8 - middleY);
+    bar.toggleAttribute('data-inverse', inView && coversBottom);
+    header?.toggleAttribute('data-inverse', inView && coversTop);
   };
 
   let queued = false;

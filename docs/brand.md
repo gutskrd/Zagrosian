@@ -43,6 +43,37 @@ When the star changes, run `node scripts/logo.mjs`. Then, or when the seal chang
 `node scripts/seal.mjs`, regenerate the icons with `node scripts/icons.mjs` and the book's social
 images with `node scripts/book-share.mjs`.
 
+## Letter
+
+On the homepage the seal closes a letter: a classic envelope seen from its flap side, with the
+seal on the tip of the flap ([`Letter.astro`](../src/components/home/Letter.astro),
+[`Stamp.astro`](../src/components/home/Stamp.astro)). As the page arrives, a stamper presses a drop
+of wax into the seal. As the page scrolls, the seal is torn off and falls out of the screen, the
+flap opens, and a sheet of paper comes out and becomes the page, which then scrolls on to the next
+part ([`motion/story.ts`](../src/scripts/motion/story.ts)).
+
+- **Seal**
+  - Once torn off it does not come back: further down the page the logo is only in the header.
+- **Envelope** (`src/assets/letter/back.webp`, `pocket.webp`, `flap.webp`, `flap-open.webp`)
+  - Cream paper, 960 by 676 (the proportions of a C6), lit from the upper left as the seal is.
+  - Drawn in layers by [`scripts/letter.mjs`](../scripts/letter.mjs), so that it can be opened.
+- **Sheet**
+  - Blank: nothing is written or drawn on it.
+  - It never shows where it ends. It is the page to be, so it only ever comes further out of the
+    envelope, and its lower end stays in the pocket until the envelope has left the screen.
+  - It takes the page's colour as it covers the screen: light in the light theme, dark in the
+    dark one.
+- **Stamper** (`stamper.webp`, `stamper-shadow.webp`)
+  - A brass die on a turned walnut handle, modelled and lit by
+    [`scripts/stamper.mjs`](../scripts/stamper.mjs) (it takes about half a minute).
+- **Wax drop** (`src/assets/brand/zagrosian-wax.webp`)
+  - The seal's wax before it is pressed, drawn by `scripts/seal.mjs`.
+- The wax is never shown faded, tinted or half transparent: a thinned red reads as pink. The drop
+  wells up at full strength and changes into the seal in one step, under the die.
+
+Regenerate the envelope with `node scripts/letter.mjs` and the stamper with
+`node scripts/stamper.mjs`.
+
 ## Footer landscape
 
 The mountains, clouds and meadow in `src/assets/landscape/` are drawn in code; the galloping horse
