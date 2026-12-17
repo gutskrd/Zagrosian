@@ -215,64 +215,6 @@ function contentsTracker(content: HTMLElement, links: HTMLAnchorElement[]): Scro
   };
 }
 
-// --- Pointer depth: with a mouse, the hero logo leans toward the pointer ---
-
-function initPointerDepth() {
-  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-
-  // The logo eases toward the pointer across the whole window. The lean uses the individual
-  // `rotate` and `translate` properties so it composes with the entrance animation on `transform`.
-  // (On the homepage this is the copy of the seal that story.ts tears off the letter.)
-  const depth = document.querySelector<HTMLElement>('[data-lean]');
-  const layer = depth?.firstElementChild;
-  if (depth && layer instanceof HTMLElement) {
-    let targetX = 0;
-    let targetY = 0;
-    let x = 0;
-    let y = 0;
-    let running = false;
-    let inView = true;
-
-    new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-    }).observe(depth);
-
-    const step = () => {
-      x += (targetX - x) * 0.07;
-      y += (targetY - y) * 0.07;
-      // Exposed as custom properties that the layer's styles map to `rotate` and `translate`
-      // (Hero.astro), so the story can fade the lean out (`--lean`) as the seal is torn off.
-      layer.style.setProperty('--lean-x', x.toFixed(3));
-      layer.style.setProperty('--lean-y', y.toFixed(3));
-      layer.style.setProperty('--lean-angle', `${(Math.hypot(x, y) * 7).toFixed(2)}deg`);
-      if (Math.abs(targetX - x) + Math.abs(targetY - y) > 0.002) requestAnimationFrame(step);
-      else running = false;
-    };
-    const start = () => {
-      if (!running) {
-        running = true;
-        requestAnimationFrame(step);
-      }
-    };
-
-    window.addEventListener(
-      'pointermove',
-      (event) => {
-        if (!inView || event.pointerType !== 'mouse') return;
-        targetX = clamp((event.clientX / window.innerWidth) * 2 - 1, -1, 1);
-        targetY = clamp((event.clientY / window.innerHeight) * 2 - 1, -1, 1);
-        start();
-      },
-      { passive: true },
-    );
-    document.documentElement.addEventListener('pointerleave', () => {
-      targetX = 0;
-      targetY = 0;
-      start();
-    });
-  }
-}
-
 export function initMotion() {
   const effects: ScrollEffect[] = [];
 
@@ -300,7 +242,6 @@ export function initMotion() {
       effects.push(highlight(heading));
     }
 
-    initPointerDepth();
     initStory();
   }
 
