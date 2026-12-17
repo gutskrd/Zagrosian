@@ -22,7 +22,7 @@ export const shareImageOf = (lang) => join(root, 'public/og', lang === 'en' ? 'b
 
 /** Draws the social image of each edition ({ lang, dir }) from its installed pages. */
 export async function drawShareImages(editions) {
-  const seal = (await readFile(join(root, 'src/assets/brand/zagrosian-seal-small.webp'))).toString('base64');
+  const seal = (await readFile(join(root, 'src/assets/brand/zagrosian-seal.webp'))).toString('base64');
   const logo = `<img class="logo" src="data:image/webp;base64,${seal}" alt="">`;
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 2 });
