@@ -17,17 +17,19 @@ SVG; [`scripts/seal.mjs`](../scripts/seal.mjs) presses it into the wax and write
   - two notches: on its other side, each arm is cut back where it meets the stem;
   - every corner is soft and nothing comes to a point;
   - it looks the same turned upside down.
-- **Seal** (`zagrosian-seal.webp`, `zagrosian-seal-small.webp`)
+- **Seal** (`zagrosian-seal.webp`)
   - A blob of wax (`#7a1620` before the light falls on it) with an uneven, rounded edge. The stamp
-    has pressed a disc into it, with a lip squeezed up around the disc and a thin ridge ring just
-    inside. The star stands up from the disc's floor, and the floor around it is finely stippled.
+    has pressed a disc into it, with a lip squeezed up around the disc. The star stands up from
+    the disc's floor.
   - It is modelled as heights and lit from the upper left, with a weaker light from the lower
     right. It throws a soft shadow down and to the right.
-  - `zagrosian-seal.webp` is the seal for large sizes: 1100 by 1120 px, on nothing.
-    [`SealLogo.astro`](../src/components/home/SealLogo.astro) shows it in the homepage hero.
-  - `zagrosian-seal-small.webp` is cut bolder for small sizes: a larger star that stands higher,
-    without the ring and the stipple. The letter on the homepage wears it, and the book's social
-    images carry it.
+  - It has two cuts. The fine one has a thin ridge ring just inside the lip and a fine stipple on
+    the floor around the star; it is for pictures some hundreds of pixels across (`logo.png`,
+    `icon-512.png`). The bold one has a larger star that stands higher, without the ring and the
+    stipple; it is what reads at smaller sizes.
+  - `zagrosian-seal.webp` is the bold cut on nothing, 660 by 672 px.
+    [`SealLogo.astro`](../src/components/home/SealLogo.astro) shows it on the letter in the
+    homepage hero, and the book's social images carry it.
   - The seal is always drawn by the script, so it is the same seal everywhere: nothing in it is
     random at run time.
 - **Mark** ([`Logo.astro`](../src/components/ui/Logo.astro))
@@ -53,13 +55,15 @@ images with `node scripts/book-share.mjs`.
 
 On the homepage the seal closes a letter: a classic envelope seen from its flap side, with the
 seal on the tip of the flap ([`Letter.astro`](../src/components/home/Letter.astro),
-[`Stamp.astro`](../src/components/home/Stamp.astro)). As the page arrives, a stamper presses a drop
-of wax into the seal. As the page scrolls, the seal is torn off and falls out of the screen, the
-flap opens, and a sheet of paper comes out and becomes the page, which then scrolls on to the next
-part ([`motion/story.ts`](../src/scripts/motion/story.ts)).
+[`SealLogo.astro`](../src/components/home/SealLogo.astro)). As the page scrolls, the seal is torn
+off and falls out of the screen, the flap opens, and a sheet of paper comes out and becomes the
+page, which then scrolls on to the next part
+([`motion/story.ts`](../src/scripts/motion/story.ts)).
 
 - **Seal**
+  - It lies on the letter as the page arrives: nothing presses it there, and no tool is shown.
   - Once torn off it does not come back: further down the page the logo is only in the header.
+  - The wax is never shown faded, tinted or half transparent: a thinned red reads as pink.
 - **Envelope** (`src/assets/letter/back.webp`, `pocket.webp`, `flap.webp`, `flap-open.webp`)
   - Cream paper, 960 by 676 (the proportions of a C6), lit from the upper left as the seal is.
   - Drawn in layers by [`scripts/letter.mjs`](../scripts/letter.mjs), so that it can be opened.
@@ -69,19 +73,8 @@ part ([`motion/story.ts`](../src/scripts/motion/story.ts)).
     envelope, and its lower end stays in the pocket until the envelope has left the screen.
   - It takes the page's colour as it covers the screen: light in the light theme, dark in the
     dark one.
-- **Stamper** (`stamper.webp`, `stamper-shadow.webp`)
-  - A brass die on a turned walnut handle, modelled and lit by
-    [`scripts/stamper.mjs`](../scripts/stamper.mjs) (it takes about half a minute).
-  - It belongs to the sealed letter. Where the seal is gone, over the open letter and on the rest
-    of the page, neither it nor the drop is shown, even to a visitor who gets there while it is
-    still pressing.
-- **Wax drop** (`src/assets/brand/zagrosian-wax.webp`)
-  - The seal's wax before it is pressed, drawn by `scripts/seal.mjs`.
-- The wax is never shown faded, tinted or half transparent: a thinned red reads as pink. The drop
-  wells up at full strength and changes into the seal in one step, under the die.
 
-Regenerate the envelope with `node scripts/letter.mjs` and the stamper with
-`node scripts/stamper.mjs`.
+Regenerate the envelope with `node scripts/letter.mjs`.
 
 ## Footer landscape
 

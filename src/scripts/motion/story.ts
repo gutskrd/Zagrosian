@@ -1,6 +1,6 @@
 /**
  * Scroll-driven homepage story (Story.astro) and the way into it from the hero (Hero.astro), where
- * a letter lies closed by the logo, the wax seal (Letter.astro, Stamp.astro, SealLogo.astro).
+ * a letter lies closed by the logo, the wax seal (Letter.astro, SealLogo.astro).
  *
  * As the hero scrolls away the letter is opened, fixed to the screen:
  *
@@ -102,7 +102,7 @@ export function initStory() {
   const story = document.querySelector<HTMLElement>('[data-story-section]');
   const stage = story?.firstElementChild;
   const from = document.querySelector<HTMLElement>('[data-journey-from]');
-  const logo = from?.querySelector<HTMLElement>('.stamp');
+  const logo = from?.querySelector<HTMLElement>('.seal-logo');
   const sealed = from?.querySelector<HTMLElement>('.letter');
   const layer = document.querySelector<HTMLElement>('[data-journey-layer]');
   const desk = layer?.querySelector<HTMLElement>('[data-journey-letter]');
@@ -141,9 +141,8 @@ export function initStory() {
 
   // The copy that is torn off is decorative; the original keeps the accessible label.
   const copy = logo.cloneNode(true) as HTMLElement;
-  const named = copy.querySelector('[role="img"]');
-  named?.removeAttribute('role');
-  named?.removeAttribute('aria-label');
+  copy.removeAttribute('role');
+  copy.removeAttribute('aria-label');
   tilt.append(copy);
 
   // The copy of the letter that is opened, and its parts.
@@ -266,31 +265,6 @@ export function initStory() {
     element.style.setProperty(name, value);
   };
 
-  // The stamper presses the seal once, as the page arrives (Stamp.astro). A seal that is being torn
-  // off is no longer being pressed: if the visitor scrolls on before the stamping is over, it ends
-  // there and then, for good. The wax is the pressed seal at once, as it is never shown half there;
-  // the stamper and its shadow, if they are in sight, fade where they are rather than vanish.
-  let stamped = false;
-  const endStamping = () => {
-    if (stamped) return;
-    stamped = true;
-    const tools = [...art.querySelectorAll<HTMLElement>('.stamp__tool')].map((tool) => ({ tool, was: getComputedStyle(tool) }));
-    const fades = tools
-      .filter(({ was }) => was.visibility === 'visible' && Number(was.opacity) > 0)
-      .map(({ tool, was }) => ({ tool, opacity: was.opacity, transform: was.transform }));
-    layer.setAttribute('data-stamped', '');
-    for (const { tool, opacity, transform } of fades) {
-      // Shown by `inherit`, as in Stamp.astro, so that they go unseen with the seal if it is hidden.
-      tool.animate(
-        [
-          { visibility: 'inherit', opacity, transform },
-          { visibility: 'inherit', opacity: 0, transform },
-        ],
-        { duration: 220, easing: 'ease-out' },
-      );
-    }
-  };
-
   // Last rung each layer was rasterized at. On a rung change (or first sight), `will-change` is
   // dropped for one frame so the compositor re-rasterizes at the current size, then restored for
   // the motion.
@@ -362,7 +336,6 @@ export function initStory() {
     // --- Seal ---
     // Torn off, it comes away from the flap toward the viewer, its lower edge first, then falls
     // out by the foot of the screen, turning as it goes. It is not shown again.
-    if (tear > 0) endStamping();
     const lifted = smoothstep(0, 0.3, tear);
     const fallen = clamp((tear - 0.12) / 0.88) ** 2;
     const size = start.size * (1 + NEARER * lifted);

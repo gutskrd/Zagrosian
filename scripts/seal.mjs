@@ -1,11 +1,12 @@
-// Draws the Zagrosian logo as it is shown: the star pressed into a seal of red wax. It writes, in
-// src/assets/brand/:
+// Draws the Zagrosian logo as it is shown: the star pressed into a seal of red wax. It writes
+// src/assets/brand/zagrosian-seal.webp, the seal and its soft shadow on nothing, which closes the
+// letter on the homepage (SealLogo.astro). The icons and the social images are drawn from the same
+// seal by their own scripts, which import it from here.
 //
-// - zagrosian-seal.webp: the seal and its soft shadow on nothing, for the homepage hero;
-// - zagrosian-seal-small.webp: the seal cut bolder (a larger star that stands higher, and no fine
-//   detail), which is what still reads at the size of the header mark;
-// - zagrosian-wax.webp: the same wax before the stamp comes down, a smooth drop, for the moment on
-//   the homepage when the seal is pressed (Stamp.astro).
+// The seal has two cuts. The fine one, with a ridge ring and a stipple on the floor round the
+// star, is for pictures some hundreds of pixels across. The bold one, a larger star that stands
+// higher and no fine detail, is what still reads at the size the seal has on the letter and in an
+// icon.
 //
 // The seal is modelled as heights and lit from the upper left, with a weaker light from the lower
 // right:
@@ -103,10 +104,9 @@ async function starMask(d, height, softness) {
  *
  * - `bold`: the cut for small sizes;
  * - `shadow`: whether the seal throws its soft shadow (down and to the right) on the nothing
- *   around it;
- * - `fresh`: the wax before it is stamped: a smaller, taller drop with nothing pressed into it.
+ *   around it.
  */
-export async function drawSeal({ bold = false, shadow = true, fresh = false } = {}) {
+export async function drawSeal({ bold = false, shadow = true } = {}) {
   const d = (await readFile(join(brand, 'zagrosian-star.svg'), 'utf8')).match(/ d="([^"]+)"/)[1];
   const disc = bold ? 326 : SEAL.disc;
   const ring = bold ? 0 : 268;
@@ -131,22 +131,12 @@ export async function drawSeal({ bold = false, shadow = true, fresh = false } = 
       const dx = x - CX - 0.416;
       const dy = y - CY + 0.056;
       const out = Math.hypot(dx, dy);
-      // Unpressed, the drop has not spread yet: it is four fifths as wide.
-      const reach = edge(Math.atan2(dy, dx)) * (fresh ? 0.8 : 1);
-      const depth = reach - out;
+      const depth = edge(Math.atan2(dy, dx)) - out;
       if (depth <= 0) continue;
       const i = y * W + x;
       const sx = x + SHEET[0];
       const sy = y + SHEET[1];
       inside[i] = Math.min(1, depth / 2);
-      if (fresh) {
-        // A drop: its edge rounds over 110 pixels, and it domes gently to the middle.
-        height[i] =
-          58 * (depth >= 110 ? 1 : Math.sqrt(1 - (1 - depth / 110) ** 2)) +
-          46 * (1 - (out / reach) ** 2) +
-          2.4 * swell(sx, sy) * smooth(0, 60, depth);
-        continue;
-      }
       // The blob's rounded edge is a quarter circle 66 wide.
       let z = 62 * (depth >= 66 ? 1 : Math.sqrt(1 - (1 - depth / 66) ** 2));
       // The lip squeezed up around the stamp, and the swell across the wax.
@@ -211,12 +201,9 @@ export async function drawSeal({ bold = false, shadow = true, fresh = false } = 
 export const sealImage = async (options) => sharp(await drawSeal(options), { raw: { width: W, height: H, channels: 4 } });
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  await (await sealImage()).webp({ quality: 90, alphaQuality: 100, effort: 6 }).toFile(join(brand, 'zagrosian-seal.webp'));
-  // The header shows it 54 CSS pixels wide; four times that keeps it sharp on dense screens.
-  const small = await (await sealImage({ bold: true })).png().toBuffer();
-  await sharp(small).resize(216).webp({ quality: 92, alphaQuality: 100, effort: 6 }).toFile(join(brand, 'zagrosian-seal-small.webp'));
-  // The drop is smooth and shown small, so a third of the size is enough.
-  const drop = await (await sealImage({ fresh: true })).png().toBuffer();
-  await sharp(drop).resize(400).webp({ quality: 88, alphaQuality: 100, effort: 6 }).toFile(join(brand, 'zagrosian-wax.webp'));
-  console.log('src/assets/brand/: zagrosian-seal.webp, zagrosian-seal-small.webp, zagrosian-wax.webp');
+  // On the letter the seal is at most 220 CSS pixels wide, as it comes off the flap: three times
+  // that keeps it sharp on the densest screens.
+  const bold = await (await sealImage({ bold: true })).png().toBuffer();
+  await sharp(bold).resize(660).webp({ quality: 88, alphaQuality: 100, effort: 6 }).toFile(join(brand, 'zagrosian-seal.webp'));
+  console.log('src/assets/brand/zagrosian-seal.webp');
 }

@@ -2,7 +2,7 @@
 import { i18n } from '../../i18n';
 import Cta from '../ui/Cta.astro';
 import Letter from './Letter.astro';
-import Stamp from './Stamp.astro';
+import SealLogo from './SealLogo.astro';
 
 const { t } = i18n(Astro.url);
 
@@ -35,10 +35,10 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
       </div>
     </div>
 
-    <figure class="hero__mark intro" data-journey-from>
+    <figure class="hero__mark" data-journey-from>
       <div class="hero__art">
         <Letter class="hero__letter" />
-        <Stamp class="hero__stamp" alt={t.hero.logoAlt} />
+        <SealLogo class="hero__seal" alt={t.hero.logoAlt} />
       </div>
     </figure>
   </div>
@@ -169,9 +169,9 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
   }
 
   /* The letter, sealed. The figure's box is a square: the envelope is wider than it and reaches
-     past its sides, and the seal sits on the tip of the flap, a good third of the box wide and in
-     its bolder cut, which reads at that size. Both are laid out from the box's corner by
-     percentages, so they keep their places at every size and in either writing direction. */
+     past its sides, and the seal sits on the tip of the flap, a good third of the box wide. Both
+     are laid out from the box's corner by percentages, so they keep their places at every size
+     and in either writing direction. */
   .hero__mark {
     position: relative;
     justify-self: center;
@@ -195,9 +195,7 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
     width: 132%;
   }
 
-  .hero__mark :global(.hero__stamp) {
-    --seal-bold: 1;
-
+  .hero__mark :global(.hero__seal) {
     position: absolute;
     top: 25%;
     left: 32%;
@@ -211,9 +209,6 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
      letter opens and its sheet becomes the page (`data-hidden` from then on). With a mouse the
      seal leans toward the pointer while it is on the letter (motion/index.ts). */
   .journey {
-    /* On the letter the seal wears its bolder cut (SealLogo.astro). */
-    --seal-bold: 1;
-
     display: none;
     /* Always LTR: it's artwork positioned from the left by story.ts. */
     direction: ltr;
@@ -307,7 +302,7 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
       top: 3.5%;
     }
 
-    .hero__mark :global(.hero__stamp) {
+    .hero__mark :global(.hero__seal) {
       top: 40.5%;
     }
   }
@@ -341,11 +336,18 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
       animation-delay: 0.4s;
     }
 
-    /* (On the letter inside its holder, not on the holder: story.ts moves that one.) */
-    .hero__mark,
-    .journey__letter > :global(.letter),
+    /* The letter comes into focus as it rises into place, and then the seal is set on it. The wax
+       is never faded in, alone or with the letter: half transparent, its red is a pale one. It
+       grows from its middle at full strength instead. (The letter is animated inside its holder,
+       not the holder itself: story.ts moves that one.) */
+    .hero__mark :global(.hero__letter),
+    .journey__letter > :global(.letter) {
+      animation: letter-in 1.4s var(--ease-out) 0.3s backwards;
+    }
+
+    .hero__mark :global(.hero__seal),
     .journey__tilt {
-      animation: logo-in 1.4s var(--ease-out) 0.3s backwards;
+      animation: seal-in 0.8s var(--ease-out) 0.85s backwards;
     }
 
     /* On the homepage the header enters with everything else, so nothing is ever shown in the
@@ -359,7 +361,8 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
      entrance plays once, complete. */
   :global(:root[data-entrance='waiting']) .hero__line > span,
   :global(:root[data-entrance='waiting']) .intro,
-  :global(:root[data-entrance='waiting']) .hero__mark,
+  :global(:root[data-entrance='waiting']) .hero__mark :global(.hero__letter),
+  :global(:root[data-entrance='waiting']) .hero__mark :global(.hero__seal),
   :global(:root[data-entrance='waiting']) .journey__letter > :global(.letter),
   :global(:root[data-entrance='waiting']) .journey__tilt,
   :global(:root[data-entrance='waiting'] .site-header__inner) {
@@ -370,7 +373,8 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
      as the entrance (flag set by theme-init.js). */
   :global(:root[data-arrival='slide']) .hero__line > span,
   :global(:root[data-arrival='slide']) .intro,
-  :global(:root[data-arrival='slide']) .hero__mark,
+  :global(:root[data-arrival='slide']) .hero__mark :global(.hero__letter),
+  :global(:root[data-arrival='slide']) .hero__mark :global(.hero__seal),
   :global(:root[data-arrival='slide']) .journey__letter > :global(.letter),
   :global(:root[data-arrival='slide']) .journey__tilt,
   :global(:root[data-arrival='slide'] .site-header__inner) {
@@ -399,12 +403,19 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
     }
   }
 
-  /* The letter and its seal rise into place as they come into focus. */
-  @keyframes logo-in {
+  /* The letter rises into place as it comes into focus. */
+  @keyframes letter-in {
     from {
       opacity: 0.01;
       transform: translateY(2.5rem) scale(0.92);
       filter: blur(0.5rem);
+    }
+  }
+
+  /* The seal grows from its middle, which is the middle of its box. */
+  @keyframes seal-in {
+    from {
+      transform: scale(0);
     }
   }
 </style>
