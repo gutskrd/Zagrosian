@@ -1,7 +1,7 @@
 /**
  * The letter on the homepage (Letter.astro, SealLogo.astro, motion/story.ts): the seal closes it,
  * and scrolling opens it. The seal lies on the letter from the start, one picture and nothing
- * else. It is torn off and does not come back. The sheet that comes out is blank and is the page
+ * else, and lies still: it does not follow the mouse. It is torn off and does not come back. The sheet that comes out is blank and is the page
  * to be, so at no point may it show where it ends; once it covers the screen the letter is gone
  * and the next part of the page scrolls up it. Scrolling back closes the letter again. Without
  * motion it stays as it lies, sealed.
@@ -156,6 +156,33 @@ test.describe('as the page arrives', () => {
     const seen = await page.evaluate(() => (window as unknown as { sealSeen: { frames: number; thinned: number } }).sealSeen);
     expect(seen.frames, 'the entrance was watched').toBeGreaterThan(10);
     expect(seen.thinned, 'frames in which the wax was faded or blurred').toBe(0);
+  });
+});
+
+test.describe('with a mouse', () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+
+  test('the seal lies still on the letter: it does not follow the pointer', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await expect(page.locator('html')).toHaveAttribute('data-story', 'on');
+    await page.evaluate(async () => {
+      const layer = document.querySelector('[data-journey-layer]')!;
+      await Promise.all(layer.getAnimations({ subtree: true }).map((animation) => animation.finished));
+    });
+    const where = () =>
+      page.evaluate(() => {
+        const { x, y, width, height } = document.querySelector('[data-journey-layer] .seal-logo img')!.getBoundingClientRect();
+        return [x, y, width, height].map((value) => Math.round(value * 100) / 100);
+      });
+    const lying = await where();
+    // From one corner of the window to the other, across the seal, and time for anything to follow.
+    await page.mouse.move(40, 760);
+    await page.mouse.move(1240, 60, { steps: 12 });
+    await page.waitForTimeout(700);
+    expect(await where(), 'the seal is where it lay').toEqual(lying);
+    await page.mouse.move(640, 400, { steps: 6 });
+    await page.waitForTimeout(400);
+    expect(await where(), 'and stays there').toEqual(lying);
   });
 });
 

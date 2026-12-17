@@ -50,9 +50,7 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
      without JavaScript or with reduced motion. */}
 <div class="journey" aria-hidden="true" data-journey-layer>
   <div class="journey__letter" data-journey-letter></div>
-  <div class="journey__art" data-lean>
-    <div class="journey__tilt"></div>
-  </div>
+  <div class="journey__art"></div>
 </div>
 
 <style>
@@ -206,8 +204,8 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
      (`data-story`), and story.ts activates it once the letter and the logo are cloned into this
      layer (`data-story='on'`). The hero's own stay in place, invisible, for screen readers while
      the clones play, fixed to the viewport: the seal is torn off the letter and falls away, the
-     letter opens and its sheet becomes the page (`data-hidden` from then on). With a mouse the
-     seal leans toward the pointer while it is on the letter (motion/index.ts). */
+     letter opens and its sheet becomes the page (`data-hidden` from then on). Until the page
+     scrolls, the seal lies still on the letter: nothing moves it but the scroll. */
   .journey {
     display: none;
     /* Always LTR: it's artwork positioned from the left by story.ts. */
@@ -244,20 +242,6 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
     top: 0;
     left: 0;
     transform-origin: 0 0;
-  }
-
-  /* Pointer lean (motion/index.ts sets --lean-x and --lean-y from -1 to 1, plus the angle), which
-     the story fades out (--lean, 1 to 0) as the seal is torn off. */
-  .journey__tilt {
-    --lean-x: 0;
-    --lean-y: 0;
-    --lean-angle: 0deg;
-
-    position: relative;
-    z-index: 1;
-    transform-style: preserve-3d;
-    rotate: calc(var(--lean-y) * -1) var(--lean-x) 0 calc(var(--lean, 1) * var(--lean-angle));
-    translate: calc(var(--lean, 1) * var(--lean-x) * 12px) calc(var(--lean, 1) * var(--lean-y) * 8px);
   }
 
   :global(:root[data-story='on']) .hero__art {
@@ -338,15 +322,15 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
 
     /* The letter comes into focus as it rises into place, and then the seal is set on it. The wax
        is never faded in, alone or with the letter: half transparent, its red is a pale one. It
-       grows from its middle at full strength instead. (The letter is animated inside its holder,
-       not the holder itself: story.ts moves that one.) */
+       grows from its middle at full strength instead. (The letter and the seal are animated
+       inside their holders, not the holders themselves: story.ts moves those.) */
     .hero__mark :global(.hero__letter),
     .journey__letter > :global(.letter) {
       animation: letter-in 1.4s var(--ease-out) 0.3s backwards;
     }
 
     .hero__mark :global(.hero__seal),
-    .journey__tilt {
+    .journey__art > :global(.seal-logo) {
       animation: seal-in 0.8s var(--ease-out) 0.85s backwards;
     }
 
@@ -364,7 +348,7 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
   :global(:root[data-entrance='waiting']) .hero__mark :global(.hero__letter),
   :global(:root[data-entrance='waiting']) .hero__mark :global(.hero__seal),
   :global(:root[data-entrance='waiting']) .journey__letter > :global(.letter),
-  :global(:root[data-entrance='waiting']) .journey__tilt,
+  :global(:root[data-entrance='waiting']) .journey__art > :global(.seal-logo),
   :global(:root[data-entrance='waiting'] .site-header__inner) {
     animation-play-state: paused;
   }
@@ -376,7 +360,7 @@ const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? '
   :global(:root[data-arrival='slide']) .hero__mark :global(.hero__letter),
   :global(:root[data-arrival='slide']) .hero__mark :global(.hero__seal),
   :global(:root[data-arrival='slide']) .journey__letter > :global(.letter),
-  :global(:root[data-arrival='slide']) .journey__tilt,
+  :global(:root[data-arrival='slide']) .journey__art > :global(.seal-logo),
   :global(:root[data-arrival='slide'] .site-header__inner) {
     animation: none;
   }

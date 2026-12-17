@@ -107,19 +107,7 @@ export function initStory() {
   const layer = document.querySelector<HTMLElement>('[data-journey-layer]');
   const desk = layer?.querySelector<HTMLElement>('[data-journey-letter]');
   const art = layer?.querySelector<HTMLElement>('.journey__art');
-  const tilt = art?.firstElementChild;
-  if (
-    !root.dataset.story ||
-    !story ||
-    !(stage instanceof HTMLElement) ||
-    !from ||
-    !logo ||
-    !sealed ||
-    !layer ||
-    !desk ||
-    !art ||
-    !(tilt instanceof HTMLElement)
-  ) {
+  if (!root.dataset.story || !story || !(stage instanceof HTMLElement) || !from || !logo || !sealed || !layer || !desk || !art) {
     return;
   }
 
@@ -143,7 +131,7 @@ export function initStory() {
   const copy = logo.cloneNode(true) as HTMLElement;
   copy.removeAttribute('role');
   copy.removeAttribute('aria-label');
-  tilt.append(copy);
+  art.append(copy);
 
   // The copy of the letter that is opened, and its parts.
   const envelope = sealed.cloneNode(true) as HTMLElement;
@@ -355,7 +343,6 @@ export function initStory() {
       style(layer, '--tilt', `${(lifted * 18).toFixed(2)}deg`);
       style(layer, '--turn', `${(fallen * 20).toFixed(2)}deg`);
       style(layer, '--spin', `${(-6 * lifted - 38 * fallen).toFixed(2)}deg`);
-      style(layer, '--lean', (1 - lifted).toFixed(3));
     }
 
     // --- Values ---
