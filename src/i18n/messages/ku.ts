@@ -100,7 +100,7 @@ export const ku: Messages = {
   motto: '',
   about: {
     eyebrow: 'Derbarê me de',
-    mission: 'Nermalava baş divê wek cîranekî baş be: alîkar, hêmin û qet ne bi lez ku tiştekî bi we bifroşe.',
+    mission: 'Piraniya jiyanê di rojên asayî de derbas dibe. Em ji bo wan rojan teknolojiyê çêdikin.',
     approach:
       'Zagrosian şirketeke biçûk û taybet e, bê veberhênerên ku divê bên razîkirin. Em berhemên xwe bi xwe disêwirînin û çêdikin, û em tercîh dikin ku tiştekî baş bikin, ne ku deh tiştan bi qerebalixê.',
     headquartersLabel: 'Navend',

@@ -97,7 +97,7 @@ export const tr: Messages = {
   motto: 'Hayat Kürtçe daha tatlı.',
   about: {
     eyebrow: 'Hakkımızda',
-    mission: 'İyi bir yazılım iyi bir komşu gibi olmalı: yardımsever, ağzı sıkı ve size bir şey satmak için hiç acelesi olmayan.',
+    mission: 'Yaşamın büyük kısmı sıradan günlerde geçer. O günler için teknoloji geliştiriyoruz.',
     approach:
       'Zagrosian küçük, özel bir şirket; memnun edilecek yatırımcısı yok. Ürünlerimizi kendimiz tasarlayıp geliştiriyoruz ve on şeyi gürültüyle yapmaktansa tek bir şeyi iyi yapmayı tercih ediyoruz.',
     headquartersLabel: 'Merkez',

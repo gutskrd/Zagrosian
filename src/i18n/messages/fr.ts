@@ -101,7 +101,7 @@ export const fr: Messages = {
   motto: 'La vie est plus douce en kurde.',
   about: {
     eyebrow: 'À propos',
-    mission: 'Un bon logiciel devrait ressembler à un bon voisin : serviable, discret, et jamais pressé de vous vendre quoi que ce soit.',
+    mission: 'La vie se passe surtout les jours ordinaires. Nous faisons de la technologie pour ces jours-là.',
     approach:
       'Zagrosian est une petite entreprise privée, sans investisseurs à contenter. Nous concevons et fabriquons nos produits nous-mêmes, et préférons faire une chose bien que dix choses à grand bruit.',
     headquartersLabel: 'Siège',
