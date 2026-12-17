@@ -94,7 +94,7 @@ export const nl: Messages = {
   motto: 'In het Koerdisch is het leven zoeter.',
   about: {
     eyebrow: 'Over ons',
-    mission: 'Goede software is als een goede buur: behulpzaam, discreet en nooit gehaast om u iets te verkopen.',
+    mission: 'Het leven speelt zich vooral af op gewone dagen. Voor die dagen maken wij technologie.',
     approach:
       'Zagrosian is één klein bedrijf, in particuliere handen, zonder investeerders om tevreden te houden. We ontwerpen en bouwen onze producten zelf, en maken liever één ding goed dan tien dingen luidruchtig.',
     headquartersLabel: 'Hoofdkantoor',
