@@ -61,7 +61,7 @@ export const ckb: Messages = {
     headline: ['تەکنەلۆژیا بۆ', 'ژیانی ڕۆژانە.'],
     lead: 'Zagrosian کۆمپانیایەکی سەربەخۆی تەکنەلۆژییە لە هۆڵەندا. ئێمە Hevalo دروست دەکەین، کە خەڵک تێیدا پێکەوە کوردی فێر دەبن، هەر جارە و چەند وشەیەک.',
     products: 'Hevalo بناسن',
-    logoAlt: 'لۆگۆی Zagrosian: ئەستێرەیەکی چوار لووتکە',
+    logoAlt: 'لۆگۆی Zagrosian: پیتی Z بە دوو دەستەوە',
   },
   hevalo: {
     eyebrow: 'بەرهەمەکان',

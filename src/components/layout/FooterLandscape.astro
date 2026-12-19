@@ -42,15 +42,15 @@ const layers = ['clouds', 'range-1', 'range-2', 'range-3', 'range-4', 'sea', 'ra
     position: absolute;
     z-index: -1;
     inset-inline: 0;
-    /* In proportion to the wordmark (Footer.astro), whose size is --em; on narrow screens taller,
-       showing the scene at a larger scale. `--cq` for browsers without container query units
-       (global.css). */
-    --em: calc(23.41 * var(--cq));
+    /* In proportion to the wordmark (Footer.astro), whose capitals are --cap high; on narrow
+       screens taller, showing the scene at a larger scale. `--cq` for browsers without container
+       query units (global.css). */
+    --cap: calc(9.9137 * var(--cq));
     --height: max(21rem, calc(47.8 * var(--cq)));
     height: var(--height);
-    /* The horizon stays just above the letters, whose tops are 0.944em above the bottom: when the
-       scene is taller than the wordmark's proportion, it moves down. */
-    bottom: min(0px, calc(max(2.5rem, 0.169 * var(--em)) + 0.944 * var(--em) - var(--height) * (1 - var(--horizon) / var(--scene-height))));
+    /* The horizon stays just above the letters, whose tops are 1.24 capitals above the bottom:
+       when the scene is taller than the wordmark's proportion, it moves down. */
+    bottom: min(0px, calc(max(2.5rem, 0.4 * var(--cap)) + 1.24 * var(--cap) - var(--height) * (1 - var(--horizon) / var(--scene-height))));
     overflow: hidden;
     pointer-events: none;
     user-select: none;
@@ -80,7 +80,7 @@ const layers = ['clouds', 'range-1', 'range-2', 'range-3', 'range-4', 'sea', 'ra
 
   @supports (width: 1cqi) {
     .landscape {
-      --em: 23.41cqi;
+      --cap: 9.9137cqi;
       --height: max(21rem, 47.8cqi);
     }
   }

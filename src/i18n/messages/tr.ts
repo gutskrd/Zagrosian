@@ -57,7 +57,7 @@ export const tr: Messages = {
     headline: ['Günlük yaşam', 'için teknoloji.'],
     lead: 'Zagrosian, Hollanda’da bağımsız bir teknoloji şirketidir. İnsanların birlikte Kürtçe öğrendiği Hevalo’yu yapıyoruz: her seferinde birkaç kelime.',
     products: 'Hevalo ile tanışın',
-    logoAlt: 'Zagrosian logosu: dört köşeli bir yıldız',
+    logoAlt: 'Zagrosian logosu: içinde iki el olan bir Z',
   },
   hevalo: {
     eyebrow: 'Ürünler',

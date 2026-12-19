@@ -1,7 +1,6 @@
 ---
 import interLatin from '@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url';
 import playfairLatin from '@fontsource/playfair-display/files/playfair-display-latin-400-normal.woff2?url';
-import playfairWordmark from '@fontsource/playfair-display/files/playfair-display-latin-600-normal.woff2?url';
 import vazirmatnArabic from '@fontsource-variable/vazirmatn/files/vazirmatn-arabic-wght-normal.woff2?url';
 import themeInit from '../scripts/theme-init.js?url';
 import Footer from '../components/layout/Footer.astro';
@@ -99,9 +98,8 @@ const jsonLd = noindex
 
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
-    {/* The favicon is the logo, the red wax seal, which shows on light and dark tab strips alike.
-       It is a lit picture, so there is no vector one: the PNG serves dense screens, and the ICO
-       (16, 32 and 48 px) the rest. */}
+    {/* The favicon is the logo, the Z in white on a black tile, which shows on light and dark tab
+       strips alike: the PNG serves dense screens, and the ICO (16, 32 and 48 px) the rest. */}
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -132,8 +130,6 @@ const jsonLd = noindex
     <meta name="twitter:image:alt" content={ogAlt} />
 
     <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
-    {/* The wordmark beside the logo, on every page. */}
-    <link rel="preload" href={playfairWordmark} as="font" type="font/woff2" crossorigin />
     {
       // Every Latin page opens on a heading in Playfair Display; Arabic-script pages set headings
       // in Vazirmatn instead.

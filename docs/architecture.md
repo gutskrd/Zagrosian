@@ -176,8 +176,8 @@ and Chrome 91+. Neither needs syntax lowering, but several features need a fallb
 - Canvas scenes render at the device pixel ratio, capped at 2. On low-end devices (four cores or
   fewer, or 4 GB of memory or less) the cap is 1.5.
 - Fonts are self-hosted:
-  - Inter and Playfair Display 600 (the wordmark) are preloaded on every page, Playfair Display 400
-    (headings) on Latin pages and Vazirmatn on Arabic-script ones.
+  - Inter is preloaded on every page, Playfair Display 400 (headings) on Latin pages and Vazirmatn
+    on Arabic-script ones.
   - The extra glyphs for Turkish and Kurmanji (Ğ ğ İ Ş ş) load only on pages that use them.
   - Playfair Display swaps in over Times New Roman sized to its metrics, so headings don't move.
 - Book pages and the rug texture are served as WebP in two sizes. Fingerprinted assets are cached

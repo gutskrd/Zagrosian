@@ -1,13 +1,13 @@
 // Renders the site's social images (public/og.jpg for English, public/og/<locale>.jpg for the other
 // languages): the footer's landscape at night as a still, the pale horse galloping through the
-// Zagros under the moon, the wordmark below as in the footer, and the language's headline as a
-// signature, centred in the sky between hairlines: small capitals spaced wide (in Arabic script,
+// Zagros under the moon, the wordmark's letters below as in the footer (without the robin, which
+// stands on the I only in the header), and the language's headline as a signature, centred in the sky between hairlines: small capitals spaced wide (in Arabic script,
 // which has no capitals and must not be spaced, its letters as they are). JPEG, to stay well under messaging apps' preview size limits.
 // With --theme day, the same card by day, in the light theme's colours.
 //
 // It is drawn from the landscape's own pictures and frames (src/assets/landscape/, drawn by
 // scripts/footer-landscape.mjs), placed as landscape.css places them, so rerun it after redrawing
-// the landscape, or when a headline changes.
+// the landscape or the wordmark (scripts/logo.mjs), or when a headline changes.
 //
 // Usage: node scripts/og.mjs
 //        node scripts/og.mjs --preview <dir> --frames 0,5,10 [--languages en,ar] [--theme day]
@@ -30,6 +30,8 @@ const MOMENT = 12.4;
 /** The frame of the gallop: one of the animation's own poses, not one drawn in between, the legs gathered
     under the horse in mid-air. */
 const FRAME = 25;
+/** How wide the wordmark is set, in pixels. Its capitals are a tenth of that high. */
+const WORDMARK = 1040;
 /** Each theme's colours (FooterLandscape.astro, global.css); the moon only at night. */
 const THEMES = {
   night: {
@@ -104,11 +106,13 @@ for (const code of options.languages?.split(',') ?? (options.preview ? ['en'] : 
 }
 const rtl = new Set(['ar', 'fa', 'ckb']);
 
+// The wordmark's letters, cut to their own box: the drawing leaves room above them for the robin.
+const wordmark = (await readFile(join(root, 'src/assets/brand/zagrosian-wordmark.svg'), 'utf8')).replace(
+  /viewBox="0 (-?[\d.]+) ([\d.]+) ([\d.]+)"/,
+  (_, top, width, height) => `viewBox="0 0 ${width} ${Number(height) + Number(top)}"`,
+);
+
 const fonts = {
-  wordmark: await dataUrl(
-    join(root, 'node_modules/@fontsource/playfair-display/files/playfair-display-latin-600-normal.woff2'),
-    'font/woff2',
-  ),
   latin: await dataUrl(join(root, 'node_modules/@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2'), 'font/woff2'),
   latinExtra: await dataUrl(join(root, 'src/assets/fonts/inter-latin-extra-opsz.woff2'), 'font/woff2'),
   arabic: await dataUrl(join(root, 'node_modules/@fontsource-variable/vazirmatn/files/vazirmatn-arabic-wght-normal.woff2'), 'font/woff2'),
@@ -139,7 +143,6 @@ for (const f of frames) {
   const horse = await frame('horse.webp', f);
   for (const [code, headline] of Object.entries(headlines)) {
     await page.setContent(`<!doctype html><style>
-  @font-face { font-family: Wordmark; src: url(${fonts.wordmark}); font-weight: 600; }
   @font-face { font-family: Text; src: url(${fonts.latin}); font-weight: 100 900; }
   @font-face { font-family: Text; src: url(${fonts.latinExtra}); font-weight: 100 900; unicode-range: U+011E-011F, U+0130, U+015E-015F; }
   @font-face { font-family: Text; src: url(${fonts.arabic}); font-weight: 100 900; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }
@@ -152,7 +155,8 @@ for (const f of frames) {
     background: linear-gradient(${COLOURS.meadow} ${px(meadowTop + 9)}, ${COLOURS.page} ${px(meadowTop + 40)});
     -webkit-mask: url(${meadow}) -${drift('meadow')}px 0 / ${px(2 * tile)} 100% repeat-x; }
   .horse { position: absolute; left: ${(middle + scene('horse-x') * UNIT).toFixed(2)}px; top: ${y(scene('horse-y'))}; width: ${px(scene('horse-width'))}; height: ${px(scene('horse-height'))}; background: ${COLOURS.horse}; -webkit-mask: url(${horse}) 0 0 / 100% 100%; }
-  .wordmark { position: absolute; left: 0; right: 0; bottom: 58px; text-align: center; font: 600 196px/0.8 Wordmark; letter-spacing: -0.03em; color: ${COLOURS.ink}; }
+  .wordmark { position: absolute; left: ${(WIDTH - WORDMARK) / 2}px; bottom: 60px; width: ${WORDMARK}px; color: ${COLOURS.ink}; }
+  .wordmark svg { display: block; width: 100%; height: auto; }
   .headline { position: absolute; top: 40px; left: 0; right: 0; display: flex; align-items: center; justify-content: center; gap: 22px; font: 500 15px/1 Text; letter-spacing: 0.32em; text-transform: uppercase; color: ${COLOURS.ink}; opacity: 0.88; }
   .headline span { margin-inline-end: -0.32em; }
   .headline::before, .headline::after { content: ''; width: 56px; height: 1px; background: currentColor; opacity: 0.45; }
@@ -162,7 +166,7 @@ for (const f of frames) {
 <body lang="${code}" dir="${rtl.has(code) ? 'rtl' : 'ltr'}">
 <div class="sky"></div><div class="moon"></div>${layers}<div class="horse"></div><div class="meadow"></div>
 <div class="headline"><span>${headline.replace(/[.。۔]$/, '')}</span></div>
-<div class="wordmark" dir="ltr">Zagrosian</div>
+<div class="wordmark">${wordmark}</div>
 </body>`);
     await page.evaluate(() => document.fonts.ready);
     const png = await page.screenshot({ type: 'png' });

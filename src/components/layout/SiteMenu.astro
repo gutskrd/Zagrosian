@@ -14,7 +14,6 @@ import { hevalo, site, socialProfiles } from '../../site';
 import Arrow from '../ui/Arrow.astro';
 import Cta from '../ui/Cta.astro';
 import Globe from '../ui/Globe.astro';
-import Logo from '../ui/Logo.astro';
 import MenuButton from './MenuButton.astro';
 import RollText from '../ui/RollText.astro';
 import SocialIcon from '../ui/SocialIcon.astro';
@@ -38,7 +37,6 @@ const year = new Date().getFullYear();
 <nav id="site-menu" class="site-menu" popover aria-label={t.common.menu} data-site-menu>
   <div class="container site-menu__bar">
     <a class="site-menu__home" href={localize('/')} aria-label={t.common.homeLink}>
-      <Logo class="site-menu__mark" />
       <Wordmark />
     </a>
     <MenuButton action="close" />
@@ -202,7 +200,6 @@ const year = new Date().getFullYear();
   .site-menu__home {
     display: inline-flex;
     align-items: center;
-    gap: 0.625rem;
     min-height: 2.75rem;
     text-decoration: none;
   }

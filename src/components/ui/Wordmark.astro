@@ -1,22 +1,63 @@
 ---
-/** The Zagrosian wordmark, in Playfair Display as in the footer. In the header and the menu it sits
-    next to the logo (Logo.astro). */
-interface Props {
-  class?: string;
-}
+/**
+ * The Zagrosian wordmark: the name in capitals. Its Z is the logo, a block whose two gaps are
+ * hands; each A is a bare peak; and a robin stands on the I. scripts/logo.mjs draws the letters and
+ * places the bird.
+ *
+ * The letters are inlined and take the text colour. The robin is a picture laid over them, in its
+ * drawing for small sizes. On the dark theme it has a pale edge, without which its beak and legs
+ * would be lost.
+ *
+ * `--wordmark-cap` is the height of the capitals. The component's box is the letters alone; the
+ * robin stands above it, 0.82 of that height.
+ *
+ * The footer sets the letters large without the bird (Footer.astro).
+ *
+ * Decorative: whatever links it names itself, so it's aria-hidden.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import Letters from '../../assets/brand/zagrosian-wordmark.svg';
 
-const { class: className } = Astro.props;
+type Props = HTMLAttributes<'span'>;
+
+const { class: className, ...attributes } = Astro.props;
 ---
 
-<span class:list={['wordmark', className]}>Zagrosian</span>
+<span class:list={['wordmark', className]} aria-hidden="true" {...attributes}>
+  <Letters class="wordmark__letters" focusable="false" />
+  <span class="wordmark__robin"></span>
+</span>
 
 <style>
   .wordmark {
-    font-family: var(--font-display);
-    font-size: 1.375rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    line-height: 1;
-    white-space: nowrap;
+    --wordmark-cap: 1.25rem;
+
+    position: relative;
+    display: block;
+    flex: none;
+    /* The name is 10.087 capitals wide. */
+    width: calc(var(--wordmark-cap) * 10.087);
+    height: var(--wordmark-cap);
+    user-select: none;
+  }
+
+  /* The drawing's box is the letters and, above them, the room the robin stands in. */
+  .wordmark :global(.wordmark__letters),
+  .wordmark__robin {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 182%;
+  }
+
+  /* Printed, the bird keeps its colours. */
+  .wordmark__robin {
+    background: url('../../assets/brand/zagrosian-robin-small.svg') 0 0 / 100% 100% no-repeat;
+    print-color-adjust: exact;
+  }
+
+  :global(:root[data-theme='dark']) .wordmark__robin {
+    background-image: url('../../assets/brand/zagrosian-robin-small-night.svg');
   }
 </style>

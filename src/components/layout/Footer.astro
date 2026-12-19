@@ -1,6 +1,7 @@
 ---
 import { i18n, navigation } from '../../i18n';
 import { hevalo, kurdish, registration, site, socialProfiles } from '../../site';
+import Letters from '../../assets/brand/zagrosian-wordmark.svg';
 import Arrow from '../ui/Arrow.astro';
 import SocialIcon from '../ui/SocialIcon.astro';
 import FooterLandscape from './FooterLandscape.astro';
@@ -16,6 +17,9 @@ const year = new Date().getFullYear();
 // robots.txt), and the line is marked data-nosnippet. The email is public and stays in the markup.
 const { address, kvk, vat, phone } = registration;
 const registered = !!(address || kvk || vat || phone);
+// The wordmark's letters without the room above them, where the robin stands in the header: down
+// here the name is set large and alone, under the landscape.
+const lettersBox = '0 0 10087 1000';
 ---
 
 <footer class="site-footer">
@@ -67,9 +71,24 @@ const registered = !!(address || kvk || vat || phone);
       <FooterLandscape />
       <div class="site-footer__mark" aria-hidden="true" data-rise data-footer-mark dir="ltr">
         <span>
-          <span>{site.name}</span>
-          {/* Late sunlight through a window, falling across the letters. */}
-          <span class="site-footer__sun">{site.name}</span>
+          <Letters class="site-footer__letters" viewBox={lettersBox} focusable="false" />
+          {/* Late sunlight through a window, falling across the letters: a copy of them filled
+               with the light's colours, which run across the whole name at 40 degrees. */}
+          <span class="site-footer__sun">
+            <svg class="site-footer__light" width="0" height="0" focusable="false">
+              <linearGradient id="footer-sunlight" gradientUnits="userSpaceOnUse" x1="2713" y1="3277" x2="7374" y2="-2277">
+                <stop offset="0.18"></stop>
+                <stop class="lit" offset="0.32"></stop>
+                <stop class="lit" offset="0.44"></stop>
+                <stop offset="0.55"></stop>
+                <stop offset="0.59"></stop>
+                <stop class="lit" offset="0.66"></stop>
+                <stop class="lit" offset="0.72"></stop>
+                <stop offset="0.82"></stop>
+              </linearGradient>
+            </svg>
+            <Letters class="site-footer__letters" viewBox={lettersBox} fill="url(#footer-sunlight)" focusable="false" />
+          </span>
         </span>
       </div>
     </div>
@@ -210,7 +229,7 @@ const registered = !!(address || kvk || vat || phone);
     isolation: isolate;
     container-type: inline-size;
     /* Room above the letters for the scene (FooterLandscape.astro), proportional to the wordmark. */
-    margin-top: max(11.75rem, calc(25 * var(--cq)));
+    margin-top: max(12.25rem, calc(27.25 * var(--cq)));
   }
 
   .site-footer__mark {
@@ -221,28 +240,26 @@ const registered = !!(address || kvk || vat || phone);
 
   .site-footer__mark > span {
     display: grid;
-    /* Playfair Display (global.css), sized so the word spans the column exactly: its ink is 4.27em
-       wide. `--cq` first, for browsers without container query units (global.css). */
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: calc(23.41 * var(--cq));
-    font-size: 23.41cqi;
-    font-weight: 600;
-    line-height: 0.8;
-    letter-spacing: -0.03em;
-    white-space: nowrap;
-    /* The Z's side bearing, so the ink lines up with the text column. */
-    margin-left: -0.031em;
-    /* Room for the descender of the g. */
-    padding-bottom: 0.24em;
+    /* The letters span the column exactly, which makes their capitals 9.9137cqi high. Under them
+       a little air, a quarter of a capital. `--cq` first, for browsers without container query
+       units (global.css). */
+    padding-bottom: calc(2.4 * var(--cq));
+    padding-bottom: 2.4cqi;
     /* Stands up from its baseline as the footer scrolls in (motion/index.ts). */
     transform-origin: 50% 100%;
   }
 
-  .site-footer__mark > span > span {
+  .site-footer__mark > span > :global(*) {
     grid-area: 1 / 1;
   }
 
-  /* Window light as on the floor under the rug (rug/scene.ts): a copy of the word in the light's
+  .site-footer__mark :global(.site-footer__letters) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Window light as on the floor under the rug (rug/scene.ts): a copy of the letters in the light's
      colors, in broad soft beams within the window's soft-edged patch. It sweeps in from the right
      as the wordmark rises (`--sun-at` positions the patch). */
   .site-footer__sun {
@@ -250,17 +267,6 @@ const registered = !!(address || kvk || vat || phone);
     /* Light letters: warm white where the light falls, slightly dimmer between the beams. */
     --mark-lit: color-mix(in oklab, rgb(var(--sun)) 42%, #fff);
     --mark-shade: color-mix(in oklab, var(--color-ink) 80%, #000);
-    color: transparent;
-    background: linear-gradient(
-      40deg,
-      var(--mark-shade) 18%,
-      var(--mark-lit) 32% 44%,
-      var(--mark-shade) 55% 59%,
-      var(--mark-lit) 66% 72%,
-      var(--mark-shade) 82%
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
     mask-image: linear-gradient(
       102deg,
       transparent calc(var(--sun-at) - 30%),
@@ -268,6 +274,18 @@ const registered = !!(address || kvk || vat || phone);
       #000 calc(var(--sun-at) + 6%),
       transparent calc(var(--sun-at) + 24%)
     );
+  }
+
+  .site-footer__light {
+    position: absolute;
+  }
+
+  .site-footer__light stop {
+    stop-color: var(--mark-shade);
+  }
+
+  .site-footer__light stop.lit {
+    stop-color: var(--mark-lit);
   }
 
   /* Dark letters: the light is only a faint warmth on them, with the shade between the beams as

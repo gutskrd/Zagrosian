@@ -49,10 +49,10 @@ test('shows registration details in every footer but keeps them out of crawlable
   }
 });
 
-test('favicon is the red wax seal on nothing, the same in either color scheme', async () => {
+test('favicon is the white Z on a black tile, the same in either color scheme', async () => {
   const html = readFileSync(join(dist, 'index.html'), 'utf8');
   const icons = [...html.matchAll(/<link rel="icon"[^>]*>/g)].map(([link]) => link);
-  // The seal is a lit picture: an ICO and a PNG, and no vector icon.
+  // An ICO and a PNG, and no vector icon.
   expect(icons.find((link) => link.includes('/favicon.ico'))).toContain('sizes="32x32"');
   expect(icons.find((link) => link.includes('/favicon-96.png'))).toContain('sizes="96x96"');
   expect(icons.filter((link) => link.includes('svg'))).toEqual([]);
@@ -73,7 +73,7 @@ test('favicon is the red wax seal on nothing, the same in either color scheme', 
     expect(info.height).toBe(info.width);
     sizes.push(info.width);
     const pixel = (x: number, y: number) => [...data.subarray((y * info.width + x) * 4, (y * info.width + x) * 4 + 4)];
-    // Nothing in the corners, so the tab strip shows around the wax.
+    // Nothing in the corners, so the tab strip shows around the tile's rounded ones.
     for (const [x, y] of [
       [0, 0],
       [info.width - 1, 0],
@@ -82,10 +82,20 @@ test('favicon is the red wax seal on nothing, the same in either color scheme', 
     ]) {
       expect(pixel(x, y)[3], `corner of the ${info.width} px icon`).toBe(0);
     }
-    // Red wax, solid, a quarter of the way in from the left: beside the star, on the pressed disc.
-    const [red, green, blue, alpha] = pixel(Math.round(info.width / 4), Math.round(info.height / 2));
-    expect(alpha, `wax of the ${info.width} px icon`).toBe(255);
-    expect(red, `wax of the ${info.width} px icon`).toBeGreaterThan(2 * Math.max(green, blue));
+    // Solid black just inside the left edge, halfway down: the tile, beside the Z.
+    const [red, green, blue, alpha] = pixel(1, Math.round(info.height / 2));
+    expect(alpha, `tile of the ${info.width} px icon`).toBe(255);
+    expect(Math.max(red, green, blue), `tile of the ${info.width} px icon`).toBeLessThan(40);
+    // The Z is white and takes a good part of the tile, and nothing in the picture has a color.
+    let white = 0;
+    for (let i = 0; i < data.length; i += 4) {
+      const [r, g, b] = [data[i], data[i + 1], data[i + 2]];
+      expect(Math.max(r, g, b) - Math.min(r, g, b), `color in the ${info.width} px icon`).toBeLessThanOrEqual(2);
+      if (Math.min(r, g, b) > 200) white++;
+    }
+    const share = white / (info.width * info.height);
+    expect(share, `the Z of the ${info.width} px icon`).toBeGreaterThan(0.1);
+    expect(share, `the Z of the ${info.width} px icon`).toBeLessThan(0.45);
   }
   expect(sizes).toEqual([16, 32, 48, 96]);
 });

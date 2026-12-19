@@ -1,11 +1,10 @@
 ---
 /**
- * Site header, identical at every size: logo and wordmark, the language picker and the menu button
+ * Site header, identical at every size: the wordmark, the language picker and the menu button
  * that opens the full-screen menu (SiteMenu.astro), where navigation lives. Nothing else: sound and
  * theme are settings, so they live in the menu, as do languages on the narrowest phones.
  */
 import LanguagePicker from './LanguagePicker.astro';
-import Logo from '../ui/Logo.astro';
 import MenuButton from './MenuButton.astro';
 import SiteMenu from './SiteMenu.astro';
 import Wordmark from '../ui/Wordmark.astro';
@@ -17,7 +16,6 @@ const { t, localize } = i18n(Astro.url);
 <header class="site-header" data-site-header>
   <div class="container site-header__inner">
     <a class="site-header__home" href={localize('/')} aria-label={t.common.homeLink}>
-      <Logo class="site-header__mark" />
       <Wordmark class="site-header__wordmark" />
     </a>
 
@@ -75,31 +73,23 @@ const { t, localize } = i18n(Astro.url);
     display: inline-flex;
     flex: none;
     align-items: center;
-    gap: 0.625rem;
     min-height: 2.75rem;
     text-decoration: none;
   }
 
   /* The footer's large wordmark already names the site: while it's on screen, the header keeps
-     only the logo mark (navigation.ts). Only after scrolling, so a short page never changes on
-     load; the link keeps its accessible name either way. */
-  .site-header__home :global(.site-header__wordmark) {
-    transition:
-      opacity 0.35s ease,
-      translate 0.35s var(--ease-out);
+     only the logo, the Z the name begins with (navigation.ts). Only after scrolling, so a short
+     page never changes on load; the link keeps its accessible name either way. */
+  .site-header__home :global(:is(.wordmark__rest, .wordmark__robin)) {
+    transition: opacity 0.35s ease;
   }
 
-  :global(:root[data-footer-visible]) .site-header[data-scrolled] .site-header__home :global(.site-header__wordmark) {
+  :global(:root[data-footer-visible]) .site-header[data-scrolled] .site-header__home :global(:is(.wordmark__rest, .wordmark__robin)) {
     opacity: 0;
-    translate: -0.375rem 0;
-  }
-
-  :global(:root[dir='rtl'][data-footer-visible]) .site-header[data-scrolled] .site-header__home :global(.site-header__wordmark) {
-    translate: 0.375rem 0;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .site-header__home :global(.site-header__wordmark) {
+    .site-header__home :global(:is(.wordmark__rest, .wordmark__robin)) {
       transition: none;
     }
   }
