@@ -1,52 +1,51 @@
-// Renders every icon from the logo, the star pressed into a seal of red wax (scripts/seal.mjs),
-// into public/:
+// Renders every icon from the logo (src/assets/brand/zagrosian-z.svg), the Z in white on a black
+// tile, into public/:
 //
-// - favicon.ico (16, 32 and 48 px) and favicon-96.png: the seal's bold cut on nothing, without its
-//   shadow, the wax to the icon's edges;
+// - favicon.ico (16, 32 and 48 px) and favicon-96.png: the tile with rounded corners and nothing
+//   around it, the Z a little larger in the smallest sizes, where every pixel counts;
 // - apple-touch-icon.png (180 px), icon-192.png, icon-512.png and logo.png (512 px, for search
-//   engines' knowledge panels): the seal lying on white with its shadow, small enough that the wax
-//   stays inside the maskable safe zone (a circle 80% of the icon wide).
+//   engines' knowledge panels): the black to the edges, since phones cut the corners themselves,
+//   and the Z small enough to stay inside the maskable safe zone (a circle 80% of the icon wide).
 //
-// The seal is a lit picture, so there is no vector favicon: the red shows on light and dark tab
-// strips alike, and one picture serves both.
+// White on black shows on light and dark tab strips alike, so one picture serves both.
 //
-// Usage: node scripts/icons.mjs (after node scripts/logo.mjs)
-import { writeFile } from 'node:fs/promises';
+// Usage: node scripts/icons.mjs
+import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { SEAL, sealImage } from './seal.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const out = (name) => join(root, 'public', name);
-const [centreX, centreY] = SEAL.centre;
 
-// The wax alone, cropped to the square its edge just fits in.
-const reach = Math.ceil(SEAL.reach);
-const alone = await (
-  await sealImage({ bold: true, shadow: false })
-)
-  .extract({ left: centreX - reach, top: centreY - reach, width: 2 * reach, height: 2 * reach })
-  .png()
-  .toBuffer();
-const favicon = (size) => sharp(alone).resize(size, size, { kernel: 'lanczos3' }).png({ compressionLevel: 9 }).toBuffer();
+const BLACK = '#0a0a0a';
+const WHITE = '#ffffff';
+/** Each picture is drawn this many times larger and then reduced, which keeps the hands' thin gaps
+    even in the smallest icons. */
+const OVERSAMPLE = 8;
 
-// The seal on white: the wax reaches 36% of the icon's width from its centre, inside the maskable
-// safe zone's 40%. The bold cut serves the home screen sizes, the fine one the large pictures.
-const sheet = Math.round(SEAL.reach / 0.36);
-const lying = async (bold) =>
-  sharp({ create: { width: sheet, height: sheet, channels: 3, background: '#fff' } })
-    .composite([
-      {
-        input: await (await sealImage({ bold })).png().toBuffer(),
-        left: Math.round(sheet / 2 - centreX),
-        top: Math.round(sheet / 2 - centreY),
-      },
-    ])
-    .png()
-    .toBuffer();
-const sheets = { bold: await lying(true), fine: await lying(false) };
-const appIcon = (size, cut) => sharp(sheets[cut]).resize(size, size, { kernel: 'lanczos3' }).png({ compressionLevel: 9 }).toBuffer();
+const logo = await readFile(join(root, 'src/assets/brand/zagrosian-z.svg'), 'utf8');
+const [, , logoWidth, logoHeight] = /viewBox="([^"]+)"/.exec(logo)[1].split(' ').map(Number);
+const outline = / d="([^"]+)"/.exec(logo)[1];
+
+/**
+ * The tile, `size` px square: the Z `share` of the tile high, in its middle. `corner` is the
+ * radius of the tile's corners as a share of its side (0 for black to the edges).
+ */
+function tile(size, { share, corner }) {
+  const scale = (share * size) / logoHeight;
+  const [x, y] = [(size - logoWidth * scale) / 2, (size - logoHeight * scale) / 2];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size * OVERSAMPLE}" height="${size * OVERSAMPLE}" viewBox="0 0 ${size} ${size}">
+<rect width="${size}" height="${size}" rx="${corner * size}" fill="${BLACK}"/>
+<path transform="translate(${x} ${y}) scale(${scale})" fill="${WHITE}" d="${outline}"/>
+</svg>`;
+  return sharp(Buffer.from(svg)).resize(size, size, { kernel: 'lanczos3' }).png({ compressionLevel: 9 }).toBuffer();
+}
+
+const favicon = (size) => tile(size, { share: size < 32 ? 0.7 : size < 48 ? 0.66 : 0.62, corner: 0.22 });
+// The Z's corners reach 0.696 of its height from its middle: at 54% of the icon that is 37.6% of
+// the icon's width, inside the safe zone's 40%.
+const appIcon = (size) => tile(size, { share: 0.54, corner: 0 });
 
 /** An ICO file holding PNG images, which every browser since IE 11 reads. */
 function ico(images) {
@@ -72,13 +71,13 @@ const icoImages = await Promise.all([16, 32, 48].map(async (size) => ({ size, pn
 await writeFile(out('favicon.ico'), ico(icoImages));
 await writeFile(out('favicon-96.png'), await favicon(96));
 
-for (const [name, size, cut] of [
-  ['apple-touch-icon.png', 180, 'bold'],
-  ['icon-192.png', 192, 'bold'],
-  ['icon-512.png', 512, 'fine'],
-  ['logo.png', 512, 'fine'],
+for (const [name, size] of [
+  ['apple-touch-icon.png', 180],
+  ['icon-192.png', 192],
+  ['icon-512.png', 512],
+  ['logo.png', 512],
 ]) {
-  await writeFile(out(name), await appIcon(size, cut));
+  await writeFile(out(name), await appIcon(size));
 }
 
 console.log('public/: favicon.ico, favicon-96.png, apple-touch-icon.png, icon-192.png, icon-512.png, logo.png');

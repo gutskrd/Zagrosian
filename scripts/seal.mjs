@@ -1,27 +1,20 @@
-// Draws the Zagrosian logo as it is shown: the star pressed into a seal of red wax. It writes
+// Draws the Zagrosian logo pressed into a seal of red wax. It writes
 // src/assets/brand/zagrosian-seal.webp, the seal and its soft shadow on nothing, which closes the
-// letter on the homepage (SealLogo.astro). The icons and the social images are drawn from the same
-// seal by their own scripts, which import it from here.
-//
-// The seal has two cuts. The fine one, with a ridge ring and a stipple on the floor round the
-// star, is for pictures some hundreds of pixels across. The bold one, a larger star that stands
-// higher and no fine detail, is what still reads at the size the seal has on the letter and in an
-// icon.
+// letter on the homepage (SealLogo.astro) and which the book's social images carry
+// (scripts/book-share.mjs).
 //
 // The seal is modelled as heights and lit from the upper left, with a weaker light from the lower
 // right:
 //
 // - a blob of wax, its outline a circle bent by a few slow waves, with a rounded edge and a faint
 //   swell across it, so it is not a perfect moulding;
-// - the disc the stamp pressed into it, with a lip squeezed up around it and a thin ridge ring just
-//   inside;
-// - the star (src/assets/brand/zagrosian-star.svg, drawn by scripts/logo.mjs) standing up from the
-//   disc's floor, and a fine stipple on the floor around it.
+// - the disc the stamp pressed into it, with a lip squeezed up around it;
+// - the logo (src/assets/brand/zagrosian-z.svg) standing up from the disc's floor: the Z as it is,
+//   with its square corners, and its two hands sunk back to the floor.
 //
 // Nothing is random at run time: the same seal is drawn every time.
 //
-// Usage: node scripts/seal.mjs (after node scripts/logo.mjs), then node scripts/icons.mjs and
-// node scripts/book-share.mjs
+// Usage: node scripts/seal.mjs, then node scripts/book-share.mjs
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -31,10 +24,11 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const brand = join(root, 'src/assets/brand');
 
 /**
- * The picture's size, the seal's centre in it, the mean radius of the wax, the farthest its edge
- * reaches from the centre and the radius of the pressed disc, all in pixels.
+ * The picture's size, the seal's centre in it, the mean radius of the wax, the radius of the
+ * pressed disc and the height of the logo on its floor, all in pixels. The logo's corners stay
+ * clear of the disc's wall.
  */
-export const SEAL = { width: 1100, height: 1120, centre: [540, 520], radius: 412, reach: 0, disc: 304 };
+const SEAL = { width: 1100, height: 1120, centre: [540, 520], radius: 412, disc: 326, logo: 428 };
 
 // The wax, and the tint of the lights' reflections in it.
 const WAX = [122, 22, 32];
@@ -42,8 +36,8 @@ const GLOSS = [255, 205, 200];
 const { width: W, height: H } = SEAL;
 const [CX, CY] = SEAL.centre;
 const N = W * H;
-// The seal was first drawn on a larger sheet and approved there. Its swells and stipple are kept
-// where they fell on that sheet, this far from the picture's corner.
+// The seal was first drawn on a larger sheet and approved there. Its swells are kept where they
+// fell on that sheet, this far from the picture's corner.
 const SHEET = [200, 403];
 
 const waves = [
@@ -55,7 +49,6 @@ const waves = [
 ];
 /** The wax's edge, as a distance from the centre in the direction `angle`. */
 const edge = (angle) => SEAL.radius * (1 + waves.reduce((sum, [count, size, phase]) => sum + size * Math.cos(count * angle + phase), 0));
-for (let step = 0; step < 3600; step++) SEAL.reach = Math.max(SEAL.reach, edge((step / 3600) * 2 * Math.PI));
 
 const smooth = (from, to, x) => {
   const t = Math.min(1, Math.max(0, (x - from) / (to - from)));
@@ -92,26 +85,22 @@ function blur(source, r) {
   return result;
 }
 
-/** The star's shape as a soft mask the size of the picture, `height` pixels high. */
-async function starMask(d, height, softness) {
-  const scale = height / 952;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><rect width="100%" height="100%"/><path fill="#fff" transform="translate(${CX + 0.416} ${CY - 0.056}) scale(${scale}) translate(-330 -476)" d="${d}"/></svg>`;
-  return sharp(Buffer.from(svg)).blur(softness).greyscale().raw().toBuffer();
+/** The logo's shape as a soft mask the size of the picture, centred on the seal. */
+async function logoMask() {
+  const file = await readFile(join(brand, 'zagrosian-z.svg'), 'utf8');
+  const [, width, height] = file.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/).map(Number);
+  const d = file.match(/ d="([^"]+)"/)[1];
+  const scale = SEAL.logo / height;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><rect width="100%" height="100%"/><path fill="#fff" transform="translate(${CX + 0.416} ${CY - 0.056}) scale(${scale}) translate(${-width / 2} ${-height / 2})" d="${d}"/></svg>`;
+  // Soft enough for the logo's edges to slope as pressed wax does, and no softer: the gaps between
+  // the fingers are a few pixels wide.
+  return sharp(Buffer.from(svg)).blur(5).greyscale().raw().toBuffer();
 }
 
-/**
- * Draws the seal and returns it as raw RGBA pixels, SEAL.width by SEAL.height.
- *
- * - `bold`: the cut for small sizes;
- * - `shadow`: whether the seal throws its soft shadow (down and to the right) on the nothing
- *   around it.
- */
-export async function drawSeal({ bold = false, shadow = true } = {}) {
-  const d = (await readFile(join(brand, 'zagrosian-star.svg'), 'utf8')).match(/ d="([^"]+)"/)[1];
-  const disc = bold ? 326 : SEAL.disc;
-  const ring = bold ? 0 : 268;
-  const raised = await starMask(d, bold ? 540 : 430, bold ? 11 : 5);
-  const footprint = await starMask(d, bold ? 540 : 430, 2);
+/** Draws the seal, with its soft shadow thrown down and to the right, as raw RGBA pixels. */
+async function drawSeal() {
+  const { disc } = SEAL;
+  const raised = await logoMask();
 
   // A fixed sequence of numbers, so the swells are the same on every run.
   let seed = 7;
@@ -144,20 +133,15 @@ export async function drawSeal({ bold = false, shadow = true } = {}) {
       // The wall down to the pressed floor.
       const pressed = 1 - smooth(disc - 9, disc + 7, out);
       z = z * (1 - pressed) + 30 * pressed;
-      if (out < disc) {
-        if (ring) z += 8 * Math.exp(-(((out - ring) / 5.5) ** 2));
-        z += (bold ? 30 : 11) * smooth(0.08, 0.92, raised[i] / 255);
-        // The stipple covers the floor inside the ring, not the star. Too fine for the bold cut.
-        if (!bold && out < ring - 10) z += 0.42 * (1 - footprint[i] / 255) * Math.cos((sx + sy) * 0.62) * Math.cos((sx - sy) * 0.62);
-      }
+      if (out < disc) z += 30 * smooth(0.08, 0.92, raised[i] / 255);
       height[i] = z;
     }
   }
 
   // A blurred copy of the heights shows where the hollows are: they gather shade.
   const level = blur(blur(height, 9), 9);
-  const cast = shadow ? blur(blur(blur(inside, 26), 26), 26) : null;
-  const contact = shadow ? blur(blur(inside, 7), 7) : null;
+  const cast = blur(blur(blur(inside, 26), 26), 26);
+  const contact = blur(blur(inside, 7), 7);
 
   const key = unit([-0.5, -0.62, 0.6]);
   const fill = unit([0.62, 0.5, 0.6]);
@@ -186,9 +170,7 @@ export async function drawSeal({ bold = false, shadow = true } = {}) {
       }
       // The wax over its shadow: a wide soft one thrown down and to the right, and a tight one
       // where the wax meets the ground.
-      const thrown = shadow
-        ? Math.min(0.6, 0.42 * cast[clampY(y - 34) * W + clampX(x - 20)] + 0.3 * contact[clampY(y - 6) * W + clampX(x - 3)])
-        : 0;
+      const thrown = Math.min(0.6, 0.42 * cast[clampY(y - 34) * W + clampX(x - 20)] + 0.3 * contact[clampY(y - 6) * W + clampX(x - 3)]);
       const alpha = wax + (1 - wax) * thrown;
       if (alpha > 0) for (let channel = 0; channel < 3; channel++) data[i * 4 + channel] = Math.round((colour[channel] * wax) / alpha);
       data[i * 4 + 3] = Math.round(255 * alpha);
@@ -197,13 +179,10 @@ export async function drawSeal({ bold = false, shadow = true } = {}) {
   return data;
 }
 
-/** The seal as an image to resize, crop or lay over a ground. */
-export const sealImage = async (options) => sharp(await drawSeal(options), { raw: { width: W, height: H, channels: 4 } });
-
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  // On the letter the seal is at most 220 CSS pixels wide, as it comes off the flap: three times
-  // that keeps it sharp on the densest screens.
-  const bold = await (await sealImage({ bold: true })).png().toBuffer();
-  await sharp(bold).resize(660).webp({ quality: 88, alphaQuality: 100, effort: 6 }).toFile(join(brand, 'zagrosian-seal.webp'));
-  console.log('src/assets/brand/zagrosian-seal.webp');
-}
+// On the letter the seal is at most 220 CSS pixels wide, as it comes off the flap: three times that
+// keeps it sharp on the densest screens.
+const seal = await sharp(await drawSeal(), { raw: { width: W, height: H, channels: 4 } })
+  .png()
+  .toBuffer();
+await sharp(seal).resize(660).webp({ quality: 88, alphaQuality: 100, effort: 6 }).toFile(join(brand, 'zagrosian-seal.webp'));
+console.log('src/assets/brand/zagrosian-seal.webp');

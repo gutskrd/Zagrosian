@@ -5,51 +5,62 @@ source changes, regenerate its outputs with the commands below.
 
 ## Logo
 
-The logo is a four-pointed star pressed into a seal of red wax. The seal is the logo on light and
-dark grounds alike. At the size of a mark, beside the wordmark, it is the same star in white in a
-black tile. [`scripts/logo.mjs`](../scripts/logo.mjs) holds the star's outline and writes it as an
-SVG; [`scripts/seal.mjs`](../scripts/seal.mjs) presses it into the wax and writes the pictures.
+The logo is a Z: a block with square corners whose two gaps are hands that reach towards each
+other. It leads the wordmark, ZAGROSIAN in capitals, and stands for the company on its own.
 
-- **Star** (`zagrosian-star.svg`, in a box 660 wide and 952 high, centred):
-  - a cross: an upright stem 210 wide, and two arms 210 deep that reach 330 to either side;
-  - two fins: the right arm sweeps down to the foot of the stem along an ellipse 350 across and
-    374 down, and the left arm sweeps up to its head the same way;
-  - two notches: on its other side, each arm is cut back where it meets the stem;
-  - every corner is soft and nothing comes to a point;
-  - it looks the same turned upside down.
-- **Seal** (`zagrosian-seal.webp`)
+- **Z** (`zagrosian-z.svg`, in a box 968.25 wide and 1000 high)
+  - The source of everything else: its outline is kept in this file and not drawn by a script.
+  - The hands are those of the company's first logo, taken over as they were. The block around
+    them has square corners and straight sides.
+  - One flat colour, black or white. Never round its corners, bend it to another shape, or fill
+    in the hands.
+- **Wordmark** (`zagrosian-wordmark.svg`, drawn by [`scripts/logo.mjs`](../scripts/logo.mjs))
+  - The Z, then AGROSIAN in the outlines of Inter ExtraBold, spaced 150 thousandths of the type
+    size apart. A capital is as high as the Z.
+  - Each A is a bare peak: the letter without its crossbar.
+  - The name is 10.087 capitals wide. The drawing's box leaves 0.82 of a capital above the
+    letters, where the robin stands.
+- **Robin** (`zagrosian-robin-small.svg`, `zagrosian-robin-small-night.svg`, `zagrosian-robin.svg`,
+  drawn by [`scripts/robin.mjs`](../scripts/robin.mjs))
+  - A round robin that stands on the middle of the I, facing right, as long as a capital is high.
+  - It has two drawings. The small one, in flat colours and without a line, is what reads when
+    the capitals are a few millimetres high. The full one is for capitals some 60 px high or
+    more; the site has no place for it yet.
+  - On a dark ground the small one has a pale edge all round (`-night`), without which its beak
+    and legs would be lost.
+  - The bird keeps its own colours in both themes and in print.
+- **On the site**
+  - The header and the menu show the wordmark with the robin
+    ([`Wordmark.astro`](../src/components/ui/Wordmark.astro)), its capitals 1.25rem high, in the
+    text colour.
+  - While the footer's large name is on screen, the header keeps only the Z.
+  - The footer sets the letters as wide as the page's column, under the landscape, without the
+    robin: the bird belongs to the top of the page only. The social images do the same.
+  - The icons are the Z in white on a black tile (below).
+- **Seal** (`zagrosian-seal.webp`, drawn by [`scripts/seal.mjs`](../scripts/seal.mjs))
+  - The Z pressed into red wax, for the letter on the homepage and the book's social images.
   - A blob of wax (`#7a1620` before the light falls on it) with an uneven, rounded edge. The stamp
-    has pressed a disc into it, with a lip squeezed up around the disc. The star stands up from
-    the disc's floor.
+    has pressed a disc into it, with a lip squeezed up around the disc. The Z stands up from the
+    disc's floor as it is, square corners and all, its hands sunk back to the floor.
   - It is modelled as heights and lit from the upper left, with a weaker light from the lower
     right. It throws a soft shadow down and to the right.
-  - It has two cuts. The fine one has a thin ridge ring just inside the lip and a fine stipple on
-    the floor around the star; it is for pictures some hundreds of pixels across (`logo.png`,
-    `icon-512.png`). The bold one has a larger star that stands higher, without the ring and the
-    stipple; it is what reads at smaller sizes.
-  - `zagrosian-seal.webp` is the bold cut on nothing, 660 by 672 px.
+  - One picture on nothing, 660 by 672 px.
     [`SealLogo.astro`](../src/components/home/SealLogo.astro) shows it on the letter in the
-    homepage hero, and the book's social images carry it.
+    homepage hero.
   - The seal is always drawn by the script, so it is the same seal everywhere: nothing in it is
     random at run time.
-- **Mark** ([`Logo.astro`](../src/components/ui/Logo.astro))
-  - The star in white in a black tile, beside the wordmark in the header and the menu. That
-    small, the seal's star is red on red and hard to make out.
-  - The tile is 2.25rem wide with corners rounded at 23%, black (`#232323` at the top to `#000`
-    at the foot), with a soft shadow under it. The star stands 74% of the tile high.
-  - It is the same in both themes. A hairline of light inside the tile's edge keeps its shape on
-    a dark ground.
+  - It is always this red and always lit this way: no other colours, no flat red copy of it, and
+    nothing laid over it.
 - **In use**
-  - Keep clear space around the wax of at least the width of its rim, and don't show it below
-    16 px.
-  - The seal is always this red and always lit this way: no other colours, no flat red copy of
-    it, and nothing laid over it.
-  - Where only one flat colour can be printed (a stamp, an engraving), use the star alone
-    (`zagrosian-star.svg`) in black or white.
+  - Keep clear space around the Z of at least a quarter of its height, and around the wordmark of
+    half a capital (more above, for the robin).
+  - Don't show the Z below 16 px, or the wordmark with capitals below 16 px.
+  - Don't set the name in a typeface in place of the wordmark, and don't move the robin to
+    another letter.
 
-When the star changes, run `node scripts/logo.mjs`. Then, or when the seal changes, run
-`node scripts/seal.mjs`, regenerate the icons with `node scripts/icons.mjs` and the book's social
-images with `node scripts/book-share.mjs`.
+When the Z changes, run `node scripts/logo.mjs`, `node scripts/seal.mjs`, `node scripts/icons.mjs`,
+`node scripts/og.mjs` and `node scripts/book-share.mjs`, in that order. When only the letters or
+the robin change, `node scripts/logo.mjs` and `node scripts/og.mjs` are enough.
 
 ## Letter
 
@@ -88,21 +99,23 @@ positions and speeds, with `node scripts/footer-landscape.mjs` (it takes a few m
 
 ## Icons and social images
 
-The icons, `logo.png` included, are drawn from the seal by `scripts/icons.mjs`.
+The icons, `logo.png` included, are the Z in white (`#ffffff`) on a black tile (`#0a0a0a`), drawn
+by `scripts/icons.mjs`.
 
-| File                                                   | Notes                                                                                                  |
-| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
-| `public/favicon.ico`                                   | 16, 32 and 48 px: the seal's bold cut on nothing, the wax to the icon's edges                          |
-| `public/favicon-96.png`                                | The same picture for dense screens. There is no SVG favicon: the seal is a lit picture                 |
-| `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | The seal lying on white, its wax inside the maskable safe zone (`icon-512` is also `maskable`)         |
-| `public/og.jpg`, `public/og/<locale>.jpg`              | The footer's scene at night as a still, with the headline; one per language, drawn by `scripts/og.mjs` |
-| `public/logo.png`                                      | The seal on white, 512 px, for search engines (`logo` in the structured data)                          |
-| `public/og/book.jpg`, `public/og/book-<language>.jpg`  | The open book with the seal, drawn by `scripts/book-share.mjs`                                         |
+| File                                                   | Notes                                                                                                                             |
+| ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| `public/favicon.ico`                                   | 16, 32 and 48 px: the tile with rounded corners on nothing, the Z a little larger in the smallest sizes                           |
+| `public/favicon-96.png`                                | The same picture for dense screens                                                                                                |
+| `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | Black to the edges, the Z inside the maskable safe zone (`icon-512` is also `maskable`)                                           |
+| `public/og.jpg`, `public/og/<locale>.jpg`              | The footer's scene at night as a still, with the headline and the wordmark's letters; one per language, drawn by `scripts/og.mjs` |
+| `public/logo.png`                                      | The same as `icon-512.png`, for search engines (`logo` in the structured data)                                                    |
+| `public/og/book.jpg`, `public/og/book-<language>.jpg`  | The open book with the seal, drawn by `scripts/book-share.mjs`                                                                    |
 
 ## Color
 
-The palette is black and white. The logo is the one red thing: the wax seal and the icons made
-from it. Nothing else on the site takes that red.
+The palette is black and white, and so is the logo. Two things carry colour of their own: the
+wax seal on the homepage letter, the one red thing, and the robin on the wordmark, in the warm
+browns and orange of its drawing. Nothing else on the site takes those colours.
 
 The one accent is late sunlight (`--color-sun` and `--sun` in `global.css`), taken from photographs
 of Hevalo's kilims. It appears in five places:
@@ -141,11 +154,12 @@ sharp at any size. The source PNGs are kept for reference.
 
 Two families, both under the OFL and self-hosted:
 
-- **Playfair Display** sets the wordmark (600), every heading and every Kurdish phrase (400,
-  upright): Fontsource's Latin and Latin Extended files, unmodified. The font's name is reserved, so
+- **Playfair Display** sets every heading and every Kurdish phrase (400, upright): Fontsource's
+  Latin and Latin Extended files, unmodified. The font's name is reserved, so
   it isn't subset. Arabic, Sorani and Persian have no Playfair, so their headings are in Vazirmatn.
 - **Inter** (Latin) and **Vazirmatn** (Arabic, Sorani and Persian), variable fonts, set everything
   else. Small labels are Inter in spaced capitals; there is no monospace.
+- The wordmark is not set in a font: its letters are outlines, kept in `scripts/logo.mjs`.
 - **Turkish and Kurmanji glyphs:** Inter's Latin file lacks Ğ ğ İ Ş ş. They come from a subset,
   `src/assets/fonts/inter-latin-extra-opsz.woff2`:
 

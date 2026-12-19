@@ -137,12 +137,29 @@ test.describe('footer', () => {
     });
     expect(mentions).toBe(1);
 
+    // The header's wordmark begins with the logo, the Z, which stays; the rest of the name and
+    // the robin on its I make way for the footer's.
     const wordmark = page.locator('[data-site-header] .site-header__wordmark');
-    await expect(wordmark).toHaveCSS('opacity', '1');
+    const logo = wordmark.locator('.wordmark__z');
+    const rest = [wordmark.locator('.wordmark__rest'), wordmark.locator('.wordmark__robin')];
+    for (const part of rest) await expect(part).toHaveCSS('opacity', '1');
     await page.locator('[data-footer-mark]').scrollIntoViewIfNeeded();
-    await expect(wordmark).toHaveCSS('opacity', '0');
+    for (const part of rest) await expect(part).toHaveCSS('opacity', '0');
+    await expect(logo).toHaveCSS('opacity', '1');
     await page.evaluate(() => window.scrollTo(0, 0));
-    await expect(wordmark).toHaveCSS('opacity', '1');
+    for (const part of rest) await expect(part).toHaveCSS('opacity', '1');
+  });
+
+  test('the robin stands on the name at the top of the page only, not on the footer’s', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' });
+    // One on the header's name and one on the menu's, which opens from the header.
+    await expect(page.locator('.site-header__wordmark .wordmark__robin')).toHaveCount(1);
+    await expect(page.locator('.wordmark__robin')).toHaveCount(2);
+    await expect(page.locator('footer .wordmark__robin')).toHaveCount(0);
+    // The footer's name is the letters alone, in their own box: no room above them for the bird.
+    const letters = page.locator('[data-footer-mark] svg.site-footer__letters');
+    await expect(letters).toHaveCount(2);
+    for (const picture of await letters.all()) await expect(picture).toHaveAttribute('viewBox', '0 0 10087 1000');
   });
 });
 

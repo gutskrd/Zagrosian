@@ -59,7 +59,7 @@ export const ku: Messages = {
     headline: ['Teknolojî ji bo', 'jiyana rojane.'],
     lead: 'Zagrosian şirketeke teknolojiyê ya serbixwe ye li Holendayê. Em Hevalo çêdikin, ku mirov tê de bi hev re kurdî hîn dibin, her carê çend peyv.',
     products: 'Hevalo nas bikin',
-    logoAlt: 'Logoya Zagrosian: stêrkeke çarnikil',
+    logoAlt: 'Logoya Zagrosian: Z-yek bi du destan',
   },
   hevalo: {
     eyebrow: 'Berhem',
