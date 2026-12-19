@@ -68,11 +68,11 @@ closes in, until the sheet covers the screen in the page's colour. The sheet has
 The opening is timed to end as the story's values reach the foot of the screen, so from there the
 page simply scrolls on and the values come up it.
 
-It then drives a pinned stage over roughly three and a half viewport heights of scrolling. It has
+It then drives a pinned stage over roughly two and a half viewport heights of scrolling. It has
 two acts, both on the page's own ground: nothing is laid over the page, and neither it nor the
 header changes colour on the way.
 
-1. **Values:** each is read in its turn, then all three together.
+1. **Values:** all three stand together at full strength, then leave as one.
 2. **Sun:** the values leave, and a glass sun rises and settles over the Kurdish motto, which is
    revealed word by word. They stay as the page scrolls on.
 

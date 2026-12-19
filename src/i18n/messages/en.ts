@@ -124,7 +124,7 @@ export const en = {
     lift: 'Lift the rug',
     lay: 'Lay it back',
   },
-  /** The three company values, revealed one by one in the story below the hero. */
+  /** The three company values, which stand together in the story below the hero. */
   story: {
     values: ['Simplicity.', 'Privacy.', 'Clarity.'],
   },

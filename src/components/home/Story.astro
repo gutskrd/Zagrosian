@@ -10,8 +10,7 @@
  * becomes a pinned, scroll-driven sequence (src/scripts/motion/story.ts). Two acts, on the page's
  * own ground from start to end, with nothing laid over it and no change of colours:
  *
- * 1. Values: each is read in its turn, at full strength while the others are dimmed, then all
- *    three together.
+ * 1. Values: all three stand together at full strength, none dimmed for another.
  * 2. Sun: the values exit, and the Kurdish sun rises as a thick piece of glass (GlassSun.astro),
  *    tumbling and catching the light, then settles facing the viewer while the motto reveals word
  *    by word. They stay as the section scrolls on.
@@ -45,9 +44,7 @@ const words = kurdish.motto.split(' ');
         {t.story.values.map((value, index) => (
           <>
             {index > 0 && ' '}
-            <span class="story__value" data-story-value>
-              <span class="story__value-text">{value}</span>
-            </span>
+            <span class="story__value">{value}</span>
           </>
         ))}
       </h2>
@@ -135,8 +132,7 @@ const words = kurdish.motto.split(' ');
   }
 
   /* Each value on its own line. */
-  .story__value,
-  .story__value-text {
+  .story__value {
     display: block;
   }
 
@@ -179,7 +175,7 @@ const words = kurdish.motto.split(' ');
 
   /* --- Scroll sequence ---
 
-     The stage is pinned to the viewport while the section (4.6 screens tall) scrolls past. On
+     The stage is pinned to the viewport while the section (3.4 screens tall) scrolls past. On
      mobile, browser chrome collapses on scroll down and expands on scroll up: the stage uses the
      large viewport height (100lvh) so its background always reaches the bottom edge, while its
      content stays within the small viewport (100svh), so nothing moves as the chrome toggles.
@@ -189,7 +185,7 @@ const words = kurdish.motto.split(' ');
      scrolls by, so that the values reach the screen just as the letter's sheet has become the
      page (story.ts times the opening to that). */
   :global(:root[data-story]) .story {
-    height: 460svh;
+    height: 340svh;
     padding: 0;
     margin-top: 60svh;
   }

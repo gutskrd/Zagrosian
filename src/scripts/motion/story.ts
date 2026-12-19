@@ -13,7 +13,7 @@
  * The opening ends as the story's values reach the foot of the screen. From there the page just
  * scrolls on: the values come up it to their place, where the stage is pinned:
  *
- * 1. The values are read one at a time, each at full strength in its turn, then all together.
+ * 1. The values stand together for a moment, all three at full strength, as they came up the page.
  * 2. The values exit, and on the same page the glass sun (GlassSun.astro) rises and settles while
  *    the motto reveals word by word. They stay as they are when the stage unpins: the page keeps
  *    its own colours throughout, and nothing is laid over it.
@@ -73,18 +73,25 @@ const NEARER = 0.16;
 const DEEP = 1.06;
 const SUNK = 1 / 3;
 
-/* The story's timeline, as fractions of the pinned scroll range. */
-/** From each of these on one value is read, it alone at full strength; and how long a turn takes. */
-const READ = [0.05, 0.17, 0.28];
-const TURN = 0.05;
-/** All three values at full strength together, then exiting. */
-const STATEMENT = 0.4;
-const LIFT = [0.48, 0.56];
+/*
+ * The story's timeline, as fractions of the pinned scroll range, which is 2.4 screens long
+ * (Story.astro).
+ */
+/**
+ * The values stand still for the first half screen of it, all three at full strength: they were
+ * already read on their way up the page. Then they exit.
+ */
+const LIFT = [0.21, 0.33];
 /** Sun rises to center, then settles above the motto. */
-const SUN = [0.5, 0.68, 0.8];
-/** Motto reveals word by word, then its translation. The rest of the range holds them still. */
-const WORDS = [0.72, 0.85];
-const TRANSLATION = [0.82, 0.89];
+const SUN = [0.24, 0.51, 0.69];
+/**
+ * Motto reveals word by word once the sun has all but settled, so that no word comes up under it,
+ * then its translation. The rest of the range holds them still.
+ */
+const WORDS = [0.63, 0.8];
+const TRANSLATION = [0.76, 0.86];
+/** How far the sun turns in its own plane over the range, in degrees: some 45 a screen. */
+const SPIN = 107;
 
 /** Element offset from layout only (ignores transforms). */
 const place = (element: HTMLElement) => {
@@ -113,7 +120,6 @@ export function initStory() {
 
   const find = (selector: string) => story.querySelector<HTMLElement>(selector);
   const heading = find('.story__values');
-  const values = [...story.querySelectorAll<HTMLElement>('[data-story-value] > span')];
   // The motto's own sun stays unseen in the layout: it marks where the glass sun settles.
   const sun = find('[data-story-sun]');
   const scene = find('[data-story-scene]');
@@ -346,15 +352,8 @@ export function initStory() {
     }
 
     // --- Values ---
-    // They come up the page with the scroll. Pinned, each is read in its turn: the others are
-    // dimmed while it is, until all three stand together and exit.
-    const read = READ.map((at) => smoothstep(at, at + TURN, q));
-    const together = smoothstep(STATEMENT, STATEMENT + 0.03, q);
-    values.forEach((value, index) => {
-      const early = index > 0 ? read[0] * (1 - read[index]) : 0;
-      const late = index < READ.length - 1 ? read[index + 1] : 0;
-      style(value, 'opacity', mix(1, 0.26, Math.max(early, late) * (1 - together)).toFixed(3), `value-o${index}`);
-    });
+    // They come up the page with the scroll and stand together, all three at full strength: none
+    // is dimmed for another. Then they exit as one.
     const lift = smoothstep(LIFT[0], LIFT[1], q);
     style(heading, 'transform', `translate3d(0, ${(-lift * 6).toFixed(2)}vh, 0)`, 'heading-t');
     style(heading, 'opacity', (1 - lift).toFixed(3), 'heading-o');
@@ -377,7 +376,7 @@ export function initStory() {
     if (up > 0) redraw(sunrise, settle < 1 ? rung(large, sunSize) : Infinity);
     const sunX = mix(middleX, sunAt.x, settle);
     const sunY = mix(mix(stageHeight + large / 2, middleY, up), sunAt.y, settle);
-    const spin = q * 160;
+    const spin = q * SPIN;
     const tumble = 1 - settle;
     style(sunrise, 'perspective', `${((sunPerspective * sunBox) / sunSize).toFixed(1)}px`, 'sun-p');
     style(
