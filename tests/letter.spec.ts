@@ -5,6 +5,8 @@
  * to be, so at no point may it show where it ends; once it covers the screen the letter is gone
  * and the next part of the page scrolls up it. Scrolling back closes the letter again. Without
  * motion it stays as it lies, sealed.
+ *
+ * That next part is the story's three values, which stand together: none is dimmed for another.
  */
 import { type Page, expect, test } from '@playwright/test';
 import { settled } from './support';
@@ -57,6 +59,26 @@ for (const { name, viewport } of [
 ]) {
   test.describe(name, () => {
     test.use({ viewport });
+
+    test('the three values stand together all through the story: none is dimmed for another', async ({ page }) => {
+      await page.goto('/', { waitUntil: 'networkidle' });
+      await expect(page.locator('html')).toHaveAttribute('data-story', 'on');
+      // From a screen before the story to its end: each value's own strength and colour.
+      for (let step = 0; step <= 30; step++) {
+        const values = await page.evaluate(async (share) => {
+          const story = document.querySelector<HTMLElement>('[data-story-section]')!;
+          const from = story.getBoundingClientRect().top + scrollY - innerHeight;
+          scrollTo({ top: Math.round(from + share * story.offsetHeight), behavior: 'instant' });
+          await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+          return [...story.querySelectorAll<HTMLElement>('h2 .story__value')].map((value) => {
+            const { opacity, color } = getComputedStyle(value);
+            return { opacity, color };
+          });
+        }, step / 30);
+        expect(values, `three values at ${step}/30`).toHaveLength(3);
+        for (const value of values) expect(value, `at ${step}/30`).toEqual({ opacity: '1', color: values[0].color });
+      }
+    });
 
     test('scrolling tears the seal off for good, and the blank sheet becomes the page without showing its end', async ({ page }) => {
       await page.goto('/', { waitUntil: 'networkidle' });
