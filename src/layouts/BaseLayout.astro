@@ -1,12 +1,11 @@
 ---
 import interLatin from '@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url';
-import playfairLatin from '@fontsource/playfair-display/files/playfair-display-latin-400-normal.woff2?url';
+import newsreaderLatin from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url';
 import vazirmatnArabic from '@fontsource-variable/vazirmatn/files/vazirmatn-arabic-wght-normal.woff2?url';
 import themeInit from '../scripts/theme-init.js?url';
 import Footer from '../components/layout/Footer.astro';
 import Header from '../components/layout/Header.astro';
 import LanguageSuggestion from '../components/layout/LanguageSuggestion.astro';
-import SoundPrompt from '../components/layout/SoundPrompt.astro';
 import { defaultLocale, hreflangs, i18n, localizePath, locales } from '../i18n';
 import { structuredData, toJsonLd } from '../lib/structured-data';
 import { site } from '../site';
@@ -131,9 +130,9 @@ const jsonLd = noindex
 
     <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
     {
-      // Every Latin page opens on a heading in Playfair Display; Arabic-script pages set headings
+      // Every Latin page opens on a heading in Newsreader; Arabic-script pages set headings
       // in Vazirmatn instead.
-      info.dir === 'ltr' && <link rel="preload" href={playfairLatin} as="font" type="font/woff2" crossorigin />
+      info.dir === 'ltr' && <link rel="preload" href={newsreaderLatin} as="font" type="font/woff2" crossorigin />
     }
     {
       // Arabic-script pages (Arabic, Sorani, Persian) need Vazirmatn from first paint; loading it
@@ -153,7 +152,6 @@ const jsonLd = noindex
     </main>
     <Footer />
     <LanguageSuggestion />
-    <SoundPrompt />
 
     <script>
       import '../scripts/main';

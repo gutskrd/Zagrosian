@@ -1,6 +1,6 @@
 /**
- * The site menu uses the page theme in both light and dark, as the header does all the way through
- * the homepage story, and Escape closes it. Nothing in it or in the language menu
+ * The site menu uses the page theme in both light and dark, as the header does all the way down
+ * the homepage, and Escape closes it. Nothing in it or in the language menu
  * overlaps, overflows or is clipped, in every locale and with every word 40% longer (simulating
  * longer translations), at six widths. Without the Popover API (Safari < 17: iPhones and iPads on
  * iOS 15/16) the menus still start hidden, open, cover the right area and close
@@ -90,39 +90,30 @@ test.describe('mobile', () => {
   }
 
   for (const colorScheme of ['light', 'dark'] as const) {
-    test(`the page, the header and the menu keep the ${colorScheme} theme all through the story`, async ({ page }) => {
+    test(`the page, the header and the menu keep the ${colorScheme} theme all down the page`, async ({ page }) => {
       await settled(page.context());
       await page.emulateMedia({ colorScheme });
       await page.goto('/', { waitUntil: 'networkidle' });
-      await expect(page.locator('html')).toHaveAttribute('data-story', 'on');
       const colors = () =>
-        page.evaluate(() => {
-          const story = document.querySelector<HTMLElement>('[data-story-section]')!;
-          const scene = story.querySelector<HTMLElement>('[data-story-scene]')!;
-          const ground = (element: Element) => getComputedStyle(element).backgroundColor;
-          return {
-            page: ground(document.body),
-            stage: ground(story.firstElementChild!),
-            scene: ground(scene),
-            ink: getComputedStyle(scene).color,
-            header: getComputedStyle(document.querySelector('.site-header')!).color,
-          };
-        });
+        page.evaluate(() => ({
+          page: getComputedStyle(document.body).backgroundColor,
+          header: getComputedStyle(document.querySelector('.site-header')!).color,
+        }));
       const before = await colors();
       expect(before.page).toBe(paper[colorScheme]);
-      // Nothing is laid over the page where the sun and the motto play.
-      expect(before.stage).toBe('rgba(0, 0, 0, 0)');
-      expect(before.scene).toBe('rgba(0, 0, 0, 0)');
-      for (let step = 0; step <= 20; step++) {
-        await page.evaluate(async (share) => {
-          const story = document.querySelector<HTMLElement>('[data-story-section]')!;
-          const from = story.getBoundingClientRect().top + scrollY;
-          scrollTo({ top: Math.round(from + share * (story.offsetHeight - innerHeight)), behavior: 'instant' });
-          await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
-        }, step / 20);
-        expect(await colors(), `at ${step}/20 of the story`).toEqual(before);
+      const height = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+      for (let step = 0; step <= 10; step++) {
+        await page.evaluate(
+          async (top) => {
+            scrollTo({ top, behavior: 'instant' });
+            await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+          },
+          Math.round((height * step) / 10),
+        );
+        expect(await colors(), `at ${step}/10 of the page`).toEqual(before);
       }
-      // Over the sun and the motto, the menu opens in the page theme too.
+      // Over the photographs too, the menu opens in the page theme.
+      await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
       await page.locator('.menu-button--open').click();
       const menu = page.locator('#site-menu');
       await expect(menu).toBeVisible();

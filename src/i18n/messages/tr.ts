@@ -39,8 +39,6 @@ export const tr: Messages = {
     label: 'Ses',
     on: 'Sesi aç',
     off: 'Sesi kapat',
-    prompt: 'Sesle daha güzel.',
-    dismiss: 'Hayır, teşekkürler',
   },
   share: {
     button: 'Bu sayfayı paylaş',
@@ -57,7 +55,6 @@ export const tr: Messages = {
     headline: ['Gündelik hayat', 'için teknoloji.'],
     lead: 'Zagrosian, Hollanda merkezli bağımsız bir teknoloji şirketi. İnsanların Kürtçeyi birlikte, kelime kelime öğrendiği Hevalo’yu geliştiriyoruz.',
     products: 'Hevalo ile tanışın',
-    logoAlt: 'Zagrosian logosu: iki el figürlü bir Z',
   },
   hevalo: {
     eyebrow: 'Ürünler',
@@ -88,11 +85,21 @@ export const tr: Messages = {
       { title: 'Kürt efsaneleri', text: 'Demirci Kawa, Şahmaran, Mem û Zîn: eski hikâyeler, zor kelimelerin açıklamalarıyla.' },
     ],
     platformsLabel: 'iOS ve Android',
+    question: {
+      label: 'Hemen deneyin',
+      prompt: 'Ne demek?',
+      choices: ['ev', 'arkadaş', 'kız kardeş'],
+      right: 'Doğru!',
+      answer: 'Hevalo adı da buradan gelir: “hevalo!” bir arkadaşa seslenmenin yoludur.',
+      next: 'Devam et',
+    },
+    screens: {
+      start: 'Hevalo’nun ilk ekranı: geyik “Silav!” diyor ve hangi Kürtçeyi öğrenmek istediğinizi soruyor.',
+      alphabet: 'Hevalo’daki Kürt alfabesi, hangi harfleri zaten bildiğinizi sayıyor.',
+      stories: 'Hevalo’da okuyabileceğiniz Kürt efsaneleri ve tarihi.',
+    },
     proverb: 'Ağaç köküyle, insan diliyle yeşerir.',
     proverbSource: 'Kürt atasözü',
-  },
-  story: {
-    values: ['Sadelik.', 'Gizlilik.', 'Netlik.'],
   },
   motto: 'Hayat Kürtçeyle daha tatlı.',
   about: {
@@ -103,13 +110,6 @@ export const tr: Messages = {
     headquartersLabel: 'Merkez',
     headquarters: 'Hollanda',
     productsLabel: 'Ürünler',
-  },
-  under: {
-    title: 'Bir köşesini kaldırın.',
-    hintPointer: 'Köşeyi kaldırın',
-    hintTouch: 'Köşeyi basılı tutun',
-    lift: 'Halıyı kaldır',
-    lay: 'Yerine ser',
   },
   faq: {
     eyebrow: 'SSS',
@@ -136,10 +136,6 @@ export const tr: Messages = {
         question: 'Hevalo iOS ve Android’de var mı?',
         answer:
           'Yakında. Uygulamalar henüz mağazalarda değil ama beklemenize gerek yok: dersler {hevalo} adresinde, telefonda da bilgisayarda da tarayıcınızda şimdiden çalışıyor.',
-      },
-      {
-        question: 'Ana sayfada neden bir halı var?',
-        answer: 'Çünkü halısız Kürt evi olmaz ve halının altında hep bir şeyler saklıdır. Bir köşesini kaldırıp bakın.',
       },
       {
         question: 'Zagrosian adı nereden geliyor?',
@@ -262,6 +258,11 @@ export const tr: Messages = {
     reload: 'Yeniden yükle',
     inAppHint: 'İndirme başlamıyor mu? Bu sayfayı tarayıcınızda açın.',
     printNote: 'Kitabı yazdırmak için PDF’sini {url} adresinden indirin.',
+  },
+  photos: {
+    credit: 'Fotoğraf',
+    sepidDasht: { place: 'Sepid Deşt, Zagros', alt: 'Yeşil bir vadinin üzerinde yükselen Zagros dağları; en yüksek zirvede kar var.' },
+    palangan: { place: 'Palangan, Zagros', alt: 'Palangan’ın dik bir vadi yamacına üst üste kurulmuş taş evleri.' },
   },
   notFound: {
     title: 'Sayfa bulunamadı',

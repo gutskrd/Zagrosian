@@ -1,113 +1,162 @@
 ---
+/**
+ * Who we are: the statement, how the company works and where it is, beside a photograph of Palangan
+ * in the Zagros; then the Kurdish proverb the company lives by, with its translation.
+ */
 import { i18n } from '../../i18n';
-import { hevalo } from '../../site';
-import SplitText from '../ui/SplitText.astro';
+import { hevalo, kurdish } from '../../site';
+import Photo from '../ui/Photo.astro';
 
 const { t } = i18n(Astro.url);
 ---
 
 <section id="about" class="about section" aria-labelledby="about-title">
-  <div class="container about__grid">
-    <p class="eyebrow" data-reveal>
-      {t.about.eyebrow}
-    </p>
+  <div class="container">
+    <p class="eyebrow">{t.about.eyebrow}</p>
 
-    <div class="about__body" data-reveal>
-      <SplitText id="about-title" class="about__statement" effect="highlight" text={t.about.mission} />
-      <p class="about__text lead" data-lines>
-        {t.about.approach}
-      </p>
+    <div class="about__grid">
+      <div class="about__body">
+        <h2 id="about-title" class="about__statement">
+          {t.about.mission}
+        </h2>
+        <p class="about__text">{t.about.approach}</p>
 
-      <dl class="about__facts rule">
-        <div>
-          <dt>{t.about.headquartersLabel}</dt>
-          <dd>{t.about.headquarters}</dd>
-        </div>
-        <div>
-          <dt>{t.about.productsLabel}</dt>
-          <dd>
-            <a href={hevalo.url} lang="en" dir="ltr">
-              {hevalo.name}
-            </a>
-          </dd>
-        </div>
-      </dl>
+        <dl class="about__facts">
+          <div>
+            <dt>{t.about.headquartersLabel}</dt>
+            <dd>{t.about.headquarters}</dd>
+          </div>
+          <div>
+            <dt>{t.about.productsLabel}</dt>
+            <dd>
+              <a href={hevalo.url} lang="en" dir="ltr">
+                {hevalo.name}
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <Photo class="about__photo" photo="palangan" widths={[480, 720, 960, 1440]} sizes="(min-width: 64rem) 36vw, 100vw" />
     </div>
+
+    <figure class="about__proverb">
+      <blockquote lang="ku" dir="ltr">
+        <p>{kurdish.proverb}</p>
+      </blockquote>
+      <figcaption>
+        {t.hevalo.proverb && <span class="about__translation">{t.hevalo.proverb}</span>}
+        <span class="about__source">
+          <span lang="ku">{kurdish.proverbSource}</span>
+          {t.hevalo.proverbSource && <span> · {t.hevalo.proverbSource}</span>}
+        </span>
+      </figcaption>
+    </figure>
   </div>
 </section>
 
 <style>
-  .about {
-    background: var(--color-surface);
-  }
-
   .about__grid {
     display: grid;
-    gap: 1.25rem;
-  }
-
-  .about__statement {
-    max-width: 20ch;
-    font-size: var(--text-h2);
-    line-height: 1.08;
-    letter-spacing: -0.01em;
-  }
-
-  .about__text {
-    max-width: 36rem;
+    gap: clamp(3rem, 2rem + 4vw, 5rem);
     margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem);
   }
 
+  @media (min-width: 64rem) {
+    .about__grid {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      align-items: end;
+    }
+  }
+
+  .about__statement {
+    max-width: 18ch;
+    font-size: var(--text-h2);
+    line-height: 1.06;
+    letter-spacing: -0.015em;
+  }
+
+  .about__text {
+    max-width: 34rem;
+    margin-top: clamp(1.75rem, 1.25rem + 2vw, 3rem);
+    font-size: var(--text-lead);
+    line-height: 1.55;
+    color: var(--color-ink-soft);
+  }
+
   .about__facts {
-    display: grid;
-    gap: 1.25rem;
-    margin: clamp(3rem, 2rem + 3vw, 5rem) 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem clamp(2rem, 1rem + 4vw, 4rem);
+    margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
     padding-top: 1.5rem;
-    --rule-color: var(--color-line-strong);
-    font-size: var(--text-sm);
+    border-top: 1px solid var(--color-line);
   }
 
   .about__facts dt {
+    font-size: var(--text-xs);
     color: var(--color-muted);
   }
 
   .about__facts dd {
     margin: 0.25rem 0 0;
+    font-size: var(--text-sm);
   }
 
   .about__facts a {
-    display: inline-flex;
-    align-items: center;
+    display: inline-block;
+    padding-block: 0.15rem;
     min-height: 1.5rem;
-    text-decoration-color: var(--color-underline);
-    transition: text-decoration-color 0.2s ease;
+    color: inherit;
+    text-underline-offset: 0.2em;
   }
 
-  .about__facts a:hover {
-    text-decoration-color: currentColor;
+  /* A tall crop of the village, like a page in a book. */
+  .about__grid > :global(.about__photo) :global(.photo__frame) {
+    aspect-ratio: 4 / 5;
   }
 
-  @media (min-width: 48rem) {
-    .about__facts {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      column-gap: 2rem;
+  @media (max-width: 63.99rem) {
+    .about__grid > :global(.about__photo) :global(.photo__frame) {
+      aspect-ratio: 4 / 3;
     }
   }
 
-  @media (min-width: 64rem) {
-    .about__grid {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      column-gap: 2rem;
-      align-items: start;
-    }
+  /* --- The proverb --- */
+  .about__proverb {
+    max-width: 52rem;
+    margin: clamp(5rem, 3.5rem + 6vw, 9rem) auto 0;
+    text-align: center;
+  }
 
-    .about__grid > .eyebrow {
-      grid-column: 1 / span 3;
-      padding-top: 0.6rem;
-    }
+  .about__proverb blockquote {
+    margin: 0;
+    font-family: var(--font-kurdish);
+    font-size: clamp(2rem, 1.2rem + 3.2vw, 3.75rem);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
 
-    .about__body {
-      grid-column: 4 / -1;
-    }
+  .about__proverb figcaption {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  .about__translation {
+    font-size: var(--text-lead);
+    color: var(--color-ink-soft);
+  }
+
+  .about__source {
+    font-size: var(--text-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  :global(:root:is([lang='ar'], [lang='ckb'], [lang='fa'])) .about__source {
+    letter-spacing: 0;
   }
 </style>

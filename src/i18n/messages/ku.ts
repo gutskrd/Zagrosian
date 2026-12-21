@@ -43,8 +43,6 @@ export const ku: Messages = {
     label: 'Deng',
     on: 'Deng veke',
     off: 'Deng bigire',
-    prompt: 'Bi deng xweştir e.',
-    dismiss: 'Na, spas',
   },
   share: {
     button: 'Vê rûpelê parve bike',
@@ -61,7 +59,6 @@ export const ku: Messages = {
     headline: ['Teknolojî ji bo', 'jiyana rojane.'],
     lead: 'Zagrosian li Holendayê pargîdaniyeke teknolojiyê ya serbixwe ye. Em Hevalo çêdikin, cihê ku mirov bi hev re kurdî hîn dibin, peyv bi peyv.',
     products: 'Hevalo nas bike',
-    logoAlt: 'Logoya Zagrosian: tîpa Z ya bi du destan',
   },
   hevalo: {
     eyebrow: 'Berhem',
@@ -92,11 +89,21 @@ export const ku: Messages = {
       { title: 'Efsaneyên kurdî', text: 'Kawayê Hesinkar, Şahmaran, Mem û Zîn: çîrokên kevn, digel ravekirina peyvên dijwar.' },
     ],
     platformsLabel: 'iOS û Android',
+    question: {
+      label: 'Niha biceribîne',
+      prompt: 'Wateya wê çi ye?',
+      choices: ['home', 'friend', 'sister'],
+      right: 'Rast e!',
+      answer: 'Navê Hevalo ji vir tê: “hevalo!” awayê gazîkirina hevalekî ye.',
+      next: 'Berdewam bike',
+    },
+    screens: {
+      start: 'Ekrana yekem a Hevalo: Hevalo dibêje “Silav!” û dipirse tu dixwazî kîjan kurdî hîn bibî.',
+      alphabet: 'Alfabeya kurdî di Hevalo de, ku tîpên tu jixwe dizanî dihejmêre.',
+      stories: 'Efsane û dîroka kurdî ji bo xwendinê di Hevalo de.',
+    },
     proverb: '',
     proverbSource: '',
-  },
-  story: {
-    values: ['Sadeyî.', 'Nihênî.', 'Zelalî.'],
   },
   // The motto is already in Kurmanji.
   motto: '',
@@ -108,13 +115,6 @@ export const ku: Messages = {
     headquartersLabel: 'Navend',
     headquarters: 'Holenda',
     productsLabel: 'Berhem',
-  },
-  under: {
-    title: 'Quncikekê rake.',
-    hintPointer: 'Quncikê rake',
-    hintTouch: 'Tiliya xwe li ser quncikê bihêle',
-    lift: 'Xalîçeyê rake',
-    lay: 'Dîsa raxe',
   },
   faq: {
     eyebrow: 'Pirs û bersiv',
@@ -141,10 +141,6 @@ export const ku: Messages = {
         question: 'Gelo Hevalo li ser iOS û Android heye?',
         answer:
           'Di demeke nêz de. Sepan hîn di firoşgehan de nînin, lê ne hewce ye ku tu li bendê bimînî: wane jixwe di geroka te de dixebitin, li ser telefonê jî û li ser komputerê jî, li {hevalo}.',
-      },
-      {
-        question: 'Çima li ser rûpela sereke xalîçeyek heye?',
-        answer: 'Ji ber ku bê xalîçe tu mala kurdan temam nabe, û her tim tiştek di bin wê de xwe vedişêre. Quncikekê rake û binêre.',
       },
       {
         question: 'Navê Zagrosian ji ku tê?',
@@ -267,6 +263,14 @@ export const ku: Messages = {
     reload: 'Dîsa bar bike',
     inAppHint: 'Daxistin dest pê nake? Vê rûpelê di geroka xwe de veke.',
     printNote: 'Ji bo çapkirina pirtûkê, pelê PDF ji {url} daxe.',
+  },
+  photos: {
+    credit: 'Wêne',
+    sepidDasht: { place: 'Sepîd Deşt, Zagros', alt: 'Lûtkeyên Zagrosê li ser newaleke kesk, berf li ser ya herî bilind.' },
+    palangan: {
+      place: 'Palangan, Zagros',
+      alt: 'Xaniyên kevirîn ên Palanganê, yek li ser yê din li ser quntara asê ya newalekê hatine avakirin.',
+    },
   },
   notFound: {
     title: 'Rûpel nehat dîtin',

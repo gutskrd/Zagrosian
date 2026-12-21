@@ -49,9 +49,6 @@ export const en = {
     label: 'Sound',
     on: 'Turn sound on',
     off: 'Turn sound off',
-    /** One-time prompt for first-time visitors, with the `on` and `dismiss` buttons. */
-    prompt: 'Best experienced with sound.',
-    dismiss: 'No thanks',
   },
   share: {
     /** Site menu: opens the native share sheet, or copies the link where unavailable. */
@@ -71,7 +68,6 @@ export const en = {
     headline: ['Technology for', 'everyday life.'],
     lead: 'Zagrosian is an independent technology company in the Netherlands. We make Hevalo, where people learn Kurdish together, a few words at a time.',
     products: 'Meet Hevalo',
-    logoAlt: 'The Zagrosian logo: a Z with two hands',
   },
   hevalo: {
     eyebrow: 'Products',
@@ -106,27 +102,31 @@ export const en = {
     ],
     platformsLabel: 'iOS and Android',
     /**
+     * Hevalo's first question, live on the homepage (Hevalo.astro), in Hevalo's own words and
+     * translations (hevalo.app). `choices` are the three answers in Hevalo's order; the second is
+     * right. `label` sits above the card.
+     */
+    question: {
+      label: 'Try it now',
+      prompt: 'What does it mean?',
+      choices: ['home', 'friend', 'sister'],
+      right: 'Right!',
+      answer: 'It’s where Hevalo gets his name: “hevalo!” is how you call out to a friend.',
+      next: 'Continue',
+    },
+    /** Alt text for the three real Hevalo screens beside it (src/assets/hevalo/screens). */
+    screens: {
+      start: 'Hevalo’s first screen: the deer says “Silav!” and asks which Kurdish you want to learn.',
+      alphabet: 'The Kurdish alphabet in Hevalo, which counts the letters you already know.',
+      stories: 'Kurdish legends and history to read in Hevalo.',
+    },
+    /**
      * Translation of the Kurmanji proverb (`kurdish.proverb` in src/site.ts, rendered by
      * Proverb.astro). Empty in Kurmanji.
      */
     proverb: 'A tree thrives through its roots; a person through their language.',
     /** Shown after "Gotina pêşiyan" (Kurmanji for "proverb"). Empty in Kurmanji. */
     proverbSource: 'Kurdish proverb',
-  },
-  /**
-   * Rug section (Underneath.astro). The title is for screen readers only; the hint and button are
-   * visible.
-   */
-  under: {
-    title: 'Lift a corner.',
-    hintPointer: 'Lift the corner',
-    hintTouch: 'Press and hold the corner',
-    lift: 'Lift the rug',
-    lay: 'Lay it back',
-  },
-  /** The three company values, which stand together in the story below the hero. */
-  story: {
-    values: ['Simplicity.', 'Privacy.', 'Clarity.'],
   },
   /** Translation of the Kurmanji motto "Jiyan bi kurdî xweştire." Empty in Kurmanji. */
   motto: 'Life is sweeter in Kurdish.',
@@ -170,10 +170,6 @@ export const en = {
         question: 'Is Hevalo available on iOS and Android?',
         answer:
           'Soon. The apps aren’t in the stores yet, but there’s no need to wait: the lessons already work in your browser, on a phone as well as a computer, at {hevalo}.',
-      },
-      {
-        question: 'Why is there a rug on the homepage?',
-        answer: 'Because no Kurdish home is complete without one, and there’s always something hiding underneath. Lift a corner and see.',
       },
       {
         question: 'Where does the name Zagrosian come from?',
@@ -337,6 +333,15 @@ export const en = {
     inAppHint: 'Download not starting? Open this page in your browser.',
     /** Printed in place of the reader; {url} is the PDF's URL. */
     printNote: 'To print the book, download the PDF from {url}.',
+  },
+  /**
+   * Captions and alt text for the homepage photographs (src/lib/photos.ts). `place` names where a
+   * photo was taken; `credit` comes before the photographer's name.
+   */
+  photos: {
+    credit: 'Photo',
+    sepidDasht: { place: 'Sepid Dasht, Zagros', alt: 'Peaks of the Zagros rising above a green valley, with snow on the highest of them.' },
+    palangan: { place: 'Palangan, Zagros', alt: 'The stone houses of Palangan, built one above the other up a steep valley side.' },
   },
   notFound: {
     title: 'Page not found',

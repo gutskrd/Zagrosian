@@ -39,8 +39,6 @@ export const es: Messages = {
     label: 'Sonido',
     on: 'Activar el sonido',
     off: 'Desactivar el sonido',
-    prompt: 'Mejor con sonido.',
-    dismiss: 'No, gracias',
   },
   share: {
     button: 'Compartir esta página',
@@ -57,7 +55,6 @@ export const es: Messages = {
     headline: ['Tecnología para', 'el día a día.'],
     lead: 'Zagrosian es una empresa tecnológica independiente con sede en los Países Bajos. Creamos Hevalo, donde se aprende kurdo en compañía, palabra a palabra.',
     products: 'Conoce Hevalo',
-    logoAlt: 'El logotipo de Zagrosian: una Z con dos manos',
   },
   hevalo: {
     eyebrow: 'Productos',
@@ -91,11 +88,21 @@ export const es: Messages = {
       },
     ],
     platformsLabel: 'iOS y Android',
+    question: {
+      label: 'Pruébalo ya',
+      prompt: '¿Qué significa?',
+      choices: ['casa', 'amigo', 'hermana'],
+      right: '¡Correcto!',
+      answer: 'De ahí viene el nombre de Hevalo: «¡hevalo!» es como llamas a un amigo.',
+      next: 'Continuar',
+    },
+    screens: {
+      start: 'La primera pantalla de Hevalo: el ciervo dice «¡Silav!» y pregunta qué kurdo quieres aprender.',
+      alphabet: 'El alfabeto kurdo en Hevalo, que cuenta las letras que ya conoces.',
+      stories: 'Leyendas e historia kurdas para leer en Hevalo.',
+    },
     proverb: 'El árbol crece desde sus raíces, y la persona, desde su lengua.',
     proverbSource: 'Proverbio kurdo',
-  },
-  story: {
-    values: ['Sencillez.', 'Privacidad.', 'Claridad.'],
   },
   motto: 'La vida es más dulce en kurdo.',
   about: {
@@ -106,13 +113,6 @@ export const es: Messages = {
     headquartersLabel: 'Sede',
     headquarters: 'Países Bajos',
     productsLabel: 'Productos',
-  },
-  under: {
-    title: 'Levanta una esquina.',
-    hintPointer: 'Levanta la esquina',
-    hintTouch: 'Mantén pulsada la esquina',
-    lift: 'Levantar la alfombra',
-    lay: 'Dejarla como estaba',
   },
   faq: {
     eyebrow: 'Preguntas frecuentes',
@@ -139,10 +139,6 @@ export const es: Messages = {
         question: '¿Está Hevalo disponible para iOS y Android?',
         answer:
           'Pronto. Las apps todavía no están en las tiendas, pero no hace falta esperar: las lecciones ya funcionan en el navegador, tanto en el teléfono como en el ordenador, en {hevalo}.',
-      },
-      {
-        question: '¿Por qué hay una alfombra en la página de inicio?',
-        answer: 'Porque no hay casa kurda sin alfombra, y debajo siempre se esconde algo. Levanta una esquina y verás.',
       },
       {
         question: '¿De dónde viene el nombre Zagrosian?',
@@ -266,6 +262,14 @@ export const es: Messages = {
     reload: 'Recargar',
     inAppHint: '¿No empieza la descarga? Abre esta página en tu navegador.',
     printNote: 'Para imprimir el libro, descarga el PDF desde {url}.',
+  },
+  photos: {
+    credit: 'Foto',
+    sepidDasht: { place: 'Sepid Dasht, Zagros', alt: 'Cumbres de los Zagros sobre un valle verde, con nieve en la más alta.' },
+    palangan: {
+      place: 'Palangan, Zagros',
+      alt: 'Las casas de piedra de Palangan, construidas unas sobre otras en la ladera empinada de un valle.',
+    },
   },
   notFound: {
     title: 'Página no encontrada',

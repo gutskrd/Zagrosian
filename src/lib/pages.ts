@@ -76,10 +76,6 @@ function homeMarkdown(locale: Locale): string {
 
 ${t.hero.lead}
 
-## ${t.story.values.join(' ')}
-
-*${kurdish.motto}*${t.motto ? ` (${t.motto})` : ''}
-
 ## ${t.hevalo.eyebrow}
 
 ### ${hevalo.name}
@@ -87,9 +83,6 @@ ${t.hero.lead}
 ${t.hevalo.category}. ${t.hevalo.description}
 
 ${t.hevalo.inside.map((item) => `- **${item.title}.** ${item.text}`).join('\n')}
-
-> *${kurdish.proverb}*${t.hevalo.proverb ? ` (${t.hevalo.proverb})` : ''}
-> — ${kurdish.proverbSource}${t.hevalo.proverbSource ? `${comma} ${t.hevalo.proverbSource}` : ''}
 
 - ${t.hevalo.dialectsLabel}${colon} ${t.hevalo.dialects}
 - ${t.hevalo.priceLabel}${colon} ${t.hevalo.price}
@@ -106,6 +99,9 @@ ${t.about.approach}
 
 - ${t.about.headquartersLabel}${colon} ${t.about.headquarters}
 - ${t.about.productsLabel}${colon} [${hevalo.name}](${hevalo.url})
+
+> *${kurdish.proverb}*${t.hevalo.proverb ? ` (${t.hevalo.proverb})` : ''}
+> — ${kurdish.proverbSource}${t.hevalo.proverbSource ? `${comma} ${t.hevalo.proverbSource}` : ''}
 
 ## ${t.faq.title.replace(/[.。]$/, '')}
 

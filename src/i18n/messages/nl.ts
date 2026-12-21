@@ -39,8 +39,6 @@ export const nl: Messages = {
     label: 'Geluid',
     on: 'Geluid aanzetten',
     off: 'Geluid uitzetten',
-    prompt: 'Het mooist met geluid.',
-    dismiss: 'Nee, bedankt',
   },
   share: {
     button: 'Deze pagina delen',
@@ -57,7 +55,6 @@ export const nl: Messages = {
     headline: ['Technologie', 'voor elke dag.'],
     lead: 'Zagrosian is een onafhankelijk technologiebedrijf uit Nederland. We maken Hevalo, waar mensen samen Koerdisch leren, een paar woorden tegelijk.',
     products: 'Maak kennis met Hevalo',
-    logoAlt: 'Het logo van Zagrosian: een Z met twee handen',
   },
   hevalo: {
     eyebrow: 'Producten',
@@ -88,11 +85,21 @@ export const nl: Messages = {
       { title: 'Koerdische legenden', text: 'Kawa de smid, Şahmaran, Mem û Zîn: de oude verhalen, met uitleg bij de moeilijke woorden.' },
     ],
     platformsLabel: 'iOS en Android',
+    question: {
+      label: 'Probeer het nu',
+      prompt: 'Wat betekent het?',
+      choices: ['thuis', 'vriend', 'zus'],
+      right: 'Goed zo!',
+      answer: 'Daar komt de naam Hevalo vandaan: met ‘hevalo!’ roep je een vriend.',
+      next: 'Verder',
+    },
+    screens: {
+      start: 'Het eerste scherm van Hevalo: het hert zegt ‘Silav!’ en vraagt welk Koerdisch je wilt leren.',
+      alphabet: 'Het Koerdische alfabet in Hevalo, dat telt welke letters je al kent.',
+      stories: 'Koerdische legenden en geschiedenis om te lezen in Hevalo.',
+    },
     proverb: 'Een boom gedijt door zijn wortels, een mens door zijn taal.',
     proverbSource: 'Koerdisch spreekwoord',
-  },
-  story: {
-    values: ['Eenvoud.', 'Privacy.', 'Helderheid.'],
   },
   motto: 'In het Koerdisch is het leven zoeter.',
   about: {
@@ -103,13 +110,6 @@ export const nl: Messages = {
     headquartersLabel: 'Hoofdkantoor',
     headquarters: 'Nederland',
     productsLabel: 'Producten',
-  },
-  under: {
-    title: 'Til een hoek op.',
-    hintPointer: 'Til de hoek op',
-    hintTouch: 'Houd de hoek ingedrukt',
-    lift: 'Til het tapijt op',
-    lay: 'Leg het weer neer',
   },
   faq: {
     eyebrow: 'FAQ',
@@ -136,10 +136,6 @@ export const nl: Messages = {
         question: 'Is Hevalo er ook voor iOS en Android?',
         answer:
           'Binnenkort. De apps staan nog niet in de appstores, maar je hoeft niet te wachten: op {hevalo} werken de lessen nu al in je browser, op je telefoon en op je computer.',
-      },
-      {
-        question: 'Waarom ligt er een tapijt op de homepage?',
-        answer: 'Omdat geen Koerdisch huis compleet is zonder tapijt, en er altijd iets onder verstopt ligt. Til een hoek op en kijk maar.',
       },
       {
         question: 'Waar komt de naam Zagrosian vandaan?',
@@ -263,6 +259,11 @@ export const nl: Messages = {
     reload: 'Opnieuw laden',
     inAppHint: 'Begint de download niet? Open deze pagina in je browser.',
     printNote: 'Wil je het boek printen? Download de pdf via {url}.',
+  },
+  photos: {
+    credit: 'Foto',
+    sepidDasht: { place: 'Sepid Dasht, Zagros', alt: 'Toppen van het Zagrosgebergte boven een groen dal, met sneeuw op de hoogste.' },
+    palangan: { place: 'Palangan, Zagros', alt: 'De stenen huizen van Palangan, boven elkaar gebouwd tegen een steile berghelling.' },
   },
   notFound: {
     title: 'Pagina niet gevonden',

@@ -14,7 +14,6 @@
  */
 
 import { clamp } from '../utils/math';
-import { initStory } from './story';
 import { enteredFromAbove, isBelowFold, prefersReducedMotion } from './utils';
 
 const EASE_OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
@@ -241,8 +240,6 @@ export function initMotion() {
     for (const heading of document.querySelectorAll<HTMLElement>('[data-highlight]')) {
       effects.push(highlight(heading));
     }
-
-    initStory();
   }
 
   if ('IntersectionObserver' in window) runScrollEffects(effects);

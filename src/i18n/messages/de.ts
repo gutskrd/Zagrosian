@@ -39,8 +39,6 @@ export const de: Messages = {
     label: 'Ton',
     on: 'Ton einschalten',
     off: 'Ton ausschalten',
-    prompt: 'Am schönsten mit Ton.',
-    dismiss: 'Nein, danke',
   },
   share: {
     button: 'Diese Seite teilen',
@@ -57,7 +55,6 @@ export const de: Messages = {
     headline: ['Technologie', 'für den Alltag.'],
     lead: 'Zagrosian ist ein unabhängiges Technologieunternehmen aus den Niederlanden. Wir entwickeln Hevalo: Dort lernen Menschen gemeinsam Kurdisch, Wort für Wort.',
     products: 'Hevalo kennenlernen',
-    logoAlt: 'Das Zagrosian-Logo: ein Z mit zwei Händen',
   },
   hevalo: {
     eyebrow: 'Produkte',
@@ -91,11 +88,21 @@ export const de: Messages = {
       },
     ],
     platformsLabel: 'iOS und Android',
+    question: {
+      label: 'Gleich ausprobieren',
+      prompt: 'Was bedeutet es?',
+      choices: ['Zuhause', 'Freund', 'Schwester'],
+      right: 'Richtig!',
+      answer: 'Daher hat Hevalo seinen Namen: „hevalo!“ ruft man einem Freund zu.',
+      next: 'Weiter',
+    },
+    screens: {
+      start: 'Der erste Bildschirm von Hevalo: Der Hirsch sagt „Silav!“ und fragt, welches Kurdisch Sie lernen möchten.',
+      alphabet: 'Das kurdische Alphabet in Hevalo, das zählt, welche Buchstaben Sie schon kennen.',
+      stories: 'Kurdische Sagen und Geschichte zum Lesen in Hevalo.',
+    },
     proverb: 'Der Baum wächst aus seinen Wurzeln, der Mensch aus seiner Sprache.',
     proverbSource: 'Kurdisches Sprichwort',
-  },
-  story: {
-    values: ['Einfachheit.', 'Privatsphäre.', 'Klarheit.'],
   },
   motto: 'Auf Kurdisch ist das Leben süßer.',
   about: {
@@ -106,13 +113,6 @@ export const de: Messages = {
     headquartersLabel: 'Hauptsitz',
     headquarters: 'Niederlande',
     productsLabel: 'Produkte',
-  },
-  under: {
-    title: 'Heben Sie eine Ecke an.',
-    hintPointer: 'Ecke anheben',
-    hintTouch: 'Ecke gedrückt halten',
-    lift: 'Teppich anheben',
-    lay: 'Wieder hinlegen',
   },
   faq: {
     eyebrow: 'FAQ',
@@ -139,11 +139,6 @@ export const de: Messages = {
         question: 'Gibt es Hevalo für iOS und Android?',
         answer:
           'Bald. Die Apps sind noch nicht in den App-Stores, aber warten müssen Sie nicht: Die Lektionen laufen schon heute auf {hevalo} im Browser, auf dem Handy wie am Computer.',
-      },
-      {
-        question: 'Warum liegt auf der Startseite ein Teppich?',
-        answer:
-          'Weil in keinem kurdischen Zuhause ein Teppich fehlen darf und sich darunter immer etwas versteckt. Heben Sie eine Ecke an und sehen Sie nach.',
       },
       {
         question: 'Woher kommt der Name Zagrosian?',
@@ -268,6 +263,11 @@ export const de: Messages = {
     reload: 'Neu laden',
     inAppHint: 'Der Download startet nicht? Öffnen Sie diese Seite in Ihrem Browser.',
     printNote: 'Zum Ausdrucken laden Sie das Buch als PDF herunter: {url}',
+  },
+  photos: {
+    credit: 'Foto',
+    sepidDasht: { place: 'Sepid Dasht, Zagros', alt: 'Gipfel des Zagros über einem grünen Tal, auf dem höchsten liegt Schnee.' },
+    palangan: { place: 'Palangan, Zagros', alt: 'Die Steinhäuser von Palangan, übereinander an einen steilen Talhang gebaut.' },
   },
   notFound: {
     title: 'Seite nicht gefunden',

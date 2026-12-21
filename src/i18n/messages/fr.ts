@@ -40,8 +40,6 @@ export const fr: Messages = {
     label: 'Son',
     on: 'Activer le son',
     off: 'Couper le son',
-    prompt: 'Plus agréable avec le son.',
-    dismiss: 'Non merci',
   },
   share: {
     button: 'Partager cette page',
@@ -58,7 +56,6 @@ export const fr: Messages = {
     headline: ['La technologie', 'au quotidien.'],
     lead: 'Zagrosian est une entreprise technologique indépendante installée aux Pays-Bas. Nous créons Hevalo, où l’on apprend le kurde ensemble, mot après mot.',
     products: 'Découvrir Hevalo',
-    logoAlt: 'Le logo de Zagrosian : un Z avec deux mains',
   },
   hevalo: {
     eyebrow: 'Produits',
@@ -92,11 +89,21 @@ export const fr: Messages = {
       },
     ],
     platformsLabel: 'iOS et Android',
+    question: {
+      label: 'Essayez tout de suite',
+      prompt: 'Qu’est-ce que ça veut dire ?',
+      choices: ['maison', 'ami', 'sœur'],
+      right: 'Exact !',
+      answer: 'C’est de là que vient le nom de Hevalo : « hevalo ! », c’est ainsi qu’on interpelle un ami.',
+      next: 'Continuer',
+    },
+    screens: {
+      start: 'Le premier écran de Hevalo : le cerf dit « Silav ! » et demande quel kurde vous voulez apprendre.',
+      alphabet: 'L’alphabet kurde dans Hevalo, qui compte les lettres que vous connaissez déjà.',
+      stories: 'Des légendes et l’histoire kurdes à lire dans Hevalo.',
+    },
     proverb: 'L’arbre puise sa force dans ses racines, et chacun dans sa langue.',
     proverbSource: 'Proverbe kurde',
-  },
-  story: {
-    values: ['Simplicité.', 'Confidentialité.', 'Clarté.'],
   },
   motto: 'La vie est plus douce en kurde.',
   about: {
@@ -107,13 +114,6 @@ export const fr: Messages = {
     headquartersLabel: 'Siège',
     headquarters: 'Pays-Bas',
     productsLabel: 'Produits',
-  },
-  under: {
-    title: 'Soulevez un coin.',
-    hintPointer: 'Soulevez le coin',
-    hintTouch: 'Appuyez longuement sur le coin',
-    lift: 'Soulever le tapis',
-    lay: 'Reposer le tapis',
   },
   faq: {
     eyebrow: 'FAQ',
@@ -140,11 +140,6 @@ export const fr: Messages = {
         question: 'Hevalo est-il disponible sur iOS et Android ?',
         answer:
           'Bientôt. Les applis ne sont pas encore disponibles en téléchargement, mais inutile d’attendre : les leçons fonctionnent déjà dans le navigateur de votre téléphone ou de votre ordinateur, sur {hevalo}.',
-      },
-      {
-        question: 'Pourquoi y a-t-il un tapis sur la page d’accueil ?',
-        answer:
-          'Parce qu’il n’y a pas de maison kurde sans tapis, et que dessous se cache toujours quelque chose. Soulevez un coin pour voir.',
       },
       {
         question: 'D’où vient le nom Zagrosian ?',
@@ -268,6 +263,14 @@ export const fr: Messages = {
     reload: 'Recharger',
     inAppHint: 'Le téléchargement ne démarre pas ? Ouvrez cette page dans votre navigateur.',
     printNote: 'Pour imprimer le livre, téléchargez le PDF à l’adresse {url}.',
+  },
+  photos: {
+    credit: 'Photo',
+    sepidDasht: { place: 'Sepid Dasht, Zagros', alt: 'Des sommets du Zagros au-dessus d’une vallée verte, la plus haute enneigée.' },
+    palangan: {
+      place: 'Palangan, Zagros',
+      alt: 'Les maisons de pierre de Palangan, bâties les unes au-dessus des autres à flanc de vallée.',
+    },
   },
   notFound: {
     title: 'Page introuvable',

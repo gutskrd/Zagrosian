@@ -1,405 +1,143 @@
 ---
+/**
+ * The homepage opens on the Zagros, the mountains the company is named after: one photograph across
+ * the full width, the headline and the line that says what we do set on its foot, and the caption
+ * below it saying where it was taken and by whom. Nothing moves but the words coming up once.
+ */
 import { i18n } from '../../i18n';
 import Cta from '../ui/Cta.astro';
-import Letter from './Letter.astro';
-import SealLogo from './SealLogo.astro';
+import Photo from '../ui/Photo.astro';
 
 const { t } = i18n(Astro.url);
-
-// Size the headline so its longest line fits the column. Most locales fit the default; longer lines
-// step down (see .hero__title--*).
-const longest = Math.max(...t.hero.headline.map((line) => [...line].length));
-const fit = longest <= 14 ? undefined : longest <= 16 ? 'md' : longest <= 18 ? 'sm' : 'xs';
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero__sun" aria-hidden="true"></div>
-  <div class="container hero__grid">
-    <div class="hero__text">
-      <h1 id="hero-title" class:list={['hero__title', fit && `hero__title--${fit}`]}>
+  <div class="hero__stage">
+    <Photo class="hero__photo" photo="sepidDasht" priority widths={[640, 960, 1280, 1920, 2560]} sizes="100vw" />
+    <div class="container hero__text">
+      <h1 id="hero-title" class="hero__title">
         {t.hero.headline.map((line, index) => (
           <>
             {/* A real space between lines for unstyled consumers (search engines, crawlers). */}
             {index > 0 && ' '}
-            <span class="hero__line">
-              <span>{line}</span>
-            </span>
+            <span class="hero__line">{line}</span>
           </>
         ))}
       </h1>
-
-      <p class="hero__lead lead intro">{t.hero.lead}</p>
-
-      <div class="hero__actions intro">
-        <Cta href="#hevalo" variant="link" arrow="down" label={t.hero.products} />
-      </div>
+      <p class="hero__lead">{t.hero.lead}</p>
+      <Cta class="hero__cta" href="#hevalo" variant="link" arrow="down" label={t.hero.products} />
     </div>
-
-    <figure class="hero__mark" data-journey-from>
-      <div class="hero__art">
-        <Letter class="hero__letter" />
-        <SealLogo class="hero__seal" alt={t.hero.logoAlt} />
-      </div>
-    </figure>
   </div>
 </section>
 
-{/* The layer the letter is opened in and the logo travels in on its way into
-     the story below (Story.astro, src/scripts/motion/story.ts), fixed to the
-     screen. The script copies the letter and the logo into it; it is unused
-     without JavaScript or with reduced motion. */}
-<div class="journey" aria-hidden="true" data-journey-layer>
-  <div class="journey__letter" data-journey-letter></div>
-  <div class="journey__art"></div>
-</div>
-
 <style>
-  .hero {
-    position: relative;
-    padding-block: clamp(3.5rem, 1.5rem + 8vw, 8rem) clamp(4rem, 2rem + 6vw, 7rem);
-    /* The logo's shadow may extend past the viewport edges without causing horizontal scroll. */
-    overflow-x: clip;
-  }
-
-  /* On wide screens the hero is the first screen, its content centred in it: nothing of the story
-     below shows until the reader scrolls (and so nothing there moves while it sets up). On short
-     laptop screens (1280x720, 1366x768) the padding shrinks so it all still fits. */
-  @media (min-width: 64rem) {
-    .hero {
-      display: grid;
-      align-content: center;
-      min-height: calc(100svh - var(--header-height));
-      padding-block: clamp(2rem, 8vh - 1rem, 6rem);
-    }
-  }
-
-  /* Window light on the wall behind the letter: two broad soft beams and a narrow one, the same light
-     the rug lies in further down and that crosses the footer wordmark. Static, so it costs nothing
-     while scrolling. */
-  .hero__sun {
-    --sun-a: 0.085;
-    position: absolute;
-    inset: 0 -8% 0 30%;
-    pointer-events: none;
-    background: linear-gradient(
-      40deg,
-      transparent 14%,
-      rgb(var(--sun) / var(--sun-a)) 30% 38%,
-      transparent 52%,
-      rgb(var(--sun) / calc(var(--sun-a) * 0.8)) 60% 64%,
-      transparent 76%
-    );
-    /* Fade the light patch out well within the hero. */
-    mask-image: radial-gradient(54% 44% at 64% 50%, #000 15%, transparent 100%);
-  }
-
-  :global(:root[data-theme='dark']) .hero__sun {
-    --sun-a: 0.07;
-  }
-
-  @media (forced-colors: active) {
-    .hero__sun {
-      display: none;
-    }
-  }
-
-  .hero__grid {
+  .hero__stage {
     position: relative;
     display: grid;
-    gap: clamp(3rem, 2rem + 4vw, 4rem);
+    /* The photo fills the first screen below the header, within reason on very tall or short ones. */
+    min-height: clamp(34rem, calc(100svh - var(--header-height)), 58rem);
+    color: #fff;
+    background: #2f2c28;
   }
 
-  /* The headline scales with its column ("Technology for" is about 6.5em wide) and stays above the
-     letter as it opens, which may pass behind it. Each `cqi` size is preceded by a `--cq`
-     equivalent (global.css) for browsers without container query units. */
+  /* The photo fills the stage; its caption sits below it, on the page. */
+  .hero__stage > :global(.hero__photo) {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero__stage > :global(.hero__photo) :global(.photo__frame) {
+    position: absolute;
+    inset: 0;
+    background: #2f2c28;
+  }
+
+  /* A shade at the foot of the photo, under the words. */
+  .hero__stage > :global(.hero__photo) :global(.photo__frame)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(12 11 10 / 0.74), rgb(12 11 10 / 0.42) 40%, rgb(12 11 10 / 0) 74%);
+  }
+
+  .hero__stage > :global(.hero__photo) :global(.photo__caption) {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    width: 100%;
+    max-width: calc(var(--container) + 2 * var(--gutter));
+    margin: 0.75rem auto 0;
+    padding-inline: var(--gutter);
+  }
+
   .hero__text {
     position: relative;
-    z-index: 2;
-    container-type: inline-size;
+    z-index: 1;
+    align-self: end;
+    padding-block: 0 clamp(2.5rem, 1.5rem + 4vw, 5rem);
   }
 
   .hero__title {
-    /* Never wider than the column, nor too tall on short landscape screens. */
-    font-size: min(var(--text-display), calc(14.5 * var(--cq)), 18svh);
-    font-size: min(var(--text-display), 14.5cqi, 18svh);
-    line-height: 1;
-    letter-spacing: -0.015em;
+    max-width: 14ch;
+    font-size: clamp(3rem, 1.2rem + 6.4vw, 7.25rem);
+    font-weight: 380;
+    line-height: 0.98;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
   }
 
-  .hero__title--md {
-    font-size: min(var(--text-display), calc(13.5 * var(--cq)), 18svh);
-    font-size: min(var(--text-display), 13.5cqi, 18svh);
-  }
-
-  .hero__title--sm {
-    font-size: min(var(--text-display), calc(12 * var(--cq)), 18svh);
-    font-size: min(var(--text-display), 12cqi, 18svh);
-  }
-
-  .hero__title--xs {
-    font-size: min(var(--text-display), calc(10.5 * var(--cq)), 18svh);
-    font-size: min(var(--text-display), 10.5cqi, 18svh);
-  }
-
-  /* Each line rises from its own mask on load. */
   .hero__line {
-    display: block;
-    overflow: hidden;
-    padding: 0.1em 0.06em 0.2em;
-    margin: -0.1em -0.06em -0.2em;
-  }
-
-  .hero__line > span {
     display: block;
   }
 
   .hero__lead {
-    max-width: 34rem;
-    margin-top: clamp(1.75rem, 1rem + 2vw, 2.5rem);
+    max-width: 36rem;
+    text-shadow: 0 1px 1.5rem rgb(0 0 0 / 0.3);
+    margin-top: clamp(1.25rem, 1rem + 1vw, 2rem);
+    font-size: var(--text-lead);
+    line-height: 1.5;
+    color: rgb(255 255 255 / 0.88);
   }
 
-  .hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 1.5rem;
-    margin-top: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+  .hero__cta {
+    margin-top: 1.75rem;
+    color: #fff;
   }
 
-  /* The letter, sealed. The figure's box is a square: the envelope is wider than it and reaches
-     past its sides, and the seal sits on the tip of the flap, a good third of the box wide. Both
-     are laid out from the box's corner by percentages, so they keep their places at every size
-     and in either writing direction. */
-  .hero__mark {
-    position: relative;
-    justify-self: center;
-    width: min(64vw, 18rem);
-    margin: 0;
+  /* Room for the caption under the photo. */
+  .hero {
+    padding-bottom: 3.5rem;
   }
 
-  .hero__art {
-    position: relative;
-    z-index: 1;
-    aspect-ratio: 1;
-    direction: ltr;
+  :global(:root:is([lang='ar'], [lang='ckb'], [lang='fa'])) .hero__title {
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0;
   }
 
-  /* Below the text, on narrow screens, the letter sits higher in its box, so that the seal on it
-     shows above the foot of a phone's screen when the page arrives. */
-  .hero__mark :global(.hero__letter) {
-    position: absolute;
-    top: -12%;
-    left: -16%;
-    width: 132%;
-  }
-
-  .hero__mark :global(.hero__seal) {
-    position: absolute;
-    top: 25%;
-    left: 32%;
-    width: 36%;
-  }
-
-  /* Transition into the story. theme-init.js reserves the story's space before first paint
-     (`data-story`), and story.ts activates it once the letter and the logo are cloned into this
-     layer (`data-story='on'`). The hero's own stay in place, invisible, for screen readers while
-     the clones play, fixed to the viewport: the seal is torn off the letter and falls away, the
-     letter opens and its sheet becomes the page (`data-hidden` from then on). Until the page
-     scrolls, the seal lies still on the letter: nothing moves it but the scroll. */
-  .journey {
-    display: none;
-    /* Always LTR: it's artwork positioned from the left by story.ts. */
-    direction: ltr;
-  }
-
-  :global(:root[data-story='on']) .journey {
-    display: block;
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 1;
-    width: 100%;
-    height: 0;
-    pointer-events: none;
-  }
-
-  .journey[data-hidden] {
-    visibility: hidden;
-  }
-
-  .journey__art {
-    position: absolute;
-    top: 0;
-    left: 0;
-    perspective: 80rem;
-    transform-origin: 50% 50%;
-  }
-
-  /* The letter is laid out once, at the size it has in the hero, and only moved and scaled
-     afterwards, from its corner. */
-  .journey__letter {
-    position: absolute;
-    top: 0;
-    left: 0;
-    transform-origin: 0 0;
-  }
-
-  :global(:root[data-story='on']) .hero__art {
-    opacity: 0;
-  }
-
-  /* Print: the letter and the logo stay in the hero. */
-  @media print {
-    :global(:root[data-story='on']) .journey {
-      display: none;
-    }
-
-    :global(:root[data-story='on']) .hero__art {
-      opacity: 1;
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .hero__grid {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      column-gap: 2rem;
-      align-items: end;
-    }
-
-    .hero__text {
-      grid-column: 1 / span 7;
-      /* 1% of 7 of 12 columns with 2rem gaps, for the declaration before each `cqi` value. */
-      --cq: calc((min(100vw - 2 * var(--gutter), var(--container)) - 22rem) * 7 / 1200 + 0.12rem);
-    }
-
-    /* The envelope reaches past the figure's box by 16% on either side. The box is narrow enough
-       for the envelope to stay half a rem inside the screen's edge, in the page's gutter. */
-    .hero__mark {
-      grid-column: 8 / span 5;
-      align-self: center;
-      width: 100%;
-      max-width: min(22rem, calc((50% + var(--gutter) - 0.5rem) / 0.66));
-    }
-
-    /* Beside the text the letter is centred in its box. */
-    .hero__mark :global(.hero__letter) {
-      top: 3.5%;
-    }
-
-    .hero__mark :global(.hero__seal) {
-      top: 40.5%;
-    }
-  }
-
-  /* Entrance. Each animation fills `backwards` (holds its first frame through the delay) and
-     releases when done, so nothing stays animated: a finished animation holding its last frame
-     would keep the logo on its own compositor layer, repainted on every frame of the scroll
-     story below. */
+  /* The words come up once, after the photo is there (theme-init.js holds the entrance). */
   @media (prefers-reduced-motion: no-preference) {
-    .hero__line > span {
-      animation: line-rise 1.1s var(--ease-out) backwards;
-    }
-
-    .hero__line:nth-child(2) > span {
-      animation-delay: 0.08s;
-    }
-
-    .hero__line:nth-child(3) > span {
-      animation-delay: 0.16s;
-    }
-
-    .intro {
-      animation: intro 1.1s var(--ease-out) backwards;
+    .hero__text > :global(*) {
+      animation: hero-rise 1s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .hero__lead {
-      animation-delay: 0.3s;
+      animation-delay: 120ms;
     }
 
-    .hero__actions {
-      animation-delay: 0.4s;
+    .hero__text > :global(.hero__cta) {
+      animation-delay: 220ms;
     }
 
-    /* The letter comes into focus as it rises into place, and then the seal is set on it. The wax
-       is never faded in, alone or with the letter: half transparent, its red is a pale one. It
-       grows from its middle at full strength instead. (The letter and the seal are animated
-       inside their holders, not the holders themselves: story.ts moves those.) */
-    .hero__mark :global(.hero__letter),
-    .journey__letter > :global(.letter) {
-      animation: letter-in 1.4s var(--ease-out) 0.3s backwards;
-    }
-
-    .hero__mark :global(.hero__seal),
-    .journey__art > :global(.seal-logo) {
-      animation: seal-in 0.8s var(--ease-out) 0.85s backwards;
-    }
-
-    /* On the homepage the header enters with everything else, so nothing is ever shown in the
-       fallback font. */
-    :global(:root:has(.hero) .site-header__inner) {
-      animation: glow-in 0.9s var(--ease-out) backwards;
+    :global(:root[data-entrance='waiting']) .hero__text > :global(*) {
+      animation-play-state: paused;
     }
   }
 
-  /* Held on its first frame while the font and the hero's pictures load (theme-init.js), so the
-     entrance plays once, complete. */
-  :global(:root[data-entrance='waiting']) .hero__line > span,
-  :global(:root[data-entrance='waiting']) .intro,
-  :global(:root[data-entrance='waiting']) .hero__mark :global(.hero__letter),
-  :global(:root[data-entrance='waiting']) .hero__mark :global(.hero__seal),
-  :global(:root[data-entrance='waiting']) .journey__letter > :global(.letter),
-  :global(:root[data-entrance='waiting']) .journey__art > :global(.seal-logo),
-  :global(:root[data-entrance='waiting'] .site-header__inner) {
-    animation-play-state: paused;
-  }
-
-  /* Arriving from another page of the site, the whole page slides in (global.css) and that serves
-     as the entrance (flag set by theme-init.js). */
-  :global(:root[data-arrival='slide']) .hero__line > span,
-  :global(:root[data-arrival='slide']) .intro,
-  :global(:root[data-arrival='slide']) .hero__mark :global(.hero__letter),
-  :global(:root[data-arrival='slide']) .hero__mark :global(.hero__seal),
-  :global(:root[data-arrival='slide']) .journey__letter > :global(.letter),
-  :global(:root[data-arrival='slide']) .journey__art > :global(.seal-logo),
-  :global(:root[data-arrival='slide'] .site-header__inner) {
-    animation: none;
-  }
-
-  /* Far enough below the mask that no ascender peeks over its edge. */
-  @keyframes line-rise {
-    from {
-      transform: translateY(130%);
-    }
-  }
-
-  @keyframes glow-in {
+  @keyframes hero-rise {
     from {
       opacity: 0;
-    }
-  }
-
-  /* Fades start at 1% opacity rather than 0: visually identical, but the browser then records
-     Largest Contentful Paint when the hero starts appearing, not when the fade ends. */
-  @keyframes intro {
-    from {
-      opacity: 0.01;
-      transform: translateY(1rem);
-    }
-  }
-
-  /* The letter rises into place as it comes into focus. */
-  @keyframes letter-in {
-    from {
-      opacity: 0.01;
-      transform: translateY(2.5rem) scale(0.92);
-      filter: blur(0.5rem);
-    }
-  }
-
-  /* The seal grows from its middle, which is the middle of its box. */
-  @keyframes seal-in {
-    from {
-      transform: scale(0);
+      transform: translateY(1.25rem);
     }
   }
 </style>

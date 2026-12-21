@@ -5,35 +5,14 @@ import About from '../components/home/About.astro';
 import Contact from '../components/home/Contact.astro';
 import Faq from '../components/home/Faq.astro';
 import Hero from '../components/home/Hero.astro';
-import ProductShowcase from '../components/home/ProductShowcase.astro';
-import Proverb from '../components/home/Proverb.astro';
-import Story from '../components/home/Story.astro';
-import Underneath from '../components/home/Underneath.astro';
-import seal from '../assets/brand/zagrosian-seal.webp?url';
-import back from '../assets/letter/back.webp?url';
-import flap from '../assets/letter/flap.webp?url';
-import pocket from '../assets/letter/pocket.webp?url';
-
-// What the hero's entrance shows: the closed letter and the seal on it.
-const entrance = [back, pocket, flap, seal];
+import Hevalo from '../components/home/Hevalo.astro';
 ---
 
 <BaseLayout>
-  {/* The hero's letter and seal are pictures. Fetched at once, they are there when the entrance
-       plays (theme-init.js waits a moment for them). */}
-  <Fragment slot="head">
-    {entrance.map((href) => (
-      <link rel="preload" as="image" href={href} />
-    ))}
-  </Fragment>
-  {/* Order: who we are, then the story, Hevalo and the studio; then the rug with the paper plane
-     underneath, and the sheet it unfolds into. */}
+  {/* Order: the place we are named after, what we make, who we are, then questions and contact. */}
   <Hero />
-  <Story />
-  <ProductShowcase />
+  <Hevalo />
   <About />
-  <Underneath />
-  <Proverb />
   <Faq />
   <Contact />
 </BaseLayout>

@@ -114,7 +114,7 @@ export const hevalo = {
 
 /** Brand phrases kept in Kurmanji in every locale; translations live in the message files. */
 export const kurdish = {
-  /** Hevalo's motto, "Life is sweeter in Kurdish"; closes the homepage story (`motto`). */
+  /** Hevalo's motto, "Life is sweeter in Kurdish"; closes the homepage's Hevalo section (`motto`). */
   motto: 'Jiyan bi kurdî xweştire.',
   /** "Thank you" (literally "may your home prosper"); footer (`footer.thanks`). */
   thanks: 'Mala we ava.',
