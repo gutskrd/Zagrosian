@@ -1,5 +1,6 @@
 ---
-import { i18n, navigation } from '../../i18n';
+import { i18n, navigation, punctuation } from '../../i18n';
+import { photos } from '../../lib/photos';
 import { hevalo, kurdish, registration, site, socialProfiles } from '../../site';
 import Letters from '../../assets/brand/zagrosian-wordmark.svg';
 import Arrow from '../ui/Arrow.astro';
@@ -7,7 +8,17 @@ import SocialIcon from '../ui/SocialIcon.astro';
 import FooterLandscape from './FooterLandscape.astro';
 import ThemeSwitch from './ThemeSwitch.astro';
 
+interface Props {
+  /** Credit the homepage's photographs (src/lib/photos.ts), as their licence asks. */
+  photoCredits?: boolean;
+}
+
+const { photoCredits = false } = Astro.props;
 const { locale, t } = i18n(Astro.url);
+const { colon, comma } = punctuation(locale);
+const credited = Object.values(photos);
+// One licence covers them all; if that changes, credit each photo's licence separately.
+const [{ licence, licenceUrl }] = credited;
 const nav = navigation(locale);
 const footerLinks = [{ label: t.nav.hevalo, href: hevalo.url, external: true }, nav.book, ...nav.sections.slice(1)];
 const year = new Date().getFullYear();
@@ -134,6 +145,23 @@ const lettersBox = '0 0 10087 1000';
               </a>
             </bdi>
           </address>
+        )}
+        {photoCredits && (
+          <p class="site-footer__credits">
+            {`${t.photos.credit}${colon} `}
+            {credited.map((photo, index) => (
+              <>
+                {index > 0 && `${comma} `}
+                <a class="site-footer__contact" href={photo.source} lang="en" dir="ltr">
+                  {photo.author}
+                </a>
+              </>
+            ))}
+            <span aria-hidden="true"> · </span>
+            <a class="site-footer__contact" href={licenceUrl} rel="license" dir="ltr">
+              {licence}
+            </a>
+          </p>
         )}
       </div>
     </div>
@@ -423,6 +451,11 @@ const lettersBox = '0 0 10087 1000';
 
   /* On narrow screens the name heads the block on a row of its own. */
   .site-footer__fine > p {
+    flex-basis: 100%;
+  }
+
+  /* The photo credits close the block on a line of their own. */
+  .site-footer__fine > .site-footer__credits {
     flex-basis: 100%;
   }
 

@@ -1,22 +1,21 @@
 ---
 /**
- * The homepage opens on what we make: the headline and the line that says it, then Hevalo's real
- * screens, in phones, standing in front of the Zagros, the mountains the company is named after.
- * The screens are in the visitor's language where Hevalo speaks it (scripts/hevalo-screens.mjs);
- * Persian shows the English ones. The photograph's place and credit sit under it.
+ * The homepage opens on what we do: the headline and the line that says it, then Hevalo's real
+ * screens, in phones, standing in front of the mountains of Rabana and Merquly and stepping out of
+ * the photograph at its foot. The screens are in the visitor's language where Hevalo speaks it
+ * (scripts/hevalo-screens.mjs); Persian shows the English ones. The photographs are credited in the
+ * footer.
  */
 import type { ImageMetadata } from 'astro';
 import { Picture } from 'astro:assets';
-import { i18n, punctuation } from '../../i18n';
+import { i18n } from '../../i18n';
 import { photos } from '../../lib/photos';
 import Cta from '../ui/Cta.astro';
 import Phone from '../ui/Phone.astro';
 
 const { t, locale } = i18n(Astro.url);
 
-const backdrop = photos.sepidDasht;
-const credit = t.photos.sepidDasht;
-const { colon, comma } = punctuation(locale);
+const backdrop = photos.rabana;
 
 const shots = import.meta.glob<{ default: ImageMetadata }>('../../assets/hevalo/screens/*/*.webp', { eager: true });
 const screenLocale = locale === 'fa' ? 'en' : locale;
@@ -51,14 +50,14 @@ const phones = [
       </div>
     </div>
 
-    <figure class="hero__stage">
+    <div class="hero__stage">
       <div class="hero__backdrop">
         <Picture
           src={backdrop.image}
           formats={['avif', 'webp']}
           widths={[640, 960, 1280, 1920, 2560]}
           sizes="(min-width: 90rem) 86rem, 100vw"
-          alt={credit.alt}
+          alt={t.photos.rabana}
           loading="eager"
           fetchpriority="high"
           decoding="async"
@@ -79,18 +78,7 @@ const phones = [
           />
         ))}
       </div>
-      <figcaption class="hero__credit">
-        <span class="hero__place">{credit.place}</span>
-        <span>
-          {`${t.photos.credit}${colon} `}
-          <a href={backdrop.source}>{backdrop.author}</a>
-          {`${comma} `}
-          <a href={backdrop.licenceUrl} rel="license">
-            {backdrop.licence}
-          </a>
-        </span>
-      </figcaption>
-    </figure>
+    </div>
   </div>
 </section>
 
@@ -140,26 +128,42 @@ const phones = [
     margin-top: 1.5rem;
   }
 
-  /* --- The Zagros, and Hevalo in front of it --- */
+  /* --- Hevalo in front of the mountains ---
+     The phones' widths, and how far the side ones tuck behind the front one, set the whole stage:
+     a phone here is 2.09 times as tall as it is wide, and the front one stands with 62% of its
+     height in the photograph (the golden section) and the rest below it, on the page. */
   .hero__stage {
-    margin: clamp(2.5rem, 2rem + 3vw, 4.5rem) 0 0;
+    --front: 50%;
+    --side: 40%;
+    --tuck: -9%;
+    margin-top: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+    container-type: inline-size;
   }
 
-  .hero__backdrop,
-  .hero__phones {
-    grid-area: 1 / 1;
+  @media (min-width: 40rem) {
+    .hero__stage {
+      --front: 30%;
+      --side: 25%;
+      --tuck: -2.5%;
+    }
   }
 
-  .hero__stage {
-    display: grid;
+  @media (min-width: 64rem) {
+    .hero__stage {
+      --front: 18rem;
+      --side: 15rem;
+      --tuck: -1.5rem;
+    }
   }
 
+  /* A hairline edge (drawn over the photo), so a pale sky doesn't run into a white page. */
   .hero__backdrop {
-    position: relative;
     overflow: hidden;
     border-radius: clamp(1.25rem, 0.75rem + 2vw, 2.25rem);
+    outline: 1px solid rgb(0 0 0 / 0.06);
+    outline-offset: -1px;
     aspect-ratio: 4 / 5;
-    background: #2f2c28;
+    background: #8a8378;
   }
 
   @media (min-width: 40rem) {
@@ -168,9 +172,12 @@ const phones = [
     }
   }
 
+  /* Half as tall as wide, but never so short that the phones hide the peaks. (A height, not a
+     min-height: through the aspect ratio, a min-height would widen the photo past the page.) */
   @media (min-width: 64rem) {
     .hero__backdrop {
-      aspect-ratio: 2 / 1;
+      aspect-ratio: auto;
+      height: max(50cqi, var(--front) * 1.29 + 9rem);
     }
   }
 
@@ -181,90 +188,35 @@ const phones = [
     height: 100%;
   }
 
+  /* The phones stand in the valley between the two mountains; wide crops keep more of the
+     mountains than of the sky. */
   .hero__backdrop :global(img) {
     object-fit: cover;
-    object-position: 62% 40%;
+    object-position: 60% 70%;
   }
 
-  /* A light shade, so the phones stand out from the mountains. */
-  .hero__backdrop::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to bottom, rgb(12 11 10 / 0.04), rgb(12 11 10 / 0.3));
-  }
-
-  /* The phones rise from the panel's foot, which crops them; the front one stands highest. Size
-     containment keeps them from making the panel taller than its photograph. */
+  /* Pulled up into the photograph by 62% of the front phone's height (percentages here, like the
+     phones' widths, are of the stage's width). */
   .hero__phones {
     position: relative;
-    contain: size;
     display: flex;
     align-items: flex-start;
     justify-content: center;
-    overflow: hidden;
-    padding-top: clamp(2rem, 1rem + 5vw, 4.5rem);
-    border-radius: clamp(1.25rem, 0.75rem + 2vw, 2.25rem);
+    margin-top: calc(var(--front) * -1.29);
   }
 
   .hero__phones :global(.hero__phone) {
     flex: 0 0 auto;
-    width: 40%;
-    margin-top: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
-    margin-inline: -9%;
+    width: var(--side);
+    margin-top: calc(var(--front) * 0.25);
+    margin-inline: var(--tuck);
   }
 
   .hero__phones :global(.hero__phone--front) {
     position: relative;
     z-index: 1;
-    width: 50%;
+    width: var(--front);
     margin-top: 0;
-  }
-
-  @media (min-width: 40rem) {
-    .hero__phones :global(.hero__phone) {
-      width: 25%;
-      margin-inline: -2.5%;
-    }
-
-    .hero__phones :global(.hero__phone--front) {
-      width: 30%;
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .hero__phones :global(.hero__phone) {
-      width: 15rem;
-      margin-inline: -1.5rem;
-    }
-
-    .hero__phones :global(.hero__phone--front) {
-      width: 18rem;
-    }
-  }
-
-  .hero__credit {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1rem;
-    justify-content: space-between;
-    margin-top: 0.75rem;
-    font-size: var(--text-xs);
-    line-height: 1.45;
-    color: var(--color-muted);
-  }
-
-  .hero__place {
-    color: var(--color-ink-soft);
-  }
-
-  /* Tall enough to tap (24 px), though the text is small. */
-  .hero__credit a {
-    display: inline-block;
-    padding-block: 0.25rem;
-    color: inherit;
-    text-decoration-color: var(--color-underline);
-    text-underline-offset: 0.2em;
   }
 
   /* --- Entrance: the words, then the phones, come up once --- */

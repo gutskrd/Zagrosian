@@ -261,8 +261,10 @@ export const nl: Messages = {
     printNote: 'Wil je het boek printen? Download de pdf via {url}.',
   },
   photos: {
-    credit: 'Foto',
-    sepidDasht: { place: 'Sepid Dasht, Zagros', alt: 'Toppen van het Zagrosgebergte boven een groen dal, met sneeuw op de hoogste.' },
+    credit: 'Foto’s',
+    rabana: 'De bergen Rabana en Merquly bij Sulaymaniyah, met een zandpad dat er over een voorjaarsweide naartoe loopt.',
+    oshtorankuh: 'De Oshtorankuh in het Zagrosgebergte, met besneeuwde toppen onder zware wolken en één boom op de groene heuvels eronder.',
+    palangan: 'Palangan, een dorp in Hawraman, waar de stenen huizen trapsgewijs tegen een steile berghelling op liggen.',
   },
   notFound: {
     title: 'Pagina niet gevonden',

@@ -264,8 +264,11 @@ export const es: Messages = {
     printNote: 'Para imprimir el libro, descarga el PDF desde {url}.',
   },
   photos: {
-    credit: 'Foto',
-    sepidDasht: { place: 'Sepid Dasht, Zagros', alt: 'Cumbres de los Zagros sobre un valle verde, con nieve en la más alta.' },
+    credit: 'Fotos',
+    rabana: 'Los montes Rabana y Merquly, cerca de Solimania, con un camino de tierra que lleva hasta ellos por un prado en primavera.',
+    oshtorankuh:
+      'El Oshtorankuh, en los Zagros, con sus cumbres nevadas bajo nubes densas y un árbol solitario en las colinas verdes de abajo.',
+    palangan: 'Palangan, un pueblo de Hawraman, con sus casas de piedra escalonadas en una ladera empinada.',
   },
   notFound: {
     title: 'Página no encontrada',

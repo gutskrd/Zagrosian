@@ -260,8 +260,10 @@ export const tr: Messages = {
     printNote: 'Kitabı yazdırmak için PDF’sini {url} adresinden indirin.',
   },
   photos: {
-    credit: 'Fotoğraf',
-    sepidDasht: { place: 'Sepid Deşt, Zagros', alt: 'Yeşil bir vadinin üzerinde yükselen Zagros dağları; en yüksek zirvede kar var.' },
+    credit: 'Fotoğraflar',
+    rabana: 'Süleymaniye yakınlarındaki Rabana ve Merquly dağları; bir bahar çayırının ortasından onlara doğru uzanan toprak bir yol.',
+    oshtorankuh: 'Zagros Dağları’ndaki Oştorankuh; yoğun bulutların altında karlı zirveler, aşağıda yeşil tepelerde tek başına bir ağaç.',
+    palangan: 'Hawraman’da bir köy olan Palangan; taş evleri dik bir yamaç boyunca basamak basamak yükseliyor.',
   },
   notFound: {
     title: 'Sayfa bulunamadı',

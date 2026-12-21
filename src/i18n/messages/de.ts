@@ -265,8 +265,11 @@ export const de: Messages = {
     printNote: 'Zum Ausdrucken laden Sie das Buch als PDF herunter: {url}',
   },
   photos: {
-    credit: 'Foto',
-    sepidDasht: { place: 'Sepid Dasht, Zagros', alt: 'Gipfel des Zagros über einem grünen Tal, auf dem höchsten liegt Schnee.' },
+    credit: 'Fotos',
+    rabana: 'Die Berge Rabana und Merquly bei Sulaimaniyya, auf die ein Feldweg über eine Frühlingswiese zuführt.',
+    oshtorankuh:
+      'Der Oshtorankuh im Zagros, schneebedeckte Gipfel unter schweren Wolken und darunter ein einzelner Baum auf grünen Hügeln.',
+    palangan: 'Palangan, ein Dorf in Hawraman, dessen Steinhäuser sich terrassenartig einen steilen Berghang hinaufziehen.',
   },
   notFound: {
     title: 'Seite nicht gefunden',

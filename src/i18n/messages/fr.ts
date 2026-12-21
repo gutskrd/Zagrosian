@@ -265,8 +265,12 @@ export const fr: Messages = {
     printNote: 'Pour imprimer le livre, téléchargez le PDF à l’adresse {url}.',
   },
   photos: {
-    credit: 'Photo',
-    sepidDasht: { place: 'Sepid Dasht, Zagros', alt: 'Des sommets du Zagros au-dessus d’une vallée verte, la plus haute enneigée.' },
+    credit: 'Photos',
+    rabana:
+      'Les montagnes de Rabana et de Merquly, près de Souleimaniye, vers lesquelles un chemin de terre mène à travers une prairie de printemps.',
+    oshtorankuh:
+      'L’Oshtorankuh, dans le Zagros, ses sommets enneigés sous d’épais nuages et, en contrebas, un arbre isolé sur des collines vertes.',
+    palangan: 'Palangan, un village du Hawraman, dont les maisons de pierre s’étagent sur une pente abrupte.',
   },
   notFound: {
     title: 'Page introuvable',

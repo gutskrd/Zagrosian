@@ -1,7 +1,7 @@
 /**
  * No layout shift while the homepage or the book loads (as on a first visit), nor while scrolling
- * all the way down with a mouse wheel and back up, past the photograph and Hevalo's screens, in LTR and RTL
- * (where the browser measures from the right). The document height also stays constant throughout,
+ * all the way down with a mouse wheel and back up, past Hevalo's screens and the photographs, in LTR
+ * and RTL (where the browser measures from the right). The document height also stays constant throughout,
  * so the reader's position never jumps on scroll reversal (Safari doesn't preserve it when content
  * above resizes).
  */

@@ -335,12 +335,14 @@ export const en = {
     printNote: 'To print the book, download the PDF from {url}.',
   },
   /**
-   * Captions and alt text for the homepage photographs (src/lib/photos.ts). `place` names where a
-   * photo was taken; `credit` comes before the photographer's name.
+   * The homepage photographs (src/lib/photos.ts): what each shows, for screen readers, naming the
+   * place; `credit` heads the photographers' names in the homepage's footer.
    */
   photos: {
-    credit: 'Photo',
-    sepidDasht: { place: 'Sepid Dasht, Zagros', alt: 'Peaks of the Zagros rising above a green valley, with snow on the highest of them.' },
+    credit: 'Photos',
+    rabana: 'The mountains of Rabana and Merquly near Sulaymaniyah, with a dirt track leading towards them across a spring meadow.',
+    oshtorankuh: 'Oshtorankuh in the Zagros, its snowy peaks under heavy cloud, and a single tree on the green hills below.',
+    palangan: 'Palangan, a village in Hawraman, its stone houses stacked one above another up a steep mountainside.',
   },
   notFound: {
     title: 'Page not found',

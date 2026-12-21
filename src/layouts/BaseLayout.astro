@@ -26,6 +26,8 @@ interface Props {
   /** Extra schema.org nodes for this page, and the @id of its main entity. */
   nodes?: Record<string, unknown>[];
   mainEntity?: string;
+  /** Credit the homepage's photographs in the footer. */
+  photoCredits?: boolean;
 }
 
 const { locale, info, t, base } = i18n(Astro.url);
@@ -38,6 +40,7 @@ const {
   image,
   nodes,
   mainEntity,
+  photoCredits = false,
 } = Astro.props;
 
 const absolute = (path: string) => new URL(path, site.url).href;
@@ -150,7 +153,7 @@ const jsonLd = noindex
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    <Footer photoCredits={photoCredits} />
     <LanguageSuggestion />
 
     <script>

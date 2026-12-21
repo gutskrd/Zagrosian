@@ -2,7 +2,9 @@
  * The homepage shows Hevalo as it is: its first question can be answered on the page (a wrong
  * choice is marked and the question stays open; the right one shows the answer and the way into
  * Hevalo), and its real screens, in phones in the hero, are in the visitor's language where Hevalo
- * speaks it. The photograph behind them is credited with its photographer and licence.
+ * speaks it. The homepage's photographs are described for screen readers, and credited once, in
+ * its footer, with their photographers, licence and originals; other pages have no photographs and
+ * no credits.
  */
 import { expect, test } from '@playwright/test';
 import { settled } from './support';
@@ -37,10 +39,15 @@ test('Hevalo’s screens are in the page’s language, and English where Hevalo 
   expect(await screen('/fa')).toBe(english);
 });
 
-test('the photograph is credited with its photographer and licence', async ({ page }) => {
+test('the photographs are described and credited', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.hero__backdrop img')).toHaveAttribute('alt', /\S/);
-  const credit = page.locator('.hero__credit');
-  await expect(credit.locator('a[rel="license"]')).toHaveAttribute('href', /^https:\/\/creativecommons\.org\//);
-  await expect(credit.locator('a').first()).toHaveAttribute('href', /^https:\/\/commons\.wikimedia\.org\//);
+  for (const img of await page.locator('.hero__backdrop img, .about__photo img').all()) {
+    await expect(img).toHaveAttribute('alt', /\S{3}/);
+  }
+  const credits = page.locator('.site-footer__credits');
+  await expect(credits.locator('a[rel="license"]')).toHaveAttribute('href', /^https:\/\/creativecommons\.org\/licenses\//);
+  await expect(credits.locator('a[href^="https://commons.wikimedia.org/wiki/File:"]')).toHaveCount(3);
+
+  await page.goto('/privacy');
+  await expect(page.locator('.site-footer__credits')).toHaveCount(0);
 });

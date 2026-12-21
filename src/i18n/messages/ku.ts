@@ -266,7 +266,9 @@ export const ku: Messages = {
   },
   photos: {
     credit: 'Wêne',
-    sepidDasht: { place: 'Sepîd Deşt, Zagros', alt: 'Lûtkeyên Zagrosê li ser newaleke kesk, berf li ser ya herî bilind.' },
+    rabana: 'Çiyayên Rabana û Merqulî li nêzîkî Silêmaniyê, û rêyeke axê ku di nav mêrgeke biharê re ber bi wan ve diçe.',
+    oshtorankuh: 'Lûtkeyên berfgirtî yên Oştorankuhê li Zagrosê, di bin ewrên giran de, û li jêr darek bi tenê li ser girên kesk.',
+    palangan: 'Palangan, gundekî Hewramanê, ku xaniyên wî yên kevirîn li quntara çiyayekî asê qat bi qat hildikişin.',
   },
   notFound: {
     title: 'Rûpel nehat dîtin',
