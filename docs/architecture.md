@@ -16,10 +16,8 @@ The Content-Security-Policy allows no inline code, and that shapes the build
 - [`theme-init.js`](../src/scripts/theme-init.js) is a render-blocking classic script in `<head>`.
   It is imported with `?url` and minified by a small Vite plugin. Before first paint it:
   - applies the stored theme;
-  - selects the seasonal icon;
-  - reserves space for the homepage story;
-  - holds the homepage entrance until fonts and hero images are ready (at most 2.5 s).
-- Shader sources are tagged `/* glsl */`, and their comments are stripped at build time.
+  - holds the homepage entrance until the fonts are ready (at most 2.5 s), so the headline comes
+    up once, in its own face.
 
 ## Client scripts
 
@@ -27,13 +25,7 @@ The Content-Security-Policy allows no inline code, and that shapes the build
 Each feature looks for its own elements and does nothing when they are absent. The book reader is
 a separate entry, loaded only on `/book`.
 
-Heavy features load on demand:
-
-| Chunk          | Loaded when                                                        |
-| -------------- | ------------------------------------------------------------------ |
-| `rug/scene`    | The rug is within one viewport and scrolling has paused for 150 ms |
-| `rug/plane`    | Together with the rug                                              |
-| `sound/engine` | The visitor turns sound on                                         |
+The sound engine (`sound/engine`) loads only when the visitor turns sound on.
 
 Under the CSP, scripts never build HTML from strings. Elements are created with the DOM API and
 styles are set through the CSSOM (`element.style`). Trusted Types are enforced with no policies
@@ -59,56 +51,32 @@ apply throughout:
 - With `prefers-reduced-motion`, nothing moves. Without JavaScript, everything is visible and
   static.
 
-### The homepage story
+### The homepage
 
-[`motion/story.ts`](../src/scripts/motion/story.ts) first opens the letter that lies in the hero,
-over the stretch of empty page between the hero and the story: the seal is torn off it and falls
-out of the screen, its flap swings open, and a blank sheet of paper comes out of it while the view
-closes in, until the sheet covers the screen in the page's colour. The sheet has become the page.
-The opening is timed to end as the story's values reach the foot of the screen, so from there the
-page simply scrolls on and the values come up it.
+The homepage is mostly still: the motion is what the page needs to read well, not a show.
 
-It then drives a pinned stage over roughly two and a half viewport heights of scrolling. It has
-two acts, both on the page's own ground: nothing is laid over the page, and neither it nor the
-header changes colour on the way.
-
-1. **Values:** all three stand together at full strength, then leave as one.
-2. **Sun:** the values leave, and a glass sun rises and settles over the Kurdish motto, which is
-   revealed word by word. They stay as the page scrolls on.
-
-Every frame is a pure function of scroll position, so scrolling back replays the story exactly in
-reverse.
-
-- **The letter and its seal** are clones in a fixed layer. The originals stay in the hero for
-  assistive technology. The seal is not shown again once it has fallen out of the screen.
-- **A sheet without an end:** the sheet is cut off just inside the envelope's lower edge and made
-  as long as the way out needs, so its end is never on screen. The letter is one layer that is
-  only moved and scaled, about the point that the last frame leaves in place, so the envelope
-  leaves by the foot of the screen.
-- **Sharpness without relayout:** the glass sun is laid out once at its largest size and only
-  scaled. Its layer is re-rasterized when its scale crosses a √2 step, so it is never drawn at
-  more than 1.41× or less than 1/1.41× its displayed size.
-- **Cheap redraws:** the seal is one pre-rendered picture, light and shadow included, so moving
-  and turning it costs no repaint.
+- **Hero** ([`Hero.astro`](../src/components/home/Hero.astro))
+  - The headline and lead come up once (Web Animations), then Hevalo's three phones, the front
+    one first. The entrance waits for the fonts (see `theme-init.js` above) and is skipped after
+    a same-site view transition.
+  - The phones are flat CSS frames ([`Phone.astro`](../src/components/ui/Phone.astro)) around
+    real screens captured from hevalo.app in the visitor's language
+    ([`scripts/hevalo-screens.mjs`](../scripts/hevalo-screens.mjs), see
+    [brand.md](brand.md#hevalos-screens)).
+  - They stand in front of a photograph and step out of it at its foot. The layout is set by the
+    phones' widths alone (custom properties on `.hero__stage`): a phone is 2.09 times as tall as
+    it is wide, and a negative margin pulls the row up by 62% of the front phone's height.
+- **Hevalo's question** ([`hevalo/question.ts`](../src/scripts/hevalo/question.ts))
+  - Hevalo's first question ("What does _heval_ mean?") can be answered on the page. A wrong
+    choice is marked and disabled; the right one shows the answer and the way into Hevalo, and
+    moves focus to it.
+  - Without JavaScript the answer is simply shown.
+- **Photographs** ([`src/lib/photos.ts`](../src/lib/photos.ts)) are served as AVIF and WebP at
+  the widths each layout needs (`astro:assets`). Their credits are one line in the homepage's
+  footer (`photoCredits` on `BaseLayout`).
 
 ### Interactive pieces
 
-- **Rug** ([`rug/scene.ts`](../src/scripts/rug/scene.ts), [`rug/cloth.ts`](../src/scripts/rug/cloth.ts))
-  - WebGL 2 cloth: a particle grid solved with position-based dynamics in fixed 60 Hz steps and
-    interpolated for display, so it moves evenly at 90 and 120 Hz too.
-  - On touch, a long press or a sideways start grabs the rug, while a vertical swipe still scrolls
-    the page.
-  - A button lifts the corner for keyboard and screen-reader users.
-  - Without WebGL, a flat image is shown.
-- **Paper plane** ([`rug/plane.ts`](../src/scripts/rug/plane.ts))
-  - A 2D canvas drawing, folded along real creases ([`rug/plane-folds.ts`](../src/scripts/rug/plane-folds.ts)).
-    The proverb sheet's creases come from the same geometry.
-  - It stays under the rug until the rug has been lifted. It then flies with the scroll and lands
-    on the sheet, unfolding into it.
-- **Hevalo's deer** ([`HevaloDeer.astro`](../src/components/home/HevaloDeer.astro))
-  - Layered images that scroll-driven CSS moves out of the app icon.
-  - Idle blinks and twitches are short CSS animations, toggled by data attributes
-    ([`hevalo/deer.ts`](../src/scripts/hevalo/deer.ts)). The eyes follow the pointer.
 - **Sound** ([`sound/`](../src/scripts/sound/))
   - Opt-in, and synthesized with Web Audio, so no audio files are downloaded.
   - Autoplay rules allow audio only after a user gesture. Chrome and Edge carry activation across
@@ -172,16 +140,14 @@ and Chrome 91+. Neither needs syntax lowering, but several features need a fallb
 
 ## Performance
 
-- WebGL setup waits until scrolling pauses, so compiling shaders never interrupts a swipe.
-- Canvas scenes render at the device pixel ratio, capped at 2. On low-end devices (four cores or
-  fewer, or 4 GB of memory or less) the cap is 1.5.
 - Fonts are self-hosted:
-  - Inter is preloaded on every page, Playfair Display 400 (headings) on Latin pages and Vazirmatn
-    on Arabic-script ones.
+  - Inter is preloaded on every page, Newsreader (headings, a variable font with optical sizes) on
+    Latin pages and Vazirmatn on Arabic-script ones.
   - The extra glyphs for Turkish and Kurmanji (Ğ ğ İ Ş ş) load only on pages that use them.
-  - Playfair Display swaps in over Times New Roman sized to its metrics, so headings don't move.
-- Book pages and the rug texture are served as WebP in two sizes. Fingerprinted assets are cached
-  for a year.
+  - Newsreader swaps in over Times New Roman sized to its metrics, so headings don't move.
+- The hero's photograph and front phone load first (`fetchpriority="high"`); the other images are
+  lazy. Photographs and Hevalo's screens are served as AVIF and WebP at the widths each layout
+  needs, book pages as WebP in two sizes. Fingerprinted assets are cached for a year.
 - A `Speculation-Rules` header prerenders same-site pages on hover in Chromium browsers.
 
 ## Accessibility

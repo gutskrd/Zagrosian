@@ -118,10 +118,7 @@ export const kurdish = {
   motto: 'Jiyan bi kurdî xweştire.',
   /** "Thank you" (literally "may your home prosper"); footer (`footer.thanks`). */
   thanks: 'Mala we ava.',
-  /**
-   * Proverb written on the sheet the paper plane unfolds into (Proverb.astro); translation in
-   * `hevalo.proverb`.
-   */
+  /** Proverb that closes the homepage's About section; translation in `hevalo.proverb`. */
   proverb: 'Dar li ser koka xwe, mirov li ser zimanê xwe şîn dibe.',
   /** Attribution for the proverb: "a saying of the forebears". */
   proverbSource: 'Gotina pêşiyan',

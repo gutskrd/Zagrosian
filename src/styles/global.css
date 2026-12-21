@@ -719,8 +719,7 @@ html:has(.site-menu:popover-open) {
   .legal__toc,
   .reading-progress,
   .cta,
-  .menu-button,
-  .sound-prompt {
+  .menu-button {
     display: none !important;
   }
 

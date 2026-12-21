@@ -38,15 +38,13 @@ other. It leads the wordmark, ZAGROSIAN in capitals, and stands for the company 
     robin: the bird belongs to the top of the page only. The social images do the same.
   - The icons are the Z in white on a black tile (below).
 - **Seal** (`zagrosian-seal.webp`, drawn by [`scripts/seal.mjs`](../scripts/seal.mjs))
-  - The Z pressed into red wax, for the letter on the homepage and the book's social images.
+  - The Z pressed into red wax, for the book's social images.
   - A blob of wax (`#7a1620` before the light falls on it) with an uneven, rounded edge. The stamp
     has pressed a disc into it, with a lip squeezed up around the disc. The Z stands up from the
     disc's floor as it is, square corners and all, its hands sunk back to the floor.
   - It is modelled as heights and lit from the upper left, with a weaker light from the lower
     right. It throws a soft shadow down and to the right.
   - One picture on nothing, 660 by 672 px.
-    [`SealLogo.astro`](../src/components/home/SealLogo.astro) shows it on the letter in the
-    homepage hero.
   - The seal is always drawn by the script, so it is the same seal everywhere: nothing in it is
     random at run time.
   - It is always this red and always lit this way: no other colours, no flat red copy of it, and
@@ -62,30 +60,39 @@ When the Z changes, run `node scripts/logo.mjs`, `node scripts/seal.mjs`, `node 
 `node scripts/og.mjs` and `node scripts/book-share.mjs`, in that order. When only the letters or
 the robin change, `node scripts/logo.mjs` and `node scripts/og.mjs` are enough.
 
-## Letter
+## Photographs
 
-On the homepage the seal closes a letter: a classic envelope seen from its flap side, with the
-seal on the tip of the flap ([`Letter.astro`](../src/components/home/Letter.astro),
-[`SealLogo.astro`](../src/components/home/SealLogo.astro)). As the page scrolls, the seal is torn
-off and falls out of the screen, the flap opens, and a sheet of paper comes out and becomes the
-page, which then scrolls on to the next part
-([`motion/story.ts`](../src/scripts/motion/story.ts)).
+The homepage's photographs are in `src/assets/photos/`, listed with their credits in
+[`src/lib/photos.ts`](../src/lib/photos.ts):
 
-- **Seal**
-  - It lies on the letter as the page arrives: nothing presses it there, and no tool is shown.
-  - Once torn off it does not come back: further down the page the logo is only in the header.
-  - The wax is never shown faded, tinted or half transparent: a thinned red reads as pink.
-- **Envelope** (`src/assets/letter/back.webp`, `pocket.webp`, `flap.webp`, `flap-open.webp`)
-  - Cream paper, 960 by 676 (the proportions of a C6), lit from the upper left as the seal is.
-  - Drawn in layers by [`scripts/letter.mjs`](../scripts/letter.mjs), so that it can be opened.
-- **Sheet**
-  - Blank: nothing is written or drawn on it.
-  - It never shows where it ends. It is the page to be, so it only ever comes further out of the
-    envelope, and its lower end stays in the pocket until the envelope has left the screen.
-  - It takes the page's colour as it covers the screen: light in the light theme, dark in the
-    dark one.
+| File              | Shows                                                        | Photographer               |
+| ----------------- | ------------------------------------------------------------ | -------------------------- |
+| `rabana.jpg`      | Rabana and Merquly near Sulaymaniyah, behind Hevalo's phones | Osama Shukir Muhammed Amin |
+| `oshtorankuh.jpg` | Oshtorankuh in the Zagros, a single tree below it, in About  | Hossein pourakbarian       |
+| `palangan.jpg`    | The village of Palangan in Hawraman, in About                | Diyar Muhammed             |
 
-Regenerate the envelope with `node scripts/letter.mjs`.
+- All three are from Wikimedia Commons under CC BY-SA 4.0. The licence asks for the photographer,
+  the licence and a link to the original, in any reasonable place: they're one line at the end of
+  the homepage's footer, and nowhere on the photographs.
+- The files are the originals scaled down to 2560 px wide, and otherwise unedited: no colour
+  changes and no cropping. Any crop on the page is the layout's (`object-fit`), not a change to
+  the photo, so the credit needs no note of changes. Keep it that way, or add one.
+- Each photo has a description for screen readers in every language (`photos.<key>` in the
+  message files), naming the place.
+- Photographs the company owns are better than borrowed ones. When they arrive, replace the files
+  and their entries in `photos.ts`.
+
+## Hevalo's screens
+
+The phones on the homepage show Hevalo's real screens: where it starts, the alphabet and the
+stories (`src/assets/hevalo/screens/<locale>/`). `node scripts/hevalo-screens.mjs` captures them
+from hevalo.app as an iPhone 13 would show them, in dark mode, in every language Hevalo speaks
+(Persian shows the English ones), at 900 × 1948. The phone's status bar is added back in each
+page's own colour, so the frame's camera island never covers anything. Run it again when Hevalo's
+screens change.
+
+The frame ([`Phone.astro`](../src/components/ui/Phone.astro)) is drawn in CSS: a plain rounded body,
+a thin bezel and a camera island, scaled with the phone and following no brand of phone.
 
 ## Footer landscape
 
@@ -113,50 +120,31 @@ by `scripts/icons.mjs`.
 
 ## Color
 
-The palette is black and white, and so is the logo. Two things carry colour of their own: the
-wax seal on the homepage letter, the one red thing, and the robin on the wordmark, in the warm
-browns and orange of its drawing. Nothing else on the site takes those colours.
+The palette is black and white, and so is the logo. Colour comes from what is real: the
+photographs, Hevalo's own screens and icon, and the robin on the wordmark, in the warm browns and
+orange of its drawing. The wax seal, on the book's social images, is the one red thing. The site's
+own interface takes none of those colours.
 
 The one accent is late sunlight (`--color-sun` and `--sun` in `global.css`), taken from photographs
-of Hevalo's kilims. It appears in five places:
+of Hevalo's kilims. It appears in three places:
 
-- behind the hero logo;
 - behind the book;
-- across the rug;
 - on the footer wordmark;
 - in the sun over the footer's mountains, whose golds are matched to it.
 
-## Rug
+## Hevalo icon
 
-`src/assets/rug/rug.webp` and `rug-small.webp` are generated in a headless browser by
-`node scripts/rug.mjs`. The design is original, after the pile rugs of Bijar and Senneh: a madder
-field, an indigo medallion, ivory corners and a rosette border.
-
-## Sun
-
-The 21-ray sun is drawn from measured geometry ([`src/lib/sun.ts`](../src/lib/sun.ts)), so it is
-sharp at any size. The source PNGs are kept for reference.
-
-## Hevalo icon and deer
-
-- The sources are cropped to a shared 360 px box so the regular and Christmas versions line up.
-- The Christmas version is shown from December 1 to January 6. `theme-init.js` sets
-  `data-season="christmas"` before first paint, so only the deer in season is downloaded.
-- The pupils are painted out of the served images (`hevalo-eyeless-source.png`) and drawn on top
-  by [`HevaloEyes.astro`](../src/components/home/HevaloEyes.astro), so they can follow the pointer.
-- The products section's 3D deer is the eyeless icon split into layers in `src/assets/brand/deer/`.
-  - The layers are the shade, the neck, the antlers, each ear, the head, the nose and the
-    Christmas snow.
-  - Regenerate them with `node scripts/deer-layers.cjs`. It prints each layer's bounding box, and
-    `HevaloDeer.astro` positions the layers by those boxes.
+`src/assets/hevalo/icon.png` is Hevalo's current icon, as hevalo.app serves it
+(`https://hevalo.app/logo.png`). Take it from there again when Hevalo's icon changes; never redraw
+or recolour it.
 
 ## Fonts
 
 Two families, both under the OFL and self-hosted:
 
-- **Playfair Display** sets every heading and every Kurdish phrase (400, upright): Fontsource's
-  Latin and Latin Extended files, unmodified. The font's name is reserved, so
-  it isn't subset. Arabic, Sorani and Persian have no Playfair, so their headings are in Vazirmatn.
+- **Newsreader** sets every heading and every Kurdish phrase: a variable serif with optical sizes,
+  so it is finer at display sizes and sturdier small. Fontsource's Latin and Latin Extended files,
+  unmodified. Arabic, Sorani and Persian have no Newsreader, so their headings are in Vazirmatn.
 - **Inter** (Latin) and **Vazirmatn** (Arabic, Sorani and Persian), variable fonts, set everything
   else. Small labels are Inter in spaced capitals; there is no monospace.
 - The wordmark is not set in a font: its letters are outlines, kept in `scripts/logo.mjs`.

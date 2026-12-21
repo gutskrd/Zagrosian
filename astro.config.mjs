@@ -3,33 +3,6 @@ import { defineConfig } from 'astro/config';
 import { transformWithEsbuild } from 'vite';
 
 /**
- * Strips comments and indentation from GLSL template literals marked with a leading
- * `/* glsl *\/` comment, so shader sources stay documented without shipping the comments.
- * Line breaks are kept: preprocessor directives such as `#version` must stay on their own lines.
- *
- * @returns {import('vite').Plugin}
- */
-function minifyGlsl() {
-  const strip = (/** @type {string} */ source) =>
-    source
-      .replace(/\/\*[\s\S]*?\*\//g, '')
-      .replace(/\/\/.*$/gm, '')
-      .split('\n')
-      .map((line) => line.trim())
-      .filter(Boolean)
-      .join('\n');
-
-  return {
-    name: 'zagrosian:minify-glsl',
-    enforce: 'pre',
-    transform(code, id) {
-      if (!/\.[cm]?ts$/.test(id) || !code.includes('/* glsl */')) return null;
-      return { code: code.replace(/\/\* glsl \*\/ `([^`]*)`/g, (_, body) => `\`${strip(body)}\``), map: null };
-    },
-  };
-}
-
-/**
  * Minifies theme-init.js. It's imported with `?url` so it can load as a render-blocking classic
  * script (BaseLayout.astro), and Vite copies such assets verbatim.
  *
@@ -60,7 +33,7 @@ export default defineConfig({
     inlineStylesheets: 'never',
   },
   vite: {
-    plugins: [minifyGlsl(), minifyThemeInit()],
+    plugins: [minifyThemeInit()],
     build: {
       // Never inline scripts or assets as data: URIs; the CSP only allows 'self'.
       assetsInlineLimit: 0,

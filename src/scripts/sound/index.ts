@@ -146,89 +146,6 @@ function leavesForAnotherPage(link: HTMLAnchorElement, event: MouseEvent) {
   return url.origin === location.origin && !samePage;
 }
 
-// --- One-time sound prompt (SoundPrompt.astro) ---
-
-function initPrompt() {
-  const prompt = document.querySelector<HTMLElement>('[data-sound-prompt]');
-  if (!prompt || soundPreference() !== undefined) return;
-
-  const suggestion = document.querySelector<HTMLElement>('[data-language-suggestion]');
-  let visible = false;
-  /** Scroll position when the prompt appeared. */
-  let shownAt = 0;
-
-  const hide = () => {
-    if (!visible) return;
-    visible = false;
-    prompt.toggleAttribute('data-visible', false);
-    window.setTimeout(() => (prompt.hidden = true), 700);
-  };
-
-  // On the book page the prompt would cover the reader's controls and page-turn corner, so it hides
-  // while the book is in view and isn't offered then.
-  let bookInView = false;
-  const book = document.querySelector('[data-book-stage]');
-  if (book) {
-    new IntersectionObserver(
-      ([entry]) => {
-        bookInView = entry?.isIntersecting ?? false;
-        if (bookInView) hide();
-      },
-      { threshold: 0.35 },
-    ).observe(book);
-  }
-
-  const show = () => {
-    if (visible || bookInView || soundPreference() !== undefined) return;
-    // The language suggestion uses the same corner; wait until it closes.
-    if (suggestion && !suggestion.hidden) {
-      new MutationObserver((_, observer) => {
-        if (!suggestion.hidden) return;
-        observer.disconnect();
-        window.setTimeout(show, 600);
-      }).observe(suggestion, { attributes: true, attributeFilter: ['hidden'] });
-      return;
-    }
-    visible = true;
-    shownAt = window.scrollY;
-    prompt.hidden = false;
-    requestAnimationFrame(() => requestAnimationFrame(() => prompt.toggleAttribute('data-visible', true)));
-  };
-
-  // Offered on the first page of a visit only; arriving from another page of the site means it was
-  // already seen (nothing is stored).
-  let cameFromSite = false;
-  try {
-    cameFromSite = !!document.referrer && new URL(document.referrer).origin === location.origin;
-  } catch {
-    // An unreadable referrer counts as an external arrival.
-  }
-  if (cameFromSite) return;
-
-  // Shortly after the page settles.
-  whenShown(() => window.setTimeout(show, 2500));
-
-  // Ignored while the visitor keeps reading, it dismisses itself instead of following them down the
-  // page. No answer is recorded.
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (!visible || prompt.contains(document.activeElement)) return;
-      if (Math.abs(window.scrollY - shownAt) > window.innerHeight * 0.75) hide();
-    },
-    { passive: true },
-  );
-
-  for (const button of prompt.querySelectorAll<HTMLElement>('[data-sound-choice]')) {
-    button.addEventListener('click', () => {
-      setSound(button.dataset.soundChoice === 'on');
-      hide();
-    });
-  }
-  // Chosen elsewhere (the menu).
-  document.addEventListener('sound:change', hide);
-}
-
 // --- UI sounds ---
 
 const INTERACTIVE = 'a[href], button:not([disabled]), summary, [role="option"], label[for]';
@@ -266,7 +183,6 @@ function initInterfaceSounds() {
 
 export function initSound() {
   reflect();
-  initPrompt();
   initInterfaceSounds();
 
   for (const toggle of document.querySelectorAll('[data-sound-toggle]')) {

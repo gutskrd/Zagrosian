@@ -121,8 +121,8 @@ export const en = {
       stories: 'Kurdish legends and history to read in Hevalo.',
     },
     /**
-     * Translation of the Kurmanji proverb (`kurdish.proverb` in src/site.ts, rendered by
-     * Proverb.astro). Empty in Kurmanji.
+     * Translation of the Kurmanji proverb (`kurdish.proverb` in src/site.ts, at the end of the
+     * homepage's About section). Empty in Kurmanji.
      */
     proverb: 'A tree thrives through its roots; a person through their language.',
     /** Shown after "Gotina pêşiyan" (Kurmanji for "proverb"). Empty in Kurmanji. */

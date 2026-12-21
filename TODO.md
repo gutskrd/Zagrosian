@@ -14,17 +14,16 @@ The items below need a decision, a person or access that the repository doesn't 
    real Hevalo numbers (learners, lessons, ratings). Publish only facts that are true and
    verifiable. They belong in the About section and in the structured data (`founder` and
    `foundingDate` in [`src/lib/structured-data.ts`](src/lib/structured-data.ts)).
-3. **Amount of motion.** The homepage has a lot of motion: the story, the sun, the deer, the rug,
-   the plane and sound. Each piece is smooth and all of it respects reduced motion, but together
-   they compete for attention. Consider keeping the two or three that carry the story.
-4. **Photography.** The only images are the logo, the sun, the rug and Hevalo. Photographs of the
-   Zagros or of Kurdish weaving would add warmth.
-   - Use only photographs the company owns, or that are public domain (CC0). No stock photos.
-   - Suggested placement: full width between the story and Products, in black and white, as AVIF
-     and WebP.
+3. **Photography.** The photographs on the homepage are from Wikimedia Commons, under CC BY-SA 4.0
+   ([`src/lib/photos.ts`](src/lib/photos.ts)), credited in its footer. The company's own photos and
+   videos (the Zagros, everyday life, with consent from anyone recognisable) would be better: when
+   they arrive, replace the files in `src/assets/photos/` and the credits.
+4. **Hevalo's screens.** The phones show Hevalo as a guest sees it (three tabs, not the five a
+   signed-in learner has). Screens from a signed-in account (the path, a lesson, the garden,
+   letters, a story) would show more; `scripts/hevalo-screens.mjs` would need a demo account.
 5. **Hevalo's apps.** When the iOS and Android apps ship:
    - replace the _Coming soon_ note with store links
-     ([`ProductShowcase.astro`](src/components/home/ProductShowcase.astro));
+     ([`Hevalo.astro`](src/components/home/Hevalo.astro));
    - add them to the structured data.
 6. **The book, before launch** (see [docs/book.md](docs/book.md)):
    - **Chapters:** export the same set as hevalo.app's download, or state that the whole book is
@@ -63,7 +62,7 @@ The items below need a decision, a person or access that the repository doesn't 
    - a low-end Android phone;
    - VoiceOver, TalkBack and NVDA.
 
-   Cover the menus, the story, the deer, the legal pages and, above all, the book: turning pages
+   Cover the menus, Hevalo's question, the legal pages and, above all, the book: turning pages
    by touch, downloading the PDF, and reading with a screen reader.
 
 ## Needs access
@@ -84,7 +83,7 @@ The items below need a decision, a person or access that the repository doesn't 
 
 1. **More browsers.** Add Firefox and WebKit projects to
    [`playwright.config.ts`](playwright.config.ts).
-2. **Visual regression.** Screenshot key states (hero, menus, story, deer, footer) in both themes
+2. **Visual regression.** Screenshot key states (hero, menus, Hevalo, About, footer) in both themes
    and both directions. Generate the reference images on CI, because font rendering differs
    between systems.
 3. **Lighthouse.** A performance score below 90 is a warning for now. Make it a failure once a
