@@ -3,7 +3,7 @@
 #
 # Machine-readable versions:
 # - https://zagrosian.com/llms.txt       overview, with links to every page
-# - https://zagrosian.com/llms-full.txt  full text of every page
+# - https://zagrosian.com/llms-full.txt  every page in English, the book as a summary
 # - Every page as Markdown: append .md to its URL
 #   (https://zagrosian.com/index.md, https://zagrosian.com/de/privacy.md).
 

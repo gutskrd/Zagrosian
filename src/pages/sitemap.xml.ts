@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { hreflangs } from '../i18n';
 import { textPages } from '../lib/pages';
 
 /**
@@ -13,7 +14,9 @@ export const GET: APIRoute = async () => {
       const versions = pages.filter((other) => other.slug === page.slug);
       const english = versions.find((other) => other.locale === 'en')!;
       const alternates = [
-        ...versions.map((other) => `<xhtml:link rel="alternate" hreflang="${other.locale}" href="${other.url}"/>`),
+        ...versions.flatMap((other) =>
+          hreflangs(other.locale).map((hreflang) => `<xhtml:link rel="alternate" hreflang="${hreflang}" href="${other.url}"/>`),
+        ),
         `<xhtml:link rel="alternate" hreflang="x-default" href="${english.url}"/>`,
       ];
       const lastmod = page.updated ? `<lastmod>${page.updated}</lastmod>` : '';

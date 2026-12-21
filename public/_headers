@@ -29,10 +29,14 @@
 /robots.txt
   ! Content-Security-Policy
   Content-Security-Policy: sandbox; default-src 'none'; style-src 'unsafe-inline'
+  ! Content-Type
+  Content-Type: text/plain; charset=utf-8
 
 /7c9302be7e61891041f0aa00b0435b84.txt
   ! Content-Security-Policy
   Content-Security-Policy: sandbox; default-src 'none'; style-src 'unsafe-inline'
+  ! Content-Type
+  Content-Type: text/plain; charset=utf-8
 
 /sitemap.xml
   ! Content-Security-Policy
@@ -41,6 +45,8 @@
 /.well-known/security.txt
   ! Content-Security-Policy
   Content-Security-Policy: sandbox; default-src 'none'; style-src 'unsafe-inline'
+  ! Content-Type
+  Content-Type: text/plain; charset=utf-8
 
 # Registration details for the footer (src/pages/registration.json.ts): shown
 # to visitors, kept out of search. Also disallowed in robots.txt.
@@ -51,20 +57,28 @@
 
 # Machine-readable versions (Markdown pages, llms.txt): noindex so search
 # results show the HTML pages, while still readable by assistants and tools.
+# Served as UTF-8 explicitly: without a charset, many HTTP clients read text/*
+# as Latin-1 and garble the Kurdish, Arabic and Persian versions.
 /*.md
   ! Content-Security-Policy
   Content-Security-Policy: sandbox; default-src 'none'; style-src 'unsafe-inline'
   X-Robots-Tag: noindex
+  ! Content-Type
+  Content-Type: text/markdown; charset=utf-8
 
 /llms.txt
   ! Content-Security-Policy
   Content-Security-Policy: sandbox; default-src 'none'; style-src 'unsafe-inline'
   X-Robots-Tag: noindex
+  ! Content-Type
+  Content-Type: text/plain; charset=utf-8
 
 /llms-full.txt
   ! Content-Security-Policy
   Content-Security-Policy: sandbox; default-src 'none'; style-src 'unsafe-inline'
   X-Robots-Tag: noindex
+  ! Content-Type
+  Content-Type: text/plain; charset=utf-8
 
 # Content-Language per locale (English unless the path has a locale prefix),
 # matching each page's lang attribute. Codes as in src/i18n/locales.ts.

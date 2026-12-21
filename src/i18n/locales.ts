@@ -27,3 +27,11 @@ export const prefixedLocales = locales.filter((locale) => locale.code !== defaul
 export const isLocale = (value: string | undefined): value is Locale => locales.some((locale) => locale.code === value);
 
 export const localeInfo = (code: Locale): LocaleInfo => locales.find((locale) => locale.code === code)!;
+
+/**
+ * hreflang codes for a locale's pages. Google documents ISO 639-1 language codes with an optional
+ * ISO 15924 script (https://developers.google.com/search/docs/specialty/international/localized-versions),
+ * and `ckb` has no ISO 639-1 form, so Sorani pages are also declared as Kurdish in Arabic script
+ * (`ku-Arab`). Kurmanji keeps `ku`, its usual code.
+ */
+export const hreflangs = (code: Locale): string[] => (code === 'ckb' ? ['ckb', 'ku-Arab'] : [code]);

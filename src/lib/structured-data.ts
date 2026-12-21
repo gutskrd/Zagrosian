@@ -16,7 +16,6 @@ const ids = {
   website: `${home}#website`,
   organization: `${home}#organization`,
   hevalo: `${home}#hevalo`,
-  hevaloApp: `${home}#hevalo-app`,
 };
 
 export interface PageData {
@@ -74,6 +73,9 @@ export function structuredData(page: PageData) {
       sameAs: socialProfiles.map((profile) => profile.url),
       brand: { '@id': ids.hevalo },
     },
+    // Hevalo as the company's brand. The app itself is described on hevalo.app: as a
+    // SoftwareApplication here it would lack the price and rating Google requires of that type, and
+    // show as an invalid item in Search Console.
     {
       '@type': 'Brand',
       '@id': ids.hevalo,
@@ -81,20 +83,6 @@ export function structuredData(page: PageData) {
       url: hevalo.url,
       logo: hevalo.logo,
       description: english.hevalo.description,
-    },
-    // Hevalo, the app. Platforms are omitted: it's on hevalo.app, with native iOS and Android apps
-    // upcoming.
-    {
-      '@type': 'SoftwareApplication',
-      '@id': ids.hevaloApp,
-      name: hevalo.name,
-      url: hevalo.url,
-      description: english.hevalo.description,
-      applicationCategory: 'EducationalApplication',
-      inLanguage: 'ku',
-      brand: { '@id': ids.hevalo },
-      publisher: { '@id': ids.organization },
-      image: hevalo.logo,
     },
     {
       '@type': 'WebPage',

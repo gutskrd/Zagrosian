@@ -7,7 +7,7 @@ import Footer from '../components/layout/Footer.astro';
 import Header from '../components/layout/Header.astro';
 import LanguageSuggestion from '../components/layout/LanguageSuggestion.astro';
 import SoundPrompt from '../components/layout/SoundPrompt.astro';
-import { defaultLocale, i18n, localizePath, locales } from '../i18n';
+import { defaultLocale, hreflangs, i18n, localizePath, locales } from '../i18n';
 import { structuredData, toJsonLd } from '../lib/structured-data';
 import { site } from '../site';
 import '../styles/global.css';
@@ -49,7 +49,7 @@ const canonical = absolute(path);
 const alternates = noindex
   ? []
   : [
-      ...locales.map(({ code }) => ({ hreflang: code, href: absolute(localizePath(code, base)) })),
+      ...locales.flatMap(({ code }) => hreflangs(code).map((hreflang) => ({ hreflang, href: absolute(localizePath(code, base)) }))),
       { hreflang: 'x-default', href: absolute(base) },
     ];
 const ogImage = absolute(image?.url ?? (locale === defaultLocale ? '/og.jpg' : `/og/${locale}.jpg`));

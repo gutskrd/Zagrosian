@@ -31,7 +31,7 @@ npm run dev    # http://localhost:4321
 | `npm run format`   | Prettier; `npm run format:check` verifies formatting without writing          |
 | `npm run check`    | Type-check only                                                               |
 | `npm run deploy`   | Build and deploy with Wrangler (production normally deploys from GitHub)      |
-| `npm run indexnow` | Submit the live sitemap to IndexNow (CI does this after each deploy)          |
+| `npm run indexnow` | Submit recently changed pages to IndexNow (`-- --all` for every page)         |
 
 ## Project structure
 
@@ -104,7 +104,7 @@ docs/               Architecture, brand assets, the book, operations
 
 Every page exists in every language under the locale prefix, each with its own 404 page. The
 locale comes from the URL, so all pages are static and indexable. Each page has `hreflang`
-alternates (plus `x-default`), and so does the sitemap. Layout uses logical properties, so RTL
+alternates (plus `x-default`; Sorani also as `ku-Arab`), and so does the sitemap. Layout uses logical properties, so RTL
 mirrors automatically. Persian uses Solar Hijri dates and Persian digits.
 
 To add a language:
@@ -158,7 +158,7 @@ of everything except the fingerprinted files in `/_astro/`:
 - it redirects `www.zagrosian.com` to `zagrosian.com`;
 - it keeps `security.txt`'s `Expires` date 180 days ahead.
 
-After a successful deploy, the _Search engines_ workflow submits the sitemap to IndexNow. Dashboard
+After a successful deploy, the _Search engines_ workflow submits the pages that changed to IndexNow. Dashboard
 settings, Search Console setup and recommended account security are covered in
 [`docs/operations.md`](docs/operations.md).
 

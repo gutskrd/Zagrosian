@@ -20,6 +20,11 @@ test('builds every page and lists each in the sitemap', () => {
   expect(built.length).toBe(pages.length + locales.length);
   const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
   expect(sitemap.match(/<loc>/g)?.length).toBe(pages.length);
+  // Sorani is declared both as ckb and as Kurdish in Arabic script, which Google documents.
+  expect(sitemap).toContain('hreflang="ku-Arab" href="https://zagrosian.com/ckb"');
+  expect(readFileSync(join(dist, 'privacy.html'), 'utf8')).toContain(
+    '<link rel="alternate" hreflang="ku-Arab" href="https://zagrosian.com/ckb/privacy">',
+  );
 });
 
 test('shows registration details in every footer but keeps them out of crawlable files', async ({ page }) => {

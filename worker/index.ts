@@ -1,7 +1,7 @@
 /**
  * Worker in front of the static assets (dist/). Redirects plain-HTTP requests (typed URLs, old
- * links, QR codes) to HTTPS before anything is served, and keeps the security.txt expiry in the
- * future without rebuilding.
+ * links, QR codes) to HTTPS before anything is served, gives every page one address (no trailing
+ * slash, no .html), and keeps the security.txt expiry in the future without rebuilding.
  *
  * Without the redirect, a first visit over HTTP rendered unstyled HTML: the CSP upgrades
  * subresources to HTTPS, and their Cross-Origin-Resource-Policy then blocks them for the
@@ -22,6 +22,12 @@ const LOCAL = new Set(['localhost', '127.0.0.1', '[::1]']);
 /** RFC 9116 requires an expiry within a year; use 180 days from the request date. */
 const SECURITY_TXT_DAYS = 180;
 
+/** A page's canonical path: no trailing slash and no .html (/de/ and /de/index.html become /de). */
+function canonicalPath(pathname: string) {
+  const path = pathname.replace(/(?:\/index)?\.html$/, '').replace(/\/+$/, '');
+  return path === '' ? '/' : path;
+}
+
 function redirect(url: URL, request: Request) {
   return new Response(null, {
     // 301 for page loads; 308 preserves the method for everything else.
@@ -33,20 +39,34 @@ function redirect(url: URL, request: Request) {
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
-    if (LOCAL.has(url.hostname)) return env.ASSETS.fetch(request);
+    // One address per page: /privacy, never /privacy/ or /privacy.html. The assets binding would
+    // also redirect these, but with a temporary 307; a permanent redirect tells search engines
+    // which address to keep. Folded into the redirects below, so any request needs one hop.
+    const path = canonicalPath(url.pathname);
 
-    // Upgrade to HTTPS on the same host first, as the HSTS preload list requires
-    // (https://hstspreload.org), so www gets HSTS too; then redirect www to the canonical
-    // https://zagrosian.com.
-    if (url.protocol === 'http:') {
-      url.protocol = 'https:';
-      url.port = '';
+    if (!LOCAL.has(url.hostname)) {
+      // Upgrade to HTTPS on the same host first, as the HSTS preload list requires
+      // (https://hstspreload.org), so www gets HSTS too; then redirect www to the canonical
+      // https://zagrosian.com.
+      if (url.protocol === 'http:') {
+        url.protocol = 'https:';
+        url.port = '';
+        url.pathname = path;
+        return redirect(url, request);
+      }
+      if (url.hostname === 'www.zagrosian.com') {
+        url.hostname = 'zagrosian.com';
+        url.pathname = path;
+        return redirect(url, request);
+      }
+    }
+
+    if (path !== url.pathname) {
+      url.pathname = path;
       return redirect(url, request);
     }
-    if (url.hostname === 'www.zagrosian.com') {
-      url.hostname = 'zagrosian.com';
-      return redirect(url, request);
-    }
+
+    if (LOCAL.has(url.hostname)) return env.ASSETS.fetch(request);
 
     const response = await env.ASSETS.fetch(request);
 

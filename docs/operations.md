@@ -54,9 +54,10 @@ The remaining steps happen outside the repository:
 5. Import the property into [Bing Webmaster Tools](https://www.bing.com/webmasters). Bing's index
    also feeds ChatGPT search and Copilot.
 
-**IndexNow:** [`indexnow.yml`](../.github/workflows/indexnow.yml) submits every URL in the live
-sitemap to IndexNow after each successful deploy. Bing, Yandex, Seznam and Naver use it. You can
-also run it manually from the Actions tab. The key is `indexNowKey` in `src/site.ts`, and it is
+**IndexNow:** [`indexnow.yml`](../.github/workflows/indexnow.yml) submits the pages that changed
+to IndexNow after each successful deploy: those whose sitemap `lastmod` is from the last two days.
+Bing, Yandex, Seznam and Naver use it. Running it manually from the Actions tab submits every page.
+For a homepage change to be submitted, bump `site.updated` in `src/site.ts`. The key is `indexNowKey` in `src/site.ts`, and it is
 also served at `public/<key>.txt`. Google doesn't support IndexNow and relies on the sitemap.
 
 **Off-site signals:**

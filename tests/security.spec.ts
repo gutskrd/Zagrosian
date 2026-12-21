@@ -36,6 +36,13 @@ test('redirects HTTP and www to https://zagrosian.com', async ({ request }) => {
   expect(await visit('http://zagrosian.com/', 'POST')).toEqual([308, 'https://zagrosian.com/']);
   expect(await visit('https://zagrosian.com/')).toEqual([200, null]);
 
+  // One address per page: a trailing slash or .html redirects permanently, in the same single hop.
+  expect(await visit('https://zagrosian.com/de/')).toEqual([301, 'https://zagrosian.com/de']);
+  expect(await visit('https://zagrosian.com/privacy.html')).toEqual([301, 'https://zagrosian.com/privacy']);
+  expect(await visit('https://zagrosian.com/ar/index.html')).toEqual([301, 'https://zagrosian.com/ar']);
+  expect(await visit('http://zagrosian.com/book/?ref=qr')).toEqual([301, 'https://zagrosian.com/book?ref=qr']);
+  expect(await visit('https://zagrosian.com/book/rya-kurmanci-en.pdf')).toEqual([200, null]);
+
   // Through the server: the redirect happens before any page is served.
   const www = await request.get('/', { headers: { host: 'www.zagrosian.com' }, maxRedirects: 0 });
   expect(www.status()).toBe(301);
@@ -52,6 +59,14 @@ test('keeps security.txt from expiring between builds', async () => {
   expect(days).toBeGreaterThan(178);
   expect(days).toBeLessThan(366);
   expect(response.headers.get('content-type')).toBe('text/plain');
+});
+
+test('serves the text versions as UTF-8', async ({ request }) => {
+  // Without a charset many clients read text/* as Latin-1 and garble Kurdish, Arabic and Persian.
+  expect((await request.get('/ckb/index.md')).headers()['content-type']).toBe('text/markdown; charset=utf-8');
+  for (const path of ['/llms.txt', '/llms-full.txt', '/robots.txt']) {
+    expect((await request.get(path)).headers()['content-type'], path).toBe('text/plain; charset=utf-8');
+  }
 });
 
 test('sends Content-Language for localized pages', async ({ request }) => {

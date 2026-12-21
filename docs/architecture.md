@@ -210,5 +210,7 @@ and Chrome 91+. Neither needs syntax lowering, but several features need a fallb
   served with `noindex`.
 - **Sitemap and robots.txt:** the sitemap lists every page with its `hreflang` alternates and
   `lastmod`. `robots.txt` allows all crawlers, AI assistants included.
+- **One address per page:** the Worker redirects `/de/`, `/privacy.html` and the like to the
+  canonical address with a permanent 301, in one hop together with the HTTPS and www redirects.
 - **Clean text:** crawlers that read raw HTML see each text exactly once. Rolling labels draw their
   letters from `data-char` attributes rather than repeating the label.

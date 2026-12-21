@@ -1,6 +1,7 @@
-# Submits every URL in the live sitemap to IndexNow (Bing, and through it
-# ChatGPT search, Copilot and DuckDuckGo; also Yandex, Seznam and Naver) so
-# changes get crawled quickly (scripts/indexnow.mjs). Runs after Checks passes on
+# Submits the pages that changed to IndexNow (Bing, and through it ChatGPT
+# search, Copilot and DuckDuckGo; also Yandex, Seznam and Naver) so changes get
+# crawled quickly (scripts/indexnow.mjs): those whose sitemap lastmod is recent,
+# or every page when run manually. Runs after Checks passes on
 # the default branch, by which point Cloudflare has deployed the commit; can also
 # be triggered manually. Google doesn't support IndexNow; it reads the sitemap
 # submitted in Search Console.
@@ -37,4 +38,4 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
-      - run: npm run indexnow
+      - run: npm run indexnow -- ${{ github.event_name == 'workflow_dispatch' && '--all' || '' }}
