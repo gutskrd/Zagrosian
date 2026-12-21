@@ -1,7 +1,7 @@
 ---
 title: Güvenlik
 eyebrow: Sorumlu bildirim
-description: zagrosian.com, Hevalo veya diğer Zagrosian hizmetlerindeki bir güvenlik açığını nasıl bildirebileceğiniz.
+description: zagrosian.com, Hevalo veya diğer Zagrosian hizmetlerinde bulduğunuz bir güvenlik açığını bize nasıl bildirebileceğinizi açıklıyoruz.
 updated: 2026-12-15
 ---
 
@@ -12,7 +12,7 @@ zagrosian.com, Hevalo veya başka bir Zagrosian hizmetinde bir güvenlik açığ
 Konu satırına “Security” yazarak [contact@zagrosian.com](mailto:contact@zagrosian.com) adresine e-posta gönderin. Lütfen şunları ekleyin:
 
 - güvenlik açığının açıklaması ve onu nerede bulduğunuz;
-- mümkünse bir kavram kanıtıyla (proof of concept) birlikte, açığı yeniden oluşturmak için gereken adımlar;
+- açığı tekrarlamak için gereken adımlar, mümkünse bir kavram kanıtıyla (proof of concept);
 - anladığınız kadarıyla olası etkisi;
 - takip için size nasıl ulaşabileceğimiz.
 
@@ -28,10 +28,10 @@ Konu satırına “Security” yazarak [contact@zagrosian.com](mailto:contact@za
 
 ## Bizim yapacaklarımız
 
-- Bildiriminizi beş iş günü içinde teyit ederiz.
+- Bildiriminizi aldığımızı beş iş günü içinde size bildiririz.
 - Çözüme yönelik ilerlememiz hakkında sizi bilgilendiririz.
 - Bildiriminizi gizli tutarız ve kişisel bilgilerinizi izniniz olmadan paylaşmayız.
-- İsterseniz, sorun çözüldükten sonra keşfi size atfederiz.
+- İsterseniz sorun çözüldükten sonra keşif için adınızı anarız.
 
 İyi niyetle hareket eder ve bu politikaya uyarsanız bildiriminizle ilgili olarak size karşı yasal işlem başlatmayız. Şu anda maddi ödül sunmuyoruz.
 

@@ -1,42 +1,42 @@
 ---
 title: Beveiliging
 eyebrow: Kwetsbaarheden melden
-description: Hoe u een kwetsbaarheid in zagrosian.com, Hevalo of andere diensten van Zagrosian meldt.
+description: Hoe je een kwetsbaarheid in zagrosian.com, Hevalo of een andere dienst van Zagrosian meldt.
 updated: 2026-12-15
 ---
 
-Denkt u een kwetsbaarheid te hebben gevonden in zagrosian.com, Hevalo of een andere dienst van Zagrosian, dan horen wij dat graag, en werken wij samen met u aan een oplossing.
+Denk je een kwetsbaarheid te hebben gevonden in zagrosian.com, Hevalo of een andere dienst van Zagrosian? Dan horen we dat graag, en werken we samen met je aan een oplossing.
 
-## Hoe u een melding doet
+## Zo meld je een kwetsbaarheid
 
-Mail naar [contact@zagrosian.com](mailto:contact@zagrosian.com) met „Security” in de onderwerpregel. Vermeld daarbij:
+Mail naar [contact@zagrosian.com](mailto:contact@zagrosian.com) met ‘Security’ in de onderwerpregel. Vermeld daarbij:
 
-- een beschrijving van de kwetsbaarheid en waar u die heeft gevonden;
-- de stappen om haar te reproduceren, zo mogelijk met een proof of concept;
-- de mogelijke gevolgen, voor zover u die kunt inschatten;
-- hoe wij u kunnen bereiken voor verdere vragen.
+- een beschrijving van de kwetsbaarheid en waar je die hebt gevonden;
+- de stappen om de kwetsbaarheid te reproduceren, zo mogelijk met een proof of concept;
+- de mogelijke gevolgen, voor zover je die kunt inschatten;
+- hoe we je kunnen bereiken voor verdere vragen.
 
 Ons bestand [security.txt](/.well-known/security.txt) bevat dezelfde contactgegevens in een machineleesbaar formaat.
 
-## Wat wij van u vragen
+## Wat we van je vragen
 
-- Meld de kwetsbaarheid zo snel mogelijk nadat u die heeft gevonden.
-- Bekijk, wijzig of verwijder geen gegevens die niet van u zijn. Ga niet verder dan nodig is om het probleem aan te tonen.
+- Meld de kwetsbaarheid zo snel mogelijk nadat je die hebt gevonden.
+- Bekijk, wijzig of verwijder geen gegevens die niet van jou zijn. Bekijk niet meer dan nodig is om het probleem aan te tonen.
 - Gebruik geen denial-of-serviceaanvallen, social engineering, phishing, spam of fysieke aanvallen.
 - Installeer geen malware of backdoors en breng geen blijvende wijzigingen aan in onze systemen.
-- Houd de kwetsbaarheid vertrouwelijk totdat wij haar hebben opgelost, en geef ons daar redelijke tijd voor.
+- Houd de kwetsbaarheid vertrouwelijk totdat we die hebben verholpen, en geef ons daar een redelijke termijn voor.
 
 ## Wat wij doen
 
-- Wij bevestigen uw melding binnen vijf werkdagen.
-- Wij houden u op de hoogte van onze voortgang naar een oplossing.
-- Wij behandelen uw melding vertrouwelijk en delen uw persoonsgegevens niet zonder uw toestemming.
-- Als u dat wilt, vermelden wij u als ontdekker zodra het probleem is opgelost.
+- We bevestigen je melding binnen vijf werkdagen.
+- We houden je op de hoogte van hoe het met de oplossing staat.
+- We behandelen je melding vertrouwelijk en delen je persoonsgegevens niet zonder je toestemming.
+- Als je dat wilt, noemen we je als ontdekker zodra het probleem is opgelost.
 
-Als u te goeder trouw handelt en dit beleid volgt, ondernemen wij geen juridische stappen tegen u in verband met uw melding. Wij bieden op dit moment geen financiële beloning.
+Als je te goeder trouw handelt en dit beleid volgt, ondernemen we geen juridische stappen tegen je in verband met je melding. We bieden op dit moment geen financiële beloning.
 
-## Buiten de reikwijdte
+## Wat buiten dit beleid valt
 
 - Bevindingen van geautomatiseerde scanners zonder aangetoonde gevolgen voor de beveiliging.
-- Kwetsbaarheden in diensten van derden die wij gebruiken, zoals Cloudflare. Meld die bij de betreffende aanbieder.
+- Kwetsbaarheden in diensten van derden die we gebruiken, zoals Cloudflare. Meld die bij de betreffende aanbieder.
 - Social engineering gericht op ons team of onze partners.

@@ -17,11 +17,11 @@ Esta política explica qué datos personales tratamos cuando visitas zagrosian.c
 
 ## Quiénes somos
 
-Zagrosian decide cómo y para qué se tratan los datos personales descritos en esta política; es decir, es el «responsable del tratamiento» según el Reglamento General de Protección de Datos (RGPD). Zagrosian es una empresa individual inscrita en la Cámara de Comercio de los Países Bajos (KvK), que también opera con el nombre Hevalo; su dirección y su número de la KvK figuran al pie de cada página.
+Zagrosian es el responsable del tratamiento de los datos personales descritos en esta política, en el sentido del Reglamento General de Protección de Datos (RGPD). Zagrosian es una empresa individual inscrita en la Cámara de Comercio de los Países Bajos (KvK), que también opera con el nombre comercial Hevalo; su dirección registrada y su número de la KvK figuran al pie de cada página.
 
 Para cualquier cuestión relacionada con esta política, incluidas las solicitudes sobre tus datos personales, escribe a [privacy@zagrosian.com](mailto:privacy@zagrosian.com). No estamos obligados a designar un delegado de protección de datos y no lo hemos hecho.
 
-Esta política se aplica únicamente a zagrosian.com. Hevalo tiene su propia política de privacidad, en [hevalo.app/privacy](https://hevalo.app/privacy).
+Esta política se aplica únicamente a zagrosian.com. Hevalo tiene su propia política de privacidad, disponible en [hevalo.app/privacy](https://hevalo.app/privacy).
 
 ## Qué datos tratamos y por qué
 
@@ -31,7 +31,7 @@ Cuando abres una página, tu navegador envía automáticamente la información t
 
 Nuestro proveedor de alojamiento, Cloudflare, utiliza esta información para ofrecer el sitio web, mantenerlo disponible y protegerlo frente a ataques y abusos, por ejemplo filtrando el tráfico malicioso. Nosotros no guardamos registros del servidor. En nuestra cuenta de Cloudflare podemos ver estadísticas agregadas, como el número de solicitudes y los países de los que proceden, que no permiten identificarte.
 
-Todo lo que hay en zagrosian.com, incluidas las fuentes, viene de zagrosian.com: ninguna página carga nada de otra empresa. Descargar el libro de Hevalo es una petición como cualquier otra: no registramos quién lo descarga.
+Todo lo que hay en zagrosian.com, incluidas las fuentes, viene de zagrosian.com: ninguna página carga nada de otra empresa. Descargar el libro de Hevalo es una solicitud como cualquier otra: no registramos quién lo descarga.
 
 **Base jurídica:** nuestro interés legítimo en mantener un sitio web seguro y fiable (artículo 6.1.f) del RGPD).
 
@@ -43,9 +43,9 @@ Si escribes a cualquiera de nuestras direcciones, tratamos tu dirección de corr
 
 ### Cuando solicitas un empleo
 
-Si envías una candidatura a [contact@zagrosian.com](mailto:contact@zagrosian.com), tratamos tus datos de contacto, tu currículum y cualquier otra información que incluyas, únicamente para evaluar tu candidatura y comunicarnos contigo sobre ella. No nos envíes categorías especiales de datos personales, como información sobre tu salud, salvo que te lo pidamos.
+Si envías una candidatura a [contact@zagrosian.com](mailto:contact@zagrosian.com), tratamos tus datos de contacto, tu currículum y cualquier otra información que incluyas, únicamente para evaluar tu candidatura y comunicarnos contigo sobre ella. Te pedimos que no nos envíes categorías especiales de datos personales, como información sobre tu salud, salvo que te lo pidamos.
 
-**Base jurídica:** la aplicación a petición tuya de medidas precontractuales antes de celebrar un contrato laboral o de otro tipo de colaboración (artículo 6.1.b) del RGPD).
+**Base jurídica:** la aplicación, a petición tuya, de medidas precontractuales con vistas a un contrato de trabajo u otro tipo de relación laboral (artículo 6.1.b) del RGPD).
 
 No tomamos decisiones sobre ti basadas únicamente en un tratamiento automatizado ni elaboramos perfiles de visitantes o candidatos.
 
@@ -53,12 +53,12 @@ No tomamos decisiones sobre ti basadas únicamente en un tratamiento automatizad
 
 Tenemos perfiles en [Instagram](https://www.instagram.com/zagrosian_official/) (@zagrosian_official) y [TikTok](https://www.tiktok.com/@zagrosian_official) (@zagrosian_official). zagrosian.com solo enlaza a ellos: no inserta publicaciones ni carga nada de estas plataformas, de modo que no reciben datos de nuestro sitio web hasta que sigues un enlace.
 
-Cuando visitas, sigues o interactúas con nuestros perfiles, la plataforma trata tus datos personales conforme a su propia política de privacidad y es responsable de ese tratamiento:
+Cuando visitas o sigues nuestros perfiles, o interactúas con ellos, la plataforma trata tus datos personales conforme a su propia política de privacidad y es responsable de ese tratamiento:
 
-- **Instagram** es un servicio de Meta Platforms Ireland Limited en la Unión Europea. Consulta la [Política de privacidad de Instagram](https://privacycenter.instagram.com/policy).
-- **TikTok** es un servicio de TikTok Technology Limited (Irlanda) en el Espacio Económico Europeo. Consulta la [Política de privacidad de TikTok](https://www.tiktok.com/legal/page/eea/privacy-policy/en).
+- **Instagram** es un servicio prestado en la Unión Europea por Meta Platforms Ireland Limited. Consulta la [Política de privacidad de Instagram](https://privacycenter.instagram.com/policy).
+- **TikTok** es un servicio prestado en el Espacio Económico Europeo por TikTok Technology Limited (Irlanda). Consulta la [Política de privacidad de TikTok](https://www.tiktok.com/legal/page/eea/privacy-policy/en).
 
-Ambas plataformas nos muestran estadísticas agregadas sobre nuestros perfiles y publicaciones, como el número de visualizaciones y seguidores y los países de los que proceden. Estas estadísticas no permiten identificarte, y no podemos influir en cómo las elaboran las plataformas. En la medida en que una plataforma y nosotros seamos corresponsables de estas estadísticas, es la plataforma la que decide cómo se elaboran y la que dispone de los datos en que se basan, por lo que es quien mejor puede atender las solicitudes sobre ellas. También puedes escribirnos y le haremos llegar tu solicitud.
+Ambas plataformas nos muestran estadísticas agregadas sobre nuestros perfiles y publicaciones, como el número de visualizaciones y seguidores y los países de los que proceden. Estas estadísticas no permiten identificarte, y no podemos influir en cómo las elaboran las plataformas. En la medida en que una plataforma y nosotros seamos corresponsables del tratamiento de estas estadísticas, es la plataforma la que decide cómo se elaboran y la que dispone de los datos en que se basan, por lo que es quien mejor puede atender las solicitudes sobre ellas. También puedes escribirnos y le haremos llegar tu solicitud.
 
 Si comentas nuestras publicaciones o nos envías un mensaje en estas plataformas, vemos tu nombre de usuario, tu perfil público y tu mensaje, y los usamos únicamente para responderte. Tratamos estos mensajes igual que los correos electrónicos.
 
@@ -68,7 +68,7 @@ Si comentas nuestras publicaciones o nos envías un mensaje en estas plataformas
 
 zagrosian.com no utiliza cookies analíticas, publicitarias ni de seguimiento.
 
-Si eliges un tema claro u oscuro o un idioma, activas o desactivas el sonido, o cierras la sugerencia de leer el sitio en tu idioma, tu navegador guarda esa elección en su almacenamiento local (con los nombres `theme`, `language-chosen` y `sound`) para que el sitio web pueda respetarla en tu próxima visita. Esta información se queda en tu dispositivo, nunca se envía a nosotros ni a nadie más, y puedes eliminarla en cualquier momento borrando los datos del sitio en tu navegador.
+Si eliges un tema claro u oscuro o un idioma, activas o desactivas el sonido, o cierras la sugerencia de leer el sitio en tu idioma, tu navegador guarda esa elección en su almacenamiento local (con los nombres `theme`, `language-chosen` y `sound`) para que el sitio web pueda respetarla en tu próxima visita. Esta información se queda en tu dispositivo, nunca se nos envía a nosotros ni a nadie más, y puedes eliminarla en cualquier momento borrando los datos del sitio en tu navegador.
 
 Cloudflare puede instalar una cookie estrictamente necesaria, como `__cf_bm` o `cf_clearance`, cuando necesita distinguir a las personas del tráfico automatizado o después de que superes una comprobación de seguridad. Estas cookies son de corta duración, se usan únicamente para proteger el sitio web y no sirven para seguirte en otros sitios web. Como son estrictamente necesarias para la seguridad, no requieren tu consentimiento.
 
@@ -79,7 +79,7 @@ No vendemos ni alquilamos datos personales. Solo los compartimos con proveedores
 - **Cloudflare, Inc.** aloja el sitio web y presta servicios de distribución de contenidos y seguridad. Cloudflare trata datos por cuenta nuestra conforme a su [acuerdo de encargo del tratamiento](https://www.cloudflare.com/cloudflare-customer-dpa/) (Data Processing Addendum). Consulta también la [política de privacidad de Cloudflare](https://www.cloudflare.com/privacypolicy/).
 - **Resend, Inc.** recibe, almacena y envía nuestro correo electrónico. Resend lo trata por cuenta nuestra conforme a su [acuerdo de encargo del tratamiento](https://resend.com/legal/dpa) (Data Processing Addendum). Consulta también la [política de privacidad de Resend](https://resend.com/legal/privacy-policy).
 
-También podemos comunicar datos personales cuando la ley lo exija, por ejemplo en respuesta a una solicitud legítima de una autoridad pública, o cuando sea necesario para la formulación, el ejercicio o la defensa de reclamaciones.
+También podemos comunicar datos personales cuando la ley lo exija, por ejemplo en respuesta a un requerimiento legal de una autoridad pública, o cuando sea necesario para la formulación, el ejercicio o la defensa de reclamaciones.
 
 ## Transferencias internacionales
 
@@ -100,13 +100,13 @@ Según el RGPD, tienes derecho a:
 - acceder a los datos personales que tenemos sobre ti;
 - obtener la rectificación de los datos inexactos;
 - obtener la supresión de tus datos;
-- limitar el tratamiento de tus datos;
+- solicitar la limitación del tratamiento de tus datos;
 - oponerte al tratamiento basado en nuestro interés legítimo;
 - recibir tus datos en un formato portable, cuando proceda.
 
 Para ejercer cualquiera de estos derechos, escribe a [privacy@zagrosian.com](mailto:privacy@zagrosian.com). Te responderemos en el plazo de un mes. Es posible que te pidamos que confirmes tu identidad antes de atender una solicitud.
 
-También tienes derecho a presentar una reclamación ante una autoridad de protección de datos. En los Países Bajos es la [Autoriteit Persoonsgegevens](https://www.autoriteitpersoonsgegevens.nl/). También puedes dirigirte a la autoridad del país de la UE en el que vivas o trabajes. Te agradeceríamos que nos dieras primero la oportunidad de resolver tu inquietud.
+También tienes derecho a presentar una reclamación ante una autoridad de control en materia de protección de datos. En los Países Bajos, esa autoridad es la [Autoriteit Persoonsgegevens](https://www.autoriteitpersoonsgegevens.nl/). También puedes dirigirte a la autoridad del país de la UE en el que vivas o trabajes. Aun así, te agradeceríamos que antes nos dieras la oportunidad de resolver el problema.
 
 ## Seguridad
 

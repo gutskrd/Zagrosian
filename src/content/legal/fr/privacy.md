@@ -17,11 +17,11 @@ Cette politique explique quelles données personnelles nous traitons lorsque vou
 
 ## Qui sommes-nous
 
-Zagrosian détermine les finalités et les moyens des traitements décrits dans cette politique : elle en est le « responsable du traitement » au sens du Règlement général sur la protection des données (RGPD). Zagrosian est une entreprise individuelle immatriculée à la Chambre de commerce néerlandaise (KvK), qui exerce aussi sous le nom Hevalo ; son adresse et son numéro KvK figurent au bas de chaque page.
+Zagrosian est responsable des traitements de données personnelles décrits dans cette politique (le « responsable du traitement » au sens du règlement général sur la protection des données, ou RGPD). Zagrosian est une entreprise individuelle immatriculée à la Chambre de commerce néerlandaise (KvK), qui exerce aussi sous le nom Hevalo ; son adresse officielle et son numéro KvK figurent au bas de chaque page.
 
 Pour toute question relative à cette politique, y compris les demandes concernant vos données personnelles, écrivez à [privacy@zagrosian.com](mailto:privacy@zagrosian.com). Nous ne sommes pas tenus de désigner un délégué à la protection des données et ne l’avons pas fait.
 
-Cette politique concerne uniquement zagrosian.com. Hevalo dispose de sa propre politique de confidentialité, sur [hevalo.app/privacy](https://hevalo.app/privacy).
+Cette politique concerne uniquement zagrosian.com. Hevalo a sa propre politique de confidentialité, consultable sur [hevalo.app/privacy](https://hevalo.app/privacy).
 
 ## Quelles données nous traitons et pourquoi
 
@@ -29,9 +29,9 @@ Cette politique concerne uniquement zagrosian.com. Hevalo dispose de sa propre p
 
 Lorsque vous ouvrez une page, votre navigateur transmet automatiquement les informations techniques nécessaires à son affichage : votre adresse IP, la date et l’heure de la requête, la page demandée, votre navigateur et votre système d’exploitation, ainsi que la page d’où vous venez, le cas échéant.
 
-Notre hébergeur, Cloudflare, utilise ces informations pour diffuser le site, en assurer la disponibilité et le protéger contre les attaques et les abus, par exemple en filtrant le trafic malveillant. Nous ne conservons pas nous-mêmes de journaux de serveur. Dans notre compte Cloudflare, nous voyons des statistiques agrégées, comme le nombre de requêtes et les pays dont elles proviennent, qui ne permettent pas de vous identifier.
+Notre hébergeur, Cloudflare, utilise ces informations pour diffuser le site, en assurer la disponibilité et le protéger contre les attaques et les abus, par exemple en filtrant le trafic malveillant. Nous ne conservons pas nous-mêmes de journaux de serveur. Dans notre compte Cloudflare, nous avons accès à des statistiques agrégées, comme le nombre de requêtes et les pays dont elles proviennent, qui ne permettent pas de vous identifier.
 
-Tout ce qui se trouve sur zagrosian.com, polices comprises, vient de zagrosian.com même : aucune page ne charge quoi que ce soit d’une autre entreprise. Télécharger le livre de Hevalo est une requête comme une autre : nous n’enregistrons pas qui le télécharge.
+Tout ce qui se trouve sur zagrosian.com, polices comprises, est servi par zagrosian.com lui-même : aucune page ne charge quoi que ce soit auprès d’une autre entreprise. Télécharger le livre de Hevalo est une requête comme une autre : nous n’enregistrons pas qui le télécharge.
 
 **Base juridique :** notre intérêt légitime à exploiter un site sûr et fiable (article 6, paragraphe 1, point f), du RGPD).
 
@@ -53,12 +53,12 @@ Nous ne prenons aucune décision vous concernant sur le seul fondement d’un tr
 
 Nous avons des profils sur [Instagram](https://www.instagram.com/zagrosian_official/) (@zagrosian_official) et [TikTok](https://www.tiktok.com/@zagrosian_official) (@zagrosian_official). zagrosian.com se contente de renvoyer vers eux : le site n’intègre aucune publication et ne charge rien depuis ces plateformes, qui ne reçoivent donc aucune donnée de notre site tant que vous ne suivez pas un lien.
 
-Lorsque vous consultez nos profils, vous y abonnez ou interagissez avec eux, la plateforme traite vos données personnelles conformément à sa propre politique de confidentialité et est responsable de ce traitement :
+Lorsque vous consultez nos profils, que vous vous y abonnez ou que vous interagissez avec eux, la plateforme traite vos données personnelles conformément à sa propre politique de confidentialité et est responsable de ce traitement :
 
-- **Instagram** est fourni dans l’Union européenne par Meta Platforms Ireland Limited. Consultez la [Politique de confidentialité d’Instagram](https://privacycenter.instagram.com/policy).
-- **TikTok** est fourni dans l’Espace économique européen par TikTok Technology Limited, Irlande. Consultez la [Politique de confidentialité de TikTok](https://www.tiktok.com/legal/page/eea/privacy-policy/en).
+- **Instagram** est fourni dans l’Union européenne par Meta Platforms Ireland Limited. Consultez la [politique de confidentialité d’Instagram](https://privacycenter.instagram.com/policy).
+- **TikTok** est fourni dans l’Espace économique européen par TikTok Technology Limited, Irlande. Consultez la [politique de confidentialité de TikTok](https://www.tiktok.com/legal/page/eea/privacy-policy/en).
 
-Les deux plateformes nous communiquent des statistiques agrégées sur nos profils et nos publications, comme le nombre de vues et d’abonnés et les pays dont ils proviennent. Ces statistiques ne permettent pas de vous identifier, et nous n’avons aucune influence sur la manière dont les plateformes les établissent. Dans la mesure où une plateforme et nous sommes responsables conjoints de ces statistiques, c’est la plateforme qui décide de la manière dont elles sont établies et qui détient les données sur lesquelles elles reposent : elle est donc la mieux placée pour répondre aux demandes qui les concernent. Vous pouvez aussi nous écrire, et nous lui transmettrons votre demande.
+Les deux plateformes nous communiquent des statistiques agrégées sur nos profils et nos publications, comme le nombre de vues et d’abonnés et les pays dont ils proviennent. Ces statistiques ne permettent pas de vous identifier, et nous n’avons aucune influence sur la manière dont les plateformes les établissent. Dans la mesure où une plateforme et nous sommes responsables conjoints du traitement pour ces statistiques, c’est la plateforme qui décide de la manière dont elles sont établies et qui détient les données sur lesquelles elles reposent : elle est donc la mieux placée pour répondre aux demandes qui les concernent. Vous pouvez aussi nous écrire, et nous lui transmettrons votre demande.
 
 Si vous commentez nos publications ou nous envoyez un message sur ces plateformes, nous voyons votre nom d’utilisateur, votre profil public et votre message, et nous les utilisons uniquement pour vous répondre. Nous traitons ces messages de la même manière que les e-mails.
 
@@ -68,9 +68,9 @@ Si vous commentez nos publications ou nous envoyez un message sur ces plateforme
 
 zagrosian.com n’utilise aucun cookie de mesure d’audience, de publicité ou de pistage.
 
-Si vous choisissez un thème clair ou sombre ou une langue, si vous activez ou coupez le son, ou si vous fermez la suggestion de lire le site dans votre langue, votre navigateur enregistre ce choix dans son stockage local (sous les noms `theme`, `language-chosen` et `sound`), afin que le site puisse le respecter lors de votre prochaine visite. Cette information reste sur votre appareil, n’est jamais transmise ni à nous ni à qui que ce soit, et vous pouvez la supprimer à tout moment en effaçant les données du site dans votre navigateur.
+Si vous choisissez un thème clair ou sombre ou une langue, si vous activez ou coupez le son, ou si vous fermez la suggestion de lire le site dans votre langue, votre navigateur enregistre ce choix dans son stockage local (sous les noms `theme`, `language-chosen` et `sound`), afin que le site puisse le respecter lors de votre prochaine visite. Cette information reste sur votre appareil, n’est jamais transmise, ni à nous ni à personne d’autre, et vous pouvez la supprimer à tout moment en effaçant les données du site dans votre navigateur.
 
-Cloudflare peut déposer un cookie strictement nécessaire, comme `__cf_bm` ou `cf_clearance`, lorsqu’il doit distinguer les personnes du trafic automatisé ou après que vous avez passé une vérification de sécurité. Ces cookies ont une durée de vie courte, servent uniquement à protéger le site et ne sont pas utilisés pour vous suivre sur d’autres sites. Comme ils sont strictement nécessaires à la sécurité, ils ne nécessitent pas votre consentement.
+Cloudflare peut déposer un cookie strictement nécessaire, comme `__cf_bm` ou `cf_clearance`, lorsqu’elle doit distinguer les visiteurs humains du trafic automatisé ou après que vous avez passé une vérification de sécurité. Ces cookies ont une durée de vie courte, servent uniquement à protéger le site et ne sont pas utilisés pour vous suivre sur d’autres sites. Comme ils sont strictement nécessaires à la sécurité, ils ne nécessitent pas votre consentement.
 
 ## Avec qui nous partageons les données
 
@@ -79,7 +79,7 @@ Nous ne vendons ni ne louons de données personnelles. Nous les partageons uniqu
 - **Cloudflare, Inc.** héberge le site et fournit des services de diffusion de contenu et de sécurité. Cloudflare traite des données pour notre compte en vertu de son [accord de traitement des données](https://www.cloudflare.com/cloudflare-customer-dpa/) (Data Processing Addendum). Consultez également la [politique de confidentialité de Cloudflare](https://www.cloudflare.com/privacypolicy/).
 - **Resend, Inc.** reçoit, stocke et envoie nos e-mails. Resend les traite pour notre compte en vertu de son [accord de traitement des données](https://resend.com/legal/dpa) (Data Processing Addendum). Consultez également la [politique de confidentialité de Resend](https://resend.com/legal/privacy-policy).
 
-Nous pouvons également communiquer des données personnelles lorsque la loi l’exige, par exemple en réponse à une demande légitime d’une autorité publique, ou lorsque cela est nécessaire à la constatation, à l’exercice ou à la défense de droits en justice.
+Nous pouvons également communiquer des données personnelles lorsque la loi l’exige, par exemple en réponse à une demande d’une autorité publique fondée sur la loi, ou lorsque cela est nécessaire à la constatation, à l’exercice ou à la défense de droits en justice.
 
 ## Transferts internationaux
 
@@ -91,7 +91,7 @@ Resend, qui gère nos e-mails, est établie aux États-Unis. Elle est elle aussi
 
 - **Données techniques :** nous ne les conservons pas. Cloudflare conserve les données relatives aux requêtes pendant une durée limitée à des fins de sécurité et d’exploitation, comme indiqué dans sa politique de confidentialité.
 - **E-mails et messages sur les réseaux sociaux :** nous conservons la correspondance aussi longtemps que nécessaire pour traiter votre message et son éventuel suivi, et la supprimons au plus tard deux ans après notre dernier échange, sauf si nous devons la conserver plus longtemps pour respecter une obligation légale ou gérer un litige.
-- **Candidatures :** nous les supprimons au plus tard quatre semaines après la fin du processus de recrutement. Avec votre accord, nous pouvons conserver votre candidature jusqu’à un an, au cas où un autre poste adapté se libérerait. Vous pouvez retirer cet accord à tout moment.
+- **Candidatures :** nous les supprimons au plus tard quatre semaines après la fin du processus de recrutement. Avec votre accord, nous pouvons conserver votre candidature jusqu’à un an, au cas où un autre poste correspondant à votre profil viendrait à s’ouvrir. Vous pouvez retirer cet accord à tout moment.
 
 ## Vos droits
 
@@ -106,11 +106,11 @@ En vertu du RGPD, vous avez le droit :
 
 Pour exercer l’un de ces droits, écrivez à [privacy@zagrosian.com](mailto:privacy@zagrosian.com). Nous vous répondrons dans un délai d’un mois. Nous pouvons vous demander de confirmer votre identité avant de donner suite à une demande.
 
-Vous avez également le droit d’introduire une réclamation auprès d’une autorité de protection des données. Aux Pays-Bas, il s’agit de l’[Autoriteit Persoonsgegevens](https://www.autoriteitpersoonsgegevens.nl/). Vous pouvez aussi vous adresser à l’autorité du pays de l’UE où vous vivez ou travaillez. Nous vous serions reconnaissants de nous donner d’abord l’occasion de répondre à votre préoccupation.
+Vous avez également le droit d’introduire une réclamation auprès d’une autorité de contrôle chargée de la protection des données. Aux Pays-Bas, il s’agit de l’[Autoriteit Persoonsgegevens](https://www.autoriteitpersoonsgegevens.nl/). Vous pouvez aussi vous adresser à l’autorité du pays de l’UE où vous vivez ou travaillez. Nous vous serions reconnaissants de nous donner d’abord l’occasion de répondre à votre préoccupation.
 
 ## Sécurité
 
-Le site est diffusé uniquement via des connexions chiffrées et applique une politique de sécurité du contenu (Content Security Policy) stricte qui bloque les scripts tiers. Il ne comporte aucun compte utilisateur et ne stocke aucune donnée personnelle. Si vous découvrez un problème de sécurité, consultez notre [politique de sécurité](/fr/security).
+Le site n’est accessible que par des connexions chiffrées et applique une politique de sécurité du contenu (Content Security Policy) stricte qui bloque les scripts tiers. Il ne comporte aucun compte utilisateur et ne stocke aucune donnée personnelle. Si vous découvrez un problème de sécurité, consultez notre [politique de sécurité](/fr/security).
 
 ## Enfants
 

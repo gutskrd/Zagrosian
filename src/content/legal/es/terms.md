@@ -4,11 +4,11 @@ description: Las condiciones que se aplican cuando usas zagrosian.com.
 updated: 2026-12-08
 ---
 
-Estas condiciones se aplican al uso que hagas de zagrosian.com (el «sitio web»), gestionado por Zagrosian, una empresa individual inscrita en los Países Bajos, cuya dirección y número de la KvK figuran al pie de cada página. Al usar el sitio web, aceptas estas condiciones. Si no las aceptas, no lo uses.
+Estas condiciones se aplican al uso que hagas de zagrosian.com (el «sitio web»), gestionado por Zagrosian, una empresa individual inscrita en los Países Bajos, cuya dirección y número de la KvK figuran al pie de cada página. Al usar el sitio web, aceptas estas condiciones. Si no estás de acuerdo con ellas, te pedimos que no lo uses.
 
 ## Nuestros productos
 
-El sitio web ofrece información sobre Zagrosian y Hevalo. Hevalo tiene sus propias condiciones, en [hevalo.app/terms](https://hevalo.app/terms), que se aplican cuando lo usas. Estas condiciones no lo cubren.
+El sitio web ofrece información sobre Zagrosian y Hevalo. Hevalo tiene sus propias condiciones, disponibles en [hevalo.app/terms](https://hevalo.app/terms), que se aplican cuando lo usas. Estas condiciones no lo cubren.
 
 ## Uso del sitio web
 
@@ -21,7 +21,7 @@ Puedes navegar por el sitio web y compartir enlaces a él con total libertad. Al
 
 ## El libro de Hevalo
 
-El libro de Hevalo, Rêya Kurmancî, es gratuito. Puedes leerlo en el sitio web, descargarlo, imprimirlo y dar copias a otras personas, por ejemplo a una clase, siempre que siga sin cambios y gratuito. No puedes venderlo ni publicarlo, ni publicar una versión modificada, como si fuera tuyo.
+El libro de Hevalo, Rêya Kurmancî, es gratuito. Puedes leerlo en el sitio web, descargarlo, imprimirlo y dar copias a otras personas, por ejemplo a una clase, siempre que no lo modifiques y siga siendo gratuito. No puedes venderlo ni publicarlo como si fuera tuyo, ni tal cual ni en una versión modificada.
 
 ## Propiedad intelectual
 
@@ -33,11 +33,11 @@ El sitio web contiene enlaces a sitios web que no controlamos. No somos responsa
 
 ## Información del sitio web
 
-Nos esforzamos por mantener el sitio web correcto y actualizado, pero su contenido es información general y se ofrece tal cual. Podemos cambiar o eliminar contenido, o suspender el sitio web, en cualquier momento. Nada de lo que aparece en el sitio web constituye una oferta ni asesoramiento profesional.
+Nos esforzamos por que el sitio web sea exacto y esté actualizado, pero su contenido es información general y se ofrece tal cual. Podemos cambiar o eliminar contenido, o suspender el sitio web, en cualquier momento. Nada de lo que aparece en el sitio web constituye una oferta ni asesoramiento profesional.
 
 ## Responsabilidad
 
-En la medida en que lo permita la ley, Zagrosian no será responsable de ninguna pérdida o daño derivado del uso del sitio web, de la imposibilidad de usarlo o de la confianza depositada en su contenido. Nada de lo dispuesto en estas condiciones limita ni excluye la responsabilidad que no pueda limitarse ni excluirse por ley, incluida la responsabilidad por dolo o imprudencia grave.
+En la medida en que lo permita la ley, Zagrosian no será responsable de ninguna pérdida o daño derivado del uso del sitio web, de la imposibilidad de usarlo o de la confianza depositada en su contenido. Nada de lo dispuesto en estas condiciones limita ni excluye la responsabilidad que no pueda limitarse ni excluirse por ley, incluida la responsabilidad por dolo o imprudencia temeraria.
 
 ## Privacidad
 
@@ -49,7 +49,7 @@ Podemos actualizar estas condiciones de vez en cuando. Se aplica la versión pub
 
 ## Legislación aplicable
 
-Estas condiciones se rigen por la legislación de los Países Bajos. Los conflictos se someterán al tribunal competente de los Países Bajos. Si actúas como consumidor, conservas la protección que te otorgan las normas imperativas del país en el que resides, y también puedes presentar una demanda allí.
+Estas condiciones se rigen por la legislación de los Países Bajos. Las controversias se someterán al tribunal competente de los Países Bajos. Si actúas como consumidor, conservas la protección que te otorgan las normas imperativas del país en el que resides, y también puedes presentar una demanda allí.
 
 ## Contacto
 

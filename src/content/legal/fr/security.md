@@ -5,7 +5,7 @@ description: Comment signaler une vulnérabilité dans zagrosian.com, Hevalo ou 
 updated: 2026-12-15
 ---
 
-Si vous pensez avoir découvert une vulnérabilité dans zagrosian.com, Hevalo ou tout autre service de Zagrosian, nous voulons en être informés et nous travaillerons avec vous pour la corriger.
+Si vous pensez avoir découvert une vulnérabilité dans zagrosian.com, Hevalo ou tout autre service de Zagrosian, nous voulons le savoir, et nous travaillerons avec vous pour la corriger.
 
 ## Comment signaler une vulnérabilité
 
@@ -16,7 +16,7 @@ Si vous pensez avoir découvert une vulnérabilité dans zagrosian.com, Hevalo o
 - son impact potentiel, tel que vous le comprenez ;
 - comment vous joindre pour la suite des échanges.
 
-Notre fichier [security.txt](/.well-known/security.txt) reprend les mêmes coordonnées dans un format lisible par les machines.
+Notre fichier [security.txt](/.well-known/security.txt) reprend les mêmes coordonnées dans un format lisible par machine.
 
 ## Ce que nous vous demandons
 
@@ -31,12 +31,12 @@ Notre fichier [security.txt](/.well-known/security.txt) reprend les mêmes coord
 - Accuser réception de votre signalement dans un délai de cinq jours ouvrés.
 - Vous informer de l’avancement de la correction.
 - Traiter votre signalement de manière confidentielle et ne pas partager vos données personnelles sans votre autorisation.
-- Vous créditer pour la découverte une fois le problème résolu, si vous le souhaitez.
+- Vous attribuer publiquement la découverte une fois le problème résolu, si vous le souhaitez.
 
 Si vous agissez de bonne foi et respectez cette politique, nous n’engagerons aucune action en justice contre vous en lien avec votre signalement. Nous ne proposons pas de récompense financière pour le moment.
 
 ## Hors périmètre
 
-- Les résultats d’outils d’analyse automatisés sans impact démontré sur la sécurité.
+- Les résultats d’outils d’analyse automatique dont l’impact sur la sécurité n’est pas démontré.
 - Les vulnérabilités des services tiers que nous utilisons, comme Cloudflare. Merci de les signaler directement au prestataire concerné.
 - L’ingénierie sociale visant notre équipe ou nos partenaires.

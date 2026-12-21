@@ -17,7 +17,7 @@ Web sitesinde gezinebilir ve bağlantılarını paylaşabilirsiniz. Web sitesini
 - yasaları çiğnemek veya başkalarının haklarını ihlal etmek;
 - [güvenlik politikamız](/tr/security) kapsamında iyi niyetle yürütülen güvenlik araştırmaları dışında, web sitesine veya onu barındıran sistemlere yetkisiz erişim sağlamaya çalışmak ya da web sitesini aksatmak veya aşırı yüklemek;
 - web sitesine, üzerinde makul olmayan bir yük oluşturacak şekilde otomatik araçlarla erişmek (arama motorlarının olağan dizine eklemesi serbesttir);
-- web sitesini veya adlarımızı ve logolarımızı, var olmayan bir onay ya da iş birliği izlenimi uyandıracak şekilde sunmak.
+- web sitesini veya adlarımızı ve logolarımızı, var olmayan bir onay ya da bağlantı izlenimi uyandıracak şekilde sunmak.
 
 ## Hevalo’nun kitabı
 
@@ -25,7 +25,7 @@ Hevalo’nun kitabı Rêya Kurmancî ücretsizdir. Kitabı web sitesinde okuyabi
 
 ## Fikrî mülkiyet
 
-Metinleri, tasarımı, grafikleri ve Zagrosian ile Hevalo adları dahil olmak üzere web sitesi ve içeriği Zagrosian’a veya lisans verenlerine aittir ve fikrî mülkiyet mevzuatıyla korunmaktadır. Bu koşulların izin verdiği durumlar dışında, yazılı iznimiz olmadan bunları kopyalayamaz, değiştiremez veya dağıtamazsınız. Kaynak göstererek kısa alıntılar yapabilirsiniz.
+Metinleri, tasarımı, grafikleri ve Zagrosian ile Hevalo adları dâhil olmak üzere web sitesi ve içeriği Zagrosian’a veya lisans verenlerine aittir ve fikrî mülkiyet mevzuatıyla korunmaktadır. Bu koşulların izin verdiği durumlar dışında, yazılı iznimiz olmadan bunları kopyalayamaz, değiştiremez veya dağıtamazsınız. Kaynak göstererek kısa alıntılar yapabilirsiniz.
 
 ## Diğer web sitelerine bağlantılar
 
@@ -33,11 +33,11 @@ Web sitesi, kontrolümüzde olmayan web sitelerine bağlantılar içerir. Bu sit
 
 ## Web sitesindeki bilgiler
 
-Web sitesini doğru ve güncel tutmaya çalışırız; ancak içeriği genel bilgi niteliğindedir ve olduğu gibi sunulur. İçeriği istediğimiz zaman değiştirebilir veya kaldırabilir ya da web sitesini askıya alabiliriz. Web sitesindeki hiçbir şey bir teklif veya profesyonel tavsiye niteliği taşımaz.
+Web sitesini doğru ve güncel tutmaya çalışırız; ancak içeriği genel bilgi niteliğindedir ve olduğu gibi sunulur. İçeriği istediğimiz zaman değiştirebilir veya kaldırabilir ya da web sitesini askıya alabiliriz. Web sitesindeki hiçbir şey bir teklif veya mesleki tavsiye niteliği taşımaz.
 
 ## Sorumluluk
 
-Kanunun izin verdiği ölçüde Zagrosian, web sitesini kullanmanızdan, kullanamamanızdan veya içeriğine güvenmenizden doğan hiçbir kayıp ya da zarardan sorumlu değildir. Bu koşullardaki hiçbir hüküm, kasıt veya bilinçli pervasızlık dahil olmak üzere, kanunen sınırlandırılamayan veya hariç tutulamayan sorumluluğu sınırlamaz ya da hariç tutmaz.
+Kanunun izin verdiği ölçüde Zagrosian, web sitesini kullanmanızdan, kullanamamanızdan veya içeriğine güvenmenizden doğan hiçbir kayıp ya da zarardan sorumlu değildir. Bu koşullardaki hiçbir hüküm, kasıt veya bilinçli pervasızlık dâhil olmak üzere, kanunen sınırlandırılamayan veya hariç tutulamayan sorumluluğu sınırlamaz ya da hariç tutmaz.
 
 ## Gizlilik
 
@@ -49,7 +49,7 @@ Bu koşulları zaman zaman güncelleyebiliriz. Bu sayfada yayımlanan sürüm ge
 
 ## Uygulanacak hukuk
 
-Bu koşullar Hollanda hukukuna tabidir. Uyuşmazlıklar Hollanda’daki yetkili mahkemeye sunulur. Tüketiciyseniz yaşadığınız ülkenin emredici hükümlerinin sağladığı korumayı korursunuz ve orada da dava açabilirsiniz.
+Bu koşullar Hollanda hukukuna tabidir. Uyuşmazlıklar Hollanda’daki yetkili mahkemeye sunulur. Tüketiciyseniz yaşadığınız ülkenin emredici hukuk kurallarının size sağladığı koruma saklıdır ve orada da dava açabilirsiniz.
 
 ## İletişim
 

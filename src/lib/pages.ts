@@ -45,6 +45,17 @@ const absolute = (path: string) => new URL(path, site.url).href;
 const isoDate = (date: Date) => date.toISOString().slice(0, 10);
 
 /** /index.md, /privacy.md, /de/index.md, /de/privacy.md */
+/**
+ * Punctuation for labels and lists in the Markdown versions: French puts a no-break space before a
+ * colon, and Arabic, Persian and Sorani use the Arabic comma.
+ */
+function punctuation(locale: Locale) {
+  return {
+    colon: locale === 'fr' ? '\u00a0:' : ':',
+    comma: locale === 'ar' || locale === 'fa' || locale === 'ckb' ? '،' : ',',
+  };
+}
+
 function markdownPath(locale: Locale, slug: TextPage['slug']): string {
   if (slug !== 'index') return `${localizePath(locale, `/${slug}`)}.md`;
   return locale === defaultLocale ? '/index.md' : `/${locale}/index.md`;
@@ -52,8 +63,9 @@ function markdownPath(locale: Locale, slug: TextPage['slug']): string {
 
 function homeMarkdown(locale: Locale): string {
   const t = messages(locale);
+  const { colon, comma } = punctuation(locale);
   const nav = navigation(locale);
-  const social = socialProfiles.map((profile) => `- ${profile.label}: [@${profile.handle}](${profile.url})`);
+  const social = socialProfiles.map((profile) => `- ${profile.label}${colon} [@${profile.handle}](${profile.url})`);
   const legal = nav.legal.map((link) => `- [${link.label}](${absolute(link.href)})`);
   const { security } = t.contact;
   const questions = faq(locale).map((item) => `### ${item.question}\n\n${answerMarkdown(item.answer)}`);
@@ -77,12 +89,12 @@ ${t.hevalo.category}. ${t.hevalo.description}
 ${t.hevalo.inside.map((item) => `- **${item.title}.** ${item.text}`).join('\n')}
 
 > *${kurdish.proverb}*${t.hevalo.proverb ? ` (${t.hevalo.proverb})` : ''}
-> — ${kurdish.proverbSource}${t.hevalo.proverbSource ? `, ${t.hevalo.proverbSource}` : ''}
+> — ${kurdish.proverbSource}${t.hevalo.proverbSource ? `${comma} ${t.hevalo.proverbSource}` : ''}
 
-- ${t.hevalo.dialectsLabel}: ${t.hevalo.dialects}
-- ${t.hevalo.priceLabel}: ${t.hevalo.price}
-- ${t.hevalo.website}: [${hevalo.domain}](${hevalo.url})
-- ${t.hevalo.platformsLabel}: ${t.hevalo.comingSoon}
+- ${t.hevalo.dialectsLabel}${colon} ${t.hevalo.dialects}
+- ${t.hevalo.priceLabel}${colon} ${t.hevalo.price}
+- ${t.hevalo.website}${colon} [${hevalo.domain}](${hevalo.url})
+- ${t.hevalo.platformsLabel}${colon} ${t.hevalo.comingSoon}
 
 [${t.hevalo.readBook}](${absolute(nav.book.href)})
 
@@ -92,8 +104,8 @@ ${t.about.mission}
 
 ${t.about.approach}
 
-- ${t.about.headquartersLabel}: ${t.about.headquarters}
-- ${t.about.productsLabel}: [${hevalo.name}](${hevalo.url})
+- ${t.about.headquartersLabel}${colon} ${t.about.headquarters}
+- ${t.about.productsLabel}${colon} [${hevalo.name}](${hevalo.url})
 
 ## ${t.faq.title.replace(/[.。]$/, '')}
 
@@ -146,6 +158,7 @@ function blocksMarkdown(blocks: TextBlock[]): string {
  */
 function bookMarkdown(locale: Locale): { markdown: string; summary: string } {
   const t = messages(locale);
+  const { colon, comma } = punctuation(locale);
   const page = (n: number) => absolute(`${localizePath(locale, '/book')}#page-${n}`);
   const edition = editionFor(locale);
   const { chapters, sections, pages: bookPages } = readerFor(locale);
@@ -159,7 +172,7 @@ function bookMarkdown(locale: Locale): { markdown: string; summary: string } {
   const chapterLines = chapters.map((chapter) => {
     const name = chapterName(locale, chapter);
     const title = name === chapter.titleKu ? `**${chapter.titleKu}**` : `**${chapter.titleKu}** (${name})`;
-    return `${chapter.number}. [${title}](${page(chapter.start)}), ${chapter.cefr}: ${chapter.parts.map((part) => part.titleKu).join(' · ')}`;
+    return `${chapter.number}. [${title}](${page(chapter.start)})${comma} ${chapter.cefr}${colon} ${chapter.parts.map((part) => part.titleKu).join(' · ')}`;
   });
   const intro = `# ${kurdish.book}
 
@@ -168,7 +181,7 @@ function bookMarkdown(locale: Locale): { markdown: string; summary: string } {
 ${t.book.lead}
 
 - [${t.book.download}](${absolute(pdfPath(edition))}): ${pdfFacts(locale, edition)}
-- ${t.book.otherLanguages}: ${others.join(' · ')}
+- ${t.book.otherLanguages}${colon} ${others.join(' · ')}
 - ${format(t.book.edition, { date: editionDate(locale) })}
 - ${t.book.licence}
 - [${t.book.inHevalo}](${hevalo.url})
@@ -222,7 +235,7 @@ export async function textPages(): Promise<TextPage[]> {
         url: absolute(localizePath(locale, `/${slug}`)),
         markdownUrl: absolute(markdownPath(locale, slug)),
         updated: isoDate(updated),
-        markdown: `# ${title}\n\n${t.legal.updated}: ${isoDate(updated)}\n\n${notice}${body}\n`,
+        markdown: `# ${title}\n\n${t.legal.updated}${punctuation(locale).colon} ${isoDate(updated)}\n\n${notice}${body}\n`,
       };
     });
 

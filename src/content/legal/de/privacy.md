@@ -8,8 +8,8 @@ Diese Erklärung beschreibt, welche personenbezogenen Daten wir verarbeiten, wen
 
 ## Zusammenfassung
 
-- Auf zagrosian.com gibt es keine Benutzerkonten, Formulare, Werbung, Analysedienste oder Tracking.
-- Wir setzen keine Cookies. Unser Hosting-Anbieter kann ein technisch notwendiges Sicherheits-Cookie setzen, wenn er prüfen muss, ob Zugriffe legitim sind. Wenn Sie ein Design oder eine Sprache wählen oder den Ton ein- oder ausschalten, speichert Ihr Browser diese Wahl ausschließlich auf Ihrem Gerät.
+- Auf zagrosian.com gibt es weder Benutzerkonten noch Formulare, Werbung, Analysedienste oder Tracking.
+- Wir setzen keine Cookies. Unser Hosting-Anbieter kann ein unbedingt erforderliches Sicherheits-Cookie setzen, wenn er prüfen muss, ob Zugriffe legitim sind. Wenn Sie ein Design oder eine Sprache wählen oder den Ton ein- oder ausschalten, speichert Ihr Browser diese Wahl ausschließlich auf Ihrem Gerät.
 - Um die Website auszuliefern, verarbeitet unser Hosting-Anbieter technische Daten wie Ihre IP-Adresse.
 - zagrosian.com verlinkt auf unsere Profile bei Instagram und TikTok, lädt aber nichts von diesen Plattformen. Auf den Plattformen selbst gelten deren eigene Datenschutzrichtlinien.
 - Wenn Sie uns eine E-Mail schreiben, verwenden wir Ihre Nachricht nur, um zu antworten und die Angelegenheit weiterzuverfolgen. Bewerbungen löschen wir spätestens vier Wochen nach Abschluss des Bewerbungsverfahrens, sofern Sie nicht in eine längere Aufbewahrung einwilligen.
@@ -17,11 +17,11 @@ Diese Erklärung beschreibt, welche personenbezogenen Daten wir verarbeiten, wen
 
 ## Wer wir sind
 
-Zagrosian ist für die in dieser Erklärung beschriebene Verarbeitung personenbezogener Daten verantwortlich („Verantwortlicher“ im Sinne der Datenschutz-Grundverordnung, DSGVO). Zagrosian ist ein bei der niederländischen Handelskammer (KvK) eingetragenes Einzelunternehmen, das auch unter dem Namen Hevalo auftritt; Anschrift und KvK-Nummer stehen unten auf jeder Seite.
+Zagrosian ist für die in dieser Erklärung beschriebene Verarbeitung personenbezogener Daten verantwortlich („Verantwortlicher“ im Sinne der Datenschutz-Grundverordnung, DSGVO). Zagrosian ist ein bei der niederländischen Handelskammer (KvK) eingetragenes Einzelunternehmen, das auch unter dem Handelsnamen Hevalo auftritt; die eingetragene Anschrift und die KvK-Nummer stehen unten auf jeder Seite.
 
-Bei allen Fragen zu dieser Erklärung, auch zu Ihren personenbezogenen Daten, erreichen Sie uns unter [privacy@zagrosian.com](mailto:privacy@zagrosian.com). Wir sind nicht verpflichtet, einen Datenschutzbeauftragten zu benennen, und haben dies auch nicht getan.
+Bei allen Anliegen zu dieser Erklärung, auch bei Anfragen zu Ihren personenbezogenen Daten, schreiben Sie an [privacy@zagrosian.com](mailto:privacy@zagrosian.com). Wir sind nicht verpflichtet, einen Datenschutzbeauftragten zu benennen, und haben dies auch nicht getan.
 
-Diese Erklärung gilt nur für zagrosian.com. Für Hevalo gilt eine eigene Datenschutzerklärung, unter [hevalo.app/privacy](https://hevalo.app/privacy).
+Diese Erklärung gilt nur für zagrosian.com. Für Hevalo gilt eine eigene Datenschutzerklärung, die Sie unter [hevalo.app/privacy](https://hevalo.app/privacy) finden.
 
 ## Welche Daten wir verarbeiten und warum
 
@@ -31,7 +31,7 @@ Wenn Sie eine Seite aufrufen, übermittelt Ihr Browser automatisch die technisch
 
 Unser Hosting-Anbieter Cloudflare nutzt diese Informationen, um die Website auszuliefern, ihre Verfügbarkeit sicherzustellen und sie vor Angriffen und Missbrauch zu schützen, etwa durch das Herausfiltern schädlicher Zugriffe. Wir selbst speichern keine Server-Logs. In unserem Cloudflare-Konto sehen wir zusammengefasste Statistiken, etwa die Anzahl der Anfragen und die Länder, aus denen sie stammen. Diese lassen keinen Rückschluss auf Ihre Person zu.
 
-Alles auf zagrosian.com, auch die Schriften, kommt von zagrosian.com selbst: Keine Seite lädt etwas von einem anderen Unternehmen. Das Herunterladen von Hevalos Buch ist eine Anfrage wie jede andere: Wir halten nicht fest, wer es herunterlädt.
+Alles auf zagrosian.com, auch die Schriftarten, kommt von zagrosian.com selbst: Keine Seite lädt etwas von einem anderen Unternehmen. Das Herunterladen von Hevalos Buch ist eine Anfrage wie jede andere: Wir halten nicht fest, wer es herunterlädt.
 
 **Rechtsgrundlage:** unser berechtigtes Interesse am Betrieb einer sicheren und zuverlässigen Website (Art. 6 Abs. 1 lit. f DSGVO).
 
@@ -43,7 +43,7 @@ Wenn Sie an eine unserer Adressen schreiben, verarbeiten wir Ihre E-Mail-Adresse
 
 ### Wenn Sie sich bei uns bewerben
 
-Wenn Sie eine Bewerbung an [contact@zagrosian.com](mailto:contact@zagrosian.com) senden, verarbeiten wir Ihre Kontaktdaten, Ihren Lebenslauf und alle weiteren Angaben ausschließlich, um Ihre Bewerbung zu prüfen und mit Ihnen darüber zu kommunizieren. Bitte senden Sie uns keine besonderen Kategorien personenbezogener Daten, etwa Gesundheitsdaten, sofern wir nicht ausdrücklich darum bitten.
+Wenn Sie eine Bewerbung an [contact@zagrosian.com](mailto:contact@zagrosian.com) senden, verarbeiten wir Ihre Kontaktdaten, Ihren Lebenslauf und alle weiteren Angaben ausschließlich, um Ihre Bewerbung zu prüfen und mit Ihnen darüber zu kommunizieren. Bitte senden Sie uns keine besonderen Kategorien personenbezogener Daten, etwa Gesundheitsdaten, sofern wir Sie nicht darum bitten.
 
 **Rechtsgrundlage:** die Durchführung vorvertraglicher Maßnahmen auf Ihre Anfrage vor dem Abschluss eines Arbeits- oder sonstigen Beschäftigungsvertrags (Art. 6 Abs. 1 lit. b DSGVO).
 
@@ -51,7 +51,7 @@ Wir treffen keine Entscheidungen über Sie, die ausschließlich auf einer automa
 
 ## Soziale Medien
 
-Wir haben Profile bei [Instagram](https://www.instagram.com/zagrosian_official/) (@zagrosian_official) und [TikTok](https://www.tiktok.com/@zagrosian_official) (@zagrosian_official). zagrosian.com verlinkt lediglich darauf: Die Website bettet keine Beiträge ein und lädt nichts von diesen Plattformen, sodass diese erst dann Daten erhalten, wenn Sie einem Link folgen.
+Wir haben Profile bei [Instagram](https://www.instagram.com/zagrosian_official/) (@zagrosian_official) und [TikTok](https://www.tiktok.com/@zagrosian_official) (@zagrosian_official). zagrosian.com verlinkt lediglich darauf: Die Website bettet keine Beiträge ein und lädt nichts von diesen Plattformen, sodass diese erst dann Daten von unserer Website erhalten, wenn Sie einem Link folgen.
 
 Wenn Sie unsere Profile besuchen, ihnen folgen oder mit ihnen interagieren, verarbeitet die jeweilige Plattform Ihre personenbezogenen Daten nach ihrer eigenen Datenschutzrichtlinie und ist für diese Verarbeitung verantwortlich:
 
@@ -68,9 +68,9 @@ Wenn Sie unsere Beiträge auf diesen Plattformen kommentieren oder uns dort eine
 
 zagrosian.com verwendet keine Analyse-, Werbe- oder Tracking-Cookies.
 
-Wenn Sie ein helles oder dunkles Design oder eine Sprache wählen, den Ton ein- oder ausschalten oder den Hinweis schließen, die Website in Ihrer Sprache zu lesen, speichert Ihr Browser diese Wahl in seinem lokalen Speicher (unter den Namen `theme`, `language-chosen` und `sound`), damit die Website sie bei Ihrem nächsten Besuch berücksichtigen kann. Diese Information bleibt auf Ihrem Gerät, wird weder an uns noch an Dritte übermittelt und lässt sich jederzeit entfernen, indem Sie die Websitedaten in Ihrem Browser löschen.
+Wenn Sie ein helles oder dunkles Design oder eine Sprache wählen, den Ton ein- oder ausschalten oder den Vorschlag schließen, die Website in Ihrer Sprache zu lesen, speichert Ihr Browser diese Wahl in seinem lokalen Speicher (unter den Namen `theme`, `language-chosen` und `sound`), damit die Website sie bei Ihrem nächsten Besuch berücksichtigen kann. Diese Information bleibt auf Ihrem Gerät, wird weder an uns noch an Dritte übermittelt und lässt sich jederzeit entfernen, indem Sie die Websitedaten in Ihrem Browser löschen.
 
-Cloudflare kann ein technisch notwendiges Cookie wie `__cf_bm` oder `cf_clearance` setzen, wenn es Menschen von automatisierten Zugriffen unterscheiden muss oder nachdem Sie eine Sicherheitsprüfung abgeschlossen haben. Diese Cookies sind kurzlebig, dienen ausschließlich dem Schutz der Website und werden nicht dazu verwendet, Sie über andere Websites hinweg zu verfolgen. Da sie für die Sicherheit technisch notwendig sind, ist dafür keine Einwilligung erforderlich.
+Cloudflare kann ein unbedingt erforderliches Cookie wie `__cf_bm` oder `cf_clearance` setzen, wenn es Menschen von automatisierten Zugriffen unterscheiden muss oder nachdem Sie eine Sicherheitsprüfung abgeschlossen haben. Diese Cookies sind nur kurz gültig, dienen ausschließlich dem Schutz der Website und werden nicht dazu verwendet, Sie über andere Websites hinweg zu verfolgen. Da sie für die Sicherheit unbedingt erforderlich sind, ist für sie keine Einwilligung nötig.
 
 ## An wen wir Daten weitergeben
 
@@ -83,14 +83,14 @@ Darüber hinaus können wir personenbezogene Daten offenlegen, wenn das Gesetz e
 
 ## Übermittlungen in Drittländer
 
-Cloudflare betreibt ein weltweites Netzwerk, daher können technische Daten auch außerhalb des Europäischen Wirtschaftsraums (EWR) verarbeitet werden, unter anderem in den Vereinigten Staaten. Cloudflare ist nach dem EU-US-Datenschutzrahmen (EU-U.S. Data Privacy Framework) zertifiziert und stützt sich zusätzlich auf die Standardvertragsklauseln der Europäischen Kommission.
+Cloudflare betreibt ein weltweites Netzwerk, daher können technische Daten auch außerhalb des Europäischen Wirtschaftsraums (EWR) verarbeitet werden, unter anderem in den Vereinigten Staaten. Cloudflare ist nach dem Datenschutzrahmen EU-USA (EU-U.S. Data Privacy Framework) zertifiziert und stützt sich zusätzlich auf die Standardvertragsklauseln der Europäischen Kommission.
 
-Resend, das unsere E-Mails verarbeitet, hat seinen Sitz in den Vereinigten Staaten. Auch Resend ist nach dem EU-US-Datenschutzrahmen zertifiziert, und sein Auftragsverarbeitungsvertrag enthält die Standardvertragsklauseln der Europäischen Kommission.
+Resend, das unsere E-Mails verarbeitet, hat seinen Sitz in den Vereinigten Staaten. Auch Resend ist nach dem Datenschutzrahmen EU-USA zertifiziert, und sein Auftragsverarbeitungsvertrag enthält die Standardvertragsklauseln der Europäischen Kommission.
 
 ## Wie lange wir Daten speichern
 
 - **Technische Daten:** Wir speichern sie nicht. Cloudflare bewahrt Anfragedaten für einen begrenzten Zeitraum zu Sicherheits- und Betriebszwecken auf, wie in seiner Datenschutzrichtlinie beschrieben.
-- **E-Mails und Nachrichten in sozialen Medien:** Wir bewahren Korrespondenz so lange auf, wie wir sie zur Bearbeitung Ihres Anliegens und für eine etwaige Nachverfolgung benötigen, und löschen sie spätestens zwei Jahre nach unserem letzten Kontakt, es sei denn, wir müssen sie aufgrund einer gesetzlichen Pflicht oder zur Klärung einer Streitigkeit länger aufbewahren.
+- **E-Mails und Nachrichten in sozialen Medien:** Wir bewahren Korrespondenz so lange auf, wie wir sie zur Bearbeitung Ihres Anliegens und für eine etwaige Nachverfolgung benötigen, und löschen sie spätestens zwei Jahre nach unserem letzten Kontakt, es sei denn, wir müssen sie aufgrund einer rechtlichen Verpflichtung oder zur Klärung einer Streitigkeit länger aufbewahren.
 - **Bewerbungen:** Wir löschen sie spätestens vier Wochen nach Abschluss des Bewerbungsverfahrens. Mit Ihrer Einwilligung können wir Ihre Bewerbung bis zu einem Jahr aufbewahren, falls eine andere passende Stelle frei wird. Sie können diese Einwilligung jederzeit widerrufen.
 
 ## Ihre Rechte
