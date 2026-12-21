@@ -26,8 +26,12 @@ export function initReveal() {
     { rootMargin: '0px 0px -8% 0px' },
   );
 
-  for (const element of document.querySelectorAll<HTMLElement>('[data-reveal]')) {
-    if (element.getBoundingClientRect().top < window.innerHeight) continue;
+  // Read every position before marking any element: marking one restyles it, and reading after a
+  // write would force a fresh layout for each element.
+  const below = [...document.querySelectorAll<HTMLElement>('[data-reveal]')].filter(
+    (element) => element.getBoundingClientRect().top >= window.innerHeight,
+  );
+  for (const element of below) {
     element.dataset.reveal = 'pending';
     observer.observe(element);
   }
