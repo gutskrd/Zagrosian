@@ -267,7 +267,6 @@ export const de: Messages = {
   photos: {
     credit: 'Foto',
     sepidDasht: { place: 'Sepid Dasht, Zagros', alt: 'Gipfel des Zagros über einem grünen Tal, auf dem höchsten liegt Schnee.' },
-    palangan: { place: 'Palangan, Zagros', alt: 'Die Steinhäuser von Palangan, übereinander an einen steilen Talhang gebaut.' },
   },
   notFound: {
     title: 'Seite nicht gefunden',

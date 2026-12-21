@@ -267,10 +267,6 @@ export const ku: Messages = {
   photos: {
     credit: 'Wêne',
     sepidDasht: { place: 'Sepîd Deşt, Zagros', alt: 'Lûtkeyên Zagrosê li ser newaleke kesk, berf li ser ya herî bilind.' },
-    palangan: {
-      place: 'Palangan, Zagros',
-      alt: 'Xaniyên kevirîn ên Palanganê, yek li ser yê din li ser quntara asê ya newalekê hatine avakirin.',
-    },
   },
   notFound: {
     title: 'Rûpel nehat dîtin',

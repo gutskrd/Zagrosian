@@ -1,8 +1,8 @@
 /**
  * The homepage shows Hevalo as it is: its first question can be answered on the page (a wrong
  * choice is marked and the question stays open; the right one shows the answer and the way into
- * Hevalo), and its real screens are in the visitor's language where Hevalo speaks it. Every
- * photograph is credited with its photographer and licence.
+ * Hevalo), and its real screens, in phones in the hero, are in the visitor's language where Hevalo
+ * speaks it. The photograph behind them is credited with its photographer and licence.
  */
 import { expect, test } from '@playwright/test';
 import { settled } from './support';
@@ -28,7 +28,7 @@ test('Hevalo’s first question can be answered on the page', async ({ page }) =
 test('Hevalo’s screens are in the page’s language, and English where Hevalo has none', async ({ page }) => {
   const screen = async (path: string) => {
     await page.goto(path);
-    return page.locator('.hevalo__screens img').first().getAttribute('src');
+    return page.locator('.hero__phone--front img').getAttribute('src');
   };
   const german = await screen('/de');
   const english = await screen('/');
@@ -37,13 +37,10 @@ test('Hevalo’s screens are in the page’s language, and English where Hevalo 
   expect(await screen('/fa')).toBe(english);
 });
 
-test('every photograph is credited with its photographer and licence', async ({ page }) => {
+test('the photograph is credited with its photographer and licence', async ({ page }) => {
   await page.goto('/');
-  const photos = page.locator('figure.photo');
-  expect(await photos.count()).toBeGreaterThan(1);
-  for (const photo of await photos.all()) {
-    await expect(photo.locator('img')).toHaveAttribute('alt', /\S/);
-    await expect(photo.locator('a[rel="license"]')).toHaveAttribute('href', /^https:\/\/creativecommons\.org\//);
-    await expect(photo.locator('.photo__credit a').first()).toHaveAttribute('href', /^https:\/\/commons\.wikimedia\.org\//);
-  }
+  await expect(page.locator('.hero__backdrop img')).toHaveAttribute('alt', /\S/);
+  const credit = page.locator('.hero__credit');
+  await expect(credit.locator('a[rel="license"]')).toHaveAttribute('href', /^https:\/\/creativecommons\.org\//);
+  await expect(credit.locator('a').first()).toHaveAttribute('href', /^https:\/\/commons\.wikimedia\.org\//);
 });

@@ -1,11 +1,10 @@
 ---
 /**
- * Who we are: the statement, how the company works and where it is, beside a photograph of Palangan
- * in the Zagros; then the Kurdish proverb the company lives by, with its translation.
+ * Who we are: the statement, how the company works and where it is; then the Kurdish proverb the
+ * company lives by, with its translation.
  */
 import { i18n } from '../../i18n';
 import { hevalo, kurdish } from '../../site';
-import Photo from '../ui/Photo.astro';
 
 const { t } = i18n(Astro.url);
 ---
@@ -36,8 +35,6 @@ const { t } = i18n(Astro.url);
           </div>
         </dl>
       </div>
-
-      <Photo class="about__photo" photo="palangan" widths={[480, 720, 960, 1440]} sizes="(min-width: 64rem) 36vw, 100vw" />
     </div>
 
     <figure class="about__proverb">
@@ -109,17 +106,6 @@ const { t } = i18n(Astro.url);
     min-height: 1.5rem;
     color: inherit;
     text-underline-offset: 0.2em;
-  }
-
-  /* A tall crop of the village, like a page in a book. */
-  .about__grid > :global(.about__photo) :global(.photo__frame) {
-    aspect-ratio: 4 / 5;
-  }
-
-  @media (max-width: 63.99rem) {
-    .about__grid > :global(.about__photo) :global(.photo__frame) {
-      aspect-ratio: 4 / 3;
-    }
   }
 
   /* --- The proverb --- */

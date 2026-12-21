@@ -7,7 +7,18 @@
  * the English edition, introduce it and link to the English text.
  */
 import { getCollection } from 'astro:content';
-import { defaultLocale, format, legalSlugs, localizePath, locales, messages, navigation, type LegalSlug, type Locale } from '../i18n';
+import {
+  defaultLocale,
+  format,
+  legalSlugs,
+  localizePath,
+  locales,
+  messages,
+  navigation,
+  punctuation,
+  type LegalSlug,
+  type Locale,
+} from '../i18n';
 import { book as bookSite, hevalo, kurdish, site, socialProfiles } from '../site';
 import {
   book,
@@ -45,17 +56,6 @@ const absolute = (path: string) => new URL(path, site.url).href;
 const isoDate = (date: Date) => date.toISOString().slice(0, 10);
 
 /** /index.md, /privacy.md, /de/index.md, /de/privacy.md */
-/**
- * Punctuation for labels and lists in the Markdown versions: French puts a no-break space before a
- * colon, and Arabic, Persian and Sorani use the Arabic comma.
- */
-function punctuation(locale: Locale) {
-  return {
-    colon: locale === 'fr' ? '\u00a0:' : ':',
-    comma: locale === 'ar' || locale === 'fa' || locale === 'ckb' ? '،' : ',',
-  };
-}
-
 function markdownPath(locale: Locale, slug: TextPage['slug']): string {
   if (slug !== 'index') return `${localizePath(locale, `/${slug}`)}.md`;
   return locale === defaultLocale ? '/index.md' : `/${locale}/index.md`;

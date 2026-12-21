@@ -92,6 +92,17 @@ export const format = (template: string, values: Record<string, string>) =>
   template.replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? `{${key}}`);
 
 /**
+ * Punctuation between a label and what follows it, and between items: French puts a no-break space
+ * before a colon, and Arabic, Persian and Sorani use the Arabic comma.
+ */
+export function punctuation(locale: Locale) {
+  return {
+    colon: locale === 'fr' ? '\u00a0:' : ':',
+    comma: locale === 'ar' || locale === 'fa' || locale === 'ckb' ? '،' : ',',
+  };
+}
+
+/**
  * Unit strings that CLDR lacks or renders unusually (e.g. English CLDR now says "8 mins", where "8
  * min read" is the norm).
  */

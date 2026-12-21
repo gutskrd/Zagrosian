@@ -266,10 +266,6 @@ export const es: Messages = {
   photos: {
     credit: 'Foto',
     sepidDasht: { place: 'Sepid Dasht, Zagros', alt: 'Cumbres de los Zagros sobre un valle verde, con nieve en la más alta.' },
-    palangan: {
-      place: 'Palangan, Zagros',
-      alt: 'Las casas de piedra de Palangan, construidas unas sobre otras en la ladera empinada de un valle.',
-    },
   },
   notFound: {
     title: 'Página no encontrada',

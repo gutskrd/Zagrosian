@@ -262,7 +262,6 @@ export const tr: Messages = {
   photos: {
     credit: 'Fotoğraf',
     sepidDasht: { place: 'Sepid Deşt, Zagros', alt: 'Yeşil bir vadinin üzerinde yükselen Zagros dağları; en yüksek zirvede kar var.' },
-    palangan: { place: 'Palangan, Zagros', alt: 'Palangan’ın dik bir vadi yamacına üst üste kurulmuş taş evleri.' },
   },
   notFound: {
     title: 'Sayfa bulunamadı',

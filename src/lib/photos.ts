@@ -3,10 +3,8 @@
  * naming the place (`photos.<key>.place` in the message files) and the photographer, linked to the
  * licence and the original. The files in src/assets/photos are graded alike (a little less
  * saturated, slightly warm); the build turns them into AVIF and WebP at the sizes each layout needs.
- * Each photo's focal point for crops is set in Photo.astro.
  */
 import type { ImageMetadata } from 'astro';
-import palangan from '../assets/photos/palangan.jpg';
 import sepidDasht from '../assets/photos/sepid-dasht.jpg';
 
 export interface Photo {
@@ -31,13 +29,4 @@ export const photos = {
     ...ccBy2,
     source: 'https://commons.wikimedia.org/wiki/File:Oshtoran_kuhj.jpg',
   },
-  /** Palangan, a stone village up a valley side in Kurdistan Province, Iran. */
-  palangan: {
-    image: palangan,
-    ...ninara,
-    ...ccBy2,
-    source: 'https://commons.wikimedia.org/wiki/File:P%C4%81lang%C4%81n_village_(12864111605).jpg',
-  },
 } satisfies Record<string, Photo>;
-
-export type PhotoKey = keyof typeof photos;

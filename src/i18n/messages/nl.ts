@@ -263,7 +263,6 @@ export const nl: Messages = {
   photos: {
     credit: 'Foto',
     sepidDasht: { place: 'Sepid Dasht, Zagros', alt: 'Toppen van het Zagrosgebergte boven een groen dal, met sneeuw op de hoogste.' },
-    palangan: { place: 'Palangan, Zagros', alt: 'De stenen huizen van Palangan, boven elkaar gebouwd tegen een steile berghelling.' },
   },
   notFound: {
     title: 'Pagina niet gevonden',

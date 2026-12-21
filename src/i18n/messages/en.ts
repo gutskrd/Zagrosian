@@ -341,7 +341,6 @@ export const en = {
   photos: {
     credit: 'Photo',
     sepidDasht: { place: 'Sepid Dasht, Zagros', alt: 'Peaks of the Zagros rising above a green valley, with snow on the highest of them.' },
-    palangan: { place: 'Palangan, Zagros', alt: 'The stone houses of Palangan, built one above the other up a steep valley side.' },
   },
   notFound: {
     title: 'Page not found',
