@@ -27,7 +27,7 @@ test('Hevalo’s first question can be answered on the page', async ({ page }) =
   await expect(result.getByRole('link', { name: 'Continue' })).toHaveAttribute('href', 'https://hevalo.app/start');
 });
 
-test('Hevalo’s screens are in the page’s language, and English where there are none', async ({ page }) => {
+test('Hevalo’s screens are in the page’s language', async ({ page }) => {
   const phones = async (path: string) => {
     await page.goto(path);
     const images = page.locator('.hero__phone img');
@@ -38,15 +38,13 @@ test('Hevalo’s screens are in the page’s language, and English where there a
     );
   };
   const english = await phones('/');
-  const german = await phones('/de');
-  // Persian, which Hevalo doesn't speak yet, shows the English screens, described in Persian.
-  const persian = await phones('/fa');
-  for (const [index, phone] of english.entries()) {
-    expect(phone.alt).toMatch(/\S{3}/);
-    expect(german[index]?.src).not.toBe(phone.src);
-    expect(german[index]?.alt).not.toBe(phone.alt);
-    expect(persian[index]?.src).toBe(phone.src);
-    expect(persian[index]?.alt).not.toBe(phone.alt);
+  for (const path of ['/de', '/fa']) {
+    const other = await phones(path);
+    for (const [index, phone] of english.entries()) {
+      expect(phone.alt).toMatch(/\S{3}/);
+      expect(other[index]?.src, path).not.toBe(phone.src);
+      expect(other[index]?.alt, path).not.toBe(phone.alt);
+    }
   }
 });
 
