@@ -98,9 +98,9 @@ export const ku: Messages = {
       next: 'Berdewam bike',
     },
     screens: {
-      start: 'Ekrana yekem a Hevalo: Hevalo dibêje “Silav!” û dipirse tu dixwazî kîjan kurdî hîn bibî.',
-      alphabet: 'Alfabeya kurdî di Hevalo de, ku tîpên tu jixwe dizanî dihejmêre.',
-      stories: 'Efsane û dîroka kurdî ji bo xwendinê di Hevalo de.',
+      path: 'Rêya fêrbûnê di Hevalo de: beşa yekem, “Silav”, bi dersên wek morên mûmê û sindoqeke xezîneyê li ser rê.',
+      garden: 'Baxçeyê xwendekarekî di Hevalo de: girekî kesk bi bîrekê, alayekê, xaniyekî, dikaneke bazarê û dareke sêvê.',
+      games: 'Lîstikên di Hevalo de; Xapînok, lîstika dîtina xapînokê, amade ye.',
     },
     proverb: '',
     proverbSource: '',

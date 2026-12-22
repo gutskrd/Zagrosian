@@ -84,12 +84,17 @@ The homepage's photographs are in `src/assets/photos/`, listed with their credit
 
 ## Hevalo's screens
 
-The phones on the homepage show Hevalo's real screens: where it starts, the alphabet and the
-stories (`src/assets/hevalo/screens/<locale>/`). `node scripts/hevalo-screens.mjs` captures them
-from hevalo.app as an iPhone 13 would show them, in dark mode, in every language Hevalo speaks
-(Persian shows the English ones), at 900 × 1948. The phone's status bar is added back in each
-page's own colour, so the frame's camera island never covers anything. Run it again when Hevalo's
-screens change.
+The phones on the homepage show Hevalo as a signed-in learner sees it: the learning path in front,
+the garden and the games beside it (`src/assets/hevalo/screens/<locale>/`). They are screenshots
+taken on an iPhone in Safari, in dark mode. `node scripts/hevalo-screens.mjs` prepares them: it
+fills the status bar (the time, the battery) and everything from Safari's bar down with the page's
+own colour, so the phone shows Hevalo as an app, and changes nothing else.
+
+- Only screens of the company's own account, and nothing of other learners: no usernames, pictures
+  or posts of other people (the feed and messages are left out for that reason).
+- There are English screens only for now; every language shows them, with its own descriptions.
+  To add a language, take the same three screens with Hevalo set to it and run the script with
+  that locale.
 
 The frame ([`Phone.astro`](../src/components/ui/Phone.astro)) is drawn in CSS: a plain rounded body,
 a thin bezel and a camera island, scaled with the phone and following no brand of phone.

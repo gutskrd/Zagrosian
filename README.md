@@ -138,7 +138,7 @@ npx playwright test tests/seo.spec.ts  # one file
 | `stability.spec.ts`     | No layout shift on load or while scrolling, LTR and RTL                                                           |
 | `interactions.spec.ts`  | Language menu and suggestion, site menu, theme switching, sharing                                                 |
 | `menu.spec.ts`          | Menus in every language and at six widths, including the Popover API fallback                                     |
-| `hevalo.spec.ts`        | Hevalo's question on the homepage, its screens in each language, photo descriptions and credits                   |
+| `hevalo.spec.ts`        | Hevalo's question on the homepage, its screens in the phones, photo descriptions and credits                      |
 | `book.spec.ts`          | The book reader: navigation, gestures, zoom, views, RTL, no-JS and failure modes                                  |
 
 CI ([`.github/workflows/checks.yml`](.github/workflows/checks.yml)) runs lint, formatting, Knip, the

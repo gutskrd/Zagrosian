@@ -60,11 +60,11 @@ The homepage is mostly still: the motion is what the page needs to read well, no
     one first. The entrance waits for the fonts (see `theme-init.js` above) and is skipped after
     a same-site view transition.
   - The phones are flat CSS frames ([`Phone.astro`](../src/components/ui/Phone.astro)) around
-    real screens captured from hevalo.app in the visitor's language
-    ([`scripts/hevalo-screens.mjs`](../scripts/hevalo-screens.mjs), see
+    Hevalo's real screens: the learning path, the garden and the games, in the page's language
+    where there are screens in it and in English otherwise (see
     [brand.md](brand.md#hevalos-screens)).
   - They stand in front of a photograph and step out of it at its foot. The layout is set by the
-    phones' widths alone (custom properties on `.hero__stage`): a phone is 2.09 times as tall as
+    phones' widths alone (custom properties on `.hero__stage`): a phone is 2.1 times as tall as
     it is wide, and a negative margin pulls the row up by 62% of the front phone's height.
 - **Hevalo's question** ([`hevalo/question.ts`](../src/scripts/hevalo/question.ts))
   - Hevalo's first question ("What does _heval_ mean?") can be answered on the page. A wrong

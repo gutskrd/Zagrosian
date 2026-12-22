@@ -94,9 +94,9 @@ export const tr: Messages = {
       next: 'Devam et',
     },
     screens: {
-      start: 'Hevalo’nun ilk ekranı: geyik “Silav!” diyor ve hangi Kürtçeyi öğrenmek istediğinizi soruyor.',
-      alphabet: 'Hevalo’daki Kürt alfabesi, hangi harfleri zaten bildiğinizi sayıyor.',
-      stories: 'Hevalo’da okuyabileceğiniz Kürt efsaneleri ve tarihi.',
+      path: 'Hevalo’daki öğrenme yolu: birinci bölüm “Merhaba”; dersler balmumu mühürler hâlinde, yol üstünde de bir hazine sandığı var.',
+      garden: 'Hevalo’da bir öğrencinin bahçesi: kuyusu, bayrağı, evi, pazar tezgâhı ve elma ağacıyla yeşil bir tepe.',
+      games: 'Hevalo’nun oyunları; sahtekârı bulma oyunu Xapînok oynanmaya hazır.',
     },
     proverb: 'Ağaç köküyle, insan diliyle yeşerir.',
     proverbSource: 'Kürt atasözü',

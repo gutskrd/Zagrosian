@@ -114,11 +114,11 @@ export const en = {
       answer: 'It’s where Hevalo gets his name: “hevalo!” is how you call out to a friend.',
       next: 'Continue',
     },
-    /** Alt text for the three real Hevalo screens beside it (src/assets/hevalo/screens). */
+    /** Alt text for the three Hevalo screens in the hero's phones (src/assets/hevalo/screens). */
     screens: {
-      start: 'Hevalo’s first screen: the deer says “Silav!” and asks which Kurdish you want to learn.',
-      alphabet: 'The Kurdish alphabet in Hevalo, which counts the letters you already know.',
-      stories: 'Kurdish legends and history to read in Hevalo.',
+      path: 'Hevalo’s learning path: chapter one, “Hello”, with its lessons as wax seals and a treasure chest along the way.',
+      garden: 'A learner’s garden in Hevalo: a green hill with a well, a flag, a house, a market stall and an apple tree.',
+      games: 'Hevalo’s games, with Xapînok, the impostor game, ready to play.',
     },
     /**
      * Translation of the Kurmanji proverb (`kurdish.proverb` in src/site.ts, at the end of the

@@ -97,9 +97,9 @@ export const de: Messages = {
       next: 'Weiter',
     },
     screens: {
-      start: 'Der erste Bildschirm von Hevalo: Der Hirsch sagt „Silav!“ und fragt, welches Kurdisch Sie lernen möchten.',
-      alphabet: 'Das kurdische Alphabet in Hevalo, das zählt, welche Buchstaben Sie schon kennen.',
-      stories: 'Kurdische Sagen und Geschichte zum Lesen in Hevalo.',
+      path: 'Der Lernpfad in Hevalo: Kapitel eins, „Hallo“, mit den Lektionen als Wachssiegeln und einer Schatztruhe am Weg.',
+      garden: 'Der Garten eines Lernenden in Hevalo: ein grüner Hügel mit Brunnen, Flagge, Haus, Marktstand und Apfelbaum.',
+      games: 'Die Spiele in Hevalo, mit Xapînok, dem Spiel um den Hochstapler, bereit zum Spielen.',
     },
     proverb: 'Der Baum wächst aus seinen Wurzeln, der Mensch aus seiner Sprache.',
     proverbSource: 'Kurdisches Sprichwort',

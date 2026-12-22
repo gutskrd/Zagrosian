@@ -98,9 +98,10 @@ export const fr: Messages = {
       next: 'Continuer',
     },
     screens: {
-      start: 'Le premier écran de Hevalo : le cerf dit « Silav ! » et demande quel kurde vous voulez apprendre.',
-      alphabet: 'L’alphabet kurde dans Hevalo, qui compte les lettres que vous connaissez déjà.',
-      stories: 'Des légendes et l’histoire kurdes à lire dans Hevalo.',
+      path: 'Le parcours d’apprentissage de Hevalo : le chapitre un, « Bonjour », avec ses leçons en sceaux de cire et un coffre au trésor en chemin.',
+      garden:
+        'Le jardin d’un apprenant dans Hevalo : une colline verte avec un puits, un drapeau, une maison, un étal de marché et un pommier.',
+      games: 'Les jeux de Hevalo, avec Xapînok, le jeu de l’imposteur, prêt à jouer.',
     },
     proverb: 'L’arbre puise sa force dans ses racines, et chacun dans sa langue.',
     proverbSource: 'Proverbe kurde',

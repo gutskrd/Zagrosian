@@ -94,9 +94,10 @@ export const nl: Messages = {
       next: 'Verder',
     },
     screens: {
-      start: 'Het eerste scherm van Hevalo: het hert zegt ‘Silav!’ en vraagt welk Koerdisch je wilt leren.',
-      alphabet: 'Het Koerdische alfabet in Hevalo, dat telt welke letters je al kent.',
-      stories: 'Koerdische legenden en geschiedenis om te lezen in Hevalo.',
+      path: 'Het leerpad in Hevalo: hoofdstuk één, ‘Hallo’, met de lessen als lakzegels en onderweg een schatkist.',
+      garden:
+        'De tuin van een leerling in Hevalo: een groene heuvel met een waterput, een vlag, een huis, een marktkraam en een appelboom.',
+      games: 'De spellen in Hevalo, met Xapînok, het spel van de bedrieger, klaar om te spelen.',
     },
     proverb: 'Een boom gedijt door zijn wortels, een mens door zijn taal.',
     proverbSource: 'Koerdisch spreekwoord',

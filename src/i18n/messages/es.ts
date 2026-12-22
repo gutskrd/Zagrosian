@@ -97,9 +97,9 @@ export const es: Messages = {
       next: 'Continuar',
     },
     screens: {
-      start: 'La primera pantalla de Hevalo: el ciervo dice «¡Silav!» y pregunta qué kurdo quieres aprender.',
-      alphabet: 'El alfabeto kurdo en Hevalo, que cuenta las letras que ya conoces.',
-      stories: 'Leyendas e historia kurdas para leer en Hevalo.',
+      path: 'La ruta de aprendizaje de Hevalo: el capítulo uno, «Hola», con las lecciones como sellos de lacre y un cofre del tesoro por el camino.',
+      garden: 'El jardín de un alumno en Hevalo: una colina verde con un pozo, una bandera, una casa, un puesto de mercado y un manzano.',
+      games: 'Los juegos de Hevalo, con Xapînok, el juego del impostor, listo para jugar.',
     },
     proverb: 'El árbol crece desde sus raíces, y la persona, desde su lengua.',
     proverbSource: 'Proverbio kurdo',
