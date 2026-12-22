@@ -99,8 +99,9 @@ export const ku: Messages = {
     },
     screens: {
       path: 'Rêya fêrbûnê di Hevalo de: beşa yekem, “Silav”, bi dersên wek morên mûmê û sindoqeke xezîneyê li ser rê.',
-      garden: 'Baxçeyê xwendekarekî di Hevalo de: girekî kesk bi bîrekê, alayekê, xaniyekî, dikaneke bazarê û dareke sêvê.',
-      games: 'Lîstikên di Hevalo de; Xapînok, lîstika dîtina xapînokê, amade ye.',
+      garden:
+        'Baxçeyê xwendekarekî di Hevalo de: girek li ser ewran bi baxçeyên kulîlkan, darên fêkiyan, bîrek, kewarek û leglegek ku hatiye serdanê.',
+      games: 'Lîstikên di Hevalo de; Peyvok, lîstika texmînkirina peyvan, bi tenê an bi hevalan re tê lîstin.',
     },
     proverb: '',
     proverbSource: '',

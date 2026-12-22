@@ -95,8 +95,9 @@ export const tr: Messages = {
     },
     screens: {
       path: 'Hevalo’daki öğrenme yolu: birinci bölüm “Merhaba”; dersler balmumu mühürler hâlinde, yol üstünde de bir hazine sandığı var.',
-      garden: 'Hevalo’da bir öğrencinin bahçesi: kuyusu, bayrağı, evi, pazar tezgâhı ve elma ağacıyla yeşil bir tepe.',
-      games: 'Hevalo’nun oyunları; sahtekârı bulma oyunu Xapînok oynanmaya hazır.',
+      garden:
+        'Hevalo’da bir öğrencinin bahçesi: bulutların üstünde çiçek tarhları, meyve ağaçları, bir kuyu, bir arı kovanı ve ziyarete gelmiş bir leylekle bir tepe.',
+      games: 'Hevalo’nun oyunları; kelime tahmin oyunu Peyvok tek başına ya da arkadaşlarla oynanabiliyor.',
     },
     proverb: 'Ağaç köküyle, insan diliyle yeşerir.',
     proverbSource: 'Kürt atasözü',

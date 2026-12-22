@@ -117,8 +117,9 @@ export const en = {
     /** Alt text for the three Hevalo screens in the hero's phones (src/assets/hevalo/screens). */
     screens: {
       path: 'Hevalo’s learning path: chapter one, “Hello”, with its lessons as wax seals and a treasure chest along the way.',
-      garden: 'A learner’s garden in Hevalo: a green hill with a well, a flag, a house, a market stall and an apple tree.',
-      games: 'Hevalo’s games, with Xapînok, the impostor game, ready to play.',
+      garden:
+        'A learner’s garden in Hevalo: a hill above the clouds with flower beds, fruit trees, a well, a beehive and a stork come to visit.',
+      games: 'Hevalo’s games, with Peyvok, a word-guessing game, to play alone or with friends.',
     },
     /**
      * Translation of the Kurmanji proverb (`kurdish.proverb` in src/site.ts, at the end of the

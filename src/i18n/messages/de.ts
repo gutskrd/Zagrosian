@@ -98,8 +98,9 @@ export const de: Messages = {
     },
     screens: {
       path: 'Der Lernpfad in Hevalo: Kapitel eins, „Hallo“, mit den Lektionen als Wachssiegeln und einer Schatztruhe am Weg.',
-      garden: 'Der Garten eines Lernenden in Hevalo: ein grüner Hügel mit Brunnen, Flagge, Haus, Marktstand und Apfelbaum.',
-      games: 'Die Spiele in Hevalo, mit Xapînok, dem Spiel um den Hochstapler, bereit zum Spielen.',
+      garden:
+        'Der Garten eines Lernenden in Hevalo: ein Hügel über den Wolken mit Blumenbeeten, Obstbäumen, Brunnen, Bienenkorb und einem Storch zu Besuch.',
+      games: 'Die Spiele in Hevalo, mit Peyvok, einem Ratespiel mit Wörtern, allein oder mit Freunden zu spielen.',
     },
     proverb: 'Der Baum wächst aus seinen Wurzeln, der Mensch aus seiner Sprache.',
     proverbSource: 'Kurdisches Sprichwort',

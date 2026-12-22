@@ -1,10 +1,10 @@
 /**
  * The homepage shows Hevalo as it is: its first question can be answered on the page (a wrong
  * choice is marked and the question stays open; the right one shows the answer and the way into
- * Hevalo), and its real screens stand in phones in the hero, described in the page's language
- * (the screens are English where there are none in that language). The homepage's photographs are described for screen readers, and credited once, in
- * its footer, with their photographers, licence and originals; other pages have no photographs and
- * no credits.
+ * Hevalo), and its real screens stand in phones in the hero, in the page's language where there
+ * are screens in it (English otherwise), described in the page's language. The homepage's
+ * photographs are described for screen readers, and credited once, in its footer, with their
+ * photographers, licence and originals; other pages have no photographs and no credits.
  */
 import { expect, test } from '@playwright/test';
 import { settled } from './support';
@@ -27,7 +27,7 @@ test('Hevalo’s first question can be answered on the page', async ({ page }) =
   await expect(result.getByRole('link', { name: 'Continue' })).toHaveAttribute('href', 'https://hevalo.app/start');
 });
 
-test('Hevalo’s screens stand in three phones, described in the page’s language', async ({ page }) => {
+test('Hevalo’s screens are in the page’s language, and English where there are none', async ({ page }) => {
   const phones = async (path: string) => {
     await page.goto(path);
     const images = page.locator('.hero__phone img');
@@ -39,11 +39,14 @@ test('Hevalo’s screens stand in three phones, described in the page’s langua
   };
   const english = await phones('/');
   const german = await phones('/de');
+  // Persian, which Hevalo doesn't speak yet, shows the English screens, described in Persian.
+  const persian = await phones('/fa');
   for (const [index, phone] of english.entries()) {
     expect(phone.alt).toMatch(/\S{3}/);
-    // English screens until Hevalo's German ones are added, but a German description.
-    expect(german[index]?.src).toBe(phone.src);
+    expect(german[index]?.src).not.toBe(phone.src);
     expect(german[index]?.alt).not.toBe(phone.alt);
+    expect(persian[index]?.src).toBe(phone.src);
+    expect(persian[index]?.alt).not.toBe(phone.alt);
   }
 });
 

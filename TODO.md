@@ -18,15 +18,11 @@ The items below need a decision, a person or access that the repository doesn't 
    ([`src/lib/photos.ts`](src/lib/photos.ts)), credited in its footer. The company's own photos and
    videos (the Zagros, everyday life, with consent from anyone recognisable) would be better: when
    they arrive, replace the files in `src/assets/photos/` and the credits.
-4. **Hevalo's screens in other languages.** The phones show English screens on every page. The same
-   three screens (the path, the garden, the games) with Hevalo set to Kurmanji, Sorani or another
-   language would show it in the visitor's own language; see
-   [docs/brand.md](docs/brand.md#hevalos-screens).
-5. **Hevalo's apps.** When the iOS and Android apps ship:
+4. **Hevalo's apps.** When the iOS and Android apps ship:
    - replace the _Coming soon_ note with store links
      ([`Hevalo.astro`](src/components/home/Hevalo.astro));
    - add them to the structured data.
-6. **The book, before launch** (see [docs/book.md](docs/book.md)):
+5. **The book, before launch** (see [docs/book.md](docs/book.md)):
    - **Chapters:** export the same set as hevalo.app's download, or state that the whole book is
      free.
    - **License:** confirm the line under the book (`book.licence`), which is CC BY-NC-ND 4.0 in

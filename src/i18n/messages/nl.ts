@@ -96,8 +96,8 @@ export const nl: Messages = {
     screens: {
       path: 'Het leerpad in Hevalo: hoofdstuk één, ‘Hallo’, met de lessen als lakzegels en onderweg een schatkist.',
       garden:
-        'De tuin van een leerling in Hevalo: een groene heuvel met een waterput, een vlag, een huis, een marktkraam en een appelboom.',
-      games: 'De spellen in Hevalo, met Xapînok, het spel van de bedrieger, klaar om te spelen.',
+        'De tuin van een leerling in Hevalo: een heuvel boven de wolken met bloembedden, fruitbomen, een waterput, een bijenkorf en een ooievaar op bezoek.',
+      games: 'De spellen in Hevalo, met Peyvok, een spel waarin je woorden raadt, om alleen of met vrienden te spelen.',
     },
     proverb: 'Een boom gedijt door zijn wortels, een mens door zijn taal.',
     proverbSource: 'Koerdisch spreekwoord',

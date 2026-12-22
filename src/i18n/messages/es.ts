@@ -98,8 +98,9 @@ export const es: Messages = {
     },
     screens: {
       path: 'La ruta de aprendizaje de Hevalo: el capítulo uno, «Hola», con las lecciones como sellos de lacre y un cofre del tesoro por el camino.',
-      garden: 'El jardín de un alumno en Hevalo: una colina verde con un pozo, una bandera, una casa, un puesto de mercado y un manzano.',
-      games: 'Los juegos de Hevalo, con Xapînok, el juego del impostor, listo para jugar.',
+      garden:
+        'El jardín de un alumno en Hevalo: una colina sobre las nubes con parterres, árboles frutales, un pozo, una colmena y una cigüeña de visita.',
+      games: 'Los juegos de Hevalo, con Peyvok, un juego de adivinar palabras, para jugar en solitario o con amigos.',
     },
     proverb: 'El árbol crece desde sus raíces, y la persona, desde su lengua.',
     proverbSource: 'Proverbio kurdo',

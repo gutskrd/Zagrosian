@@ -98,10 +98,10 @@ export const fr: Messages = {
       next: 'Continuer',
     },
     screens: {
-      path: 'Le parcours d’apprentissage de Hevalo : le chapitre un, « Bonjour », avec ses leçons en sceaux de cire et un coffre au trésor en chemin.',
+      path: 'Le parcours d’apprentissage de Hevalo : le chapitre un, « Salut », avec ses leçons en sceaux de cire et un coffre au trésor en chemin.',
       garden:
-        'Le jardin d’un apprenant dans Hevalo : une colline verte avec un puits, un drapeau, une maison, un étal de marché et un pommier.',
-      games: 'Les jeux de Hevalo, avec Xapînok, le jeu de l’imposteur, prêt à jouer.',
+        'Le jardin d’un apprenant dans Hevalo : une colline au-dessus des nuages, avec des parterres de fleurs, des arbres fruitiers, un puits, une ruche et une cigogne en visite.',
+      games: 'Les jeux de Hevalo, avec Peyvok, un jeu où l’on devine des mots, en solo ou entre amis.',
     },
     proverb: 'L’arbre puise sa force dans ses racines, et chacun dans sa langue.',
     proverbSource: 'Proverbe kurde',
