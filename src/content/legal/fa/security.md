@@ -1,6 +1,5 @@
 ---
 title: امنیت
-eyebrow: افشای مسئولانه
 description: راهنمای گزارش آسیب‌پذیری‌های امنیتی در zagrosian.com و Hevalo و دیگر خدمات Zagrosian.
 updated: 2026-12-15
 ---

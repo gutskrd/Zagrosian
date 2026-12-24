@@ -31,15 +31,11 @@ function fill(line: HTMLElement, slot: HTMLElement, { address, kvk, vat, phone }
   }
   slot.replaceChildren(
     ...details.flatMap((parts) => {
-      // Separator dots only show where the details fit on one line (Footer.astro).
-      const dot = document.createElement('span');
-      dot.className = 'site-footer__dot';
-      dot.setAttribute('aria-hidden', 'true');
-      dot.textContent = '·';
-      // Bidi isolation keeps each detail in its own order on RTL pages.
+      // Bidi isolation keeps each detail in its own order on RTL pages. The line spaces the
+      // details apart (Footer.astro), so no separators are needed.
       const bdi = document.createElement('bdi');
       bdi.append(...parts);
-      return [dot, bdi];
+      return [bdi];
     }),
   );
   line.setAttribute('data-registered', '');

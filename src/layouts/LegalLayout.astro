@@ -11,7 +11,7 @@ interface Props {
 }
 
 const { entry, headings } = Astro.props;
-const { title, description, eyebrow, updated } = entry.data;
+const { title, description, updated } = entry.data;
 const { locale, t, base } = i18n(Astro.url);
 
 // Persian shows the Solar Hijri date followed by the Gregorian date of the English original: "۷ مهر
@@ -44,15 +44,13 @@ const readingTime = format(t.legal.readingTime, { duration: formatMinutes(locale
 
   <article class="legal" aria-labelledby="legal-title" data-legal data-copy-link={t.legal.copyLink} data-link-copied={t.legal.linkCopied}>
     <header class="container legal__header">
-      <p class="eyebrow">{eyebrow ?? t.legal.eyebrow}</p>
       <h1 id="legal-title" class:list={['legal__title', fit && `legal__title--${fit}`]}>
         {title}
       </h1>
       <div class="legal__meta">
         <p class="legal__updated">
-          {t.legal.updated} <time datetime={updated.toISOString().slice(0, 10)}>{updatedLabel}</time>
-          <span class="legal__separator" aria-hidden="true">
-            ·
+          <span>
+            {t.legal.updated} <time datetime={updated.toISOString().slice(0, 10)}>{updatedLabel}</time>
           </span>
           <span class="legal__reading">{readingTime}</span>
         </p>
@@ -187,13 +185,13 @@ const readingTime = format(t.legal.readingTime, { duration: formatMinutes(locale
     margin-top: 1.5rem;
   }
 
+  /* The date and the reading time, spaced apart; each wraps as a unit. */
   .legal__updated {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
     font-size: var(--text-sm);
     color: var(--color-muted);
-  }
-
-  .legal__separator {
-    margin-inline: 0.5rem;
   }
 
   /* On narrow screens the reading time wraps to the next line as a unit. */

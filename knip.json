@@ -1,5 +1,6 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "entry": ["scripts/**/*.{mjs,cjs}", "src/scripts/sound/engine.ts", "postcss.config.mjs"],
+  "ignoreDependencies": ["@fontsource-variable/newsreader"],
   "ignoreExportsUsedInFile": true
 }

@@ -1,4 +1,9 @@
 ---
+/**
+ * The page's close: the horse galloping through the Zagros above the company's name, set solid and
+ * as wide as the column, then one grid of links (pages, profiles, legal) beside a thank-you in
+ * Kurmanji, then the legal line with the theme switch and a way back to the top.
+ */
 import { i18n, navigation, punctuation } from '../../i18n';
 import { photos } from '../../lib/photos';
 import { hevalo, kurdish, registration, site, socialProfiles } from '../../site';
@@ -35,7 +40,14 @@ const lettersBox = '0 0 10087 1000';
 
 <footer class="site-footer">
   <div class="container">
-    <div class="site-footer__top">
+    <div class="site-footer__stage">
+      <FooterLandscape />
+      <div class="site-footer__mark" aria-hidden="true" data-footer-mark dir="ltr">
+        <Letters class="site-footer__letters" viewBox={lettersBox} focusable="false" />
+      </div>
+    </div>
+
+    <div class="site-footer__grid">
       <div class="site-footer__about">
         {/* Closing line: "thank you" in Kurmanji. */}
         <p class="site-footer__motto kurdish" lang="ku" dir="ltr">
@@ -49,64 +61,34 @@ const lettersBox = '0 0 10087 1000';
         </p>
       </div>
 
-      <div class="site-footer__navs">
-        <nav aria-label={t.common.footerNav}>
-          <ul class="site-footer__links">
-            {footerLinks.map((link) => (
-              <li>
-                <a class="site-footer__link" href={link.href}>
-                  {link.label}
-                  {'external' in link && <Arrow direction="up-right" class="site-footer__external" />}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+      <nav aria-label={t.common.footerNav}>
+        <ul class="site-footer__list">
+          {footerLinks.map((link) => (
+            <li>
+              <a class="site-footer__link" href={link.href}>
+                {link.label}
+                {'external' in link && <Arrow direction="up-right" class="site-footer__external" />}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
-        <nav aria-label={t.common.socialNav}>
-          <ul class="site-footer__social">
-            {socialProfiles.map((profile) => (
-              <li>
-                <a class="site-footer__link" href={profile.url} rel="me">
-                  <SocialIcon name={profile.icon} class="site-footer__social-icon" />
-                  {profile.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </div>
-    </div>
+      <nav aria-label={t.common.socialNav}>
+        <ul class="site-footer__list">
+          {socialProfiles.map((profile) => (
+            <li>
+              <a class="site-footer__link" href={profile.url} rel="me">
+                <SocialIcon name={profile.icon} class="site-footer__social-icon" />
+                {profile.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
-    <div class="site-footer__stage">
-      <FooterLandscape />
-      <div class="site-footer__mark" aria-hidden="true" data-rise data-footer-mark dir="ltr">
-        <span>
-          <Letters class="site-footer__letters" viewBox={lettersBox} focusable="false" />
-          {/* Late sunlight through a window, falling across the letters: a copy of them filled
-               with the light's colours, which run across the whole name at 40 degrees. */}
-          <span class="site-footer__sun">
-            <svg class="site-footer__light" width="0" height="0" focusable="false">
-              <linearGradient id="footer-sunlight" gradientUnits="userSpaceOnUse" x1="2713" y1="3277" x2="7374" y2="-2277">
-                <stop offset="0.18"></stop>
-                <stop class="lit" offset="0.32"></stop>
-                <stop class="lit" offset="0.44"></stop>
-                <stop offset="0.55"></stop>
-                <stop offset="0.59"></stop>
-                <stop class="lit" offset="0.66"></stop>
-                <stop class="lit" offset="0.72"></stop>
-                <stop offset="0.82"></stop>
-              </linearGradient>
-            </svg>
-            <Letters class="site-footer__letters" viewBox={lettersBox} fill="url(#footer-sunlight)" focusable="false" />
-          </span>
-        </span>
-      </div>
-    </div>
-
-    <div class="site-footer__bottom">
-      <nav class="site-footer__legal-nav" aria-label={t.common.legalNav}>
-        <ul class="site-footer__legal">
+      <nav aria-label={t.common.legalNav}>
+        <ul class="site-footer__list site-footer__legal">
           {nav.legal.map((link) => (
             <li>
               <a class="site-footer__link" href={link.href}>
@@ -116,16 +98,9 @@ const lettersBox = '0 0 10087 1000';
           ))}
         </ul>
       </nav>
+    </div>
 
-      <div class="site-footer__theme">
-        <ThemeSwitch />
-      </div>
-
-      <a class="site-footer__link site-footer__back" href="#top">
-        {t.common.backToTop}
-        <Arrow direction="up" />
-      </a>
-
+    <div class="site-footer__bottom">
       {/* The company's legal line: its name once, then the registration details and email. */}
       <div class="site-footer__fine" data-nosnippet>
         <p>
@@ -136,9 +111,6 @@ const lettersBox = '0 0 10087 1000';
         {registered && (
           <address class="site-footer__registration" data-registration data-kvk={t.footer.kvk} data-vat={t.footer.vat}>
             <span class="site-footer__details" data-registration-details />
-            <span class="site-footer__dot" aria-hidden="true">
-              ·
-            </span>
             <bdi>
               <a class="site-footer__contact site-footer__whole" href={`mailto:${site.emails.contact}`} dir="ltr">
                 {site.emails.contact}
@@ -156,37 +128,69 @@ const lettersBox = '0 0 10087 1000';
                   {photo.author}
                 </a>
               </>
-            ))}
-            <span aria-hidden="true"> · </span>
+            ))}{' '}
+            (
             <a class="site-footer__contact" href={licenceUrl} rel="license" dir="ltr">
               {licence}
             </a>
+            )
           </p>
         )}
+      </div>
+
+      <div class="site-footer__tools">
+        <ThemeSwitch />
+        <a class="site-footer__back" href="#top">
+          {t.common.backToTop}
+        </a>
       </div>
     </div>
   </div>
 </footer>
 
 <style>
-  /* A hairline closes the page; the wordmark below is the footer's only flourish. */
   .site-footer {
-    padding-block: 4rem 2rem;
-    border-top: 1px solid var(--color-line);
+    padding-bottom: 2rem;
     font-size: var(--text-sm);
   }
 
-  .site-footer__top {
+  /* The wordmark spans the full content width at every breakpoint, in front of the landscape
+     (FooterLandscape.astro), which takes the room above it. */
+  .site-footer__stage {
+    position: relative;
+    isolation: isolate;
+    container-type: inline-size;
+    /* Room above the letters for the scene, proportional to the wordmark. */
+    margin-top: max(12.25rem, calc(27.25 * var(--cq)));
+  }
+
+  .site-footer__mark {
+    user-select: none;
+  }
+
+  .site-footer__mark :global(.site-footer__letters) {
+    display: block;
+    width: 100%;
+    height: auto;
+    color: var(--color-ink);
+  }
+
+  /* --- Links, beside the thank-you --- */
+  .site-footer__grid {
     display: grid;
-    gap: 2.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 1.5rem;
+    margin-top: clamp(3rem, 2rem + 3vw, 4.5rem);
   }
 
   .site-footer__about {
+    grid-column: 1 / -1;
     color: var(--color-muted);
   }
 
   .site-footer__motto {
-    font-size: 1.0625rem;
+    font-size: 1.25rem;
+    line-height: 1.3;
     color: var(--color-ink);
   }
 
@@ -196,48 +200,25 @@ const lettersBox = '0 0 10087 1000';
   }
 
   .site-footer__gloss {
-    font-size: var(--text-xs);
+    margin-top: 0.25rem;
   }
 
   .site-footer__company {
-    margin-top: 1rem;
+    margin-top: 1.25rem;
   }
 
-  .site-footer__navs {
+  .site-footer__list {
     display: grid;
-    gap: 0.5rem;
-  }
-
-  /* On phones, the links and social profiles share two even columns, so no label is left alone on
-     a row. */
-  .site-footer__links,
-  .site-footer__social {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 1.5rem;
-  }
-
-  .site-footer__social .site-footer__link {
-    gap: 0.5rem;
-    color: var(--color-muted);
-  }
-
-  .site-footer__social .site-footer__link:hover {
-    color: var(--color-ink);
-  }
-
-  :global(.site-footer__social-icon) {
-    font-size: 1rem;
   }
 
   .site-footer__link {
     display: inline-flex;
     align-items: center;
-    gap: 0.375rem;
+    gap: 0.5rem;
     min-height: 2.75rem;
     color: var(--color-ink-soft);
     text-decoration: none;
-    transition: color 0.2s ease;
+    transition: color 0.18s ease;
   }
 
   .site-footer__link:hover {
@@ -250,197 +231,28 @@ const lettersBox = '0 0 10087 1000';
     color: var(--color-muted);
   }
 
-  /* The wordmark spans the full content width at every breakpoint, in front of the landscape
-     (FooterLandscape.astro). */
-  .site-footer__stage {
-    position: relative;
-    isolation: isolate;
-    container-type: inline-size;
-    /* Room above the letters for the scene (FooterLandscape.astro), proportional to the wordmark. */
-    margin-top: max(12.25rem, calc(27.25 * var(--cq)));
+  :global(.site-footer__social-icon) {
+    font-size: 1rem;
+    color: var(--color-muted);
   }
 
-  .site-footer__mark {
-    container-type: inline-size;
-    overflow: hidden;
-    user-select: none;
-  }
-
-  .site-footer__mark > span {
-    display: grid;
-    /* The letters span the column exactly, which makes their capitals 9.9137cqi high. Under them
-       a little air, a quarter of a capital. `--cq` first, for browsers without container query
-       units (global.css). */
-    padding-bottom: calc(2.4 * var(--cq));
-    padding-bottom: 2.4cqi;
-    /* Stands up from its baseline as the footer scrolls in (motion/index.ts). */
-    transform-origin: 50% 100%;
-  }
-
-  .site-footer__mark > span > :global(*) {
-    grid-area: 1 / 1;
-  }
-
-  .site-footer__mark :global(.site-footer__letters) {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  /* Window light as on the floor under the rug (rug/scene.ts): a copy of the letters in the light's
-     colors, in broad soft beams within the window's soft-edged patch. It sweeps in from the right
-     as the wordmark rises (`--sun-at` positions the patch). */
-  .site-footer__sun {
-    --sun-at: 66%;
-    /* Light letters: warm white where the light falls, slightly dimmer between the beams. */
-    --mark-lit: color-mix(in oklab, rgb(var(--sun)) 42%, #fff);
-    --mark-shade: color-mix(in oklab, var(--color-ink) 80%, #000);
-    mask-image: linear-gradient(
-      102deg,
-      transparent calc(var(--sun-at) - 30%),
-      #000 calc(var(--sun-at) - 14%),
-      #000 calc(var(--sun-at) + 6%),
-      transparent calc(var(--sun-at) + 24%)
-    );
-  }
-
-  .site-footer__light {
-    position: absolute;
-  }
-
-  .site-footer__light stop {
-    stop-color: var(--mark-shade);
-  }
-
-  .site-footer__light stop.lit {
-    stop-color: var(--mark-lit);
-  }
-
-  /* Dark letters: the light is only a faint warmth on them, with the shade between the beams as
-     dark as the rest. */
-  :global(:root:not([data-theme='dark'])) .site-footer__sun {
-    --mark-lit: color-mix(in oklab, rgb(var(--sun)) 27%, var(--color-ink));
-    --mark-shade: var(--color-ink);
-  }
-
-  @media (forced-colors: active) {
-    .site-footer__sun {
-      display: none;
-    }
-  }
-
-  @media print {
-    .site-footer__sun {
-      display: none;
-    }
-  }
-
-  /* Where CSS scroll-driven animations are supported, the compositor stands the wordmark up in sync
-     with scroll; elsewhere motion/index.ts does it in JS. It goes from lying back on its baseline
-     to upright as it enters view (ease-out). */
-  /* On the stage, so the scene behind the wordmark can follow the same timeline. */
-  .site-footer__stage {
-    view-timeline-name: --wordmark;
-  }
-
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      /* Longhand properties, so the minifier can't fold the timeline into the `animation` shorthand
-         (which browsers reject). */
-      .site-footer__mark > span {
-        animation-name: wordmark-rise;
-        animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
-        animation-fill-mode: both;
-        animation-timeline: --wordmark;
-        animation-range: entry 0% entry 100%;
-      }
-
-      .site-footer__sun {
-        animation-name: sun-across;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: --wordmark;
-        animation-range: entry 0% entry 100%;
-      }
-    }
-  }
-
-  @keyframes sun-across {
-    from {
-      --sun-at: 118%;
-    }
-
-    to {
-      --sun-at: 66%;
-    }
-  }
-
-  @keyframes wordmark-rise {
-    from {
-      transform: perspective(max(600px, 90cqi)) rotateX(70deg) translate3d(0, 40%, 0);
-    }
-
-    to {
-      transform: perspective(max(600px, 90cqi)) rotateX(0deg) translate3d(0, 0, 0);
-    }
-  }
-
-  /* Bottom: legal links, theme and back to top, then the company's legal line. The visual order
-     matches the DOM order at every width, so keyboard focus moves the way the eye reads. */
+  /* --- The legal line, the theme and the way back up --- */
   .site-footer__bottom {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      'legal legal'
-      'theme top'
-      'fine fine';
-    align-items: center;
-    gap: 0.25rem 1.5rem;
-    padding-top: 0.75rem;
+    gap: 1.25rem;
+    margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+    padding-top: 1.5rem;
     border-top: 1px solid var(--color-line);
     color: var(--color-muted);
   }
 
-  .site-footer__legal-nav {
-    grid-area: legal;
-  }
-
-  .site-footer__theme {
-    grid-area: theme;
-    justify-self: start;
-  }
-
-  .site-footer__back {
-    grid-area: top;
-    justify-self: end;
-  }
-
-  .site-footer__legal {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 1.5rem;
-  }
-
-  .site-footer__legal .site-footer__link,
-  .site-footer__back {
-    color: var(--color-muted);
-  }
-
-  .site-footer__legal .site-footer__link:hover,
-  .site-footer__back:hover {
-    color: var(--color-ink);
-  }
-
-  /* The legal line, as fine print: the company's name once, then its registration details and
-     email. Each detail is kept whole; separator dots appear only where the line fits on one row,
-     so a wrapped row never starts or ends with a dot. */
+  /* Fine print: the company's name, its registration details and email, each kept whole and
+     separated by space, and on the homepage the photo credits on a line of their own. */
   .site-footer__fine {
-    grid-area: fine;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0 0.875rem;
-    margin-top: 0.75rem;
+    gap: 0.25rem 1.25rem;
     font-size: var(--text-xs);
     line-height: 1.6;
   }
@@ -449,12 +261,6 @@ const lettersBox = '0 0 10087 1000';
     font-size: inherit;
   }
 
-  /* On narrow screens the name heads the block on a row of its own. */
-  .site-footer__fine > p {
-    flex-basis: 100%;
-  }
-
-  /* The photo credits close the block on a line of their own. */
   .site-footer__fine > .site-footer__credits {
     flex-basis: 100%;
   }
@@ -470,22 +276,16 @@ const lettersBox = '0 0 10087 1000';
     font-style: normal;
   }
 
-  .site-footer__fine :global(.site-footer__dot) {
-    display: none;
-  }
-
   .site-footer__fine :global(.site-footer__whole) {
     white-space: nowrap;
   }
 
-  /* Phone and email links: muted like the line, highlighted on hover. */
+  /* Links in the fine print: muted like the line, underlined on hover; tall enough to tap. */
   .site-footer__fine :global(.site-footer__contact) {
-    display: inline-flex;
-    align-items: center;
-    min-height: 1.5rem;
+    padding-block: 0.25rem;
     color: inherit;
     text-decoration: none;
-    transition: color 0.2s ease;
+    transition: color 0.18s ease;
   }
 
   .site-footer__fine :global(.site-footer__contact:hover) {
@@ -494,54 +294,45 @@ const lettersBox = '0 0 10087 1000';
     text-underline-offset: 0.2em;
   }
 
-  @media (min-width: 64rem) {
-    .site-footer__fine {
-      column-gap: 0.5rem;
-    }
+  .site-footer__tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
 
-    .site-footer__fine > p {
-      flex-basis: auto;
-    }
+  .site-footer__back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--color-muted);
+    text-decoration: none;
+    transition: color 0.18s ease;
+  }
 
-    .site-footer__fine :global(.site-footer__dot) {
-      display: inline;
-    }
+  .site-footer__back:hover {
+    color: var(--color-ink);
   }
 
   @media (min-width: 48rem) {
-    .site-footer {
-      padding-top: 5rem;
-    }
-
-    .site-footer__top {
-      grid-template-columns: 1fr auto;
-      align-items: start;
-    }
-
-    .site-footer__navs {
-      justify-items: end;
-      gap: 1rem;
-    }
-
-    .site-footer__links,
-    .site-footer__social {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 0 2.25rem;
-    }
-
-    .site-footer__bottom {
-      grid-template-columns: minmax(0, 1fr) auto auto;
-      grid-template-areas:
-        'legal theme top'
-        'fine fine fine';
+    .site-footer__grid {
+      grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
       column-gap: 2rem;
     }
 
-    .site-footer__links .site-footer__link,
-    .site-footer__social .site-footer__link {
-      min-height: 1.5rem;
+    .site-footer__about {
+      grid-column: auto;
+    }
+
+    .site-footer__link {
+      min-height: 2.25rem;
+    }
+
+    .site-footer__bottom {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+      column-gap: 2.5rem;
     }
   }
 </style>

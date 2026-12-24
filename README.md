@@ -48,8 +48,7 @@ src/
     ui/             Shared primitives: buttons, logo, icons, text effects
   scripts/          Client-side code, bundled from a single entry point (main.ts)
     book/           Book reader: page turns, zoom
-    hevalo/         Hevalo's first question, answerable on the homepage
-    motion/         Animation runtime, scroll reveals
+    motion/         Reading progress and contents tracker on the legal pages
     sound/          Sound preference and the lazy-loaded synthesizer
     utils/          Popover fallback, math helpers
   lib/              Build-time data: structured data, Markdown and llms.txt, FAQ, book edition
@@ -138,7 +137,7 @@ npx playwright test tests/seo.spec.ts  # one file
 | `stability.spec.ts`     | No layout shift on load or while scrolling, LTR and RTL                                                           |
 | `interactions.spec.ts`  | Language menu and suggestion, site menu, theme switching, sharing                                                 |
 | `menu.spec.ts`          | Menus in every language and at six widths, including the Popover API fallback                                     |
-| `hevalo.spec.ts`        | Hevalo's question on the homepage, its screens in the phones, photo descriptions and credits                      |
+| `hevalo.spec.ts`        | Hevalo's links to the app and book, its screens in the phones, photo descriptions and credits                     |
 | `book.spec.ts`          | The book reader: navigation, gestures, zoom, views, RTL, no-JS and failure modes                                  |
 
 CI ([`.github/workflows/checks.yml`](.github/workflows/checks.yml)) runs lint, formatting, Knip, the

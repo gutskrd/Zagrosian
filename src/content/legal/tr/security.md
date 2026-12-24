@@ -1,6 +1,5 @@
 ---
 title: Güvenlik
-eyebrow: Sorumlu bildirim
 description: zagrosian.com, Hevalo veya diğer Zagrosian hizmetlerinde bulduğunuz bir güvenlik açığını bize nasıl bildirebileceğinizi açıklıyoruz.
 updated: 2026-12-15
 ---

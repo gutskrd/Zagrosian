@@ -6,6 +6,6 @@ import NoticeLayout from '../layouts/NoticeLayout.astro';
 const { t } = i18n(Astro.url);
 ---
 
-<NoticeLayout title={t.notFound.title} eyebrow="404" heading={t.notFound.heading} description={t.notFound.description}>
+<NoticeLayout title={t.notFound.title} heading={t.notFound.heading} description={t.notFound.description}>
   <p>{t.notFound.body}</p>
 </NoticeLayout>

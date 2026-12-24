@@ -1,6 +1,5 @@
 ---
 title: Ewlehî
-eyebrow: Ragihandina berpirsiyar
 description: Meriv çawa qelşeke ewlehiyê di zagrosian.com, Hevalo an xizmetên din ên Zagrosian de ragihîne.
 updated: 2026-12-15
 ---

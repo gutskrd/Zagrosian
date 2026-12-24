@@ -89,14 +89,6 @@ export const ku: Messages = {
       { title: 'Efsaneyên kurdî', text: 'Kawayê Hesinkar, Şahmaran, Mem û Zîn: çîrokên kevn, digel ravekirina peyvên dijwar.' },
     ],
     platformsLabel: 'iOS û Android',
-    question: {
-      label: 'Niha biceribîne',
-      prompt: 'Wateya wê çi ye?',
-      choices: ['home', 'friend', 'sister'],
-      right: 'Rast e!',
-      answer: 'Navê Hevalo ji vir tê: “hevalo!” awayê gazîkirina hevalekî ye.',
-      next: 'Berdewam bike',
-    },
     screens: {
       path: 'Rêya fêrbûnê di Hevalo de: beşa yekem, “Silav”, bi dersên wek morên mûmê û sindoqeke xezîneyê li ser rê.',
       garden:
@@ -118,8 +110,7 @@ export const ku: Messages = {
     productsLabel: 'Berhem',
   },
   faq: {
-    eyebrow: 'Pirs û bersiv',
-    title: 'Pirsên baş.',
+    title: 'Pirs û bersiv',
     privacyLink: 'polîtîkaya me ya nihêniyê',
     more: 'Hîn pirseke te heye? Ji {contact} re binivîse.',
     items: [
@@ -181,7 +172,6 @@ export const ku: Messages = {
     vat: 'Hejmara bacê',
   },
   legal: {
-    eyebrow: 'Hiqûqî',
     updated: 'Nûkirina dawî',
     contents: 'Di vê rûpelê de',
     translationNotice: 'Ev werger e. Heke ji guhertoya îngilîzî cuda be, guhertoya îngilîzî derbasdar e.',
@@ -197,7 +187,6 @@ export const ku: Messages = {
     metaDescription:
       'Pirtûka waneyên kurmancî ya Hevalo, bi wêne, bi Hamo, Xezo û Hevalo û bi îngilîzî li kêleka her rêzê. Li vir rûpel bi rûpel bixwîne, an wek PDF bêpere daxe.',
     shareAlt: 'Rêya Kurmancî, pirtûka Hevalo, li rûpelên xwe yên pêşîn vekirî',
-    eyebrow: 'Pirtûka bêpere',
     subtitle: 'Pirtûka Hevalo',
     lead: 'Pirtûkeke waneyên kurmancî ye, bi îngilîzî li kêleka her rêzê. Bi Hamo, Xezo û Hevalo re hîn bibe, ji silava pêşîn heta çîrok û stranan: li vir rûpel bi rûpel bixwîne, an jî daxe da ku çap bikî û li cem xwe bihêlî.',
     startReading: 'Dest bi xwendinê bike',

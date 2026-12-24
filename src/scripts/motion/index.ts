@@ -1,64 +1,26 @@
 /**
- * Animation runtime (no dependencies).
+ * Scroll-linked feedback on the legal pages (no dependencies): the reading progress bar and the
+ * current entry in the contents. Nothing on the site animates in on scroll for its own sake.
  *
- * - One-off entrances use the Web Animations API, so they can run on the compositor.
- * - Scroll-linked effects share one requestAnimationFrame loop: each frame reads layout for every
- *   effect first, then writes, and effects only run while their element is near the viewport.
- * - Only transform, opacity and color are animated.
+ * - Effects share one requestAnimationFrame loop: each frame reads layout for every effect first,
+ *   then writes, and effects only run while their element is near the viewport.
+ * - Only transform is animated.
  *
  * CSP: no HTML is generated and no style attributes are written. Styles are set through the CSSOM
  * (`element.style`), which the Content-Security-Policy allows, and no Trusted Types sinks are used.
  *
- * Accessibility: with reduced motion nothing moves and highlighted headings stay fully lit. Without
- * JS everything is visible and static.
+ * Accessibility: both are functional feedback rather than decoration, so they also run with reduced
+ * motion. Without JS everything is visible and static.
  */
 
 import { clamp } from '../utils/math';
-import { enteredFromAbove, isBelowFold, prefersReducedMotion } from './utils';
-
-const EASE_OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
+import { prefersReducedMotion } from './utils';
 
 /**
  * Whether the browser supports CSS scroll-driven animations (`animation-timeline`), which run off
- * the main thread. Where supported, effects that have a CSS implementation (the footer wordmark,
- * reading progress) are left to CSS.
+ * the main thread. Where supported, the reading progress is left to CSS.
  */
 const cssScrollTimelines = () => typeof CSS !== 'undefined' && CSS.supports('animation-timeline: view()');
-
-// --- Split headings: words rise in sequence as the heading enters view ---
-
-function initSplitHeadings() {
-  const headings = [...document.querySelectorAll<HTMLElement>('[data-split]')].filter(isBelowFold);
-  if (headings.length === 0) return;
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        const heading = entry.target as HTMLElement;
-        observer.unobserve(heading);
-        heading.dataset.split = 'done';
-        if (enteredFromAbove(entry)) continue;
-
-        heading.querySelectorAll<HTMLElement>('.split__inner').forEach((word, index) => {
-          word.animate([{ transform: 'translateY(110%)' }, { transform: 'translateY(0)' }], {
-            duration: 900,
-            delay: Math.min(index * 55, 500),
-            easing: EASE_OUT,
-            // Hold the hidden state through the delay, then hand back to CSS.
-            fill: 'backwards',
-          });
-        });
-      }
-    },
-    { rootMargin: '0px 0px -12% 0px' },
-  );
-
-  for (const heading of headings) {
-    heading.dataset.split = 'pending';
-    observer.observe(heading);
-  }
-}
 
 // --- Scroll-linked effects ---
 
@@ -101,7 +63,7 @@ function runScrollEffects(effects: ScrollEffect[]) {
   };
 
   // Read layout directly in the scroll handler: scroll events fire before this frame's rAF
-  // callbacks (including the story's) write styles, so layout is still clean and reading it is
+  // callbacks write styles, so layout is still clean and reading it is
   // free. Reading after those writes would force a second layout.
   const onScroll = () => {
     measure();
@@ -125,49 +87,6 @@ function runScrollEffects(effects: ScrollEffect[]) {
   for (const effect of effects) observer.observe(effect.target);
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', request, { passive: true });
-}
-
-/**
- * Footer wordmark rises from its baseline in 3D as the footer enters view (transform-origin:
- * bottom). JS fallback for browsers without CSS scroll timelines (Footer.astro).
- */
-function rise(frame: HTMLElement, layer: HTMLElement): ScrollEffect {
-  let rest = 0;
-  let depth = 600;
-  return {
-    target: frame,
-    measure(viewportHeight) {
-      const rect = frame.getBoundingClientRect();
-      const progress = clamp((viewportHeight - rect.top) / rect.height);
-      const eased = 1 - (1 - progress) ** 3;
-      rest = 1 - eased;
-      depth = Math.max(600, rect.width * 0.9);
-    },
-    render() {
-      layer.style.transform = `perspective(${depth.toFixed(0)}px) rotateX(${(rest * 70).toFixed(2)}deg) translate3d(0, ${(rest * 40).toFixed(2)}%, 0)`;
-    },
-  };
-}
-
-/** Lights up a heading's words one by one as it scrolls past. */
-function highlight(heading: HTMLElement): ScrollEffect {
-  const words = [...heading.querySelectorAll<HTMLElement>('.split__word')];
-  let lit = 0;
-  let rendered = -1;
-  heading.dataset.highlight = 'active';
-  return {
-    target: heading,
-    measure(viewportHeight) {
-      const rect = heading.getBoundingClientRect();
-      const progress = clamp((viewportHeight * 0.85 - rect.top) / (rect.height + viewportHeight * 0.35));
-      lit = Math.round(progress * words.length);
-    },
-    render() {
-      if (lit === rendered) return;
-      words.forEach((word, index) => word.toggleAttribute('data-lit', index < lit));
-      rendered = lit;
-    },
-  };
 }
 
 // --- Legal pages: reading progress and the active table-of-contents entry ---
@@ -226,21 +145,6 @@ export function initMotion() {
   const content = document.querySelector<HTMLElement>('[data-legal-content]');
   const contentsLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc] a')];
   if (content && contentsLinks.length > 0) effects.push(contentsTracker(content, contentsLinks));
-
-  if (!prefersReducedMotion() && 'IntersectionObserver' in window) {
-    initSplitHeadings();
-
-    if (!cssScrollTimelines()) {
-      for (const frame of document.querySelectorAll<HTMLElement>('[data-rise]')) {
-        const layer = frame.firstElementChild;
-        if (layer instanceof HTMLElement) effects.push(rise(frame, layer));
-      }
-    }
-
-    for (const heading of document.querySelectorAll<HTMLElement>('[data-highlight]')) {
-      effects.push(highlight(heading));
-    }
-  }
 
   if ('IntersectionObserver' in window) runScrollEffects(effects);
 }

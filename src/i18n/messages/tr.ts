@@ -85,14 +85,6 @@ export const tr: Messages = {
       { title: 'Kürt efsaneleri', text: 'Demirci Kawa, Şahmaran, Mem û Zîn: eski hikâyeler, zor kelimelerin açıklamalarıyla.' },
     ],
     platformsLabel: 'iOS ve Android',
-    question: {
-      label: 'Hemen deneyin',
-      prompt: 'Ne demek?',
-      choices: ['ev', 'arkadaş', 'kız kardeş'],
-      right: 'Doğru!',
-      answer: 'Hevalo adı da buradan gelir: “hevalo!” bir arkadaşa seslenmenin yoludur.',
-      next: 'Devam et',
-    },
     screens: {
       path: 'Hevalo’daki öğrenme yolu: birinci bölüm “Merhaba”; dersler balmumu mühürler hâlinde, yol üstünde de bir hazine sandığı var.',
       garden:
@@ -113,8 +105,7 @@ export const tr: Messages = {
     productsLabel: 'Ürünler',
   },
   faq: {
-    eyebrow: 'SSS',
-    title: 'Güzel sorular.',
+    title: 'Sorular ve cevaplar',
     privacyLink: 'gizlilik politikamıza',
     more: 'Aklınıza takılan başka bir soru mu var? {contact} adresine yazın.',
     items: [
@@ -176,7 +167,6 @@ export const tr: Messages = {
     vat: 'KDV no.',
   },
   legal: {
-    eyebrow: 'Yasal',
     updated: 'Son güncelleme',
     contents: 'Bu sayfada',
     translationNotice: 'Bu metin bir çeviridir. İngilizce sürümle arasında bir fark olursa İngilizce sürüm geçerlidir.',
@@ -192,7 +182,6 @@ export const tr: Messages = {
     metaDescription:
       'Hevalo’nun resimli Kurmanci ders kitabı: Hamo, Xezo ve Hevalo’yla, her satırın yanında Türkçesiyle. Burada sayfa sayfa okuyun ya da PDF’sini ücretsiz indirin.',
     shareAlt: 'İlk sayfalarında açık duran Rêya Kurmancî, Hevalo’nun kitabı',
-    eyebrow: 'Ücretsiz kitap',
     subtitle: 'Kurmancî Yolu · Hevalo’nun kitabı',
     lead: 'Her satırın yanında Türkçesi olan bir Kurmanci ders kitabı. İlk merhabadan hikâyelere ve şarkılara kadar Hamo, Xezo ve Hevalo’yla öğrenin: burada sayfa sayfa okuyun ya da yazdırıp saklamak için indirin.',
     startReading: 'Okumaya başlayın',

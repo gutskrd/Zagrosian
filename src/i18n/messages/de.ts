@@ -88,14 +88,6 @@ export const de: Messages = {
       },
     ],
     platformsLabel: 'iOS und Android',
-    question: {
-      label: 'Gleich ausprobieren',
-      prompt: 'Was bedeutet es?',
-      choices: ['Zuhause', 'Freund', 'Schwester'],
-      right: 'Richtig!',
-      answer: 'Daher hat Hevalo seinen Namen: „hevalo!“ ruft man einem Freund zu.',
-      next: 'Weiter',
-    },
     screens: {
       path: 'Der Lernpfad in Hevalo: Kapitel eins, „Hallo“, mit den Lektionen als Wachssiegeln und einer Schatztruhe am Weg.',
       garden:
@@ -116,8 +108,7 @@ export const de: Messages = {
     productsLabel: 'Produkte',
   },
   faq: {
-    eyebrow: 'FAQ',
-    title: 'Gute Fragen.',
+    title: 'Fragen und Antworten',
     privacyLink: 'Datenschutzerklärung',
     more: 'Noch Fragen? Schreiben Sie uns an {contact}.',
     items: [
@@ -180,7 +171,6 @@ export const de: Messages = {
     vat: 'USt-IdNr.',
   },
   legal: {
-    eyebrow: 'Rechtliches',
     updated: 'Zuletzt aktualisiert',
     contents: 'Auf dieser Seite',
     translationNotice: 'Dies ist eine Übersetzung. Weicht sie von der englischen Fassung ab, gilt die englische Fassung.',
@@ -196,7 +186,6 @@ export const de: Messages = {
     metaDescription:
       'Hevalos illustriertes Kurmandschi-Lehrbuch mit Hamo, Xezo und Hevalo, Deutsch neben jeder Zeile. Hier Seite für Seite lesen oder kostenlos als PDF herunterladen.',
     shareAlt: 'Rêya Kurmancî, Hevalos Buch, aufgeschlagen auf den ersten Seiten',
-    eyebrow: 'Kostenloses Buch',
     subtitle: 'Der Weg ins Kurmancî · Hevalos Buch',
     lead: 'Ein Lehrbuch auf Kurmandschi, mit der deutschen Übersetzung neben jeder Zeile. Lernen Sie mit Hamo, Xezo und Hevalo, vom ersten Hallo bis zu Geschichten und Liedern: Lesen Sie es hier Seite für Seite oder laden Sie es herunter, um es auszudrucken und zu behalten.',
     startReading: 'Jetzt lesen',

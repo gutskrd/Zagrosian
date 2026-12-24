@@ -1,33 +1,35 @@
 /* ==========================================================================
    Fonts
-   Two families, self-hosted. Newsreader sets the headings and every
-   Kurdish phrase; Inter (variable, with the optical-size axis) sets
-   everything else. The wordmark is a drawing, not type (Wordmark.astro). Inter's Latin subset covers
-   English, Dutch, German, Spanish, French and most of Kurmanji and Turkish; a
-   5 KB extension subset adds the rest (Ğ ğ İ Ş ş; src/assets/fonts, cut with
-   fontTools from Latin Extended). Arabic, Sorani and Persian use Vazirmatn,
-   for headings too. Faces are only downloaded when a page uses their
-   unicode-range, so Latin pages never load Vazirmatn.
+   Three families, self-hosted, each with one job. Hanken Grotesk (variable
+   weight) sets the interface, the text and the headings. Newsreader sets
+   Kurdish phrases (the motto, the proverb, the footer's thanks, the book's
+   Kurmanji titles), so the language Hevalo teaches has a voice of its own.
+   Vazirmatn sets Arabic, Sorani and Persian. The wordmark is a drawing, not
+   type (Wordmark.astro). Faces are only downloaded when a page uses their
+   unicode-range: Latin pages never load Vazirmatn, and the Latin Extended
+   files (ş, ğ, İ) load only where those letters appear.
    ========================================================================== */
 
 @font-face {
-  font-family: 'Inter Variable';
+  font-family: 'Hanken Grotesk Variable';
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url('@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2') format('woff2');
+  src: url('@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2') format('woff2');
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
     U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: 'Inter Variable';
+  font-family: 'Hanken Grotesk Variable';
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url('../assets/fonts/inter-latin-extra-opsz.woff2') format('woff2');
-  unicode-range: U+011E-011F, U+0130, U+015E-015F;
+  src: url('@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 /* Arabic script: Arabic, Persian and Sorani (including ڕ ڵ ۆ ێ ە). */
@@ -42,9 +44,9 @@
     U+FE70-FE74, U+FE76-FEFC;
 }
 
-/* Headings and Kurdish phrases: Newsreader, a serif drawn for reading on screens, with weight and
-   optical-size axes (the letters tighten as they grow). A Latin subset and a Latin Extended one
-   (ş, ğ, İ). Swaps in over a fallback with its metrics, so nothing moves. */
+/* Kurdish phrases: Newsreader, a serif drawn for reading on screens, with weight and optical-size
+   axes (the letters tighten as they grow). A Latin subset and a Latin Extended one (ş, ğ, İ).
+   Swaps in over a fallback with its metrics, so nothing moves. */
 @font-face {
   font-family: 'Newsreader Variable';
   font-style: normal;
@@ -78,13 +80,14 @@
   line-gap-override: 0%;
 }
 
-/* Arial with Inter's metrics, so the font swap causes no layout shift. */
+/* Arial (or Liberation Sans, with the same metrics) set to Hanken Grotesk's width and line, so the
+   font swap causes no layout shift. Measured on running English text at weight 400. */
 @font-face {
-  font-family: 'Inter Fallback';
-  src: local('Arial');
-  size-adjust: 107.1194%;
-  ascent-override: 90.4365%;
-  descent-override: 22.518%;
+  font-family: 'Hanken Grotesk Fallback';
+  src: local('Arial'), local('Liberation Sans');
+  size-adjust: 100.45%;
+  ascent-override: 99.55%;
+  descent-override: 30.16%;
   line-gap-override: 0%;
 }
 
@@ -93,41 +96,40 @@
    ========================================================================== */
 
 :root {
-  /* Color: black and white plus a small neutral scale. Light is the default; the dark palette below
-     applies when chosen by the user or their system. */
+  /* Color: Hevalo's own palette, so the company and its product read as one. Ink is Hevalo's slate,
+     the surface its light ground, the accent its green (the one solid color, kept for the main
+     button and keyboard focus). Light is the default; the dark palette below applies when chosen
+     by the user or their system. Text contrast on paper: ink 15.9:1, soft 9:1, muted 5.7:1. */
   --color-paper: #ffffff;
-  --color-ink: #0a0a0a;
-  --color-ink-soft: #3d3d3d;
-  --color-muted: #6b6b6b;
-  --color-line: #e5e5e5;
-  --color-line-strong: #d4d4d2;
-  --color-surface: #f5f5f4;
-  --color-underline: #c4c4c4;
-  --color-solid-hover: #2b2b2b;
-  /* Inactive words in scroll-highlighted headings: 3.2:1 on the surface, above the 3:1 minimum for
-     large text. */
-  --color-dim: #878785;
-  /* The single accent: late sun (hero, rug, footer). Text in it is 5.8:1 on paper; --sun is its RGB
-     triplet for low-opacity washes. */
-  --color-sun: #9a5212;
-  --sun: 232 160 82;
-  --header-bg: rgb(255 255 255 / 0.84);
+  --color-ink: #17242b;
+  --color-ink-soft: #3d4b52;
+  --color-muted: #5b6970;
+  --color-line: #dde4e7;
+  --color-line-strong: #c4ced2;
+  --color-surface: #eef2f3;
+  --color-underline: #aab6bb;
+  /* Hevalo's green; white text on it is 4.7:1, and 5.5:1 on the hover shade. */
+  --color-accent: #00863b;
+  --color-accent-hover: #007a35;
+  --color-on-accent: #ffffff;
+  --color-solid-hover: #2c3a42;
+  --color-dim: #8a979d;
+  --header-bg: rgb(255 255 255 / 0.86);
 
-  --focus-ring: var(--color-ink);
+  --focus-ring: var(--color-accent);
 
   /* Type */
-  --font-sans: 'Inter Variable', 'Vazirmatn Variable', 'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
-  /* Headings, in the display face; Arabic script keeps the text face (below). Kurdish phrases
-     are set in it too, in every language, upright like the headings. */
-  --font-display: 'Newsreader Variable', 'Newsreader Fallback', Georgia, serif;
+  --font-sans: 'Hanken Grotesk Variable', 'Vazirmatn Variable', 'Hanken Grotesk Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sans);
+  /* Kurdish phrases, in every language. */
   --font-kurdish: 'Newsreader Variable', 'Newsreader Fallback', Georgia, serif;
   --text-xs: 0.8125rem;
   --text-sm: 0.9375rem;
   --text-base: 1.0625rem;
-  --text-lead: clamp(1.1875rem, 1.05rem + 0.55vw, 1.5rem);
-  --text-h3: 1.25rem;
-  --text-h2: clamp(2.25rem, 1.35rem + 3.6vw, 4.75rem);
-  --text-display: clamp(3.5rem, 1rem + 7.4vw, 8.5rem);
+  --text-lead: clamp(1.1875rem, 1.06rem + 0.5vw, 1.4375rem);
+  --text-h3: 1.1875rem;
+  --text-h2: clamp(2.25rem, 1.45rem + 3.2vw, 4.25rem);
+  --text-display: clamp(3rem, 1.1rem + 6.4vw, 7rem);
 
   /* Layout */
   --container: 86rem;
@@ -135,7 +137,7 @@
   /* 1% of the content width, i.e. what `cqi` resolves to in a content-width container. Fallback for
      browsers without container query units (Safari < 16), declared before each `cqi` value. */
   --cq: calc(min(100vw - 2 * var(--gutter), var(--container)) / 100);
-  --section-space: clamp(6rem, 3.5rem + 10vw, 11rem);
+  --section-space: clamp(4.5rem, 2.25rem + 7vw, 8rem);
   --header-height: 4rem;
 
   /* Motion */
@@ -150,32 +152,31 @@
   interpolate-size: allow-keywords;
 }
 
-/* Position of a sunlight patch across an element (the footer wordmark); registered so it can be
-   transitioned. */
-@property --sun-at {
-  syntax: '<percentage>';
-  inherits: false;
-  initial-value: 66%;
-}
-
 /* Dark theme. `data-theme` is set before first paint by theme-init.js, from the stored choice or
    the system setting. Without JS the site stays light. */
 :root[data-theme='dark'] {
   color-scheme: dark;
 
-  --color-paper: #0a0a0a;
-  --color-ink: #f2f2f2;
-  --color-ink-soft: #bdbdbd;
-  --color-muted: #8f8f8f;
-  --color-line: #242424;
-  --color-line-strong: #333333;
-  --color-surface: #121212;
-  --color-underline: #555555;
-  --color-solid-hover: #d4d4d4;
-  --color-dim: #666666;
-  --color-sun: #f1c27d;
-  --sun: 241 178 102;
-  --header-bg: rgb(10 10 10 / 0.8);
+  /* Hevalo's dark ground, and its brighter green for focus on it. */
+  --color-paper: #151c1f;
+  --color-ink: #eef2f3;
+  --color-ink-soft: #c3cdd1;
+  --color-muted: #8d9aa0;
+  --color-line: #283338;
+  --color-line-strong: #36444b;
+  --color-surface: #1c2529;
+  --color-underline: #4f5e65;
+  --color-accent: #3fcf73;
+  --color-accent-hover: #00964a;
+  --color-solid-hover: #d6dde0;
+  --color-dim: #66757c;
+  --header-bg: rgb(21 28 31 / 0.84);
+}
+
+/* The main button keeps Hevalo's green in both themes, with white text. */
+:root {
+  --color-button: #00863b;
+  --color-button-hover: #007a35;
 }
 
 /* ==========================================================================
@@ -260,18 +261,20 @@ figure {
   margin: 0;
 }
 
-/* Headings: titles in the display face at its regular weight; smaller headings in the text face. */
+/* Headings: one family throughout, set tight and a little heavy as they grow. */
 h1,
 h2,
 h3 {
-  font-weight: 500;
+  font-weight: 600;
+  letter-spacing: -0.012em;
   text-wrap: balance;
 }
 
 h1,
 h2 {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 560;
+  letter-spacing: -0.032em;
 }
 
 /* Long words (German and Dutch compounds such as "Nutzungsbedingungen") must never overflow on
@@ -340,20 +343,6 @@ svg {
   padding-block: var(--section-space);
 }
 
-/* Section labels: spaced capitals. Arabic script has no case and keeps its own size, unspaced. */
-.eyebrow {
-  font-size: 0.75rem;
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-muted);
-}
-
-:root:is([lang='ar'], [lang='ckb'], [lang='fa']) .eyebrow {
-  font-size: var(--text-sm);
-}
-
 .kurdish {
   font-family: var(--font-kurdish);
   font-weight: 400;
@@ -361,14 +350,13 @@ svg {
 
 .heading-2 {
   font-size: var(--text-h2);
-  line-height: 1.06;
-  letter-spacing: -0.01em;
+  line-height: 1.04;
 }
 
 .lead {
   font-size: var(--text-lead);
   line-height: 1.5;
-  letter-spacing: -0.011em;
+  letter-spacing: -0.012em;
   color: var(--color-ink-soft);
 }
 
@@ -405,9 +393,8 @@ svg {
 
 /* ==========================================================================
    Page transitions
-   Cross-document view transitions: the next page slides up over the previous
-   one like a card, while the old page recedes and darkens. The header stays
-   in place. Browsers without support navigate normally.
+   Same-site navigations cross-fade briefly, with the header held in place.
+   Browsers without cross-document view transitions navigate normally.
    ========================================================================== */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -415,37 +402,10 @@ svg {
     navigation: auto;
   }
 
-  /* Short, so the next page is usable immediately. */
-  ::view-transition-group(root) {
-    animation-duration: 0.45s;
-  }
-
-  ::view-transition-old(root) {
-    animation: page-sink 0.45s var(--ease-in-out) both;
-    transform-origin: 50% 0;
-  }
-
+  ::view-transition-old(root),
   ::view-transition-new(root) {
-    animation: page-rise 0.45s var(--ease-in-out) both;
-  }
-}
-
-@keyframes page-sink {
-  to {
-    transform: translateY(-4%) scale(0.96);
-    filter: brightness(0.45);
-  }
-}
-
-@keyframes page-rise {
-  from {
-    clip-path: inset(100% 0 0 0);
-    transform: translateY(8%);
-  }
-
-  to {
-    clip-path: inset(0);
-    transform: none;
+    animation-duration: 0.22s;
+    animation-timing-function: ease;
   }
 }
 
@@ -463,206 +423,6 @@ svg {
 }
 
 /* ==========================================================================
-   Rolling labels (src/components/ui/RollText.astro)
-   Each letter carries a copy of itself below it (a text-shadow); on hover the
-   letters slide up in sequence so the copies take their place. Each word is
-   its own one-line mask, so labels wrap between words like normal text and
-   the copies stay hidden.
-   ========================================================================== */
-
-.roll {
-  display: inline-block;
-  max-width: 100%;
-}
-
-.roll__word {
-  display: inline-flex;
-  overflow: hidden;
-  /* Room for accents and descenders inside the mask. */
-  padding-block: 0.2em;
-  margin-block: -0.2em;
-  line-height: 1.2;
-}
-
-.roll__piece {
-  display: inline-block;
-  /* A full mask's height below (1.6em), so not even the accents of capitals (Ü, Ê) show. */
-  text-shadow: 0 1.6em currentColor;
-}
-
-/* The glyph comes from the attribute, so the label text appears only once in the DOM. */
-.roll__piece::before {
-  content: attr(data-char);
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .roll__piece {
-    transition: translate 0.6s var(--ease-out);
-  }
-
-  :is(a, button):is(:hover, :focus-visible) .roll__piece {
-    translate: 0 -1.6em;
-  }
-}
-
-/* Staggered 16 ms apart across the whole label. */
-.roll__piece[data-i='1'] {
-  transition-delay: 0.016s;
-}
-
-.roll__piece[data-i='2'] {
-  transition-delay: 0.032s;
-}
-
-.roll__piece[data-i='3'] {
-  transition-delay: 0.048s;
-}
-
-.roll__piece[data-i='4'] {
-  transition-delay: 0.064s;
-}
-
-.roll__piece[data-i='5'] {
-  transition-delay: 0.08s;
-}
-
-.roll__piece[data-i='6'] {
-  transition-delay: 0.096s;
-}
-
-.roll__piece[data-i='7'] {
-  transition-delay: 0.112s;
-}
-
-.roll__piece[data-i='8'] {
-  transition-delay: 0.128s;
-}
-
-.roll__piece[data-i='9'] {
-  transition-delay: 0.144s;
-}
-
-.roll__piece[data-i='10'] {
-  transition-delay: 0.16s;
-}
-
-.roll__piece[data-i='11'] {
-  transition-delay: 0.176s;
-}
-
-.roll__piece[data-i='12'] {
-  transition-delay: 0.192s;
-}
-
-.roll__piece[data-i='13'] {
-  transition-delay: 0.208s;
-}
-
-.roll__piece[data-i='14'] {
-  transition-delay: 0.224s;
-}
-
-.roll__piece[data-i='15'] {
-  transition-delay: 0.24s;
-}
-
-.roll__piece[data-i='16'] {
-  transition-delay: 0.256s;
-}
-
-.roll__piece[data-i='17'] {
-  transition-delay: 0.272s;
-}
-
-.roll__piece[data-i='18'] {
-  transition-delay: 0.288s;
-}
-
-.roll__piece[data-i='19'] {
-  transition-delay: 0.304s;
-}
-
-.roll__piece[data-i='20'] {
-  transition-delay: 0.32s;
-}
-
-.roll__piece[data-i='21'] {
-  transition-delay: 0.336s;
-}
-
-.roll__piece[data-i='22'] {
-  transition-delay: 0.352s;
-}
-
-.roll__piece[data-i='23'] {
-  transition-delay: 0.368s;
-}
-
-.roll__piece[data-i='24'] {
-  transition-delay: 0.384s;
-}
-
-.roll__piece[data-i='25'] {
-  transition-delay: 0.4s;
-}
-
-.roll__piece[data-i='26'] {
-  transition-delay: 0.416s;
-}
-
-.roll__piece[data-i='27'] {
-  transition-delay: 0.432s;
-}
-
-.roll__piece[data-i='28'] {
-  transition-delay: 0.448s;
-}
-
-.roll__piece[data-i='29'] {
-  transition-delay: 0.464s;
-}
-
-.roll__piece[data-i='30'] {
-  transition-delay: 0.48s;
-}
-
-.roll__piece[data-i='31'] {
-  transition-delay: 0.496s;
-}
-
-.roll__piece[data-i='32'] {
-  transition-delay: 0.512s;
-}
-
-.roll__piece[data-i='33'] {
-  transition-delay: 0.528s;
-}
-
-.roll__piece[data-i='34'] {
-  transition-delay: 0.544s;
-}
-
-.roll__piece[data-i='35'] {
-  transition-delay: 0.56s;
-}
-
-.roll__piece[data-i='36'] {
-  transition-delay: 0.576s;
-}
-
-.roll__piece[data-i='37'] {
-  transition-delay: 0.592s;
-}
-
-.roll__piece[data-i='38'] {
-  transition-delay: 0.608s;
-}
-
-.roll__piece[data-i='39'] {
-  transition-delay: 0.624s;
-}
-
-/* ==========================================================================
    Scrolling
    ========================================================================== */
 
@@ -670,28 +430,6 @@ svg {
 html:has(dialog[open]),
 html:has(.site-menu:popover-open) {
   overflow: clip;
-}
-
-/* ==========================================================================
-   Rising lines (src/scripts/motion/text.ts)
-   Paragraphs marked data-lines are split into lines as they enter view; each
-   line rises from its own mask, then the paragraph is restored.
-   ========================================================================== */
-
-.line {
-  display: block;
-  overflow: hidden;
-  /* Room for descenders inside the mask; the margin preserves spacing. */
-  padding-bottom: 0.12em;
-  margin-bottom: -0.12em;
-}
-
-.line__inner {
-  display: block;
-}
-
-[data-lines='pending'] {
-  visibility: hidden;
 }
 
 /* ==========================================================================
@@ -737,86 +475,10 @@ html:has(.site-menu:popover-open) {
 
 /* ==========================================================================
    Motion
-   Content below the fold rises in once as it enters the viewport.
-   `data-reveal="pending"` is only ever set by script, and never with reduced
-   motion, so content is always visible without JS.
+   Content is shown as it is: nothing fades or slides in on scroll. Motion is
+   kept for the hero's entrance and for answers to what people do (opening a
+   question, switching the theme, the menu).
    ========================================================================== */
-
-[data-reveal] {
-  transition:
-    opacity var(--duration) var(--ease-out) var(--reveal-delay, 0s),
-    transform var(--duration) var(--ease-out) var(--reveal-delay, 0s);
-}
-
-[data-reveal='pending'] {
-  opacity: 0;
-  transform: translateY(1.25rem);
-}
-
-/* Entered while scrolling up: show immediately (src/scripts/motion/reveal.ts). */
-[data-reveal='instant'],
-[data-reveal='instant'] *,
-[data-reveal='instant']::before,
-[data-reveal='instant'] *::before {
-  transition: none !important;
-}
-
-/* Split headings (src/components/ui/SplitText.astro): each word rises from its own mask; the script
-   staggers them via the Web Animations API. */
-.split__word {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-  /* Room inside the mask for accents, descenders and glyphs that overhang the tracking; negative
-     margins keep the layout unchanged. */
-  padding: 0.12em 0.08em 0.22em;
-  margin: -0.12em -0.08em -0.22em;
-}
-
-.split__inner {
-  display: inline-block;
-}
-
-/* A word wider than its line wraps inside its mask instead of overflowing. */
-.split__word,
-.split__inner {
-  max-width: 100%;
-}
-
-[data-split='pending'] .split__inner {
-  transform: translateY(110%);
-}
-
-/* Scroll-highlighted headings: words brighten as the reader scrolls past. */
-[data-highlight='active'] .split__word {
-  transition: color 0.45s var(--ease-out);
-}
-
-[data-highlight='active'] .split__word:not([data-lit]) {
-  color: var(--color-dim);
-}
-
-/* Hairline rules that draw in when their block is revealed. */
-.rule {
-  position: relative;
-}
-
-.rule::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  height: 1px;
-  background: var(--rule-color, var(--color-line));
-  transform-origin: var(--start);
-  transition: transform 1.4s var(--ease-out) var(--reveal-delay, 0s);
-}
-
-[data-reveal='pending'].rule::before,
-[data-reveal='pending'] .rule::before {
-  transform: scaleX(0);
-}
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -834,7 +496,7 @@ html:has(.site-menu:popover-open) {
 /* ==========================================================================
    Right-to-left languages (Arabic, Sorani, Persian)
    Layout uses logical properties, so it mirrors automatically. What remains:
-   the animation origin side, no letter-spacing for Arabic script (its letters
+   the transform origin side, no letter-spacing for Arabic script (its letters
    join), and taller line-height for its marks above and below the letters.
    ========================================================================== */
 
@@ -865,39 +527,34 @@ html:has(.site-menu:popover-open) {
   line-height: 1.3 !important;
 }
 
-/* Newsreader has no Arabic script: headings there are in the text face, a little heavier. */
-:root:is([lang='ar'], [lang='ckb'], [lang='fa']) {
-  --font-display: var(--font-sans);
-}
-
+/* Arabic script: headings in Vazirmatn, a little heavier than the Latin ones. */
 :root:is([lang='ar'], [lang='ckb'], [lang='fa']) :is(h1, h2) {
-  font-weight: 500;
+  font-weight: 600;
 }
 
 /* ==========================================================================
    Accessibility preferences
    ========================================================================== */
 
-/* "Increase contrast" (macOS, iOS, Windows): darker secondary text and lines, and
-   scroll-highlighted headings start fully visible. */
+/* "Increase contrast" (macOS, iOS, Windows): darker secondary text and lines. */
 @media (prefers-contrast: more) {
   :root {
-    --color-ink-soft: #1f1f1f;
-    --color-muted: #3d3d3d;
-    --color-line: #8f8f8f;
-    --color-line-strong: #5c5c5c;
-    --color-underline: #5c5c5c;
+    --color-ink-soft: #1d2a31;
+    --color-muted: #34434a;
+    --color-line: #7f8d93;
+    --color-line-strong: #56656c;
+    --color-underline: #56656c;
     --color-dim: var(--color-ink);
   }
 }
 
 @media (prefers-contrast: more) {
   :root[data-theme='dark'] {
-    --color-ink-soft: #e6e6e6;
-    --color-muted: #cccccc;
-    --color-line: #737373;
-    --color-line-strong: #999999;
-    --color-underline: #999999;
+    --color-ink-soft: #e3e9eb;
+    --color-muted: #c6d0d4;
+    --color-line: #6f7f86;
+    --color-line-strong: #93a2a8;
+    --color-underline: #93a2a8;
     --color-dim: var(--color-ink);
   }
 }
@@ -905,7 +562,6 @@ html:has(.site-menu:popover-open) {
 /* Forced colors (Windows High Contrast): the system replaces backgrounds, so marks drawn with a
    background color are redrawn in the system text color. Filled buttons get a visible outline. */
 @media (forced-colors: active) {
-  .rule::before,
   .reading-progress span,
   .menu-button__dot {
     forced-color-adjust: none;

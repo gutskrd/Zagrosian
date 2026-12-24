@@ -127,17 +127,22 @@ by `scripts/icons.mjs`.
 
 ## Color
 
-The palette is black and white, and so is the logo. Colour comes from what is real: the
-photographs, Hevalo's own screens and icon, and the robin on the wordmark, in the warm browns and
-orange of its drawing. The wax seal, on the book's social images, is the one red thing. The site's
-own interface takes none of those colours.
+The logo is black and white. The site's palette is taken from Hevalo's own screens, so the company
+and its product read as one:
 
-The one accent is late sunlight (`--color-sun` and `--sun` in `global.css`), taken from photographs
-of Hevalo's kilims. It appears in three places:
+| Token (`global.css`) | Light     | Dark      | Use                                             |
+| -------------------- | --------- | --------- | ----------------------------------------------- |
+| `--color-paper`      | `#ffffff` | `#151c1f` | The page                                        |
+| `--color-surface`    | `#eef2f3` | `#1c2529` | Hevalo's band, quiet fills                      |
+| `--color-ink`        | `#17242b` | `#eef2f3` | Text and headings (15.9:1 and 15.3:1)           |
+| `--color-ink-soft`   | `#3d4b52` | `#c3cdd1` | Lead paragraphs                                 |
+| `--color-muted`      | `#5b6970` | `#8d9aa0` | Small print and labels (at least 5.6:1)         |
+| `--color-accent`     | `#00863b` | `#3fcf73` | Hevalo's green: focus and the odd highlight     |
+| `--color-button`     | `#00863b` | `#00863b` | The one solid button per view, white text 4.7:1 |
 
-- behind the book;
-- on the footer wordmark;
-- in the sun over the footer's mountains, whose golds are matched to it.
+The rest of the colour is what is real: the photographs, Hevalo's screens and icon, and the robin
+on the wordmark, in the warm browns and orange of its drawing. The wax seal, on the book's social
+images, is the one red thing.
 
 ## Hevalo icon
 
@@ -147,19 +152,12 @@ or recolour it.
 
 ## Fonts
 
-Two families, both under the OFL and self-hosted:
+Three families, all under the OFL and self-hosted from Fontsource, unmodified:
 
-- **Newsreader** sets every heading and every Kurdish phrase: a variable serif with optical sizes,
-  so it is finer at display sizes and sturdier small. Fontsource's Latin and Latin Extended files,
-  unmodified. Arabic, Sorani and Persian have no Newsreader, so their headings are in Vazirmatn.
-- **Inter** (Latin) and **Vazirmatn** (Arabic, Sorani and Persian), variable fonts, set everything
-  else. Small labels are Inter in spaced capitals; there is no monospace.
+- **Hanken Grotesk** (variable, weights 100 to 900) sets the interface, the text and the
+  headings, in Latin and Latin Extended. Headings are 560 to 600 with tight tracking; text is 400.
+  There are no spaced capitals and no monospace.
+- **Vazirmatn** sets Arabic, Sorani and Persian, with headings at 600.
+- **Newsreader**, a serif with optical sizes, sets the Kurdish phrases only: the book's title, the
+  proverb, Hevalo's motto and the thanks in the footer.
 - The wordmark is not set in a font: its letters are outlines, kept in `scripts/logo.mjs`.
-- **Turkish and Kurmanji glyphs:** Inter's Latin file lacks Ğ ğ İ Ş ş. They come from a subset,
-  `src/assets/fonts/inter-latin-extra-opsz.woff2`:
-
-```sh
-pyftsubset node_modules/@fontsource-variable/inter/files/inter-latin-ext-opsz-normal.woff2 \
-  --unicodes=U+011E,U+011F,U+0130,U+015E,U+015F --layout-features='*' --flavor=woff2 \
-  --output-file=src/assets/fonts/inter-latin-extra-opsz.woff2
-```

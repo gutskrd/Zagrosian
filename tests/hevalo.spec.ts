@@ -1,30 +1,20 @@
 /**
- * The homepage shows Hevalo as it is: its first question can be answered on the page (a wrong
- * choice is marked and the question stays open; the right one shows the answer and the way into
- * Hevalo), and its real screens stand in phones in the hero, in the page's language where there
+ * The homepage shows Hevalo as it is: its section leads to the app and to its book, in the page's
+ * language, and its real screens stand in phones in the hero, in the page's language where there
  * are screens in it (English otherwise), described in the page's language. The homepage's
  * photographs are described for screen readers, and credited once, in its footer, with their
  * photographers, licence and originals; other pages have no photographs and no credits.
  */
 import { expect, test } from '@playwright/test';
-import { settled } from './support';
 
-test('Hevalo’s first question can be answered on the page', async ({ page }) => {
-  await settled(page.context());
+test('Hevalo’s section leads to the app and to its book', async ({ page }) => {
   await page.goto('/');
-  const question = page.locator('[data-question]');
-  const result = question.locator('[data-question-result]');
-  await expect(result).toBeHidden();
+  const section = page.locator('#hevalo');
+  await expect(section.getByRole('link', { name: 'Visit hevalo.app' })).toHaveAttribute('href', 'https://hevalo.app');
+  await expect(section.getByRole('link', { name: 'Read Hevalo’s book, free' })).toHaveAttribute('href', '/book');
 
-  await question.getByRole('button', { name: 'sister' }).click();
-  await expect(question.getByRole('button', { name: 'sister' })).toHaveAttribute('data-state', 'wrong');
-  await expect(result).toBeHidden();
-
-  await question.getByRole('button', { name: 'friend' }).click();
-  await expect(question.getByRole('button', { name: 'friend' })).toHaveAttribute('data-state', 'right');
-  await expect(result).toBeVisible();
-  await expect(result).toBeFocused();
-  await expect(result.getByRole('link', { name: 'Continue' })).toHaveAttribute('href', 'https://hevalo.app/start');
+  await page.goto('/nl');
+  await expect(page.locator('#hevalo a[href="/nl/book"]')).toHaveCount(1);
 });
 
 test('Hevalo’s screens are in the page’s language', async ({ page }) => {

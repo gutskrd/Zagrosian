@@ -24,12 +24,11 @@ for (const { name, viewport } of screens) {
           const failures: string[] = [];
           for (const path of [...pagesIn(code), `${prefix(code)}/no-such-page`]) {
             await page.goto(path, { waitUntil: 'networkidle' });
-            // Render every section as a reader would see it: revealed sections in their final
-            // position, and `content-visibility` sections (global.css) actually rendered.
-            // Unrendered, axe finds no background behind their text and assumes white.
+            // Render every section as a reader would see it: `content-visibility` sections
+            // (global.css) actually rendered. Unrendered, axe finds no background behind their
+            // text and assumes white.
             await page.addStyleTag({ content: '* { content-visibility: visible !important; }' });
             await page.evaluate(async () => {
-              for (const element of document.querySelectorAll<HTMLElement>('[data-reveal]')) element.dataset.reveal = 'done';
               await document.fonts.ready;
               await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
             });

@@ -158,8 +158,8 @@ test.describe('footer', () => {
     await expect(page.locator('footer .wordmark__robin')).toHaveCount(0);
     // The footer's name is the letters alone, in their own box: no room above them for the bird.
     const letters = page.locator('[data-footer-mark] svg.site-footer__letters');
-    await expect(letters).toHaveCount(2);
-    for (const picture of await letters.all()) await expect(picture).toHaveAttribute('viewBox', '0 0 10087 1000');
+    await expect(letters).toHaveCount(1);
+    await expect(letters).toHaveAttribute('viewBox', '0 0 10087 1000');
   });
 });
 
@@ -175,7 +175,7 @@ test.describe('footer landscape', () => {
     await expect(breath).toHaveCSS('animation-play-state', 'paused');
     await expect(meadow).toHaveCSS('animation-play-state', /^paused/);
 
-    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await page.locator('[data-footer-mark]').scrollIntoViewIfNeeded();
     await expect(horse).toHaveCSS('animation-play-state', 'running');
     await expect(breath).toHaveCSS('animation-play-state', 'running');
     await expect(meadow).toHaveCSS('animation-play-state', /^running/);

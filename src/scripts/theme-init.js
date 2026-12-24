@@ -33,7 +33,7 @@
       var waits = [];
       var fonts = document.fonts;
       if (fonts) {
-        waits.push(fonts.load('400 1em "Inter Variable"'), fonts.load('400 1em "Newsreader Variable"'));
+        waits.push(fonts.load('560 1em "Hanken Grotesk Variable"'));
         if (root.dir === 'rtl') waits.push(fonts.load('600 1em "Vazirmatn Variable"', '\u0627'));
       }
       var settled = waits.map(function (wait) {

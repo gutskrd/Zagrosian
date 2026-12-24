@@ -101,19 +101,6 @@ export const en = {
       { title: 'Kurdish legends', text: 'Kawa the blacksmith, Şahmaran, Mem û Zîn: the old stories, with the hard words explained.' },
     ],
     platformsLabel: 'iOS and Android',
-    /**
-     * Hevalo's first question, live on the homepage (Hevalo.astro), in Hevalo's own words and
-     * translations (hevalo.app). `choices` are the three answers in Hevalo's order; the second is
-     * right. `label` sits above the card.
-     */
-    question: {
-      label: 'Try it now',
-      prompt: 'What does it mean?',
-      choices: ['home', 'friend', 'sister'],
-      right: 'Right!',
-      answer: 'It’s where Hevalo gets his name: “hevalo!” is how you call out to a friend.',
-      next: 'Continue',
-    },
     /** Alt text for the three Hevalo screens in the hero's phones (src/assets/hevalo/screens). */
     screens: {
       path: 'Hevalo’s learning path: chapter one, “Hello”, with its lessons as wax seals and a treasure chest along the way.',
@@ -146,8 +133,7 @@ export const en = {
    * `privacyLink`, {security} uses `contact.security.link`).
    */
   faq: {
-    eyebrow: 'FAQ',
-    title: 'Good questions.',
+    title: 'Questions and answers',
     privacyLink: 'privacy policy',
     /** After the questions; {contact} becomes the email link. */
     more: 'Still have a question? Email us at {contact}.',
@@ -209,7 +195,6 @@ export const en = {
     vat: 'VAT',
   },
   legal: {
-    eyebrow: 'Legal',
     updated: 'Last updated',
     contents: 'On this page',
     /** Shown on translated legal pages only. */
@@ -237,7 +222,6 @@ export const en = {
       'Hevalo’s illustrated Kurmanji course book, with Hamo, Xezo and Hevalo and English beside every line. Read it here page by page, or download the free PDF.',
     /** Alt text for the social image (public/og/book.jpg). */
     shareAlt: 'Rêya Kurmancî, Hevalo’s book, open at its first pages',
-    eyebrow: 'Free book',
     /**
      * Below the Kurmanji title: its meaning and whose book it is. In Kurmanji only "Pirtûka
      * Hevalo".

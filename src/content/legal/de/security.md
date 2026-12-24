@@ -1,6 +1,5 @@
 ---
 title: Sicherheit
-eyebrow: Verantwortungsvolle Offenlegung
 description: So melden Sie eine Schwachstelle auf zagrosian.com, in Hevalo oder in anderen Diensten von Zagrosian.
 updated: 2026-12-15
 ---

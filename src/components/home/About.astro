@@ -1,44 +1,43 @@
 ---
 /**
  * Who we are: the statement, how the company works and where it is, beside two ordinary days in
- * the Zagros (a tree below Oshtorankuh, the village of Palangan); then the Kurdish proverb the
- * company lives by, with its translation.
+ * the Zagros (a tree below Oshtorankuh, the village of Palangan), with the Kurdish proverb about a
+ * tree and its roots set under the tree.
  */
 import { Picture } from 'astro:assets';
-import { i18n } from '../../i18n';
+import { i18n, punctuation } from '../../i18n';
 import { photos } from '../../lib/photos';
 import { hevalo, kurdish } from '../../site';
 
-const { t } = i18n(Astro.url);
+const { t, locale } = i18n(Astro.url);
+const { comma } = punctuation(locale);
 ---
 
 <section id="about" class="about section" aria-labelledby="about-title">
-  <div class="container">
-    <p class="eyebrow">{t.about.eyebrow}</p>
+  <div class="container about__grid">
+    <div class="about__body">
+      <h2 id="about-title" class="about__statement">
+        {t.about.mission}
+      </h2>
+      <p class="about__text">{t.about.approach}</p>
 
-    <div class="about__grid">
-      <div class="about__body">
-        <h2 id="about-title" class="about__statement">
-          {t.about.mission}
-        </h2>
-        <p class="about__text">{t.about.approach}</p>
+      <dl class="about__facts">
+        <div>
+          <dt>{t.about.headquartersLabel}</dt>
+          <dd>{t.about.headquarters}</dd>
+        </div>
+        <div>
+          <dt>{t.about.productsLabel}</dt>
+          <dd>
+            <a href={hevalo.url} lang="en" dir="ltr">
+              {hevalo.name}
+            </a>
+          </dd>
+        </div>
+      </dl>
+    </div>
 
-        <dl class="about__facts">
-          <div>
-            <dt>{t.about.headquartersLabel}</dt>
-            <dd>{t.about.headquarters}</dd>
-          </div>
-          <div>
-            <dt>{t.about.productsLabel}</dt>
-            <dd>
-              <a href={hevalo.url} lang="en" dir="ltr">
-                {hevalo.name}
-              </a>
-            </dd>
-          </div>
-        </dl>
-      </div>
-
+    <div class="about__media">
       <div class="about__photos">
         <div class="about__photo about__photo--tree">
           <Picture
@@ -63,47 +62,56 @@ const { t } = i18n(Astro.url);
           />
         </div>
       </div>
-    </div>
 
-    <figure class="about__proverb">
-      <blockquote lang="ku" dir="ltr">
-        <p>{kurdish.proverb}</p>
-      </blockquote>
-      <figcaption>
-        {t.hevalo.proverb && <span class="about__translation">{t.hevalo.proverb}</span>}
-        <span class="about__source">
-          <span lang="ku">{kurdish.proverbSource}</span>
-          {t.hevalo.proverbSource && <span> · {t.hevalo.proverbSource}</span>}
-        </span>
-      </figcaption>
-    </figure>
+      <figure class="about__proverb">
+        <blockquote class="kurdish" lang="ku" dir="ltr">
+          <p>{kurdish.proverb}</p>
+        </blockquote>
+        <figcaption>
+          {t.hevalo.proverb && <span class="about__translation">{t.hevalo.proverb}</span>}
+          <span class="about__source">
+            <span lang="ku">{kurdish.proverbSource}</span>
+            {t.hevalo.proverbSource && `${comma} ${t.hevalo.proverbSource}`}
+          </span>
+        </figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
 <style>
   .about__grid {
     display: grid;
-    gap: clamp(3rem, 2rem + 4vw, 5rem);
-    margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+    gap: clamp(3.5rem, 2.5rem + 4vw, 5rem);
   }
 
   @media (min-width: 64rem) {
     .about__grid {
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-      align-items: end;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 2rem;
+      align-items: start;
+    }
+
+    .about__body {
+      grid-column: 1 / span 6;
+      position: sticky;
+      top: calc(var(--header-height) + 3rem);
+    }
+
+    .about__media {
+      grid-column: 8 / -1;
     }
   }
 
   .about__statement {
-    max-width: 18ch;
+    max-width: 16ch;
     font-size: var(--text-h2);
-    line-height: 1.06;
-    letter-spacing: -0.015em;
+    line-height: 1.04;
   }
 
   .about__text {
     max-width: 34rem;
-    margin-top: clamp(1.75rem, 1.25rem + 2vw, 3rem);
+    margin-top: clamp(1.75rem, 1.25rem + 2vw, 2.5rem);
     font-size: var(--text-lead);
     line-height: 1.55;
     color: var(--color-ink-soft);
@@ -112,10 +120,8 @@ const { t } = i18n(Astro.url);
   .about__facts {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.25rem clamp(2rem, 1rem + 4vw, 4rem);
-    margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--color-line);
+    gap: 1rem clamp(2rem, 1rem + 4vw, 3.5rem);
+    margin: clamp(2rem, 1.5rem + 2vw, 2.75rem) 0 0;
   }
 
   .about__facts dt {
@@ -124,8 +130,22 @@ const { t } = i18n(Astro.url);
   }
 
   .about__facts dd {
-    margin: 0.25rem 0 0;
+    margin: 0.125rem 0 0;
     font-size: var(--text-sm);
+    font-weight: 500;
+  }
+
+  .about__facts a {
+    display: inline-block;
+    padding-block: 0.15rem;
+    min-height: 1.5rem;
+    color: inherit;
+    text-decoration-color: var(--color-underline);
+    text-underline-offset: 0.22em;
+  }
+
+  .about__facts a:hover {
+    text-decoration-color: currentColor;
   }
 
   /* --- Two photographs, the smaller laid over the larger's lower corner ---
@@ -138,7 +158,7 @@ const { t } = i18n(Astro.url);
 
   .about__photo {
     overflow: hidden;
-    border-radius: clamp(1rem, 0.5rem + 1.5vw, 1.75rem);
+    border-radius: clamp(1rem, 0.5rem + 1.5vw, 1.5rem);
     outline: 1px solid rgb(0 0 0 / 0.06);
     outline-offset: -1px;
     background: var(--color-surface);
@@ -179,49 +199,43 @@ const { t } = i18n(Astro.url);
     object-position: 0% 50%;
   }
 
-  .about__facts a {
-    display: inline-block;
-    padding-block: 0.15rem;
-    min-height: 1.5rem;
-    color: inherit;
-    text-underline-offset: 0.2em;
-  }
-
-  /* --- The proverb --- */
+  /* --- The proverb, under the tree --- */
   .about__proverb {
-    max-width: 52rem;
-    margin: clamp(5rem, 3.5rem + 6vw, 9rem) auto 0;
-    text-align: center;
+    margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+    padding-inline-start: 28%;
   }
 
   .about__proverb blockquote {
     margin: 0;
-    font-family: var(--font-kurdish);
-    font-size: clamp(2rem, 1.2rem + 3.2vw, 3.75rem);
-    line-height: 1.12;
-    letter-spacing: -0.015em;
+    font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.25rem);
+    line-height: 1.18;
+    letter-spacing: -0.01em;
     text-wrap: balance;
+  }
+
+  /* Kurmanji is LTR but aligns with the page's start side. */
+  :global(:root[dir='rtl']) .about__proverb blockquote {
+    text-align: right;
   }
 
   .about__proverb figcaption {
     display: grid;
-    gap: 0.75rem;
-    margin-top: 1.75rem;
+    gap: 0.5rem;
+    margin-top: 1rem;
   }
 
   .about__translation {
-    font-size: var(--text-lead);
     color: var(--color-ink-soft);
   }
 
   .about__source {
     font-size: var(--text-xs);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
     color: var(--color-muted);
   }
 
-  :global(:root:is([lang='ar'], [lang='ckb'], [lang='fa'])) .about__source {
-    letter-spacing: 0;
+  @media (max-width: 39.99rem) {
+    .about__proverb {
+      padding-inline-start: 0;
+    }
   }
 </style>

@@ -1,7 +1,7 @@
 ---
 /**
- * Arrows are SVG rather than text glyphs: Inter's Latin subset doesn't include them, and a fallback
- * glyph would sit off the baseline.
+ * Arrows are SVG rather than text glyphs, so they sit on the baseline in every typeface. On links
+ * they carry information (up-right: the link leaves the site), never decoration.
  */
 export type ArrowDirection = 'right' | 'left' | 'up' | 'up-right' | 'down';
 

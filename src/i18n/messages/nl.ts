@@ -85,14 +85,6 @@ export const nl: Messages = {
       { title: 'Koerdische legenden', text: 'Kawa de smid, Şahmaran, Mem û Zîn: de oude verhalen, met uitleg bij de moeilijke woorden.' },
     ],
     platformsLabel: 'iOS en Android',
-    question: {
-      label: 'Probeer het nu',
-      prompt: 'Wat betekent het?',
-      choices: ['thuis', 'vriend', 'zus'],
-      right: 'Goed zo!',
-      answer: 'Daar komt de naam Hevalo vandaan: met ‘hevalo!’ roep je een vriend.',
-      next: 'Verder',
-    },
     screens: {
       path: 'Het leerpad in Hevalo: hoofdstuk één, ‘Hallo’, met de lessen als lakzegels en onderweg een schatkist.',
       garden:
@@ -113,8 +105,7 @@ export const nl: Messages = {
     productsLabel: 'Producten',
   },
   faq: {
-    eyebrow: 'FAQ',
-    title: 'Goede vragen.',
+    title: 'Vragen en antwoorden',
     privacyLink: 'privacyverklaring',
     more: 'Nog vragen? Mail ons op {contact}.',
     items: [
@@ -177,7 +168,6 @@ export const nl: Messages = {
     vat: 'Btw-id',
   },
   legal: {
-    eyebrow: 'Juridisch',
     updated: 'Laatst bijgewerkt',
     contents: 'Op deze pagina',
     translationNotice: 'Dit is een vertaling. Bij verschillen met de Engelse versie geldt de Engelse versie.',
@@ -193,7 +183,6 @@ export const nl: Messages = {
     metaDescription:
       'Het geïllustreerde lesboek Kurmancî van Hevalo, met Hamo, Xezo en Hevalo en naast elke regel het Nederlands. Lees het hier pagina voor pagina of download de gratis pdf.',
     shareAlt: 'Rêya Kurmancî, het boek van Hevalo, opengeslagen bij de eerste pagina’s',
-    eyebrow: 'Gratis boek',
     subtitle: 'De weg van het Kurmancî · Het boek van Hevalo',
     lead: 'Een lesboek Kurmancî met naast elke regel het Nederlands. Leer met Hamo, Xezo en Hevalo, van het eerste hallo tot verhalen en liedjes. Lees het hier pagina voor pagina, of download het om te printen en te bewaren.',
     startReading: 'Begin met lezen',

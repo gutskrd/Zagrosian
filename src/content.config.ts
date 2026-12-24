@@ -11,8 +11,6 @@ const legal = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    /** Eyebrow above the title; defaults to the localized "Legal". */
-    eyebrow: z.string().optional(),
     /** Last material change to the English source. */
     updated: z.coerce.date(),
   }),

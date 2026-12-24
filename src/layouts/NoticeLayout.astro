@@ -7,26 +7,24 @@ import BaseLayout from './BaseLayout.astro';
 interface Props {
   /** Short page name, used in the document title. */
   title: string;
-  eyebrow: string;
   heading: string;
   description: string;
 }
 
-const { title, eyebrow, heading, description } = Astro.props;
+const { title, heading, description } = Astro.props;
 const { t, localize } = i18n(Astro.url);
 ---
 
 <BaseLayout title={`${title} — ${site.name}`} description={description} noindex>
   <section class="notice" aria-labelledby="notice-title">
     <div class="container">
-      <p class="eyebrow">{eyebrow}</p>
       <h1 id="notice-title" class="notice__title">
         {heading}
       </h1>
       <div class="notice__body lead">
         <slot />
       </div>
-      <Cta class="notice__back" href={localize('/')} variant="outline" arrow="left" label={t.notFound.back} />
+      <Cta class="notice__back" href={localize('/')} variant="outline" label={t.notFound.back} />
     </div>
   </section>
 </BaseLayout>

@@ -9,7 +9,7 @@
 import { type Page, expect, test } from '@playwright/test';
 import { locales, prefix, settled } from './support';
 
-const paper = { light: 'rgb(255, 255, 255)', dark: 'rgb(10, 10, 10)' };
+const paper = { light: 'rgb(255, 255, 255)', dark: 'rgb(21, 28, 31)' };
 
 test.describe('without the Popover API', () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });

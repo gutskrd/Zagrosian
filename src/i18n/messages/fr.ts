@@ -89,14 +89,6 @@ export const fr: Messages = {
       },
     ],
     platformsLabel: 'iOS et Android',
-    question: {
-      label: 'Essayez tout de suite',
-      prompt: 'Qu’est-ce que ça veut dire ?',
-      choices: ['maison', 'ami', 'sœur'],
-      right: 'Exact !',
-      answer: 'C’est de là que vient le nom de Hevalo : « hevalo ! », c’est ainsi qu’on interpelle un ami.',
-      next: 'Continuer',
-    },
     screens: {
       path: 'Le parcours d’apprentissage de Hevalo : le chapitre un, « Salut », avec ses leçons en sceaux de cire et un coffre au trésor en chemin.',
       garden:
@@ -117,8 +109,7 @@ export const fr: Messages = {
     productsLabel: 'Produits',
   },
   faq: {
-    eyebrow: 'FAQ',
-    title: 'Les bonnes questions.',
+    title: 'Questions et réponses',
     privacyLink: 'politique de confidentialité',
     more: 'Une autre question ? Écrivez-nous à {contact}.',
     items: [
@@ -180,7 +171,6 @@ export const fr: Messages = {
     vat: 'TVA',
   },
   legal: {
-    eyebrow: 'Informations légales',
     updated: 'Dernière mise à jour',
     contents: 'Sur cette page',
     translationNotice: 'Ceci est une traduction. En cas de divergence avec la version anglaise, c’est la version anglaise qui prévaut.',
@@ -196,7 +186,6 @@ export const fr: Messages = {
     metaDescription:
       'Le manuel de kurmandji illustré de Hevalo, avec Hamo, Xezo et Hevalo, et le français en regard de chaque ligne. À lire ici page par page, ou en PDF gratuit.',
     shareAlt: 'Rêya Kurmancî, le livre de Hevalo, ouvert sur ses premières pages',
-    eyebrow: 'Livre gratuit',
     subtitle: 'La route du kurmancî · Le livre de Hevalo',
     lead: 'Un manuel en kurmandji, avec le français en regard de chaque ligne. Apprenez avec Hamo, Xezo et Hevalo, du premier bonjour jusqu’aux contes et aux chansons. Lisez-le ici page par page, ou téléchargez-le pour l’imprimer et le garder.',
     startReading: 'Commencer la lecture',

@@ -2,7 +2,7 @@
 /**
  * Menu button: two dots next to a label, no chrome.
  *
- * - Hover: the dots swap sides and the label rolls with them.
+ * - Hover: the dots swap sides.
  * - Open: the dots stretch into an X. The menu (SiteMenu.astro) has its own close button in the
  *   same position, showing the X, which receives focus on open. Closing morphs the X back into
  *   dots.
@@ -11,7 +11,6 @@
  * remains the accessible name.
  */
 import { i18n } from '../../i18n';
-import RollText from '../ui/RollText.astro';
 
 interface Props {
   /** `open` in the header, `close` inside the menu. */
@@ -20,6 +19,7 @@ interface Props {
 
 const { action = 'open' } = Astro.props;
 const { t } = i18n(Astro.url);
+const label = action === 'close' ? t.common.close : t.common.menu;
 ---
 
 <button
@@ -30,8 +30,9 @@ const { t } = i18n(Astro.url);
   aria-controls="site-menu"
   autofocus={action === 'close'}
 >
-  <span class="menu-button__label">
-    <RollText text={action === 'close' ? t.common.close : t.common.menu} />
+  <span class="visually-hidden">{label}</span>
+  <span class="menu-button__label" aria-hidden="true">
+    {label}
   </span>
   <span class="menu-button__icon" aria-hidden="true">
     <span class="menu-button__dot"></span>
@@ -162,9 +163,9 @@ const { t } = i18n(Astro.url);
     }
   }
 
-  /* Narrow phones: dots only. */
+  /* Narrow phones: dots only; the hidden copy of the label is still read out. */
   @media (max-width: 29.99rem) {
-    .menu-button__label :global(.roll__track) {
+    .menu-button__label {
       display: none;
     }
 

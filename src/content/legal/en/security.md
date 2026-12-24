@@ -1,6 +1,5 @@
 ---
 title: Security
-eyebrow: Responsible disclosure
 description: How to report a security vulnerability in zagrosian.com, Hevalo or other Zagrosian services.
 updated: 2026-12-15
 ---

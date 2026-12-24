@@ -1,6 +1,5 @@
 ---
 title: ئاسایش
-eyebrow: ئاشکراکردنی بەرپرسیارانە
 description: چۆن کەلێنێکی ئاسایش لە zagrosian.com یان Hevalo یان خزمەتگوزارییەکانی تری Zagrosian ڕابگەیەنن.
 updated: 2026-12-15
 ---

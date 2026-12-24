@@ -1,6 +1,5 @@
 ---
 title: الأمان
-eyebrow: الإفصاح المسؤول
 description: كيفية الإبلاغ عن ثغرة أمنية في zagrosian.com أو Hevalo أو أي خدمة أخرى من خدمات Zagrosian.
 updated: 2026-12-15
 ---

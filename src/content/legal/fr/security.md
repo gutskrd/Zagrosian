@@ -1,6 +1,5 @@
 ---
 title: Sécurité
-eyebrow: Divulgation responsable
 description: Comment signaler une vulnérabilité dans zagrosian.com, Hevalo ou d’autres services de Zagrosian.
 updated: 2026-12-15
 ---

@@ -1,6 +1,5 @@
 ---
 title: Beveiliging
-eyebrow: Kwetsbaarheden melden
 description: Hoe je een kwetsbaarheid in zagrosian.com, Hevalo of een andere dienst van Zagrosian meldt.
 updated: 2026-12-15
 ---

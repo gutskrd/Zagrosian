@@ -6,12 +6,9 @@
 // First: installs the Popover API fallback for older browsers before anything uses a popover.
 import './utils/popover';
 
-import { initQuestion } from './hevalo/question';
 import { initLanguageMenu, initLanguageSuggestion } from './language';
 import { initLegalTools, initTableOfContents } from './legal';
 import { initMotion } from './motion';
-import { initReveal } from './motion/reveal';
-import { initText } from './motion/text';
 import { initDeepLink, initHeader, initMenu, initSectionNav } from './navigation';
 import { initRegistration } from './registration';
 import { site } from '../site';
@@ -24,7 +21,6 @@ initRegistration();
 initHeader();
 initDeepLink();
 initMenu();
-initReveal();
 initTableOfContents();
 initSectionNav();
 initCopyButtons();
@@ -34,9 +30,7 @@ initTheme();
 initLanguageMenu();
 initLanguageSuggestion();
 initMotion();
-initText();
 initSound();
-initQuestion();
 
 // A hello for whoever opens the developer tools.
 console.info(

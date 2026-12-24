@@ -33,19 +33,20 @@ styles are set through the CSSOM (`element.style`). Trusted Types are enforced w
 
 ## Motion
 
-[`motion/index.ts`](../src/scripts/motion/index.ts) is a small, dependency-free runtime. These rules
-apply throughout:
+Motion is kept for one entrance (the hero) and for answers to what the visitor does: opening the
+menu or an answer, turning a page, switching the theme. Nothing fades or slides in as it scrolls
+into view. These rules apply throughout:
 
 - Only `transform`, `opacity` and color animate, so work stays on the compositor. The one
   exception is a book leaf, which changes its stacking order once, while it stands on edge.
-- One-off entrances use the Web Animations API.
-- All scroll-linked effects share one `requestAnimationFrame` loop. Every effect reads layout
-  first, then writes, and runs only while its element is near the viewport.
+- [`motion/index.ts`](../src/scripts/motion/index.ts) is a small, dependency-free runtime for the
+  legal pages' reading progress and contents tracker. Its effects share one
+  `requestAnimationFrame` loop: every effect reads layout first, then writes, and runs only while
+  its element is near the viewport.
 - Where CSS scroll-driven animations are supported (`animation-timeline`), the CSS version runs
   instead of the script. These are written as longhand properties, because the minifier would
   otherwise fold the timeline into the `animation` shorthand, which browsers reject.
-- Entrances play only for content entering from below. Content reached by scrolling up, or after a
-  deep link, is shown as is.
+- Moving between pages is a short cross-fade (a same-site view transition).
 - Nothing changes size while scrolling, so the page never shifts under the reader. On mobile,
   layout uses `svh` and `clientHeight` rather than the dynamic toolbar height.
 - With `prefers-reduced-motion`, nothing moves. Without JavaScript, everything is visible and
@@ -56,9 +57,8 @@ apply throughout:
 The homepage is mostly still: the motion is what the page needs to read well, not a show.
 
 - **Hero** ([`Hero.astro`](../src/components/home/Hero.astro))
-  - The headline and lead come up once (Web Animations), then Hevalo's three phones, the front
-    one first. The entrance waits for the fonts (see `theme-init.js` above) and is skipped after
-    a same-site view transition.
+  - The headline and lead come up once (a CSS animation), then Hevalo's three phones, the front
+    one first. The entrance waits for the fonts (see `theme-init.js` above).
   - The phones are flat CSS frames ([`Phone.astro`](../src/components/ui/Phone.astro)) around
     Hevalo's real screens: the learning path, the garden and the games, in the page's language
     where there are screens in it and in English otherwise (see
@@ -66,11 +66,9 @@ The homepage is mostly still: the motion is what the page needs to read well, no
   - They stand in front of a photograph and step out of it at its foot. The layout is set by the
     phones' widths alone (custom properties on `.hero__stage`): a phone is 2.1 times as tall as
     it is wide, and a negative margin pulls the row up by 62% of the front phone's height.
-- **Hevalo's question** ([`hevalo/question.ts`](../src/scripts/hevalo/question.ts))
-  - Hevalo's first question ("What does _heval_ mean?") can be answered on the page. A wrong
-    choice is marked and disabled; the right one shows the answer and the way into Hevalo, and
-    moves focus to it.
-  - Without JavaScript the answer is simply shown.
+- **Hevalo** ([`Hevalo.astro`](../src/components/home/Hevalo.astro)) is a band of its own: the
+  name and icon, what it is with the way in and its book, three facts, what's inside, and its
+  motto.
 - **Photographs** ([`src/lib/photos.ts`](../src/lib/photos.ts)) are served as AVIF and WebP at
   the widths each layout needs (`astro:assets`). Their credits are one line in the homepage's
   footer (`photoCredits` on `BaseLayout`).
@@ -115,8 +113,8 @@ The homepage is mostly still: the motion is what the page needs to read well, no
     stay put, as far-off things do. The meadow moves at the pace of the horse's stride, so its
     hooves don't slide. The horse steps through its 45 frames, and its breath with it, once per
     stride.
-  - The layers rise into place on the wordmark's scroll timeline. Everything pauses while the footer
-    is off screen, and stands still with reduced motion. Hidden in forced colors and print.
+  - Everything pauses while the footer is off screen, and stands still with reduced motion.
+    Hidden in forced colors and print.
 
 ## Browser support
 
@@ -141,10 +139,12 @@ and Chrome 91+. Neither needs syntax lowering, but several features need a fallb
 ## Performance
 
 - Fonts are self-hosted:
-  - Inter is preloaded on every page, Newsreader (headings, a variable font with optical sizes) on
-    Latin pages and Vazirmatn on Arabic-script ones.
-  - The extra glyphs for Turkish and Kurmanji (Ğ ğ İ Ş ş) load only on pages that use them.
-  - Newsreader swaps in over Times New Roman sized to its metrics, so headings don't move.
+  - Hanken Grotesk (Latin) is preloaded on every page, and Vazirmatn on Arabic-script ones.
+    Newsreader, for the Kurdish phrases, is not preloaded: they sit below the fold.
+  - The Latin Extended glyphs (Turkish and Kurmanji's Ğ ğ İ Ş ş among them) load only on pages
+    that use them.
+  - Each swaps in over a system font sized to its metrics (Arial for Hanken Grotesk, Times New
+    Roman for Newsreader), so text doesn't move.
 - The hero's photograph and front phone load first (`fetchpriority="high"`); the other images are
   lazy. Photographs and Hevalo's screens are served as AVIF and WebP at the widths each layout
   needs, book pages as WebP in two sizes. Fingerprinted assets are cached for a year.
@@ -160,8 +160,6 @@ and Chrome 91+. Neither needs syntax lowering, but several features need a fallb
   - forced colors.
 - Menus and the book reader are fully keyboard operable. Menu targets are at least 44 px, and
   every target is at least 24 px.
-- Split headings keep their full text as the accessible name. Decorative copies used for effects
-  are hidden from assistive technology.
 - Kurdish phrases are marked `lang="ku"`. RTL pages mirror through logical properties.
 
 ## Search and machine-readable output
@@ -178,5 +176,4 @@ and Chrome 91+. Neither needs syntax lowering, but several features need a fallb
   `lastmod`. `robots.txt` allows all crawlers, AI assistants included.
 - **One address per page:** the Worker redirects `/de/`, `/privacy.html` and the like to the
   canonical address with a permanent 301, in one hop together with the HTTPS and www redirects.
-- **Clean text:** crawlers that read raw HTML see each text exactly once. Rolling labels draw their
-  letters from `data-char` attributes rather than repeating the label.
+- **Clean text:** crawlers that read raw HTML see each text exactly once.

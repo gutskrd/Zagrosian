@@ -9,9 +9,8 @@
  * Each layer is a seamless tile, drawn twice side by side and slid left by a tile forever, the
  * nearer ranges faster and the meadow at the pace of the horse's stride. The ranges and the clouds
  * are pictures, one for each theme; the meadow and the horse (a grid of silhouettes) are shapes
- * used as masks over colours set here, and everything moves on the compositor. The layers rise into
- * place as the footer scrolls in. It all stops while the footer is off screen, and stands still
- * with reduced motion.
+ * used as masks over colours set here, and everything moves on the compositor. It all stops while
+ * the footer is off screen, and stands still with reduced motion.
  */
 import '../../assets/landscape/landscape.css';
 
@@ -86,11 +85,11 @@ const layers = ['clouds', 'range-1', 'range-2', 'range-3', 'range-4', 'sea', 'ra
   }
 
   :global(:root[data-theme='dark']) .landscape {
-    /* Night: a full moon over the snow, the sky deep blue, lighter toward the mountains; the horse
-       pale against them. */
-    --sky-top: #090a0f;
-    --sky-low: #181b25;
-    --mist: #0c0c10;
+    /* Night: a full moon over the snow, the sky deep blue-grey, lighter toward the mountains, and
+       mist the colour of the page; the horse pale against them. */
+    --sky-top: #0a0e11;
+    --sky-low: #1b2328;
+    --mist: #151c1f;
     --moon-core: #f3ede2;
     --moon-glow: rgb(208 212 240 / 0.3);
     --moon-halo: rgb(150 156 210 / 0.12);
@@ -142,43 +141,9 @@ const layers = ['clouds', 'range-1', 'range-2', 'range-3', 'range-4', 'sea', 'ra
     background-repeat: repeat-x;
   }
 
-  /* Far to near, the layers rise further as the footer scrolls in. */
-  .landscape__drift--clouds {
-    --rise: calc(8 * var(--unit));
-  }
-
-  .landscape__drift--range-1 {
-    --rise: calc(16 * var(--unit));
-  }
-
-  .landscape__drift--range-2 {
-    --rise: calc(22 * var(--unit));
-  }
-
-  .landscape__drift--range-3 {
-    --rise: calc(30 * var(--unit));
-  }
-
-  .landscape__drift--range-4 {
-    --rise: calc(38 * var(--unit));
-  }
-
-  .landscape__drift--sea {
-    --rise: calc(43 * var(--unit));
-  }
-
-  .landscape__drift--range-5 {
-    --rise: calc(48 * var(--unit));
-  }
-
-  .landscape__drift--range-6 {
-    --rise: calc(58 * var(--unit));
-  }
-
   /* The meadow, the deepest of the tones, fading from its edge into the mist behind the letters. */
   .landscape__drift--meadow {
     --grass: #232b2f;
-    --rise: calc(68 * var(--unit));
   }
 
   :global(:root[data-theme='dark']) .landscape__drift--meadow {
@@ -206,7 +171,6 @@ const layers = ['clouds', 'range-1', 'range-2', 'range-3', 'range-4', 'sea', 'ra
     width: calc(var(--horse-width) * var(--unit));
     height: calc(var(--horse-height) * var(--unit));
     overflow: hidden;
-    --rise: calc(68 * var(--unit));
   }
 
   /* Its breath, puffing from its nostrils once a stride: a grid of frames like the gallop's, in a
@@ -217,7 +181,6 @@ const layers = ['clouds', 'range-1', 'range-2', 'range-3', 'range-4', 'sea', 'ra
     width: calc(var(--breath-width) * var(--unit));
     height: calc(var(--breath-height) * var(--unit));
     overflow: hidden;
-    --rise: calc(68 * var(--unit));
   }
 
   .landscape__gallop,
@@ -254,40 +217,6 @@ const layers = ['clouds', 'range-1', 'range-2', 'range-3', 'range-4', 'sea', 'ra
   @keyframes landscape-drift {
     to {
       transform: translateX(-50%);
-    }
-  }
-
-  /* As the footer scrolls in, the layers rise into place, the nearer ones from further down, on the
-     wordmark's timeline (Footer.astro). */
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      /* Longhand properties, so the minifier can't fold the timeline into the `animation`
-         shorthand (which browsers reject). */
-      .landscape :is(.landscape__drift, .landscape__horse, .landscape__breath) {
-        animation-name: landscape-drift, landscape-rise;
-        animation-timing-function: linear, cubic-bezier(0.33, 1, 0.68, 1);
-        animation-iteration-count: infinite, 1;
-        animation-fill-mode: none, both;
-        animation-timeline: auto, --wordmark;
-        animation-range:
-          normal,
-          entry 0% entry 100%;
-      }
-
-      .landscape :is(.landscape__horse, .landscape__breath) {
-        animation-name: none, landscape-rise;
-      }
-
-      /* Off screen only the drift stops; the rise follows the scroll. */
-      :global(:root:not([data-footer-visible])) .landscape :is(.landscape__drift, .landscape__horse, .landscape__breath) {
-        animation-play-state: paused, running;
-      }
-    }
-  }
-
-  @keyframes landscape-rise {
-    from {
-      translate: 0 var(--rise, 0);
     }
   }
 
