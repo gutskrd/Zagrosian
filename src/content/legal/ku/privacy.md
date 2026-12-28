@@ -29,7 +29,7 @@ Ev polîtîka tenê zagrosian.com digire nav xwe. Hevalo xwedî polîtîkaya xwe
 
 Dema ku hûn rûpelekê vedikin, geroka we bi awayekî otomatîk agahiyên teknîkî yên ku ji bo pêşkêşkirina wê pêwîst in dişîne: navnîşana IP ya we, dîrok û dema daxwazê, rûpela ku hatiye xwestin, geroka we û pergala xebitandinê ya we, û heke hebe, rûpela ku hûn jê hatine.
 
-Pêşkêşkarê me yê mêvandariyê, Cloudflare, van agahiyan bi kar tîne da ku malperê pêşkêş bike, wê berdest bihêle û ji êrîş û bikaranîna xerab biparêze, bo nimûne bi parzûnkirina trafîka zirardar. Em bi xwe qeydên rajekaran (server logs) naparêzin. Di hesabê me yê li Cloudflare de em dikarin statîstîkên giştî bibînin, wekî hejmara daxwazan û welatên ku ew jê tên, ku nasnameya we eşkere nakin.
+Pêşkêşkarê me yê mêvandariyê, Cloudflare, van agahiyan bi kar tîne da ku malperê pêşkêş bike, wê berdest bihêle û ji êrîş û bikaranîna xerab biparêze, bo nimûne bi parzûnkirina trafîka zirardar. Em bi xwe qeydên rajekaran (server logs) naparêzin. Di hesabê me yê li Cloudflare de em dikarin statîstîkên giştî bibînin, wekî hejmara daxwazan û welatên ku ew jê tên, ku nasnameya we eşkere nakin. Heke geroka we nikaribe bigihîje malperê, dibe ku ew têkçûnê ji Cloudflare re ragihîne, da ku çewtî bên dîtin û sererastkirin.
 
 Her tiştê li ser zagrosian.com, fontên wê jî tê de, ji zagrosian.com bi xwe tê: tu rûpel tiştekî ji pargîdaniyeke din bar nake.
 
@@ -37,7 +37,7 @@ Her tiştê li ser zagrosian.com, fontên wê jî tê de, ji zagrosian.com bi xw
 
 ### Dema ku hûn e-nameyê ji me re dişînin
 
-Heke hûn ji yek ji navnîşanên me re binivîsin, em navnîşana e-nameya we, navê we heke hûn wî bidin, peyama we û her tiştê din ê ku hûn lê zêde bikin pêvajo dikin. Em vê tenê bi kar tînin da ku peyama we bixwînin, bersiva wê bidin û li pey wê biçin.
+Heke hûn ji yek ji navnîşanên me re binivîsin, em navnîşana e-nameya we, navê we heke hûn wî bidin, peyama we û her tiştê din ê ku hûn lê zêde bikin pêvajo dikin. Em vê tenê bi kar tînin da ku peyama we bixwînin, bersiva wê bidin û li pey wê biçin. Hûn ne mecbûr in ku daneyên kesane bidin me, lê heke rêyek ji bo gihîştina we tune be, em nikarin bersivê bidin.
 
 **Bingeha hiqûqî:** berjewendiya me ya rewa di bersivdana pirsan de (xala 6(1)(f) ya GDPRê) an jî, heke peyama we li ser girêdana peymanekê bi me re be, avêtina gavan li ser daxwaza we berî girêdana wê (xala 6(1)(b) ya GDPRê).
 
@@ -72,6 +72,8 @@ Heke hûn temayeke ronî an tarî an zimanekî hilbijêrin, deng vekin an bigiri
 
 Dibe ku Cloudflare kukiyeke bi teqezî pêwîst, wekî `__cf_bm` an `cf_clearance`, deyne, dema ku divê ew mirovan ji trafîka otomatîk cuda bike an piştî ku hûn kontroleke ewlehiyê temam dikin. Temenê van kukiyan kurt e, ew tenê ji bo parastina malperê tên bikaranîn û ji bo şopandina we li ser malperên din nayên bikaranîn. Ji ber ku ew ji bo ewlehiyê bi teqezî pêwîst in, ji bo wan razîbûna we ne hewce ye.
 
+Ji ber ku em mêvanan naşopînin û daneyên wan nafiroşin, malper bi heman awayî dixebite, çi geroka we sînyalek wekî Do Not Track an Global Privacy Control bişîne çi neşîne.
+
 ## Em daneyan bi kê re parve dikin
 
 Em daneyên kesane nafiroşin û bi kirê nadin. Em wan tenê bi pêşkêşkarên xizmetê re parve dikin ku di xebitandina malperê û birêvebirina e-nameyan de alîkariya me dikin, û tenê bi qasî ku ew hewce dikin:
@@ -105,6 +107,8 @@ Li gorî GDPRê mafê we heye ku hûn:
 - daneyên xwe bi formateke veguhêzbar werbigirin, li cihê ku ev derbasdar be.
 
 Ji bo bikaranîna yek ji van mafan, e-nameyekê ji [privacy@zagrosian.com](mailto:privacy@zagrosian.com) re bişînin. Em ê di nav mehekê de bersiv bidin. Dibe ku em berî ku li ser daxwazekê tevbigerin, ji we bixwazin ku hûn nasnameya xwe piştrast bikin.
+
+Li ku derê bijîn jî, hûn li ba me xwediyê van mafan in. Heke hûn difikirin ku me daneyên we şaş bi kar anîne, hûn dikarin gilîyekê ji heman navnîşanê re bişînin: em ê di nav çend rojan de piştrast bikin ku me ew wergirtiye, lê bikolin û encamê ji we re ragihînin.
 
 Her wiha mafê we heye ku hûn gilîyekê pêşkêşî dezgeheke parastina daneyan bikin. Li Holendayê ev dezgeh [Autoriteit Persoonsgegevens](https://www.autoriteitpersoonsgegevens.nl/) e. Hûn dikarin bi dezgeha wî welatê Yekîtiya Ewropayê yê ku hûn lê dijîn an dixebitin re jî têkilî daynin. Em ê kêfxweş bibin heke hûn pêşî derfetê bidin me ku em fikara we çareser bikin.
 

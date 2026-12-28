@@ -101,6 +101,14 @@ CSS:
   the widths each layout needs (`astro:assets`). Their credits are one line in the homepage's
   footer (`photoCredits` on `BaseLayout`).
 
+### Company details
+
+[`CompanyPage.astro`](../src/views/CompanyPage.astro) (`/company`, in every language) has the facts
+a business must keep at hand, in the HTML, so they don't depend on JavaScript as the footer's line
+does, and credits the work by others, whose licence texts are in `/licences.txt`
+([`credits.ts`](../src/lib/credits.ts)). Every footer links to it. It stays out of search like the
+footer's line: `noindex` in its markup and headers, and not in the sitemap or the Markdown versions.
+
 ### Interactive pieces
 
 - **Sound** ([`sound/`](../src/scripts/sound/))

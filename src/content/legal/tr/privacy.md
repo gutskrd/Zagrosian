@@ -29,7 +29,7 @@ Bu politika yalnızca zagrosian.com için geçerlidir. Hevalo’nun kendi gizlil
 
 Bir sayfayı açtığınızda tarayıcınız, sayfanın sunulması için gereken teknik bilgileri otomatik olarak gönderir: IP adresiniz, isteğin tarihi ve saati, istenen sayfa, tarayıcınız ve işletim sisteminiz ve varsa sizi yönlendiren sayfa.
 
-Barındırma sağlayıcımız Cloudflare bu bilgileri web sitesini sunmak, erişime açık tutmak ve saldırılardan ve kötüye kullanımdan korumak (örneğin kötü amaçlı trafiği filtrelemek) için kullanır. Sunucu kayıtlarını kendimiz tutmayız. Cloudflare hesabımızda, istek sayısı ve isteklerin geldiği ülkeler gibi, kimliğinizi belirlemeye imkân vermeyen toplu istatistikleri görebiliriz.
+Barındırma sağlayıcımız Cloudflare bu bilgileri web sitesini sunmak, erişime açık tutmak ve saldırılardan ve kötüye kullanımdan korumak (örneğin kötü amaçlı trafiği filtrelemek) için kullanır. Sunucu kayıtlarını kendimiz tutmayız. Cloudflare hesabımızda, istek sayısı ve isteklerin geldiği ülkeler gibi, kimliğinizi belirlemeye imkân vermeyen toplu istatistikleri görebiliriz. Tarayıcınız web sitesine ulaşamazsa, arızaların bulunup giderilebilmesi için hatayı Cloudflare’e bildirebilir.
 
 zagrosian.com’daki her şey, yazı tipleri dâhil, zagrosian.com’un kendisinden gelir: hiçbir sayfa başka bir şirketten bir şey yüklemez.
 
@@ -37,7 +37,7 @@ zagrosian.com’daki her şey, yazı tipleri dâhil, zagrosian.com’un kendisin
 
 ### Bize e-posta gönderdiğinizde
 
-Adreslerimizden herhangi birine e-posta gönderirseniz e-posta adresinizi, belirttiyseniz adınızı, mesajınızı ve eklemeyi seçtiğiniz diğer her şeyi işleriz. Bunları yalnızca mesajınızı okumak, yanıtlamak ve takip etmek için kullanırız.
+Adreslerimizden herhangi birine e-posta gönderirseniz e-posta adresinizi, belirttiyseniz adınızı, mesajınızı ve eklemeyi seçtiğiniz diğer her şeyi işleriz. Bunları yalnızca mesajınızı okumak, yanıtlamak ve takip etmek için kullanırız. Bize kişisel veri vermek zorunda değilsiniz, ancak size ulaşabileceğimiz bir bilgi olmadan yanıt veremeyiz.
 
 **Hukuki dayanak:** taleplere yanıt vermeye yönelik meşru menfaatimiz (GDPR madde 6/1-f) veya mesajınız bizimle bir sözleşme yapılmasıyla ilgiliyse, sözleşme öncesinde sizin talebiniz üzerine gerekli adımların atılması (GDPR madde 6/1-b).
 
@@ -72,6 +72,8 @@ Açık veya koyu bir tema ya da bir dil seçerseniz, sesi açar ya da kapatırsa
 
 Cloudflare, insanları otomatik trafikten ayırt etmesi gerektiğinde veya bir güvenlik kontrolünü tamamladıktan sonra `__cf_bm` ya da `cf_clearance` gibi kesinlikle gerekli bir çerez yerleştirebilir. Bu çerezler kısa ömürlüdür, yalnızca web sitesini korumak için kullanılır ve sizi başka web sitelerinde izlemek için kullanılmaz. Güvenlik açısından kesinlikle gerekli olduklarından onayınızı gerektirmezler.
 
+Ziyaretçileri izlemediğimiz ve verilerini satmadığımız için, tarayıcınız Do Not Track veya Global Privacy Control gibi bir sinyal gönderse de göndermese de web sitesi aynı şekilde çalışır.
+
 ## Verileri kimlerle paylaşıyoruz
 
 Kişisel verileri satmayız veya kiralamayız. Bunları yalnızca web sitesini işletmemize ve e-postalarımızı yönetmemize yardımcı olan hizmet sağlayıcılarla ve yalnızca ihtiyaç duydukları ölçüde paylaşırız:
@@ -105,6 +107,8 @@ GDPR kapsamında şu haklara sahipsiniz:
 - uygulanabildiği durumlarda verilerinizi taşınabilir bir biçimde alma.
 
 Bu haklardan herhangi birini kullanmak için [privacy@zagrosian.com](mailto:privacy@zagrosian.com) adresine yazın. Bir ay içinde yanıt veririz. Bir talep üzerine işlem yapmadan önce kimliğinizi doğrulamanızı isteyebiliriz.
+
+Nerede yaşarsanız yaşayın, bize karşı bu haklara sahipsiniz. Verilerinizi hatalı işlediğimizi düşünüyorsanız aynı adrese şikâyet gönderebilirsiniz: birkaç gün içinde aldığımızı teyit eder, konuyu inceler ve sonucu size bildiririz.
 
 Ayrıca bir veri koruma makamına şikâyette bulunma hakkınız vardır. Hollanda’da bu makam [Autoriteit Persoonsgegevens](https://www.autoriteitpersoonsgegevens.nl/)’tir. Yaşadığınız veya çalıştığınız AB ülkesindeki makama da başvurabilirsiniz. Yine de önce bize yazıp sorunu çözmemize fırsat verirseniz seviniriz.
 

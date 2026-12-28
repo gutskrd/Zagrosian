@@ -87,4 +87,12 @@ also served at `public/<key>.txt`. Google doesn't support IndexNow and relies on
 
 Dependabot ([`dependabot.yml`](../.github/dependabot.yml)) groups updates into one monthly pull
 request for npm and one for GitHub Actions. It skips TypeScript major versions until `astro check`
-supports them.
+supports them, and waits a week before it proposes a new version.
+
+- **No install scripts** ([`.npmrc`](../.npmrc)): packages can't run code of their own while they
+  install. If one ever needs to, allow it by hand and say why here.
+- **Weekly audit** ([`audit.yml`](../.github/workflows/audit.yml)): checks every package against the
+  published advisories and the registry's signatures. GitHub emails the owner when it fails.
+- **Overrides** (`overrides` in `package.json`): `css-select`, `css-what` and `domutils` are held at
+  versions without known vulnerabilities until `svgo`, which Astro brings along and this site
+  doesn't use, asks for them itself. Remove them then.

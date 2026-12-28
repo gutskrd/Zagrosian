@@ -29,7 +29,7 @@ This policy covers zagrosian.com only. Hevalo has its own privacy policy, at [he
 
 When you open a page, your browser automatically sends technical information needed to deliver it: your IP address, the date and time of the request, the page requested, your browser and operating system, and the page that referred you, if any.
 
-Our hosting provider, Cloudflare, uses this information to deliver the website, keep it available and protect it from attacks and abuse, for example by filtering malicious traffic. We do not keep server logs ourselves. In our Cloudflare account we can see aggregated statistics, such as the number of requests and the countries they come from, which do not identify you.
+Our hosting provider, Cloudflare, uses this information to deliver the website, keep it available and protect it from attacks and abuse, for example by filtering malicious traffic. We do not keep server logs ourselves. In our Cloudflare account we can see aggregated statistics, such as the number of requests and the countries they come from, which do not identify you. If your browser cannot reach the website, it may report the failure to Cloudflare, so that faults can be found and fixed.
 
 Everything on zagrosian.com, its fonts included, comes from zagrosian.com itself: no page loads anything from another company.
 
@@ -37,7 +37,7 @@ Everything on zagrosian.com, its fonts included, comes from zagrosian.com itself
 
 ### When you email us
 
-If you email any of our addresses, we process your email address, your name if you provide it, your message and anything else you choose to include. We use this only to read and answer your message and to follow up on it.
+If you email any of our addresses, we process your email address, your name if you provide it, your message and anything else you choose to include. We use this only to read and answer your message and to follow up on it. You do not have to give us any personal data, but without a way to reach you we cannot reply.
 
 **Legal basis:** our legitimate interest in responding to enquiries (Article 6(1)(f) GDPR) or, if your message is about entering into an agreement with us, taking steps at your request before doing so (Article 6(1)(b) GDPR).
 
@@ -72,6 +72,8 @@ If you choose a light or dark theme or a language, turn sound on or off, or clos
 
 Cloudflare may set a strictly necessary cookie, such as `__cf_bm` or `cf_clearance`, when it needs to tell people apart from automated traffic or after you complete a security check. These cookies are short-lived, are used only to protect the website, and are not used to follow you across other websites. Because they are strictly necessary for security, they do not require your consent.
 
+Because we do not track visitors or sell their data, the website works the same whether or not your browser sends a signal such as Do Not Track or Global Privacy Control.
+
 ## Who we share data with
 
 We do not sell or rent personal data. We share it only with service providers that help us run the website and handle email, and only as far as they need it:
@@ -105,6 +107,8 @@ Under the GDPR you have the right to:
 - receive your data in a portable format, where this applies.
 
 To exercise any of these rights, email [privacy@zagrosian.com](mailto:privacy@zagrosian.com). We will respond within one month. We may ask you to confirm your identity before we act on a request.
+
+You have these rights with us wherever you live. If you think we have handled your data wrongly, you can send a complaint to the same address: we will confirm within a few days that we have received it, look into it and tell you the outcome.
 
 You also have the right to lodge a complaint with a data protection authority. In the Netherlands this is the [Autoriteit Persoonsgegevens](https://www.autoriteitpersoonsgegevens.nl/). You can also contact the authority in the EU country where you live or work. We would appreciate the chance to address your concern first.
 

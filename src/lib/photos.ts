@@ -26,7 +26,7 @@ export const photos = {
   /** Rabana (left) and Merquly (right), on Mount Piramagrun near Sulaymaniyah: behind Hevalo's phones. */
   rabana: {
     image: rabana,
-    author: 'Osama Shukir Muhammed Amin',
+    author: 'Osama Shukir Muhammed Amin FRCP(Glasg)',
     ...ccBySa4,
     source:
       'https://commons.wikimedia.org/wiki/File:The_sites_of_Rabana_(left_mountain)_and_Merquli_(right_mountain),_where_the_Parthian_rock-reliefs_of_Rabana_and_Merquli,_respectively,_were_carved._Near_Qarachatan_village,_Sulaymaniyah,_Iraqi_Kurdistan.jpg',

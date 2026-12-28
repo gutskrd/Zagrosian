@@ -84,6 +84,7 @@ export function navigation(locale: Locale) {
     home: link(t.nav.home, '/'),
     sections: (['hevalo', 'about', 'faq', 'contact'] as const).map((key): SectionLink => ({ key, ...link(t.nav[key], `/#${key}`) })),
     legal: legalSlugs.map((slug) => link(t.nav[slug], `/${slug}`)),
+    company: link(t.nav.company, '/company'),
   };
 }
 

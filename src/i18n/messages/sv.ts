@@ -33,6 +33,7 @@ export const sv: Messages = {
     privacy: 'Integritetspolicy',
     terms: 'Villkor',
     security: 'Säkerhet',
+    company: 'Företagsuppgifter',
   },
   theme: {
     legend: 'Tema',
@@ -99,7 +100,7 @@ export const sv: Messages = {
       },
       dictionary: {
         title: 'Ett gratis lexikon',
-        text: 'Alla ord på kurmanji på ett ställe, med deras former på sorani och arabiska. Inget konto behövs.',
+        text: 'Ord på kurmanji på ett ställe, med deras former på sorani och arabiska. Inget konto behövs.',
       },
     },
     letter: 'Hej, min vän! Hur mår du?',
@@ -142,7 +143,7 @@ export const sv: Messages = {
       {
         question: 'Vad är Hevalo?',
         answer:
-          'En plats där man lär sig kurdiska tillsammans med andra: korta lektioner, ordspel mot dina vänner, brev med brevduva, en trädgård som växer när du lär dig och kurdiska legender att läsa. Det är gratis att lära sig, på {hevalo}.',
+          'En plats där man lär sig kurdiska tillsammans med andra: korta lektioner, ordspel mot dina vänner, brev med brevduva, en trädgård som växer när du lär dig och kurdiska legender att läsa. Det är gratis att lära sig, på {hevalo}. Det erbjuds inte i alla länder än: i bland annat Storbritannien och Brasilien går det tills vidare inte att registrera sig.',
       },
       {
         question: 'Vilka kurdiska dialekter lär Hevalo ut?',
@@ -187,6 +188,25 @@ export const sv: Messages = {
     thanks: 'Tack. Ordagrant: må ert hem blomstra.',
     kvk: 'KvK',
     vat: 'Momsreg.nr',
+  },
+  company: {
+    title: 'Företagsuppgifter',
+    description: 'Vem som står bakom zagrosian.com och Hevalo, hur du når oss och vems verk vi använder.',
+    name: 'Namn',
+    tradeNames: 'Handelsnamn',
+    form: 'Företagsform',
+    formValue: 'Enskild firma enligt nederländsk rätt (eenmanszaak)',
+    address: 'Adress',
+    register: 'Handelsregister',
+    registerValue: 'Nederländska handelskammaren (KvK), nummer {kvk}',
+    phone: 'Telefon',
+    email: 'E-post',
+    others: 'Andras verk',
+    othersText: 'En del av det du ser här är gjort av andra. För det gäller deras egna licenser:',
+    photos: 'Fotografierna på startsidan, förminskade och beskurna:',
+    terrain: 'Bergens form längst ner på sidan, efter höjddata från U.S. Geological Survey.',
+    fonts: 'Typsnitten {fonts}, under SIL Open Font License.',
+    licences: 'Fullständiga licenstexter',
   },
   legal: {
     updated: 'Senast uppdaterad',

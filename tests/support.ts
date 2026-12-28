@@ -15,7 +15,10 @@ export const pagesIn = (code: string) => [
   `${prefix(code)}/security`,
 ];
 
-/** Every page in every locale. */
+/** The company details page, per locale: linked from every footer, but kept out of search. */
+export const companyPages = locales.map(({ code }) => `${prefix(code)}/company`);
+
+/** Every page in every locale that search engines may index. */
 export const pages = locales.flatMap(({ code }) => pagesIn(code));
 
 /** A nonexistent page per locale (renders the 404 page). */

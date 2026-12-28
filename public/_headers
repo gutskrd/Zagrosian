@@ -55,6 +55,22 @@
   Content-Security-Policy: sandbox; default-src 'none'
   X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
 
+# The company details page has them too, in the HTML, for whoever reads without
+# JavaScript: shown to visitors, kept out of search.
+/company
+  X-Robots-Tag: noindex, noarchive, nosnippet
+
+/*/company
+  X-Robots-Tag: noindex, noarchive, nosnippet
+
+# Credits and licence texts for the fonts, photographs and terrain data.
+/licences.txt
+  ! Content-Security-Policy
+  Content-Security-Policy: sandbox; default-src 'none'; style-src 'unsafe-inline'
+  X-Robots-Tag: noindex
+  ! Content-Type
+  Content-Type: text/plain; charset=utf-8
+
 # Machine-readable versions (Markdown pages, llms.txt): noindex so search
 # results show the HTML pages, while still readable by assistants and tools.
 # Served as UTF-8 explicitly: without a charset, many HTTP clients read text/*

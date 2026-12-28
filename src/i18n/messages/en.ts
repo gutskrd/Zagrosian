@@ -37,6 +37,7 @@ export const en = {
     privacy: 'Privacy',
     terms: 'Terms',
     security: 'Security',
+    company: 'Company details',
   },
   theme: {
     legend: 'Theme',
@@ -114,7 +115,7 @@ export const en = {
       },
       dictionary: {
         title: 'A free dictionary',
-        text: 'Every Kurmanji word in one place, with its Sorani and Arabic forms. No account needed.',
+        text: 'Kurmanji words in one place, with their Sorani and Arabic forms. No account needed.',
       },
     },
     /** What the pigeon's letter says (`kurdish.letter` in src/site.ts), on the letters card. Empty in Kurmanji. */
@@ -175,7 +176,7 @@ export const en = {
       {
         question: 'What is Hevalo?',
         answer:
-          'A place to learn Kurdish with other people: short lessons, word games against your friends, letters by pigeon, a garden that grows as you learn, and Kurdish legends to read. Learning is free, at {hevalo}.',
+          'A place to learn Kurdish with other people: short lessons, word games against your friends, letters by pigeon, a garden that grows as you learn, and Kurdish legends to read. Learning is free, at {hevalo}. It isn’t offered in every country yet: in the United Kingdom and Brazil, among others, you can’t sign up for now.',
       },
       {
         question: 'Which Kurdish dialects does Hevalo teach?',
@@ -222,6 +223,26 @@ export const en = {
     /** Labels for the trade register (KvK) and VAT numbers in the footer. */
     kvk: 'KvK',
     vat: 'VAT',
+  },
+  /** The company details page: who we are, by law (/company), and the credits for work by others. */
+  company: {
+    title: 'Company details',
+    description: 'Who is behind zagrosian.com and Hevalo, how to reach us, and whose work we use.',
+    name: 'Name',
+    tradeNames: 'Trade names',
+    form: 'Legal form',
+    formValue: 'Sole proprietorship under Dutch law (eenmanszaak)',
+    address: 'Address',
+    register: 'Trade register',
+    registerValue: 'Dutch Chamber of Commerce (KvK), number {kvk}',
+    phone: 'Phone',
+    email: 'Email',
+    others: 'Work by others',
+    othersText: 'Some of what you see here is the work of others. Their own licences apply to it:',
+    photos: 'The photographs on the homepage, scaled down and cropped:',
+    terrain: 'The shape of the mountains at the foot of the page, from elevation data courtesy of the U.S. Geological Survey.',
+    fonts: 'The fonts {fonts}, under the SIL Open Font License.',
+    licences: 'Full licence texts',
   },
   legal: {
     updated: 'Last updated',

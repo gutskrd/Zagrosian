@@ -23,6 +23,8 @@ Puedes navegar por el sitio web y compartir enlaces a él con total libertad. Al
 
 El sitio web y su contenido, incluidos sus textos, diseño y gráficos y los nombres Zagrosian y Hevalo, pertenecen a Zagrosian o a sus licenciantes y están protegidos por las leyes de propiedad intelectual e industrial. Salvo en lo que permiten estas condiciones, no puedes copiarlos, modificarlos ni distribuirlos sin nuestro permiso por escrito. Puedes citar fragmentos breves indicando la fuente.
 
+Algunas partes del sitio web, como las fotografías y las tipografías, son obra de terceros y tienen sus propias licencias, indicadas en nuestro [aviso legal](/es/company). A esas partes se les aplican esas licencias, y nada en estas condiciones limita lo que permiten.
+
 ## Enlaces a otros sitios web
 
 El sitio web contiene enlaces a sitios web que no controlamos. No somos responsables de su contenido, disponibilidad ni prácticas.

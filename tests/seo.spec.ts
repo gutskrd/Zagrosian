@@ -1,8 +1,8 @@
 /**
  * Search and crawler metadata: every built page has a title, description, canonical URL, language
  * alternates, a single h1 and valid structured data; 404 pages are noindex; the sitemap lists every
- * page. The registered address, KvK number and phone appear in no page or crawlable file, yet every
- * footer still shows them to visitors.
+ * page. The registered address, KvK number and phone appear in no page or file that may be indexed,
+ * yet every footer still shows them to visitors, and the company details page (noindex) has them.
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -10,14 +10,14 @@ import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
 import sharp from 'sharp';
 import { registration } from '../src/site';
-import { locales, pages, settled } from './support';
+import { companyPages, locales, pages, settled } from './support';
 
 const dist = fileURLToPath(new URL('../dist', import.meta.url));
 const built = readdirSync(dist, { recursive: true, encoding: 'utf8' }).filter((file) => file.endsWith('.html'));
 
 test('builds every page and lists each in the sitemap', () => {
-  // Every page in every locale, plus a 404 page per locale.
-  expect(built.length).toBe(pages.length + locales.length);
+  // Every page in every locale, plus the company details and a 404 page per locale.
+  expect(built.length).toBe(pages.length + companyPages.length + locales.length);
   const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
   expect(sitemap.match(/<loc>/g)?.length).toBe(pages.length);
   // Sorani is declared both as ckb and as Kurdish in Arabic script, which Google documents.
@@ -27,11 +27,13 @@ test('builds every page and lists each in the sitemap', () => {
   );
 });
 
-test('shows registration details in every footer but keeps them out of crawlable files', async ({ page }) => {
+test('shows registration details in every footer but keeps them out of files that can be indexed', async ({ page }) => {
   const { address, kvk, phone } = registration;
   const details = [address!.street, address!.postalCode, kvk!, phone!, phone!.replace(/[^+\d]/g, '')];
-  // Not in any page, its structured data, or its Markdown/llms.txt versions.
-  const readable = readdirSync(dist, { recursive: true, encoding: 'utf8' }).filter((file) => /\.(html|md|txt|xml)$/.test(file));
+  // Not in any page that can be indexed, its structured data, or its Markdown/llms.txt versions.
+  const readable = readdirSync(dist, { recursive: true, encoding: 'utf8' }).filter(
+    (file) => /\.(html|md|txt|xml)$/.test(file) && !/(^|\/)company\.html$/.test(file),
+  );
   for (const file of readable) {
     const text = readFileSync(join(dist, file), 'utf8');
     for (const detail of details) expect(text.includes(detail), `${detail} in ${file}`).toBe(false);
@@ -108,7 +110,8 @@ test('favicon is the white Z on a black tile, the same in either color scheme', 
 for (const file of built) {
   test(`metadata: ${file}`, () => {
     const html = readFileSync(join(dist, file), 'utf8');
-    const notFound = file.includes('404');
+    // The 404 pages and the company details are for visitors, never for search.
+    const unlisted = /(^|\/)(404|company)\.html$/.test(file);
     const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
     const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
     const robots = html.match(/<meta name="robots" content="([^"]*)"/)?.[1] ?? '';
@@ -129,8 +132,8 @@ for (const file of built) {
     const image = html.match(/<meta property="og:image" content="https:\/\/zagrosian\.com(\/[^"]+)"/)?.[1] ?? '';
     expect(existsSync(join(dist, image)), `social image ${image}`).toBe(true);
 
-    if (notFound) {
-      expect(robots, 'a 404 page is never indexed').toContain('noindex');
+    if (unlisted) {
+      expect(robots, 'never indexed').toContain('noindex');
     } else {
       expect(robots).not.toContain('noindex');
       expect(html, 'the canonical address').toMatch(/<link rel="canonical" href="https:\/\/[^"]+"/);

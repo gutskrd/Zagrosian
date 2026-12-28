@@ -29,7 +29,7 @@ Esta política se aplica únicamente a zagrosian.com. Hevalo tiene su propia pol
 
 Cuando abres una página, tu navegador envía automáticamente la información técnica necesaria para mostrarla: tu dirección IP, la fecha y hora de la solicitud, la página solicitada, tu navegador y sistema operativo y, en su caso, la página desde la que llegaste.
 
-Nuestro proveedor de alojamiento, Cloudflare, utiliza esta información para ofrecer el sitio web, mantenerlo disponible y protegerlo frente a ataques y abusos, por ejemplo filtrando el tráfico malicioso. Nosotros no guardamos registros del servidor. En nuestra cuenta de Cloudflare podemos ver estadísticas agregadas, como el número de solicitudes y los países de los que proceden, que no permiten identificarte.
+Nuestro proveedor de alojamiento, Cloudflare, utiliza esta información para ofrecer el sitio web, mantenerlo disponible y protegerlo frente a ataques y abusos, por ejemplo filtrando el tráfico malicioso. Nosotros no guardamos registros del servidor. En nuestra cuenta de Cloudflare podemos ver estadísticas agregadas, como el número de solicitudes y los países de los que proceden, que no permiten identificarte. Si tu navegador no puede acceder al sitio web, es posible que informe del fallo a Cloudflare para que los errores puedan detectarse y corregirse.
 
 Todo lo que hay en zagrosian.com, incluidas las fuentes, viene de zagrosian.com: ninguna página carga nada de otra empresa.
 
@@ -37,7 +37,7 @@ Todo lo que hay en zagrosian.com, incluidas las fuentes, viene de zagrosian.com:
 
 ### Cuando nos escribes por correo electrónico
 
-Si escribes a cualquiera de nuestras direcciones, tratamos tu dirección de correo electrónico, tu nombre si nos lo facilitas, tu mensaje y cualquier otra información que decidas incluir. Lo usamos únicamente para leer tu mensaje, responderlo y hacer el seguimiento.
+Si escribes a cualquiera de nuestras direcciones, tratamos tu dirección de correo electrónico, tu nombre si nos lo facilitas, tu mensaje y cualquier otra información que decidas incluir. Lo usamos únicamente para leer tu mensaje, responderlo y hacer el seguimiento. No estás obligado a facilitarnos datos personales, pero sin una forma de contactar contigo no podremos responderte.
 
 **Base jurídica:** nuestro interés legítimo en responder a las consultas (artículo 6.1.f) del RGPD) o, si tu mensaje trata sobre la celebración de un contrato con nosotros, la aplicación a petición tuya de medidas precontractuales (artículo 6.1.b) del RGPD).
 
@@ -72,6 +72,8 @@ Si eliges un tema claro u oscuro o un idioma, activas o desactivas el sonido, o 
 
 Cloudflare puede instalar una cookie estrictamente necesaria, como `__cf_bm` o `cf_clearance`, cuando necesita distinguir a las personas del tráfico automatizado o después de que superes una comprobación de seguridad. Estas cookies son de corta duración, se usan únicamente para proteger el sitio web y no sirven para seguirte en otros sitios web. Como son estrictamente necesarias para la seguridad, no requieren tu consentimiento.
 
+Como no rastreamos a los visitantes ni vendemos sus datos, el sitio web funciona igual tanto si tu navegador envía una señal como Do Not Track o Global Privacy Control como si no.
+
 ## Con quién compartimos los datos
 
 No vendemos ni alquilamos datos personales. Solo los compartimos con proveedores de servicios que nos ayudan a gestionar el sitio web y el correo electrónico, y solo en la medida en que los necesitan:
@@ -105,6 +107,8 @@ Según el RGPD, tienes derecho a:
 - recibir tus datos en un formato portable, cuando proceda.
 
 Para ejercer cualquiera de estos derechos, escribe a [privacy@zagrosian.com](mailto:privacy@zagrosian.com). Te responderemos en el plazo de un mes. Es posible que te pidamos que confirmes tu identidad antes de atender una solicitud.
+
+Con nosotros tienes estos derechos vivas donde vivas. Si crees que no hemos tratado bien tus datos, puedes enviar una queja a la misma dirección: confirmaremos en unos días que la hemos recibido, la estudiaremos y te comunicaremos el resultado.
 
 También tienes derecho a presentar una reclamación ante una autoridad de control en materia de protección de datos. En los Países Bajos, esa autoridad es la [Autoriteit Persoonsgegevens](https://www.autoriteitpersoonsgegevens.nl/). También puedes dirigirte a la autoridad del país de la UE en el que vivas o trabajes. Aun así, te agradeceríamos que antes nos dieras la oportunidad de resolver el problema.
 

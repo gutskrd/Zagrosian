@@ -23,6 +23,8 @@ Du får gärna besöka webbplatsen och dela länkar till den. När du använder 
 
 Webbplatsen och dess innehåll, bland annat texter, design och grafik och namnen Zagrosian och Hevalo, tillhör Zagrosian eller dess licensgivare och skyddas av lagar om immateriella rättigheter. Utöver det som villkoren tillåter får du inte kopiera, ändra eller sprida dem utan vårt skriftliga tillstånd. Du får citera kortare stycken med angivande av källan.
 
+Vissa delar av webbplatsen, till exempel fotografierna och typsnitten, är gjorda av andra och har egna licenser, som anges på vår sida med [företagsuppgifter](/sv/company). För de delarna gäller de licenserna, och inget i dessa villkor begränsar det de tillåter.
+
 ## Länkar till andra webbplatser
 
 Webbplatsen länkar till webbplatser som vi inte kontrollerar. Vi ansvarar inte för deras innehåll, tillgänglighet eller arbetssätt.

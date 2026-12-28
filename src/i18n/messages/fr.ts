@@ -31,6 +31,7 @@ export const fr: Messages = {
     privacy: 'Confidentialité',
     terms: 'Conditions',
     security: 'Sécurité',
+    company: 'Mentions légales',
   },
   theme: {
     legend: 'Thème',
@@ -97,7 +98,7 @@ export const fr: Messages = {
       },
       dictionary: {
         title: 'Un dictionnaire gratuit',
-        text: 'Tous les mots du kurmandji au même endroit, avec leurs formes en sorani et en arabe. Sans compte.',
+        text: 'Des mots du kurmandji au même endroit, avec leurs formes en sorani et en arabe. Sans compte.',
       },
     },
     letter: 'Salut, l’ami ! Comment ça va ?',
@@ -140,7 +141,7 @@ export const fr: Messages = {
       {
         question: 'Qu’est-ce que Hevalo ?',
         answer:
-          'Un endroit où apprendre le kurde à plusieurs : de courtes leçons, des jeux de vocabulaire contre vos amis, des lettres par pigeon voyageur, un jardin qui pousse à mesure que vous apprenez, et des légendes kurdes à lire. L’apprentissage est gratuit, sur {hevalo}.',
+          'Un endroit où apprendre le kurde à plusieurs : de courtes leçons, des jeux de vocabulaire contre vos amis, des lettres par pigeon voyageur, un jardin qui pousse à mesure que vous apprenez, et des légendes kurdes à lire. L’apprentissage est gratuit, sur {hevalo}. Hevalo n’est pas encore proposé dans tous les pays : au Royaume-Uni et au Brésil, entre autres, il n’est pas possible de s’inscrire pour le moment.',
       },
       {
         question: 'Quels dialectes kurdes Hevalo enseigne-t-il ?',
@@ -188,6 +189,25 @@ export const fr: Messages = {
     thanks: 'Merci. Littéralement : que votre maison prospère.',
     kvk: 'KvK',
     vat: 'TVA',
+  },
+  company: {
+    title: 'Mentions légales',
+    description: 'Qui est derrière zagrosian.com et Hevalo, comment nous joindre et quelles œuvres de tiers nous utilisons.',
+    name: 'Nom',
+    tradeNames: 'Noms commerciaux',
+    form: 'Forme juridique',
+    formValue: 'Entreprise individuelle de droit néerlandais (eenmanszaak)',
+    address: 'Adresse',
+    register: 'Registre du commerce',
+    registerValue: 'Chambre de commerce néerlandaise (KvK), numéro {kvk}',
+    phone: 'Téléphone',
+    email: 'E-mail',
+    others: 'Œuvres de tiers',
+    othersText: 'Une partie de ce que vous voyez ici est l’œuvre d’autres personnes. Leurs propres licences s’y appliquent :',
+    photos: 'Les photographies de la page d’accueil, réduites et recadrées :',
+    terrain: 'Le relief des montagnes en bas de page, d’après des données d’altitude de l’U.S. Geological Survey.',
+    fonts: 'Les polices {fonts}, sous licence SIL Open Font License.',
+    licences: 'Textes complets des licences',
   },
   legal: {
     updated: 'Dernière mise à jour',

@@ -30,6 +30,7 @@ export const nl: Messages = {
     privacy: 'Privacy',
     terms: 'Voorwaarden',
     security: 'Beveiliging',
+    company: 'Bedrijfsgegevens',
   },
   theme: {
     legend: 'Thema',
@@ -96,7 +97,7 @@ export const nl: Messages = {
       },
       dictionary: {
         title: 'Een gratis woordenboek',
-        text: 'Elk Kurmancî-woord op één plek, met de vormen in het Sorani en het Arabisch. Geen account nodig.',
+        text: 'Kurmancî-woorden op één plek, met de vormen in het Sorani en het Arabisch. Geen account nodig.',
       },
     },
     letter: 'Hallo, vriend! Hoe gaat het?',
@@ -139,7 +140,7 @@ export const nl: Messages = {
       {
         question: 'Wat is Hevalo?',
         answer:
-          'Een plek om samen met anderen Koerdisch te leren: korte lessen, woordspelletjes tegen je vrienden, brieven per postduif, een tuin die groeit terwijl je leert, en Koerdische legenden om te lezen. Leren is gratis, op {hevalo}.',
+          'Een plek om samen met anderen Koerdisch te leren: korte lessen, woordspelletjes tegen je vrienden, brieven per postduif, een tuin die groeit terwijl je leert, en Koerdische legenden om te lezen. Leren is gratis, op {hevalo}. Hevalo is nog niet in elk land beschikbaar: onder meer in het Verenigd Koninkrijk en Brazilië kun je je voorlopig niet aanmelden.',
       },
       {
         question: 'Welke Koerdische dialecten leer je met Hevalo?',
@@ -188,6 +189,25 @@ export const nl: Messages = {
     thanks: 'Dank je wel. Letterlijk: moge je huis bloeien.',
     kvk: 'KvK',
     vat: 'Btw-id',
+  },
+  company: {
+    title: 'Bedrijfsgegevens',
+    description: 'Wie er achter zagrosian.com en Hevalo zit, hoe je ons bereikt en wiens werk we gebruiken.',
+    name: 'Naam',
+    tradeNames: 'Handelsnamen',
+    form: 'Rechtsvorm',
+    formValue: 'Eenmanszaak naar Nederlands recht',
+    address: 'Adres',
+    register: 'Handelsregister',
+    registerValue: 'Kamer van Koophandel (KvK), nummer {kvk}',
+    phone: 'Telefoon',
+    email: 'E-mail',
+    others: 'Werk van anderen',
+    othersText: 'Een deel van wat je hier ziet, is gemaakt door anderen. Daarvoor gelten hun eigen licenties:',
+    photos: 'De foto’s op de homepage, verkleind en bijgesneden:',
+    terrain: 'De vorm van de bergen onderaan de pagina, naar hoogtegegevens van de U.S. Geological Survey.',
+    fonts: 'De lettertypen {fonts}, onder de SIL Open Font License.',
+    licences: 'Volledige licentieteksten',
   },
   legal: {
     updated: 'Laatst bijgewerkt',

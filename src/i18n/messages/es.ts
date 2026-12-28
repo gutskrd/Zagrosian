@@ -30,6 +30,7 @@ export const es: Messages = {
     privacy: 'Privacidad',
     terms: 'Condiciones',
     security: 'Seguridad',
+    company: 'Aviso legal',
   },
   theme: {
     legend: 'Tema',
@@ -96,7 +97,7 @@ export const es: Messages = {
       },
       dictionary: {
         title: 'Un diccionario gratuito',
-        text: 'Todas las palabras del kurmanji en un solo lugar, con sus formas en sorani y en árabe. Sin necesidad de cuenta.',
+        text: 'Palabras del kurmanji en un solo lugar, con sus formas en sorani y en árabe. Sin necesidad de cuenta.',
       },
     },
     letter: '¡Hola, amigo! ¿Cómo estás?',
@@ -139,7 +140,7 @@ export const es: Messages = {
       {
         question: '¿Qué es Hevalo?',
         answer:
-          'Un lugar para aprender kurdo con otras personas: lecciones cortas, juegos de vocabulario contra tus amigos, cartas por paloma mensajera, un jardín que crece a medida que aprendes y leyendas kurdas para leer. Aprender es gratis en {hevalo}.',
+          'Un lugar para aprender kurdo con otras personas: lecciones cortas, juegos de vocabulario contra tus amigos, cartas por paloma mensajera, un jardín que crece a medida que aprendes y leyendas kurdas para leer. Aprender es gratis en {hevalo}. Todavía no está disponible en todos los países: en el Reino Unido y Brasil, entre otros, por ahora no es posible registrarse.',
       },
       {
         question: '¿Qué dialectos del kurdo enseña Hevalo?',
@@ -188,6 +189,25 @@ export const es: Messages = {
     thanks: 'Gracias. Literalmente: que tu casa prospere.',
     kvk: 'KvK',
     vat: 'NIF-IVA',
+  },
+  company: {
+    title: 'Aviso legal',
+    description: 'Quién está detrás de zagrosian.com y Hevalo, cómo contactar con nosotros y de quién son las obras que utilizamos.',
+    name: 'Nombre',
+    tradeNames: 'Nombres comerciales',
+    form: 'Forma jurídica',
+    formValue: 'Empresa individual según el derecho neerlandés (eenmanszaak)',
+    address: 'Dirección',
+    register: 'Registro mercantil',
+    registerValue: 'Cámara de Comercio de los Países Bajos (KvK), número {kvk}',
+    phone: 'Teléfono',
+    email: 'Correo electrónico',
+    others: 'Obras de terceros',
+    othersText: 'Parte de lo que ves aquí es obra de otras personas y se rige por sus propias licencias:',
+    photos: 'Las fotografías de la página de inicio, reducidas y recortadas:',
+    terrain: 'La forma de las montañas del pie de página, a partir de datos de elevación del U.S. Geological Survey.',
+    fonts: 'Las tipografías {fonts}, con la licencia SIL Open Font License.',
+    licences: 'Textos completos de las licencias',
   },
   legal: {
     updated: 'Última actualización',

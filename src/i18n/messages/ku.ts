@@ -34,6 +34,7 @@ export const ku: Messages = {
     privacy: 'Nihênî',
     terms: 'Merc',
     security: 'Ewlehî',
+    company: 'Agahiyên pargîdaniyê',
   },
   theme: {
     legend: 'Tema',
@@ -100,7 +101,7 @@ export const ku: Messages = {
       },
       dictionary: {
         title: 'Ferhengeke bêpere',
-        text: 'Hemû peyvên kurmancî li cihekî, bi şêweyên wan ên soranî û erebî. Hesab ne pêwîst e.',
+        text: 'Peyvên kurmancî li cihekî, bi şêweyên wan ên soranî û erebî. Hesab ne pêwîst e.',
       },
     },
     letter: '',
@@ -144,7 +145,7 @@ export const ku: Messages = {
       {
         question: 'Hevalo çi ye?',
         answer:
-          'Cihek e ku tu bi kesên din re kurdî hîn bibî: waneyên kurt, lîstikên peyvan li hember hevalên xwe, name bi kevokê, baxçeyekî ku her ku tu hîn dibî mezin dibe, û efsaneyên kurdî ji bo xwendinê. Hînbûn bêpere ye, li {hevalo}.',
+          'Cihek e ku tu bi kesên din re kurdî hîn bibî: waneyên kurt, lîstikên peyvan li hember hevalên xwe, name bi kevokê, baxçeyekî ku her ku tu hîn dibî mezin dibe, û efsaneyên kurdî ji bo xwendinê. Hînbûn bêpere ye, li {hevalo}. Hê li her welatî peyda nabe: niha li Brîtanyaya Mezin û Brezîlyayê, di nav yên din de, mirov nikare xwe tomar bike.',
       },
       {
         question: 'Hevalo kîjan zaravayên kurdî hîn dike?',
@@ -192,6 +193,25 @@ export const ku: Messages = {
     thanks: '',
     kvk: 'KvK',
     vat: 'Hejmara bacê',
+  },
+  company: {
+    title: 'Agahiyên pargîdaniyê',
+    description: 'Kî li pişt zagrosian.com û Hevalo ye, mirov çawa dikare bigihîje me û em berhemên kê bi kar tînin.',
+    name: 'Nav',
+    tradeNames: 'Navên bazirganiyê',
+    form: 'Forma hiqûqî',
+    formValue: 'Karsaziya kesane li gorî qanûna Holendayê (eenmanszaak)',
+    address: 'Navnîşan',
+    register: 'Tomara bazirganiyê',
+    registerValue: 'Odeya Bazirganiyê ya Holendayê (KvK), hejmar {kvk}',
+    phone: 'Telefon',
+    email: 'E-name',
+    others: 'Berhemên kesên din',
+    othersText: 'Hin tiştên ku li vir têne dîtin berhemên kesên din in. Lîsansên wan bi xwe ji bo wan derbas dibin:',
+    photos: 'Wêneyên li ser rûpela destpêkê, biçûkkirî û birî:',
+    terrain: 'Şiklê çiyayên li binê rûpelê, li gorî daneyên bilindahiyê yên U.S. Geological Survey.',
+    fonts: 'Tîpên {fonts}, di bin SIL Open Font License de.',
+    licences: 'Metnên tevahî yên lîsansan',
   },
   legal: {
     updated: 'Nûkirina dawî',

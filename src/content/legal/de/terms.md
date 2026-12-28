@@ -23,6 +23,8 @@ Sie können die Website gerne besuchen und Links zur Website teilen. Bei der Nut
 
 Die Website und ihre Inhalte, einschließlich Texten, Gestaltung und Grafiken sowie der Namen Zagrosian und Hevalo, gehören Zagrosian oder seinen Lizenzgebern und sind durch Rechte des geistigen Eigentums geschützt. Soweit diese Bedingungen nichts anderes erlauben, dürfen Sie sie ohne unsere schriftliche Genehmigung nicht kopieren, verändern oder verbreiten. Kurze Passagen dürfen Sie mit Quellenangabe zitieren.
 
+Einige Teile der Website, etwa die Fotos und Schriften, stammen von anderen und stehen unter eigenen Lizenzen, die in unserem [Impressum](/de/company) aufgeführt sind. Für diese Teile gelten diese Lizenzen, und nichts in diesen Bedingungen schränkt ein, was sie erlauben.
+
 ## Links zu anderen Websites
 
 Die Website enthält Links zu Websites, auf die wir keinen Einfluss haben. Für deren Inhalte, Verfügbarkeit und Praktiken sind wir nicht verantwortlich.

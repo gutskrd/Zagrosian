@@ -1,0 +1,29 @@
+# Weekly: every package in the lockfile against the published security advisories
+# (from "high" up) and the npm registry's signatures. Separate from Checks, so a
+# new advisory never holds up a deploy; GitHub emails the owner when it fails.
+name: Audit
+
+on:
+  schedule:
+    - cron: '23 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm audit signatures

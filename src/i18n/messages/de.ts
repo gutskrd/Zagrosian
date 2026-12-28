@@ -30,6 +30,7 @@ export const de: Messages = {
     privacy: 'Datenschutz',
     terms: 'Nutzungsbedingungen',
     security: 'Sicherheit',
+    company: 'Impressum',
   },
   theme: {
     legend: 'Design',
@@ -96,7 +97,7 @@ export const de: Messages = {
       },
       dictionary: {
         title: 'Ein kostenloses Wörterbuch',
-        text: 'Jedes Wort des Kurmandschi an einem Ort, mit seinen Formen auf Sorani und Arabisch. Ohne Konto.',
+        text: 'Wörter des Kurmandschi an einem Ort, mit ihren Formen auf Sorani und Arabisch. Ohne Konto.',
       },
     },
     letter: 'Hallo, Freund! Wie geht’s dir?',
@@ -139,7 +140,7 @@ export const de: Messages = {
       {
         question: 'Was ist Hevalo?',
         answer:
-          'Ein Ort, an dem Sie gemeinsam mit anderen Kurdisch lernen: kurze Lektionen, Wortspiele gegen Ihre Freunde, Briefe per Brieftaube, ein Garten, der mit jeder Lektion wächst, und kurdische Legenden zum Lesen. Kostenlos lernen können Sie auf {hevalo}.',
+          'Ein Ort, an dem Sie gemeinsam mit anderen Kurdisch lernen: kurze Lektionen, Wortspiele gegen Ihre Freunde, Briefe per Brieftaube, ein Garten, der mit jeder Lektion wächst, und kurdische Legenden zum Lesen. Kostenlos lernen können Sie auf {hevalo}. Noch gibt es Hevalo nicht in jedem Land: Unter anderem im Vereinigten Königreich und in Brasilien können Sie sich vorerst nicht registrieren.',
       },
       {
         question: 'Welche kurdischen Dialekte kann ich mit Hevalo lernen?',
@@ -188,6 +189,25 @@ export const de: Messages = {
     thanks: 'Danke. Wörtlich: Möge Ihr Haus gedeihen.',
     kvk: 'KvK',
     vat: 'USt-IdNr.',
+  },
+  company: {
+    title: 'Impressum',
+    description: 'Wer hinter zagrosian.com und Hevalo steht, wie Sie uns erreichen und wessen Werke wir verwenden.',
+    name: 'Name',
+    tradeNames: 'Handelsnamen',
+    form: 'Rechtsform',
+    formValue: 'Einzelunternehmen niederländischen Rechts (eenmanszaak)',
+    address: 'Anschrift',
+    register: 'Handelsregister',
+    registerValue: 'Niederländische Handelskammer (KvK), Nummer {kvk}',
+    phone: 'Telefon',
+    email: 'E-Mail',
+    others: 'Werke anderer',
+    othersText: 'Einiges von dem, was Sie hier sehen, stammt von anderen. Dafür gelten deren eigene Lizenzen:',
+    photos: 'Die Fotos auf der Startseite, verkleinert und zugeschnitten:',
+    terrain: 'Die Form der Berge am Seitenende, nach Höhendaten des U.S. Geological Survey.',
+    fonts: 'Die Schriften {fonts}, unter der SIL Open Font License.',
+    licences: 'Vollständige Lizenztexte',
   },
   legal: {
     updated: 'Zuletzt aktualisiert',

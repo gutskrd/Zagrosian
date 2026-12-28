@@ -1,11 +1,15 @@
-# Monthly dependency updates, grouped into a single pull request. Security
-# updates are opened separately as soon as an advisory is published.
+# Monthly dependency updates, grouped into a single pull request, of versions that
+# have been out for a week: poisoned releases are usually found and pulled within
+# days. Security updates don't wait; they're opened separately as soon as an
+# advisory is published.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 7
     groups:
       dependencies:
         patterns:
@@ -21,6 +25,8 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 7
     groups:
       actions:
         patterns:

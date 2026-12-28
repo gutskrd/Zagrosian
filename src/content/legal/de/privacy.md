@@ -29,7 +29,7 @@ Diese Erklärung gilt nur für zagrosian.com. Für Hevalo gilt eine eigene Daten
 
 Wenn Sie eine Seite aufrufen, übermittelt Ihr Browser automatisch die technischen Informationen, die für ihre Auslieferung nötig sind: Ihre IP-Adresse, Datum und Uhrzeit der Anfrage, die angeforderte Seite, Ihren Browser und Ihr Betriebssystem sowie gegebenenfalls die Seite, von der Sie gekommen sind.
 
-Unser Hosting-Anbieter Cloudflare nutzt diese Informationen, um die Website auszuliefern, ihre Verfügbarkeit sicherzustellen und sie vor Angriffen und Missbrauch zu schützen, etwa durch das Herausfiltern schädlicher Zugriffe. Wir selbst speichern keine Server-Logs. In unserem Cloudflare-Konto sehen wir zusammengefasste Statistiken, etwa die Anzahl der Anfragen und die Länder, aus denen sie stammen. Diese lassen keinen Rückschluss auf Ihre Person zu.
+Unser Hosting-Anbieter Cloudflare nutzt diese Informationen, um die Website auszuliefern, ihre Verfügbarkeit sicherzustellen und sie vor Angriffen und Missbrauch zu schützen, etwa durch das Herausfiltern schädlicher Zugriffe. Wir selbst speichern keine Server-Logs. In unserem Cloudflare-Konto sehen wir zusammengefasste Statistiken, etwa die Anzahl der Anfragen und die Länder, aus denen sie stammen. Diese lassen keinen Rückschluss auf Ihre Person zu. Kann Ihr Browser die Website nicht erreichen, meldet er den Fehler möglicherweise an Cloudflare, damit Störungen gefunden und behoben werden können.
 
 Alles auf zagrosian.com, auch die Schriftarten, kommt von zagrosian.com selbst: Keine Seite lädt etwas von einem anderen Unternehmen.
 
@@ -37,7 +37,7 @@ Alles auf zagrosian.com, auch die Schriftarten, kommt von zagrosian.com selbst: 
 
 ### Wenn Sie uns eine E-Mail schreiben
 
-Wenn Sie an eine unserer Adressen schreiben, verarbeiten wir Ihre E-Mail-Adresse, Ihren Namen, sofern Sie ihn angeben, Ihre Nachricht und alles, was Sie ihr sonst beifügen. Wir nutzen diese Daten nur, um Ihre Nachricht zu lesen, zu beantworten und weiterzuverfolgen.
+Wenn Sie an eine unserer Adressen schreiben, verarbeiten wir Ihre E-Mail-Adresse, Ihren Namen, sofern Sie ihn angeben, Ihre Nachricht und alles, was Sie ihr sonst beifügen. Wir nutzen diese Daten nur, um Ihre Nachricht zu lesen, zu beantworten und weiterzuverfolgen. Sie müssen uns keine personenbezogenen Daten mitteilen; ohne eine Möglichkeit, Sie zu erreichen, können wir Ihnen jedoch nicht antworten.
 
 **Rechtsgrundlage:** unser berechtigtes Interesse an der Beantwortung von Anfragen (Art. 6 Abs. 1 lit. f DSGVO) oder, wenn Ihre Nachricht den Abschluss eines Vertrags mit uns betrifft, die Durchführung vorvertraglicher Maßnahmen auf Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO).
 
@@ -72,6 +72,8 @@ Wenn Sie ein helles oder dunkles Design oder eine Sprache wählen, den Ton ein- 
 
 Cloudflare kann ein unbedingt erforderliches Cookie wie `__cf_bm` oder `cf_clearance` setzen, wenn es Menschen von automatisierten Zugriffen unterscheiden muss oder nachdem Sie eine Sicherheitsprüfung abgeschlossen haben. Diese Cookies sind nur kurz gültig, dienen ausschließlich dem Schutz der Website und werden nicht dazu verwendet, Sie über andere Websites hinweg zu verfolgen. Da sie für die Sicherheit unbedingt erforderlich sind, ist für sie keine Einwilligung nötig.
 
+Da wir Besucher nicht verfolgen und ihre Daten nicht verkaufen, funktioniert die Website gleich, ob Ihr Browser ein Signal wie Do Not Track oder Global Privacy Control sendet oder nicht.
+
 ## An wen wir Daten weitergeben
 
 Wir verkaufen oder vermieten keine personenbezogenen Daten. Wir geben sie nur an Dienstleister weiter, die uns beim Betrieb der Website und bei der Abwicklung von E-Mails unterstützen, und nur so weit, wie diese sie benötigen:
@@ -105,6 +107,8 @@ Nach der DSGVO haben Sie das Recht,
 - Ihre Daten in einem übertragbaren Format zu erhalten, soweit dies anwendbar ist.
 
 Um eines dieser Rechte auszuüben, schreiben Sie an [privacy@zagrosian.com](mailto:privacy@zagrosian.com). Wir antworten innerhalb eines Monats. Bevor wir eine Anfrage bearbeiten, können wir Sie bitten, Ihre Identität zu bestätigen.
+
+Diese Rechte haben Sie bei uns unabhängig davon, wo Sie leben. Wenn Sie meinen, dass wir mit Ihren Daten nicht richtig umgegangen sind, können Sie eine Beschwerde an dieselbe Adresse schicken: Wir bestätigen den Eingang innerhalb weniger Tage, gehen der Sache nach und teilen Ihnen das Ergebnis mit.
 
 Außerdem haben Sie das Recht, sich bei einer Datenschutzaufsichtsbehörde zu beschweren. In den Niederlanden ist das die [Autoriteit Persoonsgegevens](https://www.autoriteitpersoonsgegevens.nl/). Sie können sich auch an die Aufsichtsbehörde des EU-Landes wenden, in dem Sie wohnen oder arbeiten. Wir würden uns freuen, wenn Sie uns zuerst die Gelegenheit geben, uns um Ihr Anliegen zu kümmern.
 

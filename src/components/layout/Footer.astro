@@ -89,7 +89,7 @@ const lettersBox = '0 0 10087 1000';
 
       <nav aria-label={t.common.legalNav}>
         <ul class="site-footer__list site-footer__legal">
-          {nav.legal.map((link) => (
+          {[...nav.legal, nav.company].map((link) => (
             <li>
               <a class="site-footer__link" href={link.href}>
                 {link.label}

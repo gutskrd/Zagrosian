@@ -23,6 +23,8 @@ Hûn dikarin bi azadî li malperê bigerin û girêdanên wê parve bikin. Dema 
 
 Malper û naveroka wê, di nav de nivîs, sêwiran û grafîkên wê û navên Zagrosian û Hevalo, aydî Zagrosian an lîsansdêrên wê ne û ji aliyê qanûnên milkê fikrî ve tên parastin. Ji bilî tiştê ku ev merc destûrê didin, hûn nikarin bê destûra me ya nivîskî wan kopî bikin, biguherînin an belav bikin. Hûn dikarin bi nîşandana çavkaniyê beşên kurt jê bigirin.
 
+Hin beşên malperê, wekî wêne û tîpan, berhemên kesên din in û lîsansên wan ên taybet hene, ku li ser rûpela me ya [agahiyên pargîdaniyê](/ku/company) hatine nivîsandin. Ji bo wan beşan ew lîsans derbas dibin, û tiştek di van mercan de tiştê ku ew destûrê didin sînordar nake.
+
 ## Girêdanên malperên din
 
 Malper girêdanan dide malperên ku ne di bin kontrola me de ne. Em ji naverok, berdestbûn û kirinên wan berpirsiyar nînin.

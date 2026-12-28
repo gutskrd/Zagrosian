@@ -23,6 +23,8 @@ You are welcome to browse the website and share links to it. When you use it, yo
 
 The website and its content, including its text, design and graphics and the Zagrosian and Hevalo names, belong to Zagrosian or its licensors and are protected by intellectual property laws. Apart from what these terms allow, you may not copy, modify or distribute them without our written permission. You may quote short passages with attribution.
 
+Some parts of the website, such as its photographs and fonts, are the work of others and carry their own licences, listed on our [company details](/company) page. Those licences apply to those parts, and nothing in these terms limits what they allow.
+
 ## Links to other websites
 
 The website links to websites that we do not control. We are not responsible for their content, availability or practices.

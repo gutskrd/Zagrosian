@@ -1,0 +1,9 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { prefixedLocales } from '../../i18n';
+import CompanyPage from '../../views/CompanyPage.astro';
+
+export const getStaticPaths = (() => prefixedLocales.map((lang) => ({ params: { lang } }))) satisfies GetStaticPaths;
+---
+
+<CompanyPage />

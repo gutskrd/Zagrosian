@@ -61,7 +61,8 @@ The homepage's photographs are in `src/assets/photos/`, listed with their credit
 
 - All three are from Wikimedia Commons under CC BY-SA 4.0. The licence asks for the photographer,
   the licence and a link to the original, in any reasonable place: they're one line at the end of
-  the homepage's footer, and nowhere on the photographs.
+  the homepage's footer, again on the company details page and in `/licences.txt`, and nowhere on
+  the photographs. Write each name exactly as its owner gives it on Commons.
 - The files are the originals scaled down to 2560 px wide, and otherwise unedited: no colour
   changes and no cropping. Any crop on the page is the layout's (`object-fit`), not a change to
   the photo, so the credit needs no note of changes. Keep it that way, or add one.

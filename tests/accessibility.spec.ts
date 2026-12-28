@@ -22,7 +22,7 @@ for (const { name, viewport } of screens) {
         test(code, async ({ page }) => {
           await settled(page.context());
           const failures: string[] = [];
-          for (const path of [...pagesIn(code), `${prefix(code)}/no-such-page`]) {
+          for (const path of [...pagesIn(code), `${prefix(code)}/company`, `${prefix(code)}/no-such-page`]) {
             await page.goto(path, { waitUntil: 'networkidle' });
             // Render every section as a reader would see it: `content-visibility` sections
             // (global.css) actually rendered. Unrendered, axe finds no background behind their

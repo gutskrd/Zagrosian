@@ -23,6 +23,8 @@ Web sitesinde gezinebilir ve bağlantılarını paylaşabilirsiniz. Web sitesini
 
 Metinleri, tasarımı, grafikleri ve Zagrosian ile Hevalo adları dâhil olmak üzere web sitesi ve içeriği Zagrosian’a veya lisans verenlerine aittir ve fikrî mülkiyet mevzuatıyla korunmaktadır. Bu koşulların izin verdiği durumlar dışında, yazılı iznimiz olmadan bunları kopyalayamaz, değiştiremez veya dağıtamazsınız. Kaynak göstererek kısa alıntılar yapabilirsiniz.
 
+Web sitesinin fotoğraflar ve yazı tipleri gibi bazı bölümleri başkalarının eseridir ve [künye](/tr/company) sayfamızda belirtilen kendi lisanslarına tabidir. Bu bölümler için o lisanslar geçerlidir ve bu koşullardaki hiçbir hüküm onların izin verdiklerini sınırlamaz.
+
 ## Diğer web sitelerine bağlantılar
 
 Web sitesi, kontrolümüzde olmayan web sitelerine bağlantılar içerir. Bu sitelerin içeriğinden, erişilebilirliğinden veya uygulamalarından sorumlu değiliz.

@@ -3,7 +3,7 @@
  * overflows or is clipped, and every interactive target is at least 24x24px (WCAG 2.2 SC 2.5.8).
  */
 import { expect, test } from '@playwright/test';
-import { missing, pages } from './support';
+import { companyPages, missing, pages } from './support';
 
 const sizes = [
   { width: 320, height: 640 },
@@ -21,7 +21,7 @@ for (const viewport of sizes) {
 
     test('has no overflow, clipping or undersized tap targets', async ({ page }) => {
       const issues: string[] = [];
-      for (const path of [...pages, ...missing]) {
+      for (const path of [...pages, ...companyPages, ...missing]) {
         await page.goto(path, { waitUntil: 'networkidle' });
         const found = await page.evaluate(() => {
           const out: string[] = [];

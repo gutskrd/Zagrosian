@@ -65,9 +65,10 @@ export const site = {
  * address, trade register number and VAT number (Directive 2000/31/EC art. 5; Dutch Civil Code
  * 3:15d). Each field appears in the footer once set here.
  *
- * These details are shown to visitors but kept out of search: they're not in the HTML or the
- * structured data. The footer loads them from /registration.json (src/scripts/registration.ts),
- * which robots.txt disallows. Only enter what the KvK and the tax office have issued, and keep
+ * These details are shown to visitors but kept out of search: they're not in the HTML of any page
+ * that can be indexed, or in the structured data. The footer loads them from /registration.json
+ * (src/scripts/registration.ts), which robots.txt disallows, and the company details page, which is
+ * `noindex`, has them in its HTML for whoever reads without JavaScript. Only enter what the KvK and the tax office have issued, and keep
  * `site.legalName` in sync.
  *
  * Zagrosian is registered as a sole proprietorship (eenmanszaak) with the trade names Zagrosian and

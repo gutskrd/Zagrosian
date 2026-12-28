@@ -29,7 +29,7 @@ Deze verklaring geldt alleen voor zagrosian.com. Hevalo heeft een eigen privacyv
 
 Als je een pagina opent, stuurt je browser automatisch de technische gegevens mee die nodig zijn om die pagina te leveren: je IP-adres, de datum en tijd van het verzoek, de opgevraagde pagina, je browser en besturingssysteem en, als die er is, de pagina waar je vandaan kwam.
 
-Onze hostingprovider, Cloudflare, gebruikt deze gegevens om de website te leveren, beschikbaar te houden en te beschermen tegen aanvallen en misbruik, bijvoorbeeld door kwaadaardig verkeer te filteren. Zelf houden we geen serverlogs bij. In ons Cloudflare-account zien we geaggregeerde statistieken, zoals het aantal verzoeken en de landen waar ze vandaan komen. Die zijn niet tot jou te herleiden.
+Onze hostingprovider, Cloudflare, gebruikt deze gegevens om de website te leveren, beschikbaar te houden en te beschermen tegen aanvallen en misbruik, bijvoorbeeld door kwaadaardig verkeer te filteren. Zelf houden we geen serverlogs bij. In ons Cloudflare-account zien we geaggregeerde statistieken, zoals het aantal verzoeken en de landen waar ze vandaan komen. Die zijn niet tot jou te herleiden. Als je browser de website niet kan bereiken, kan die de storing aan Cloudflare melden, zodat fouten kunnen worden gevonden en opgelost.
 
 Alles op zagrosian.com, ook de lettertypen, komt van zagrosian.com zelf: geen enkele pagina laadt iets van een ander bedrijf.
 
@@ -37,7 +37,7 @@ Alles op zagrosian.com, ook de lettertypen, komt van zagrosian.com zelf: geen en
 
 ### Als je ons mailt
 
-Als je naar een van onze adressen mailt, verwerken we je e-mailadres, je naam als je die vermeldt, je bericht en alles wat je verder meestuurt. We gebruiken dit alleen om je bericht te lezen, te beantwoorden en af te handelen.
+Als je naar een van onze adressen mailt, verwerken we je e-mailadres, je naam als je die vermeldt, je bericht en alles wat je verder meestuurt. We gebruiken dit alleen om je bericht te lezen, te beantwoorden en af te handelen. Je hoeft ons geen persoonsgegevens te geven, maar als we je niet kunnen bereiken, kunnen we je niet antwoorden.
 
 **Grondslag:** ons gerechtvaardigd belang om vragen te beantwoorden (artikel 6, lid 1, onder f, AVG) of, als je bericht gaat over het sluiten van een overeenkomst met ons, het nemen van maatregelen op jouw verzoek voordat die overeenkomst wordt gesloten (artikel 6, lid 1, onder b, AVG).
 
@@ -72,6 +72,8 @@ Kies je een licht of donker thema of een taal, zet je het geluid aan of uit, of 
 
 Cloudflare kan een strikt noodzakelijke cookie plaatsen, zoals `__cf_bm` of `cf_clearance`, als het mensen moet onderscheiden van geautomatiseerd verkeer of nadat je een beveiligingscontrole hebt doorlopen. Deze cookies verlopen snel, worden alleen gebruikt om de website te beschermen en worden niet gebruikt om je op andere websites te volgen. Omdat ze strikt noodzakelijk zijn voor de beveiliging, is er geen toestemming voor nodig.
 
+Omdat we bezoekers niet volgen en hun gegevens niet verkopen, werkt de website hetzelfde, of je browser nu wel of geen signaal zoals Do Not Track of Global Privacy Control verstuurt.
+
 ## Met wie we gegevens delen
 
 We verkopen en verhuren geen persoonsgegevens. We delen ze alleen met dienstverleners die ons helpen de website te laten draaien en e-mail af te handelen, en alleen voor zover zij ze nodig hebben:
@@ -105,6 +107,8 @@ Op grond van de AVG heb je het recht om:
 - je gegevens in een overdraagbaar formaat te ontvangen, als dat van toepassing is.
 
 Wil je een van deze rechten uitoefenen, mail dan naar [privacy@zagrosian.com](mailto:privacy@zagrosian.com). We reageren binnen een maand. Voordat we een verzoek uitvoeren, kunnen we je vragen je identiteit te bevestigen.
+
+Je hebt deze rechten bij ons, waar je ook woont. Vind je dat we niet goed met je gegevens zijn omgegaan, dan kun je een klacht sturen naar hetzelfde adres: we bevestigen binnen enkele dagen dat we die hebben ontvangen, zoeken het uit en laten je weten wat eruit komt.
 
 Je hebt ook het recht om een klacht in te dienen bij een toezichthoudende autoriteit voor gegevensbescherming. In Nederland is dat de [Autoriteit Persoonsgegevens](https://www.autoriteitpersoonsgegevens.nl/). Je kunt ook terecht bij de toezichthoudende autoriteit in het EU-land waar je woont of werkt. We stellen het op prijs als je ons eerst de kans geeft je zorgen weg te nemen.
 

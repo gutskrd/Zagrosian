@@ -23,6 +23,8 @@ Je bent van harte welkom om de website te bekijken en links ernaar te delen. Als
 
 De website en de inhoud ervan, waaronder de teksten, het ontwerp, de afbeeldingen en de namen Zagrosian en Hevalo, zijn eigendom van Zagrosian of zijn licentiegevers en worden beschermd door wetgeving op het gebied van intellectueel eigendom. Tenzij deze voorwaarden het toestaan, mag je ze niet kopiëren, wijzigen of verspreiden zonder onze schriftelijke toestemming. Je mag korte passages citeren met bronvermelding.
 
+Sommige onderdelen van de website, zoals de foto’s en lettertypen, zijn gemaakt door anderen en hebben hun eigen licentie, vermeld op onze pagina met [bedrijfsgegevens](/nl/company). Voor die onderdelen gelden die licenties, en niets in deze voorwaarden beperkt wat ze toestaan.
+
 ## Links naar andere websites
 
 De website bevat links naar websites waarop we geen invloed hebben. We zijn niet verantwoordelijk voor de inhoud, beschikbaarheid of werkwijze van die websites.

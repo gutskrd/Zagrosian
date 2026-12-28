@@ -29,7 +29,7 @@ Policyn gäller bara zagrosian.com. Hevalo har en egen integritetspolicy, på [h
 
 När du öppnar en sida skickar din webbläsare automatiskt de tekniska uppgifter som behövs för att leverera den: din IP-adress, datum och tid för förfrågan, vilken sida som efterfrågas, din webbläsare och ditt operativsystem, och den sida som hänvisade dig hit, om det finns någon.
 
-Vårt webbhotell, Cloudflare, använder uppgifterna för att leverera webbplatsen, hålla den tillgänglig och skydda den mot attacker och missbruk, till exempel genom att filtrera bort skadlig trafik. Vi sparar inga serverloggar själva. I vårt Cloudflare-konto ser vi sammanställd statistik, som antalet förfrågningar och vilka länder de kommer från, som inte identifierar dig.
+Vårt webbhotell, Cloudflare, använder uppgifterna för att leverera webbplatsen, hålla den tillgänglig och skydda den mot attacker och missbruk, till exempel genom att filtrera bort skadlig trafik. Vi sparar inga serverloggar själva. I vårt Cloudflare-konto ser vi sammanställd statistik, som antalet förfrågningar och vilka länder de kommer från, som inte identifierar dig. Om din webbläsare inte kan nå webbplatsen kan den rapportera felet till Cloudflare, så att fel kan hittas och åtgärdas.
 
 Allt på zagrosian.com, även typsnitten, kommer från zagrosian.com självt: ingen sida laddar något från ett annat företag.
 
@@ -37,7 +37,7 @@ Allt på zagrosian.com, även typsnitten, kommer från zagrosian.com självt: in
 
 ### När du mejlar oss
 
-Om du mejlar någon av våra adresser behandlar vi din e-postadress, ditt namn om du uppger det, ditt meddelande och allt annat du väljer att ta med. Vi använder det bara för att läsa och besvara ditt meddelande och följa upp det.
+Om du mejlar någon av våra adresser behandlar vi din e-postadress, ditt namn om du uppger det, ditt meddelande och allt annat du väljer att ta med. Vi använder det bara för att läsa och besvara ditt meddelande och följa upp det. Du måste inte lämna några personuppgifter till oss, men om vi inte kan nå dig kan vi inte svara.
 
 **Rättslig grund:** vårt berättigade intresse av att svara på frågor (artikel 6.1 f i GDPR) eller, om ditt meddelande gäller att ingå ett avtal med oss, åtgärder som du begär innan avtalet ingås (artikel 6.1 b i GDPR).
 
@@ -72,6 +72,8 @@ Om du väljer ljust eller mörkt tema eller ett språk, slår på eller av ljude
 
 Cloudflare kan sätta en strikt nödvändig kaka, till exempel `__cf_bm` eller `cf_clearance`, när den behöver skilja människor från automatiserad trafik eller när du har klarat en säkerhetskontroll. Kakorna är kortlivade, används bara för att skydda webbplatsen och används inte för att följa dig på andra webbplatser. Eftersom de är strikt nödvändiga för säkerheten krävs inte ditt samtycke.
 
+Eftersom vi inte spårar besökare eller säljer deras uppgifter fungerar webbplatsen likadant oavsett om din webbläsare skickar en signal som Do Not Track eller Global Privacy Control.
+
 ## Vilka vi delar uppgifter med
 
 Vi säljer eller hyr inte ut personuppgifter. Vi delar dem bara med tjänsteleverantörer som hjälper oss att driva webbplatsen och hantera mejl, och bara i den utsträckning de behöver dem:
@@ -105,6 +107,8 @@ Enligt GDPR har du rätt att:
 - få ut dina uppgifter i ett överförbart format, när det är tillämpligt.
 
 Om du vill använda någon av dessa rättigheter, mejla [privacy@zagrosian.com](mailto:privacy@zagrosian.com). Vi svarar inom en månad. Vi kan be dig bekräfta din identitet innan vi agerar på en begäran.
+
+Du har dessa rättigheter hos oss oavsett var du bor. Om du anser att vi har hanterat dina uppgifter fel kan du skicka ett klagomål till samma adress: vi bekräftar inom några dagar att vi har fått det, utreder det och meddelar dig resultatet.
 
 Du har också rätt att lämna klagomål till en tillsynsmyndighet för dataskydd. I Nederländerna är det [Autoriteit Persoonsgegevens](https://www.autoriteitpersoonsgegevens.nl/). Du kan också vända dig till myndigheten i det EU-land där du bor eller arbetar, i Sverige [Integritetsskyddsmyndigheten (IMY)](https://www.imy.se/). Vi uppskattar om vi först får chansen att ta hand om det du är missnöjd med.
 

@@ -1,0 +1,215 @@
+---
+/**
+ * Company details (/company, "Impressum", "Mentions légales"), in the URL's locale: the facts the
+ * law asks a business to keep easily, directly and permanently at hand (Directive 2000/31/EC art. 5;
+ * Dutch Civil Code 3:15d), in the HTML itself, so they don't depend on JavaScript as the footer's
+ * line does; then the work by others on this site, with its licences (/licences.txt has their texts).
+ *
+ * Every footer links here. Like the rest of the registration details it stays out of search: the page
+ * is `noindex`, in its markup and in its headers (public/_headers), and isn't in the sitemap.
+ */
+import { format, i18n } from '../i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { fonts } from '../lib/credits';
+import { photos } from '../lib/photos';
+import { hevalo, registration, site } from '../site';
+
+const { t, locale } = i18n(Astro.url);
+const { address, kvk, vat, phone } = registration;
+const country = new Intl.DisplayNames([locale === 'ku' || locale === 'ckb' ? 'nl' : locale], { type: 'region' }).of(site.country);
+const list = new Intl.ListFormat(locale === 'ku' || locale === 'ckb' ? 'en' : locale, { type: 'unit' }).format(
+  fonts.map((font) => font.name),
+);
+---
+
+<BaseLayout title={`${t.company.title} — ${site.name}`} description={t.company.description} noindex>
+  <article class="company container" aria-labelledby="company-title">
+    <h1 id="company-title" class="company__title">
+      {t.company.title}
+    </h1>
+    <dl class="company__facts" data-nosnippet>
+      <div>
+        <dt>{t.company.name}</dt>
+        <dd lang="en" dir="ltr">
+          {site.legalName}
+        </dd>
+      </div>
+      <div>
+        <dt>{t.company.tradeNames}</dt>
+        <dd lang="en" dir="ltr">{`${site.name}, ${hevalo.name}`}</dd>
+      </div>
+      <div>
+        <dt>{t.company.form}</dt>
+        <dd>{t.company.formValue}</dd>
+      </div>
+      {address && (
+        <div>
+          <dt>{t.company.address}</dt>
+          <dd>
+            <address>
+              <bdi>{address.street}</bdi>
+              <br />
+              <bdi>{`${address.postalCode} ${address.city}`}</bdi>
+              <br />
+              {locale === 'ku' || locale === 'ckb' ? t.about.headquarters : country}
+            </address>
+          </dd>
+        </div>
+      )}
+      {kvk && (
+        <div>
+          <dt>{t.company.register}</dt>
+          <dd>{format(t.company.registerValue, { kvk })}</dd>
+        </div>
+      )}
+      {vat && (
+        <div>
+          <dt>{t.footer.vat}</dt>
+          <dd dir="ltr">{vat}</dd>
+        </div>
+      )}
+      {phone && (
+        <div>
+          <dt>{t.company.phone}</dt>
+          <dd>
+            <a href={`tel:${phone.replace(/[^+\d]/g, '')}`} dir="ltr">
+              {phone}
+            </a>
+          </dd>
+        </div>
+      )}
+      <div>
+        <dt>{t.company.email}</dt>
+        <dd>
+          <a href={`mailto:${site.emails.contact}`} dir="ltr">
+            {site.emails.contact}
+          </a>
+        </dd>
+      </div>
+    </dl>
+
+    <section class="company__others" aria-labelledby="company-others">
+      <h2 id="company-others">{t.company.others}</h2>
+      <p>{t.company.othersText}</p>
+      <ul>
+        <li>
+          {t.company.photos}
+          <ul>
+            {Object.values(photos).map((photo) => (
+              <li>
+                <bdi>
+                  <a href={photo.source} lang="en" dir="ltr">
+                    {photo.author}
+                  </a>
+                </bdi>{' '}
+                (
+                <a href={photo.licenceUrl} rel="license" dir="ltr">
+                  {photo.licence}
+                </a>
+                )
+              </li>
+            ))}
+          </ul>
+        </li>
+        <li>{t.company.terrain}</li>
+        <li>{format(t.company.fonts, { fonts: list })}</li>
+      </ul>
+      <p>
+        <a href="/licences.txt" hreflang="en">
+          {t.company.licences}
+        </a>
+      </p>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .company {
+    padding-block: clamp(4.5rem, 2.5rem + 7vw, 8rem) var(--section-space);
+  }
+
+  .company__title {
+    font-size: var(--text-h2);
+    line-height: 1.08;
+  }
+
+  .company__facts {
+    max-width: 48rem;
+    margin: clamp(2.5rem, 2rem + 2vw, 4rem) 0 0;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .company__facts > div {
+    display: grid;
+    gap: 0.125rem 2rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  @media (min-width: 40rem) {
+    .company__facts > div {
+      grid-template-columns: 13rem minmax(0, 1fr);
+    }
+  }
+
+  .company dt {
+    font-size: var(--text-sm);
+    line-height: 1.7;
+    color: var(--color-muted);
+  }
+
+  .company dd {
+    margin: 0;
+  }
+
+  .company address {
+    font-style: normal;
+  }
+
+  /* Latin values start where the page's own text does. */
+  :global([dir='rtl']) .company dd[dir='ltr'] {
+    text-align: right;
+  }
+
+  .company__others {
+    max-width: 42rem;
+    margin-top: clamp(3.5rem, 2.5rem + 3vw, 5rem);
+    line-height: 1.7;
+    color: var(--color-ink-soft);
+  }
+
+  .company__others h2 {
+    font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.875rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+
+  .company__others :is(p, ul) {
+    margin-top: 1rem;
+  }
+
+  .company__others ul {
+    display: grid;
+    gap: 0.5rem;
+    padding-inline-start: 1.25rem;
+    list-style: disc;
+  }
+
+  .company__others ul ul {
+    margin-top: 0.5rem;
+    list-style: circle;
+  }
+
+  /* Padding enlarges the tap target to 24px without moving the text. */
+  .company a {
+    padding-block: 0.1875rem;
+    color: var(--color-ink);
+    text-decoration-color: var(--color-underline);
+    text-underline-offset: 0.22em;
+  }
+
+  .company a:hover {
+    text-decoration-color: currentColor;
+  }
+</style>

@@ -30,6 +30,7 @@ export const tr: Messages = {
     privacy: 'Gizlilik',
     terms: 'Koşullar',
     security: 'Güvenlik',
+    company: 'Künye',
   },
   theme: {
     legend: 'Tema',
@@ -96,7 +97,7 @@ export const tr: Messages = {
       },
       dictionary: {
         title: 'Ücretsiz bir sözlük',
-        text: 'Kurmanci kelimelerin hepsi tek bir yerde, Soranice ve Arapça biçimleriyle. Hesap gerekmez.',
+        text: 'Kurmanci kelimeler tek bir yerde, Soranice ve Arapça biçimleriyle. Hesap gerekmez.',
       },
     },
     letter: 'Selam arkadaşım! Nasılsın?',
@@ -139,7 +140,7 @@ export const tr: Messages = {
       {
         question: 'Hevalo nedir?',
         answer:
-          'Kürtçeyi başkalarıyla birlikte öğrendiğiniz bir yer: kısa dersler, arkadaşlarınızla yarıştığınız kelime oyunları, güvercin postasıyla mektuplar, öğrendikçe büyüyen bir bahçe ve okuyabileceğiniz Kürt efsaneleri. {hevalo} adresinde ücretsiz öğrenebilirsiniz.',
+          'Kürtçeyi başkalarıyla birlikte öğrendiğiniz bir yer: kısa dersler, arkadaşlarınızla yarıştığınız kelime oyunları, güvercin postasıyla mektuplar, öğrendikçe büyüyen bir bahçe ve okuyabileceğiniz Kürt efsaneleri. {hevalo} adresinde ücretsiz öğrenebilirsiniz. Henüz her ülkede sunulmuyor: Birleşik Krallık ve Brezilya gibi bazı ülkelerde şimdilik kayıt olunamıyor.',
       },
       {
         question: 'Hevalo hangi Kürtçe lehçelerini öğretiyor?',
@@ -187,6 +188,25 @@ export const tr: Messages = {
     thanks: 'Teşekkürler. Kelimesi kelimesine: Eviniz abat olsun.',
     kvk: 'KvK',
     vat: 'KDV no.',
+  },
+  company: {
+    title: 'Künye',
+    description: 'zagrosian.com ve Hevalo’nun arkasında kim var, bize nasıl ulaşırsınız ve kimlerin eserlerini kullanıyoruz.',
+    name: 'Ad',
+    tradeNames: 'Ticari adlar',
+    form: 'Hukuki yapı',
+    formValue: 'Hollanda hukukuna tabi şahıs işletmesi (eenmanszaak)',
+    address: 'Adres',
+    register: 'Ticaret sicili',
+    registerValue: 'Hollanda Ticaret Odası (KvK), numara {kvk}',
+    phone: 'Telefon',
+    email: 'E-posta',
+    others: 'Başkalarının eserleri',
+    othersText: 'Burada gördüklerinizin bir kısmı başkalarının eseridir. Bunlar için kendi lisansları geçerlidir:',
+    photos: 'Ana sayfadaki fotoğraflar, küçültülmüş ve kırpılmış olarak:',
+    terrain: 'Sayfanın altındaki dağların biçimi, U.S. Geological Survey’in yükseklik verilerine dayanır.',
+    fonts: '{fonts} yazı tipleri, SIL Open Font License ile lisanslıdır.',
+    licences: 'Lisansların tam metinleri',
   },
   legal: {
     updated: 'Son güncelleme',
