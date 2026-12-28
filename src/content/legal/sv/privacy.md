@@ -9,15 +9,15 @@ Den här policyn förklarar vilka personuppgifter vi behandlar när du besöker 
 ## Sammanfattning
 
 - zagrosian.com har inga konton, formulär, annonser, analysverktyg eller spårning.
-- Vi sätter inga kakor (cookies). Vår webbhotellsleverantör kan sätta en strikt nödvändig säkerhetskaka när den behöver kontrollera att trafiken är legitim. Om du väljer tema eller språk, eller slår på eller av ljudet, kommer din webbläsare ihåg valet, och bara på din enhet.
-- För att kunna leverera webbplatsen behandlar vår webbhotellsleverantör tekniska uppgifter, till exempel din IP-adress.
+- Vi sätter inga kakor (cookies). Vårt webbhotell kan sätta en strikt nödvändig säkerhetskaka när det behöver kontrollera att trafiken är legitim. Om du väljer tema eller språk, eller slår på eller av ljudet, sparar din webbläsare valet, bara på din enhet.
+- För att kunna leverera webbplatsen behandlar vårt webbhotell tekniska uppgifter, till exempel din IP-adress.
 - zagrosian.com länkar till våra profiler på Instagram och TikTok men laddar ingenting från de plattformarna. På plattformarna gäller deras egna integritetspolicyer.
 - Om du mejlar oss använder vi ditt meddelande bara för att svara och följa upp. Jobbansökningar raderas senast fyra veckor efter att rekryteringen avslutats, om du inte godkänner att vi sparar dem längre.
 - Vi säljer inte personuppgifter och använder dem inte för annonsering eller profilering.
 
 ## Vilka vi är
 
-Zagrosian är personuppgiftsansvarig för den behandling av personuppgifter som beskrivs i den här policyn, enligt dataskyddsförordningen (GDPR). Zagrosian är en enskild firma registrerad hos den nederländska handelskammaren (KvK), som också bedriver verksamhet under namnet Hevalo. Den registrerade adressen och KvK-numret står längst ner på varje sida.
+Zagrosian är personuppgiftsansvarig för den behandling av personuppgifter som beskrivs i den här policyn, enligt dataskyddsförordningen (GDPR). Zagrosian är en enskild firma, registrerad hos den nederländska handelskammaren (KvK), och bedriver också verksamhet under namnet Hevalo. Den registrerade adressen och KvK-numret står längst ner på varje sida.
 
 För allt som rör den här policyn, även frågor om dina personuppgifter, mejla [privacy@zagrosian.com](mailto:privacy@zagrosian.com). Vi är inte skyldiga att utse ett dataskyddsombud och har inte gjort det.
 
@@ -29,7 +29,7 @@ Policyn gäller bara zagrosian.com. Hevalo har en egen integritetspolicy, på [h
 
 När du öppnar en sida skickar din webbläsare automatiskt de tekniska uppgifter som behövs för att leverera den: din IP-adress, datum och tid för förfrågan, vilken sida som efterfrågas, din webbläsare och ditt operativsystem, och den sida som hänvisade dig hit, om det finns någon.
 
-Vår webbhotellsleverantör, Cloudflare, använder uppgifterna för att leverera webbplatsen, hålla den tillgänglig och skydda den mot attacker och missbruk, till exempel genom att filtrera bort skadlig trafik. Vi sparar inga serverloggar själva. I vårt Cloudflare-konto ser vi sammanställd statistik, som antalet förfrågningar och vilka länder de kommer från, som inte identifierar dig.
+Vårt webbhotell, Cloudflare, använder uppgifterna för att leverera webbplatsen, hålla den tillgänglig och skydda den mot attacker och missbruk, till exempel genom att filtrera bort skadlig trafik. Vi sparar inga serverloggar själva. I vårt Cloudflare-konto ser vi sammanställd statistik, som antalet förfrågningar och vilka länder de kommer från, som inte identifierar dig.
 
 Allt på zagrosian.com, även typsnitten, kommer från zagrosian.com självt: ingen sida laddar något från ett annat företag.
 

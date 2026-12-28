@@ -25,7 +25,7 @@ Webbplatsen och dess innehåll, bland annat texter, design och grafik och namnen
 
 ## Länkar till andra webbplatser
 
-Webbplatsen länkar till webbplatser som vi inte kontrollerar. Vi ansvarar inte för deras innehåll, tillgänglighet eller hur de hanterar saker.
+Webbplatsen länkar till webbplatser som vi inte kontrollerar. Vi ansvarar inte för deras innehåll, tillgänglighet eller arbetssätt.
 
 ## Information på webbplatsen
 

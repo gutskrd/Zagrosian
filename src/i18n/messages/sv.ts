@@ -28,7 +28,7 @@ export const sv: Messages = {
     faq: 'Vanliga frågor',
     contact: 'Kontakt',
     visitHevalo: 'Besök Hevalo',
-    privacy: 'Integritet',
+    privacy: 'Integritetspolicy',
     terms: 'Villkor',
     security: 'Säkerhet',
   },
@@ -63,9 +63,9 @@ export const sv: Messages = {
     eyebrow: 'Produkter',
     category: 'Lär dig kurdiska med vänner',
     description:
-      'Korta lektioner som leder till spel, brev och samtal med dem du håller av. Gratis i webbläsaren redan i dag; apparna för iPhone och Android är på väg.',
+      'Korta lektioner som leder till spel, brev och samtal med dem du håller av. Gratis i webbläsaren redan i dag, och apparna för iPhone och Android är på väg.',
     visit: 'Besök hevalo.app',
-    teaching: 'Så undervisar Hevalo',
+    teaching: 'Så lär Hevalo ut',
     website: 'Webbplats',
     comingSoon: 'Kommer snart',
     dialectsLabel: 'Dialekter',
@@ -86,7 +86,7 @@ export const sv: Messages = {
       { title: 'Brev med brevduva', text: 'Skriv till vänner och brevvänner på kurdiska, och öva med någon som svarar.' },
       {
         title: 'En trädgård som växer',
-        text: 'Lektionerna planterar blommor, grödor och fruktträd på din egen kulle ovanför molnen. Inget där dör någonsin.',
+        text: 'Lektionerna planterar blommor, grödor och fruktträd på din egen kulle ovanför molnen. Där dör aldrig något.',
       },
       {
         title: 'Ord som kommer tillbaka',
@@ -99,25 +99,26 @@ export const sv: Messages = {
     ],
     legends: {
       title: 'Kurdiska legender',
-      text: 'Kawa smeden, Şahmaran, Mem û Zîn: de gamla berättelserna, med de svåra orden förklarade.',
+      text: 'Kawa smeden, Şahmaran, Mem û Zîn: de gamla berättelserna, med förklaringar av de svåra orden.',
       link: 'Öppna berättelserna',
       stories: ['Kawa smeden', 'Ormarnas drottning', 'Mem och Zîn', 'Siyabend och Xecê', 'Fästningen Dimdim'],
     },
     platformsLabel: 'iOS och Android',
     screens: {
       path: 'Hevalos inlärningsväg: kapitel ett, ”Hello”, med lektionerna som lacksigill och en skattkista längs vägen.',
-      garden: 'En elevs trädgård i Hevalo: en kulle ovanför molnen med blomrabatter, fruktträd, en brunn, en bikupa och en stork på besök.',
+      garden:
+        'En användares trädgård i Hevalo: en kulle ovanför molnen med blomrabatter, fruktträd, en brunn, en bikupa och en stork på besök.',
       games: 'Hevalos spel, med Peyvok, ett ordgissningsspel att spela ensam eller med vänner.',
     },
     proverb: 'Ett träd frodas genom sina rötter, en människa genom sitt språk.',
     proverbSource: 'kurdiskt ordspråk',
   },
-  motto: 'Livet är sötare på kurdiska.',
+  motto: 'Livet är ljuvare på kurdiska.',
   about: {
     eyebrow: 'Om oss',
     mission: 'Det mesta av livet händer på vanliga dagar. Vi gör teknik för de dagarna.',
     approach:
-      'Zagrosian är ett litet, privatägt företag utan investerare att göra till lags. Vi formger och bygger våra produkter själva, och gör hellre en sak bra än tio saker högljutt.',
+      'Zagrosian är ett litet, privatägt företag utan investerare att göra till lags. Vi formger och bygger våra produkter själva, och gör hellre en sak bra än tio saker med buller och bång.',
     headquartersLabel: 'Huvudkontor',
     headquarters: 'Nederländerna',
     productsLabel: 'Produkter',
@@ -130,7 +131,7 @@ export const sv: Messages = {
       {
         question: 'Vad gör Zagrosian?',
         answer:
-          'Vi gör mjukvara för vardagen, och vi börjar nära hemmet: med Hevalo, där människor lär sig kurdiska tillsammans. Zagrosian är oberoende, privatägt och har sin bas i Nederländerna.',
+          'Vi gör programvara för vardagen, och vi börjar nära hemmet: med Hevalo, där människor lär sig kurdiska tillsammans. Zagrosian är oberoende, privatägt och har sin bas i Nederländerna.',
       },
       {
         question: 'Vad är Hevalo?',
@@ -140,7 +141,7 @@ export const sv: Messages = {
       {
         question: 'Vilka kurdiska dialekter lär Hevalo ut?',
         answer:
-          'Först kurmanji, med latinska bokstäver. Hela Hevalos gränssnitt finns också på sorani, och kurser i fler kurdiska varieteter kommer längre fram.',
+          'Först kurmanji, med latinska bokstäver. Hela Hevalos gränssnitt finns också på sorani, och kurser i fler varianter av kurdiska kommer längre fram.',
       },
       {
         question: 'Finns Hevalo för iOS och Android?',
@@ -155,12 +156,12 @@ export const sv: Messages = {
       {
         question: 'Samlar zagrosian.com in personuppgifter?',
         answer:
-          'Väldigt lite. Webbplatsen har inga konton, formulär, annonser, analysverktyg eller spårning. Ditt val av tema, språk och ljud sparas bara i din webbläsare. Mer om det finns i vår {privacy}.',
+          'Väldigt lite. Webbplatsen har inga konton, formulär, annonser, analysverktyg eller spårning. Ditt val av tema, språk och ljud sparas bara i din webbläsare. Mer om det står i vår {privacy}.',
       },
       {
         question: 'Hur kontaktar jag Zagrosian?',
         answer:
-          'Mejla {contact} för allmänna frågor, samarbeten och press. Om du vill rapportera ett säkerhetsproblem, läs vår {security}.',
+          'Mejla {contact} för allmänna frågor, samarbeten och pressfrågor. Om du vill rapportera ett säkerhetsproblem, läs vår {security}.',
       },
     ],
   },
@@ -179,7 +180,7 @@ export const sv: Messages = {
     about: ['Oberoende teknikföretag', 'med bas i Nederländerna.'],
     thanks: 'Tack. Ordagrant: må ert hem blomstra.',
     kvk: 'KvK',
-    vat: 'Momsnr',
+    vat: 'Momsreg.nr',
   },
   legal: {
     updated: 'Senast uppdaterad',
