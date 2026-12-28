@@ -17,6 +17,8 @@ export const de: Messages = {
     menu: 'Menü',
     close: 'Schließen',
     backToTop: 'Nach oben',
+    pause: 'Anhalten',
+    play: 'Abspielen',
   },
   nav: {
     home: 'Startseite',
@@ -71,32 +73,33 @@ export const de: Messages = {
     price: 'Lernen ist kostenlos',
     languagesLabel: 'Sprachen',
     languages: 'Die App in zehn Sprachen',
-    inside: [
-      {
+    inside: {
+      lessons: {
         title: 'Lektionen mit Ziel',
         text: 'Jedes Wort, das Sie lernen, führt weiter: zu einem Spiel mit Freunden, zu einem Brief an Brieffreunde, zur nächsten Station auf Ihrem Weg.',
       },
-      {
+      games: {
         title: 'Spiele mit Freunden',
         text: 'Wortspiele auf Kurdisch, allein oder im Duell mit Freunden, vom Wörterraten bis zum Wettlauf im Tippen.',
       },
-      {
+      letters: {
         title: 'Briefe per Brieftaube',
         text: 'Schreiben Sie Freunden und Brieffreunden auf Kurdisch und üben Sie mit jemandem, der Ihnen zurückschreibt.',
       },
-      {
+      garden: {
         title: 'Ein Garten, der wächst',
         text: 'Mit jeder Lektion pflanzen Sie Blumen, Feldfrüchte und Obstbäume auf Ihrem eigenen Hügel über den Wolken. Nichts davon geht je ein.',
       },
-      {
+      review: {
         title: 'Wörter, die wiederkommen',
         text: 'Wiederholungen bringen zurück, was Sie gelernt haben: einen Tag später, dann sechs Tage später, dann in immer größeren Abständen.',
       },
-      {
+      dictionary: {
         title: 'Ein kostenloses Wörterbuch',
         text: 'Jedes Wort des Kurmandschi an einem Ort, mit seinen Formen auf Sorani und Arabisch. Ohne Konto.',
       },
-    ],
+    },
+    letter: 'Hallo, Freund! Wie geht’s dir?',
     legends: {
       title: 'Kurdische Legenden',
       text: 'Kawa der Schmied, Şahmaran, Mem û Zîn: die alten Geschichten, mit Erklärungen zu den schwierigen Wörtern.',

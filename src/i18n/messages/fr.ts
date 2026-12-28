@@ -18,6 +18,8 @@ export const fr: Messages = {
     menu: 'Menu',
     close: 'Fermer',
     backToTop: 'Retour en haut',
+    pause: 'Pause',
+    play: 'Lecture',
   },
   nav: {
     home: 'Accueil',
@@ -72,32 +74,33 @@ export const fr: Messages = {
     price: 'Apprentissage gratuit',
     languagesLabel: 'Langues',
     languages: 'L’appli en dix langues',
-    inside: [
-      {
+    inside: {
+      lessons: {
         title: 'Des leçons qui mènent quelque part',
         text: 'Chaque mot appris sert à quelque chose : une partie avec un ami, une lettre à un correspondant, la prochaine étape de votre parcours.',
       },
-      {
+      games: {
         title: 'Des jeux entre amis',
         text: 'Des jeux de mots en kurde, seul ou en face-à-face avec vos amis, des mots à deviner à la course de vitesse au clavier.',
       },
-      {
+      letters: {
         title: 'Des lettres par pigeon voyageur',
         text: 'Écrivez en kurde à vos amis et à vos correspondants, et entraînez-vous avec quelqu’un qui vous répond.',
       },
-      {
+      garden: {
         title: 'Un jardin à cultiver',
         text: 'Vos leçons font pousser des fleurs, des cultures et des arbres fruitiers sur votre propre colline, au-dessus des nuages. Rien n’y meurt jamais.',
       },
-      {
+      review: {
         title: 'Des mots qui reviennent',
         text: 'Les révisions vous redonnent ce que vous avez appris : un jour plus tard, puis six jours plus tard, puis à des intervalles de plus en plus longs.',
       },
-      {
+      dictionary: {
         title: 'Un dictionnaire gratuit',
         text: 'Tous les mots du kurmandji au même endroit, avec leurs formes en sorani et en arabe. Sans compte.',
       },
-    ],
+    },
+    letter: 'Salut, l’ami ! Comment ça va ?',
     legends: {
       title: 'Des légendes kurdes',
       text: 'Kawa le forgeron, Şahmaran, Mem û Zîn : les récits d’autrefois, avec l’explication des mots difficiles.',

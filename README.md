@@ -137,6 +137,7 @@ npx playwright test tests/seo.spec.ts  # one file
 | `interactions.spec.ts`  | Language menu and suggestion, site menu, theme switching, sharing                                                 |
 | `menu.spec.ts`          | Menus in every language and at six widths, including the Popover API fallback                                     |
 | `hevalo.spec.ts`        | Hevalo's links and legends, its screens in the phones, photo descriptions and credits                             |
+| `motion.spec.ts`        | The carousels (turning, pausing, swiping), the cards' scenes, reduced motion, no JavaScript                       |
 
 CI ([`.github/workflows/checks.yml`](.github/workflows/checks.yml)) runs lint, formatting, Knip, the
 test suite and Lighthouse on every push. Lighthouse requires 100 for accessibility, best practices

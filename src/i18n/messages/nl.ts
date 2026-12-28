@@ -17,6 +17,8 @@ export const nl: Messages = {
     menu: 'Menu',
     close: 'Sluiten',
     backToTop: 'Terug naar boven',
+    pause: 'Pauzeren',
+    play: 'Afspelen',
   },
   nav: {
     home: 'Home',
@@ -71,32 +73,33 @@ export const nl: Messages = {
     price: 'Leren is gratis',
     languagesLabel: 'Talen',
     languages: 'De app in tien talen',
-    inside: [
-      {
+    inside: {
+      lessons: {
         title: 'Lessen met een vervolg',
         text: 'Elk woord dat je leert, kun je ergens kwijt: in een spelletje met een vriend, in een brief aan een penvriend, bij de volgende halte op je route.',
       },
-      {
+      games: {
         title: 'Spelletjes met vrienden',
         text: 'Woordspelletjes in het Koerdisch, alleen of tegen vrienden, van woorden raden tot een typrace.',
       },
-      {
+      letters: {
         title: 'Brieven per postduif',
         text: 'Schrijf in het Koerdisch naar vrienden en penvrienden, en oefen met iemand die terugschrijft.',
       },
-      {
+      garden: {
         title: 'Een tuin die meegroeit',
         text: 'Met je lessen plant je bloemen, gewassen en fruitbomen op je eigen heuvel boven de wolken. Er gaat nooit iets dood.',
       },
-      {
+      review: {
         title: 'Woorden die terugkomen',
         text: 'Herhalingen brengen terug wat je hebt geleerd: een dag later, dan zes dagen later, dan na steeds langere tussenpozen.',
       },
-      {
+      dictionary: {
         title: 'Een gratis woordenboek',
         text: 'Elk Kurmancî-woord op één plek, met de vormen in het Sorani en het Arabisch. Geen account nodig.',
       },
-    ],
+    },
+    letter: 'Hallo, vriend! Hoe gaat het?',
     legends: {
       title: 'Koerdische legenden',
       text: 'Kawa de smid, Şahmaran, Mem û Zîn: de oude verhalen, met uitleg bij de moeilijke woorden.',

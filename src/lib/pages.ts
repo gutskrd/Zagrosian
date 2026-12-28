@@ -53,7 +53,9 @@ ${t.hero.lead}
 
 ${t.hevalo.category}. ${t.hevalo.description}
 
-${t.hevalo.inside.map((item) => `- **${item.title}.** ${item.text}`).join('\n')}
+${Object.values(t.hevalo.inside)
+  .map((item) => `- **${item.title}.** ${item.text}`)
+  .join('\n')}
 
 - ${t.hevalo.priceLabel}${colon} ${t.hevalo.price}
 - ${t.hevalo.dialectsLabel}${colon} ${t.hevalo.dialects}

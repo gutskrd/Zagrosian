@@ -1,0 +1,163 @@
+---
+/**
+ * The controls under a carousel (src/scripts/motion/carousel.ts): a mark per slide, the current one
+ * filling up while the show runs, and a button that pauses it and starts it again. Each mark is
+ * named after its slide. Without JavaScript nothing turns, and the controls aren't shown.
+ */
+import { i18n } from '../../i18n';
+
+interface Props {
+  /** The id of the element that names the carousel. */
+  labelledby: string;
+  /** The slides' names, in order. */
+  slides: string[];
+  /** The language of the names, where it isn't the page's. */
+  lang?: string;
+  class?: string;
+}
+
+const { labelledby, slides, lang, class: className } = Astro.props;
+const { t } = i18n(Astro.url);
+---
+
+<div class:list={['controls', className]} role="group" aria-labelledby={labelledby}>
+  <div class="controls__marks">
+    {slides.map((name, index) => (
+      <button
+        type="button"
+        class="controls__mark"
+        data-carousel-mark
+        lang={lang}
+        aria-label={name}
+        aria-current={index === 0 ? 'true' : undefined}
+      />
+    ))}
+  </div>
+  <button type="button" class="controls__toggle" data-carousel-toggle data-pause={t.common.pause} data-play={t.common.play} hidden>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+      <path class="controls__pause" d="M4 3h2.75v10H4zM9.25 3H12v10H9.25z"></path>
+      <path class="controls__play" d="M4.75 2.6v10.8c0 .4.43.64.77.43l8.5-5.4a.5.5 0 0 0 0-.86l-8.5-5.4a.5.5 0 0 0-.77.43z"></path>
+    </svg>
+  </button>
+</div>
+
+<style>
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+  }
+
+  :global(:root:not([data-theme])) .controls {
+    display: none;
+  }
+
+  .controls__marks,
+  .controls__toggle {
+    border-radius: 999px;
+    background: var(--controls-bg, var(--color-surface));
+  }
+
+  .controls__marks {
+    display: flex;
+    padding-inline: 0.625rem;
+  }
+
+  /* A target 44 px high around an 8 px mark. */
+  .controls__mark {
+    display: grid;
+    align-items: center;
+    padding: 0 0.5rem;
+    height: 2.75rem;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .controls__mark::before,
+  .controls__mark::after {
+    content: '';
+    grid-area: 1 / 1;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: currentColor;
+    color: var(--color-ink);
+  }
+
+  .controls__mark::before {
+    opacity: 0.38;
+    transition:
+      width 0.5s var(--ease-out),
+      opacity 0.2s ease;
+  }
+
+  .controls__mark::after {
+    visibility: hidden;
+  }
+
+  .controls__mark:hover::before {
+    opacity: 0.7;
+  }
+
+  .controls__mark[aria-current]::before {
+    width: 2.75rem;
+    opacity: 1;
+  }
+
+  /* While the show runs, the current mark fills up; when it's full, the next slide comes. */
+  :global([data-carousel='playing']) .controls__mark[aria-current]::before {
+    opacity: 0.38;
+  }
+
+  :global([data-carousel='playing']) .controls__mark[aria-current]::after {
+    visibility: visible;
+    width: 2.75rem;
+    animation: carousel-turn var(--carousel-pace, 5s) linear both paused;
+  }
+
+  :global([data-carousel='playing'][data-in-view]) .controls__mark[aria-current]::after {
+    animation-play-state: running;
+  }
+
+  .controls__toggle {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: background-color 0.18s ease;
+  }
+
+  .controls__toggle:hover {
+    background: var(--controls-bg-hover, var(--color-line));
+  }
+
+  :global([data-carousel='playing']) .controls__play,
+  :global([data-carousel]:not([data-carousel='playing'])) .controls__pause {
+    display: none;
+  }
+
+  @keyframes carousel-turn {
+    from {
+      clip-path: inset(0 calc(50% + 50% * var(--direction)) 0 calc(50% - 50% * var(--direction)) round 999px);
+    }
+
+    to {
+      clip-path: inset(0 0 0 0 round 999px);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .controls__mark::before,
+    .controls__mark::after {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+  }
+</style>

@@ -20,6 +20,8 @@ export const sv: Messages = {
     menu: 'Meny',
     close: 'Stäng',
     backToTop: 'Till toppen',
+    pause: 'Pausa',
+    play: 'Spela upp',
   },
   nav: {
     home: 'Hem',
@@ -74,29 +76,33 @@ export const sv: Messages = {
     price: 'Gratis att lära sig',
     languagesLabel: 'Språk',
     languages: 'Appen på tio språk',
-    inside: [
-      {
+    inside: {
+      lessons: {
         title: 'Lektioner som leder någonstans',
         text: 'Varje ord du lär dig kommer till användning: i ett spel med en vän, i ett brev till en brevvän, vid nästa stopp på din väg.',
       },
-      {
+      games: {
         title: 'Spel med vänner',
         text: 'Ordspel på kurdiska, ensam eller mot dina vänner, från att gissa ord till att tävla i snabbskrivning.',
       },
-      { title: 'Brev med brevduva', text: 'Skriv till vänner och brevvänner på kurdiska, och öva med någon som svarar.' },
-      {
+      letters: {
+        title: 'Brev med brevduva',
+        text: 'Skriv till vänner och brevvänner på kurdiska, och öva med någon som svarar.',
+      },
+      garden: {
         title: 'En trädgård som växer',
         text: 'Lektionerna planterar blommor, grödor och fruktträd på din egen kulle ovanför molnen. Där dör aldrig något.',
       },
-      {
+      review: {
         title: 'Ord som kommer tillbaka',
         text: 'Repetitionerna tar fram det du har lärt dig igen: en dag senare, sedan sex dagar senare och sedan med allt längre mellanrum.',
       },
-      {
+      dictionary: {
         title: 'Ett gratis lexikon',
         text: 'Alla ord på kurmanji på ett ställe, med deras former på sorani och arabiska. Inget konto behövs.',
       },
-    ],
+    },
+    letter: 'Hej, min vän! Hur mår du?',
     legends: {
       title: 'Kurdiska legender',
       text: 'Kawa smeden, Şahmaran, Mem û Zîn: de gamla berättelserna, med förklaringar av de svåra orden.',

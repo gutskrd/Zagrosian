@@ -135,14 +135,31 @@ on the wordmark, in the warm browns and orange of its drawing.
 The five pictures on the homepage's legends panel (`src/assets/hevalo/legends/`) are Hevalo's own
 art for its stories, as hevalo.app shows them (its `cosmetics/backgrounds/story-*.webp`), at their
 original 1280 by 720 px, re-encoded and otherwise untouched. The page crops each to the panel's
-shape around its subject (the CSS in `Hevalo.astro`). Take them from hevalo.app again when Hevalo's
+shape around its subject (the CSS in `HevaloLegends.astro`). Take them from hevalo.app again when Hevalo's
 art changes; never redraw or recolour them.
+
+## Hevalo's garden and pigeon
+
+The pictures on the cards about the garden and the letters are Hevalo's own too, as the front page
+of hevalo.app draws them:
+
+| File in `src/assets/hevalo/`            | Shows                                                                                              |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `garden/stage-1.webp` to `stage-3.webp` | A learner's garden as it grows, without the counters over it. Each stage is seen from further away |
+| `letters/window.webp`                   | The window the pigeon comes to, without the pigeon                                                 |
+| `letters/pigeon.webp`                   | The pigeon, four times side by side: wings up, wings down, landed, and its letter given            |
+
+- Between the stages the view pulls back 1.2 and 1.18 times, around points 52% and 70% down the
+  picture; the CSS in `HevaloInside.astro` needs both to lay one stage exactly over the last. Measure
+  them again when the pictures change.
+- What the letter says (`kurdish.letter` in `src/site.ts`) is hevalo.app's own wording.
+- The Peyvok board on the games card has the guesses and the colours of the game's icon.
 
 ## Hevalo icon
 
 `src/assets/hevalo/icon.png` is Hevalo's current icon, as hevalo.app serves it
 (`https://hevalo.app/logo.png`). Take it from there again when Hevalo's icon changes; never redraw
-or recolour it.
+or recolour it. The homepage shows it large, 7.5 to 11rem wide, above Hevalo's name.
 
 ## Fonts
 
@@ -153,7 +170,8 @@ Four families, all under the OFL and self-hosted from Fontsource, unmodified:
   There are no spaced capitals and no monospace.
 - **Vazirmatn** sets Arabic, Sorani and Persian, with headings at 600.
 - **Newsreader**, a serif with optical sizes, sets the Kurdish phrases only: the legends' titles,
-  the proverb, Hevalo's motto and the thanks in the footer.
+  the pigeon's letter, the alphabet on the dictionary card, the proverb, Hevalo's motto and the
+  thanks in the footer.
 - **Caprasimo**, a soft, heavy slab serif, writes Hevalo's name on the homepage, as Hevalo writes
   it, and nothing else.
 - The wordmark is not set in a font: its letters are outlines, kept in `scripts/logo.mjs`.

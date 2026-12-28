@@ -1,0 +1,172 @@
+/**
+ * What moves on the homepage, and what stops it. The two carousels (Hevalo's phones and its legends)
+ * turn by themselves while they're on screen, can be paused (WCAG 2.2.2), and stop for good once
+ * someone takes over with a mark, a neighbouring slide or a swipe. The scenes on Hevalo's cards wait
+ * until they're seen and play once. With reduced motion nothing moves by itself, and without
+ * JavaScript everything is there.
+ */
+import { type Locator, type Page, expect, test } from '@playwright/test';
+import { settled } from './support';
+
+test.beforeEach(async ({ context, javaScriptEnabled }) => {
+  if (javaScriptEnabled !== false) await settled(context);
+});
+
+const carousels = [
+  { name: 'phones', selector: '.hero__stage', slides: 3 },
+  { name: 'legends', selector: '.legends', slides: 5 },
+];
+
+/** The slide in front, by its place in the markup. */
+const inFront = (root: Locator) =>
+  root.locator('[data-carousel-slide]').evaluateAll((slides) => slides.findIndex((slide) => (slide as HTMLElement).dataset.pos === '0'));
+
+/** Skips to the end of the wait before the next slide. */
+const endWait = (root: Locator) =>
+  root.evaluate((element) => {
+    for (const animation of element.getAnimations({ subtree: true })) {
+      if ((animation as CSSAnimation).animationName === 'carousel-turn') animation.finish();
+    }
+  });
+
+async function open(page: Page, selector: string, path = '/') {
+  await page.goto(path);
+  const root = page.locator(selector);
+  await root.locator('[data-carousel-track]').scrollIntoViewIfNeeded();
+  return root;
+}
+
+for (const { name, selector, slides } of carousels) {
+  test(`${name}: turn by themselves, pause and start again`, async ({ page }) => {
+    const root = await open(page, selector);
+    const toggle = root.locator('[data-carousel-toggle]');
+    await expect(toggle).toHaveAccessibleName('Pause');
+    await expect(root).toHaveAttribute('data-in-view', '');
+    for (let turn = 1; turn <= slides; turn++) {
+      await endWait(root);
+      await expect.poll(() => inFront(root)).toBe(turn % slides);
+      await expect(root.locator('[data-carousel-mark][aria-current="true"]')).toHaveCount(1);
+    }
+
+    await toggle.click();
+    await expect(toggle).toHaveAccessibleName('Play');
+    expect(
+      await root.evaluate((element) => element.getAnimations({ subtree: true }).map((a) => (a as CSSAnimation).animationName)),
+    ).not.toContain('carousel-turn');
+    await toggle.click();
+    await expect(toggle).toHaveAccessibleName('Pause');
+  });
+
+  test(`${name}: stop once someone picks a slide`, async ({ page }) => {
+    const root = await open(page, selector);
+    await root.locator('[data-carousel-mark]').nth(2).click();
+    expect(await inFront(root)).toBe(2);
+    await expect(root.locator('[data-carousel-mark]').nth(2)).toHaveAttribute('aria-current', 'true');
+    await expect(root).toHaveAttribute('data-carousel', 'paused');
+  });
+
+  test(`${name}: don't turn with reduced motion, but can be turned`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const root = await open(page, selector);
+    await expect(root.locator('[data-carousel-toggle]')).toBeHidden();
+    await expect(root).toHaveAttribute('data-carousel', '');
+    await root.locator('[data-carousel-mark]').nth(1).click();
+    expect(await inFront(root)).toBe(1);
+  });
+}
+
+test('the phones wait while they are off screen', async ({ page }) => {
+  const root = await open(page, '.hero__stage');
+  await expect(root).toHaveAttribute('data-in-view', '');
+  await page.locator('#contact').scrollIntoViewIfNeeded();
+  await expect(root).not.toHaveAttribute('data-in-view', '');
+});
+
+for (const [path, next] of [
+  ['/', -1],
+  ['/ar', 1],
+] as const) {
+  test.describe(`swiping, ${path}`, () => {
+    test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+    test('a swipe forward brings the next poster, a small one springs back', async ({ page }) => {
+      const root = await open(page, '.legends', path);
+      const track = root.locator('[data-carousel-track]');
+      const box = await track.boundingBox();
+      if (!box) throw new Error('no track');
+      const touch = await page.context().newCDPSession(page);
+      const y = box.y + box.height / 2;
+      const swipe = async (distance: number, pause: number) => {
+        const point = (x: number) => [{ x, y }];
+        await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: point(195) });
+        for (let step = 1; step <= 5; step++) {
+          await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: point(195 + (distance * step) / 5) });
+          await page.waitForTimeout(pause);
+        }
+        await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      };
+      await swipe(next * 24, 90);
+      expect(await inFront(root)).toBe(0);
+      await swipe(next * 150, 20);
+      expect(await inFront(root)).toBe(1);
+      await expect(root).toHaveAttribute('data-carousel', 'paused');
+      await expect(root).not.toHaveAttribute('data-dragging', '');
+      await swipe(-next * 150, 20);
+      expect(await inFront(root)).toBe(0);
+    });
+  });
+}
+
+test('the photographs drift in their frames and Hevalo’s name grows as the page scrolls', async ({ page }) => {
+  await page.goto('/');
+  for (const [selector, property] of [
+    ['.hero__backdrop img', 'transform'],
+    ['.about__photo--tree img', 'transform'],
+    ['.about__photo--village img', 'transform'],
+    ['.hevalo__icon', 'scale'],
+    ['.hevalo__head h2', 'scale'],
+  ] as const) {
+    const at = (share: number) =>
+      page.locator(selector).evaluate(
+        async (element, [name, place]) => {
+          const top = (element.closest('.hero__backdrop, .about__photo') ?? element).getBoundingClientRect().top;
+          scrollTo({ top: scrollY + top - innerHeight * place, behavior: 'instant' });
+          await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+          return getComputedStyle(element).getPropertyValue(name);
+        },
+        [property, share] as const,
+      );
+    const low = await at(0.95);
+    expect(low, `${selector} coming in`).not.toBe('none');
+    expect(await at(0.4), `${selector} further up`).not.toBe(low);
+  }
+});
+
+test('the scenes wait until they are seen, then play once', async ({ page }) => {
+  await page.goto('/');
+  const scenes = page.locator('[data-scene]');
+  await expect(scenes).toHaveCount(4);
+  for (const scene of await scenes.all()) await expect(scene).toHaveAttribute('data-scene', 'waiting');
+  for (const scene of await scenes.all()) {
+    await scene.evaluate((element) => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await expect(scene).toHaveAttribute('data-scene', 'playing');
+  }
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('every poster is in view with its title, and nothing waits to play', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.controls').first()).toBeHidden();
+    const width = page.viewportSize()?.width ?? 0;
+    for (const poster of await page.locator('.legends__item').all()) {
+      const box = await poster.boundingBox();
+      expect(box?.x).toBeGreaterThanOrEqual(0);
+      expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(width);
+      await expect(poster.locator('.legends__caption')).toHaveCSS('opacity', '1');
+    }
+    await expect(page.locator('.letters__note')).toHaveCSS('opacity', '1');
+    for (const scene of await page.locator('[data-scene]').all()) await expect(scene).toHaveAttribute('data-scene', '');
+  });
+});

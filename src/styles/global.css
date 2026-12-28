@@ -488,9 +488,9 @@ html:has(.site-menu:popover-open) {
 
 /* ==========================================================================
    Motion
-   Content is shown as it is: nothing fades or slides in on scroll. Motion is
-   kept for the hero's entrance and for answers to what people do (opening a
-   question, switching the theme, the menu).
+   No text or section fades or slides in on scroll. Motion shows the product
+   (Hevalo's phones and legends turn, its cards play what they say) or answers
+   what people do (opening a question, switching the theme, the menu).
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {

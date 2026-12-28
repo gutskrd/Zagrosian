@@ -9,6 +9,8 @@ import './utils/popover';
 import { initLanguageMenu, initLanguageSuggestion } from './language';
 import { initLegalTools, initTableOfContents } from './legal';
 import { initMotion } from './motion';
+import { initCarousels } from './motion/carousel';
+import { initScenes } from './motion/scenes';
 import { initDeepLink, initHeader, initMenu, initSectionNav } from './navigation';
 import { initRegistration } from './registration';
 import { site } from '../site';
@@ -30,6 +32,8 @@ initTheme();
 initLanguageMenu();
 initLanguageSuggestion();
 initMotion();
+initCarousels();
+initScenes();
 initSound();
 
 // A hello for whoever opens the developer tools.

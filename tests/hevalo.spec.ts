@@ -24,11 +24,16 @@ test('Hevalo’s section leads to the app, how it teaches and its stories', asyn
   await expect(legends.first()).toContainText('Kawa the blacksmith');
   for (const art of await legends.locator('img').all()) await expect(art, 'far down the page').toHaveAttribute('loading', 'lazy');
 
-  // In Kurmanji the titles need no gloss; in Arabic each has one.
+  // The letters card: the pigeon's words in Kurmanji, then what they mean.
+  await expect(section.locator('.letters__note [lang="ku"]')).toHaveText(kurdish.letter);
+  await expect(section.locator('.letters__note')).toContainText('Hello, friend! How are you?');
+
+  // In Kurmanji the titles and the letter need no gloss; in Arabic each has one.
   await page.goto('/ku');
-  await expect(page.locator('.legends__meaning')).toHaveCount(0);
+  await expect(page.locator('.legends__meaning, .letters__translation')).toHaveCount(0);
   await page.goto('/ar');
   await expect(page.locator('.legends__meaning')).toHaveCount(kurdish.legends.length);
+  await expect(page.locator('.letters__translation')).toHaveCount(1);
 });
 
 test('Hevalo’s screens are in the page’s language', async ({ page }) => {
@@ -36,7 +41,7 @@ test('Hevalo’s screens are in the page’s language', async ({ page }) => {
     await page.goto(path);
     const images = page.locator('.hero__phone img');
     await expect(images).toHaveCount(3);
-    await expect(page.locator('.hero__phone--front img')).toHaveJSProperty('complete', true);
+    await expect(page.locator('.hero__phone[data-pos="0"] img')).toHaveJSProperty('complete', true);
     return images.evaluateAll((all) =>
       all.map((img) => ({ src: (img as HTMLImageElement).currentSrc, alt: img.getAttribute('alt') ?? '' })),
     );

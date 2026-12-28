@@ -156,8 +156,10 @@ const { comma } = punctuation(locale);
     padding-bottom: 14%;
   }
 
+  /* Clipped rather than hidden, which would make each frame the scroller its picture follows. */
   .about__photo {
     overflow: hidden;
+    overflow: clip;
     border-radius: clamp(1rem, 0.5rem + 1.5vw, 1.5rem);
     outline: 1px solid rgb(0 0 0 / 0.06);
     outline-offset: -1px;
@@ -197,6 +199,29 @@ const { comma } = punctuation(locale);
 
   .about__photo--village :global(img) {
     object-position: 0% 50%;
+  }
+
+  /* The pictures drift a little inside their frames as the page scrolls. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .about__photo :global(img) {
+        /* Longhand: the minifier would fold the timeline into the shorthand, which browsers reject. */
+        animation-name: about-drift;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+      }
+    }
+  }
+
+  @keyframes about-drift {
+    from {
+      transform: scale(1.14) translateY(-5%);
+    }
+
+    to {
+      transform: scale(1.14) translateY(5%);
+    }
   }
 
   /* --- The proverb, under the tree --- */

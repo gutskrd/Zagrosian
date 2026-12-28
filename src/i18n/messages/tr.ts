@@ -17,6 +17,8 @@ export const tr: Messages = {
     menu: 'Menü',
     close: 'Kapat',
     backToTop: 'Başa dön',
+    pause: 'Duraklat',
+    play: 'Oynat',
   },
   nav: {
     home: 'Ana sayfa',
@@ -71,26 +73,33 @@ export const tr: Messages = {
     price: 'Öğrenmek ücretsiz',
     languagesLabel: 'Diller',
     languages: 'Uygulama on dilde',
-    inside: [
-      {
+    inside: {
+      lessons: {
         title: 'Bir yere varan dersler',
         text: 'Öğrendiğiniz her kelimenin gidecek bir yeri var: arkadaşınızla bir oyun, mektup arkadaşınıza bir mektup, yolunuzdaki bir sonraki durak.',
       },
-      {
+      games: {
         title: 'Arkadaşlarla oyunlar',
         text: 'Kürtçe kelime oyunları: tek başınıza ya da arkadaşlarınızla karşı karşıya, kelime tahmininden yazma yarışına.',
       },
-      { title: 'Güvercin postası', text: 'Arkadaşlarınıza ve mektup arkadaşlarınıza Kürtçe yazın, size cevap yazan biriyle pratik yapın.' },
-      {
+      letters: {
+        title: 'Güvercin postası',
+        text: 'Arkadaşlarınıza ve mektup arkadaşlarınıza Kürtçe yazın, size cevap yazan biriyle pratik yapın.',
+      },
+      garden: {
         title: 'Büyüttüğünüz bir bahçe',
         text: 'Dersler, bulutların üstündeki kendi tepenize çiçek, ekin ve meyve ağacı diker. Orada hiçbir şey kurumaz.',
       },
-      {
+      review: {
         title: 'Geri gelen kelimeler',
         text: 'Tekrarlar öğrendiklerinizi geri getirir: bir gün sonra, ardından altı gün sonra, sonra giderek uzayan aralıklarla.',
       },
-      { title: 'Ücretsiz bir sözlük', text: 'Kurmanci kelimelerin hepsi tek bir yerde, Soranice ve Arapça biçimleriyle. Hesap gerekmez.' },
-    ],
+      dictionary: {
+        title: 'Ücretsiz bir sözlük',
+        text: 'Kurmanci kelimelerin hepsi tek bir yerde, Soranice ve Arapça biçimleriyle. Hesap gerekmez.',
+      },
+    },
+    letter: 'Selam arkadaşım! Nasılsın?',
     legends: {
       title: 'Kürt efsaneleri',
       text: 'Demirci Kawa, Şahmaran, Mem û Zîn: eski hikâyeler, zor kelimelerin açıklamalarıyla.',

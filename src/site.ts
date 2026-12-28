@@ -98,6 +98,11 @@ export const kurdish = {
   motto: 'Jiyan bi kurdî xweştire.',
   /** "Thank you" (literally "may your home prosper"); footer (`footer.thanks`). */
   thanks: 'Mala we ava.',
+  /**
+   * What the pigeon's letter says on the homepage, as hevalo.app's front page writes it: "Hello, friend! How are you?"
+   * (`hevalo.letter`).
+   */
+  letter: 'Silav heval! Tu çawa yî?',
   /** Proverb that closes the homepage's About section; translation in `hevalo.proverb`. */
   proverb: 'Dar li ser koka xwe, mirov li ser zimanê xwe şîn dibe.',
   /** Attribution for the proverb: "a saying of the forebears". */

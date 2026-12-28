@@ -21,6 +21,8 @@ export const ku: Messages = {
     menu: 'Menû',
     close: 'Bigire',
     backToTop: 'Vegere jor',
+    pause: 'Rawestîne',
+    play: 'Bidomîne',
   },
   nav: {
     home: 'Rûpela sereke',
@@ -75,29 +77,33 @@ export const ku: Messages = {
     price: 'Hînbûn bêpere ye',
     languagesLabel: 'Ziman',
     languages: 'Sepan bi deh zimanan',
-    inside: [
-      {
+    inside: {
+      lessons: {
         title: 'Waneyên ku te digihînin cihekî',
         text: 'Her peyva ku tu hîn dibî cihekî wê heye: lîstikek bi hevalekî re, nameyek ji hevalê xwe yê nameyan re, rawestgeha din a rêya te.',
       },
-      {
+      games: {
         title: 'Lîstik bi hevalan re',
         text: 'Lîstikên peyvan bi kurdî, bi tena serê xwe an li hemberî hevalan, ji texmînkirina peyvan heta pêşbaziya nivîsandinê.',
       },
-      {
+      letters: {
         title: 'Name bi kevokê',
         text: 'Bi kurdî ji hevalên xwe û hevalên nameyan re binivîse, û bi kesekî re rahênanê bike ku bersiva te dide.',
       },
-      {
+      garden: {
         title: 'Baxçeyekî ku bi te re mezin dibe',
         text: 'Wane li ser girê te yê li jorî ewran kulîlk, zebze û darên fêkiyan diçînin. Li wir tu tişt qet namire.',
       },
-      {
+      review: {
         title: 'Peyvên ku vedigerin',
         text: 'Dubarekirin tiştên ku tu hîn bûyî vedigerîne: rojek şûnde, paşê şeş roj şûnde, paşê bi navberên her ku diçe dirêjtir.',
       },
-      { title: 'Ferhengeke bêpere', text: 'Hemû peyvên kurmancî li cihekî, bi şêweyên wan ên soranî û erebî. Hesab ne pêwîst e.' },
-    ],
+      dictionary: {
+        title: 'Ferhengeke bêpere',
+        text: 'Hemû peyvên kurmancî li cihekî, bi şêweyên wan ên soranî û erebî. Hesab ne pêwîst e.',
+      },
+    },
+    letter: '',
     legends: {
       title: 'Efsaneyên kurdî',
       text: 'Kawayê Hesinkar, Şahmaran, Mem û Zîn: çîrokên kevn, digel ravekirina peyvên dijwar.',

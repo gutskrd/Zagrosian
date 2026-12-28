@@ -17,6 +17,8 @@ export const es: Messages = {
     menu: 'Menú',
     close: 'Cerrar',
     backToTop: 'Volver arriba',
+    pause: 'Pausar',
+    play: 'Reproducir',
   },
   nav: {
     home: 'Inicio',
@@ -71,32 +73,33 @@ export const es: Messages = {
     price: 'Aprender es gratis',
     languagesLabel: 'Idiomas',
     languages: 'La app en diez idiomas',
-    inside: [
-      {
+    inside: {
+      lessons: {
         title: 'Lecciones con destino',
         text: 'Cada palabra que aprendes tiene adónde ir: una partida con un amigo, una carta a tu amigo por correspondencia, la siguiente parada de tu camino.',
       },
-      {
+      games: {
         title: 'Juegos con amigos',
         text: 'Juegos de palabras en kurdo, solo o cara a cara con tus amigos, desde adivinar palabras hasta una carrera de mecanografía.',
       },
-      {
+      letters: {
         title: 'Cartas por paloma mensajera',
         text: 'Escribe en kurdo a tus amigos y a amigos por correspondencia, y practica con alguien que te contesta.',
       },
-      {
+      garden: {
         title: 'Un jardín que cultivar',
         text: 'Cada lección planta flores, cultivos y árboles frutales en tu propia colina, por encima de las nubes. Y en tu jardín nunca muere nada.',
       },
-      {
+      review: {
         title: 'Palabras que vuelven',
         text: 'Los repasos te devuelven lo que aprendiste: un día después, luego seis días después y luego con intervalos cada vez más largos.',
       },
-      {
+      dictionary: {
         title: 'Un diccionario gratuito',
         text: 'Todas las palabras del kurmanji en un solo lugar, con sus formas en sorani y en árabe. Sin necesidad de cuenta.',
       },
-    ],
+    },
+    letter: '¡Hola, amigo! ¿Cómo estás?',
     legends: {
       title: 'Leyendas kurdas',
       text: 'El herrero Kawa, Şahmaran, Mem û Zîn: las historias de siempre, con las palabras difíciles explicadas.',

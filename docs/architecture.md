@@ -32,43 +32,68 @@ styles are set through the CSSOM (`element.style`). Trusted Types are enforced w
 
 ## Motion
 
-Motion is kept for one entrance (the hero) and for answers to what the visitor does: opening the
-menu or an answer, turning a page, switching the theme. Nothing fades or slides in as it scrolls
-into view. These rules apply throughout:
+Motion shows the product or answers the visitor: Hevalo's phones and legends turn, its cards play
+what they say, and the menu, an answer or the theme opens when asked. No text or section fades or
+slides in as it scrolls into view. These rules apply throughout:
 
-- Only `transform`, `opacity` and color animate, so work stays on the compositor.
+- Only `transform`, `opacity`, masks and color animate (and the width of a carousel's 8 px mark), so
+  work stays off layout.
+- Whatever moves by itself for more than five seconds has a pause button, and waits while it is off
+  screen or the tab is in the background.
 - [`motion/index.ts`](../src/scripts/motion/index.ts) is a small, dependency-free runtime for the
   legal pages' reading progress and contents tracker. Its effects share one
   `requestAnimationFrame` loop: every effect reads layout first, then writes, and runs only while
   its element is near the viewport.
 - Where CSS scroll-driven animations are supported (`animation-timeline`), the CSS version runs
   instead of the script. These are written as longhand properties, because the minifier would
-  otherwise fold the timeline into the `animation` shorthand, which browsers reject.
+  otherwise fold the timeline into the `animation` shorthand, which browsers reject. The
+  photographs' slow drift in their frames, and Hevalo's icon and name growing into place, are such
+  animations too, and stand still where they aren't supported.
 - Moving between pages is a short cross-fade (a same-site view transition).
 - Nothing changes size while scrolling, so the page never shifts under the reader. On mobile,
   layout uses `svh` and `clientHeight` rather than the dynamic toolbar height.
-- With `prefers-reduced-motion`, nothing moves. Without JavaScript, everything is visible and
-  static.
+- With `prefers-reduced-motion`, nothing moves by itself, and the carousels change slides at once.
+  Without JavaScript, everything is visible and static.
+
+`motion.spec.ts` holds the page to these rules.
+
+Two small scripts do the timing; what things look like, and how they move, is in the components'
+CSS:
+
+- [`motion/carousel.ts`](../src/scripts/motion/carousel.ts) keeps slides in a ring and gives each
+  its place (`data-pos`: 0 in front, -1 and 1 beside it, and so on). The controls
+  ([`CarouselControls.astro`](../src/components/ui/CarouselControls.astro)) have a mark per slide,
+  and the current one fills up as a CSS animation: when that ends, the ring turns, so pausing the
+  animation is all it takes to pause the show. It stops for good once someone picks a slide or
+  swipes.
+- [`motion/scenes.ts`](../src/scripts/motion/scenes.ts) plays a scene once, when most of it is on
+  screen (`data-scene`: `waiting`, then `playing`). The markup is the scene as it ends, so that is
+  what shows without the script.
 
 ### The homepage
 
-The homepage is mostly still: the motion is what the page needs to read well, not a show.
-
 - **Hero** ([`Hero.astro`](../src/components/home/Hero.astro))
-  - The headline and lead come up once (a CSS animation), then Hevalo's three phones, the front
-    one first. The entrance waits for the fonts (see `theme-init.js` above).
+  - The headline is written across once, line by line (a mask, from the side the language starts
+    on), while Hevalo's three phones come up as one and part. The entrance waits for the fonts (see
+    `theme-init.js` above), and is skipped when arriving from another page of the site.
+  - The phones stand in a ring that turns, each coming to the front in its turn; the one that goes
+    round passes behind the others. On a narrow screen the two at the sides run off its edges.
   - The phones are flat CSS frames ([`Phone.astro`](../src/components/ui/Phone.astro)) around
-    Hevalo's real screens: the learning path, the garden and the games, in the page's language
+    Hevalo's real screens: the learning path, the games and the garden, in the page's language
     where there are screens in it and in English otherwise (see
     [brand.md](brand.md#hevalos-screens)).
   - They stand in front of a photograph and step out of it at its foot. The layout is set by the
-    phones' widths alone (custom properties on `.hero__stage`): a phone is 2.1 times as tall as
-    it is wide, and a negative margin pulls the row up by 62% of the front phone's height.
+    front phone's width alone (custom properties on `.hero__stage`): a phone is 2.1 times as tall
+    as it is wide, and a negative margin pulls them up by 62% of the front one's height.
 - **Hevalo** ([`Hevalo.astro`](../src/components/home/Hevalo.astro)) is a band of its own, set
-  out as a product billboard: the icon, the name and what it is, centred, with the way in and
-  Hevalo's page on the research behind its lessons; four facts; six things inside it; its five
-  legends on a night-coloured panel, with Hevalo's own art for each
-  (`src/assets/hevalo/legends`); and its motto.
+  out as a product billboard: the icon and the name, large, and what it is, with the way in and
+  Hevalo's page on the research behind its lessons; four facts; and its motto at the end.
+  - [`HevaloInside.astro`](../src/components/home/HevaloInside.astro): six cards, each showing what
+    it says. Four are scenes: the garden grows in three stages, _heval_ is guessed in Peyvok, the
+    pigeon brings a letter to the window, and the same word comes back after longer and longer gaps.
+    The pictures are hidden from screen readers, except the letter's text.
+  - [`HevaloLegends.astro`](../src/components/home/HevaloLegends.astro): the five legends as posters
+    in a ring, on a night-coloured panel. Without JavaScript they stand beside each other.
 - **Header** ([`Header.astro`](../src/components/layout/Header.astro)): from 64rem up, the
   homepage's sections are links beside the language picker and the menu button. The current
   section is marked in the header and the menu alike (`initSectionNav` in `navigation.ts`).

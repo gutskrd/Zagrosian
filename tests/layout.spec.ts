@@ -28,9 +28,9 @@ for (const viewport of sizes) {
           const width = document.documentElement.clientWidth;
           const overflow = document.documentElement.scrollWidth - width;
           if (overflow > 0) out.push(`the page is ${overflow}px too wide`);
-          // Excluded: decorative art that intentionally bleeds, visually hidden text, and closed
-          // popovers.
-          const exempt = '.visually-hidden, [popover], .site-footer__mark, .hero__phones';
+          // Excluded: decorative art that intentionally bleeds, the carousels (their neighbouring
+          // slides run off the edge), visually hidden text, and closed popovers.
+          const exempt = '.visually-hidden, [popover], .site-footer__mark, .hero__phones, .legends__list';
           for (const element of document.querySelectorAll<HTMLElement>('h1, h2, h3, p, a, button, li, dd, dt, span')) {
             const style = getComputedStyle(element);
             if (style.display === 'none' || style.visibility === 'hidden' || element.closest(exempt)) continue;

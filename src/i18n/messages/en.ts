@@ -23,6 +23,9 @@ export const en = {
     menu: 'Menu',
     close: 'Close',
     backToTop: 'Back to top',
+    /** The button beside a picture show that turns by itself. */
+    pause: 'Pause',
+    play: 'Play',
   },
   nav: {
     home: 'Home',
@@ -88,26 +91,34 @@ export const en = {
     languagesLabel: 'Languages',
     languages: 'The app in ten languages',
     /** What's inside Hevalo, below its description: six features, as hevalo.app describes them. */
-    inside: [
-      {
+    inside: {
+      lessons: {
         title: 'Lessons that go somewhere',
         text: 'Every word you learn has somewhere to go: a game with a friend, a letter to a pen pal, the next stop on your path.',
       },
-      {
+      games: {
         title: 'Games with friends',
         text: 'Word games in Kurdish, alone or head-to-head with friends, from guessing words to a typing race.',
       },
-      { title: 'Letters by pigeon', text: 'Write to friends and pen pals in Kurdish, and practise on someone who writes back.' },
-      {
+      letters: {
+        title: 'Letters by pigeon',
+        text: 'Write to friends and pen pals in Kurdish, and practise on someone who writes back.',
+      },
+      garden: {
         title: 'A garden to grow',
         text: 'Lessons plant flowers, crops and fruit trees on your own hill above the clouds. Nothing in it ever dies.',
       },
-      {
+      review: {
         title: 'Words that come back',
         text: 'Reviews bring back what you learned: a day later, then six days later, then after longer and longer gaps.',
       },
-      { title: 'A free dictionary', text: 'Every Kurmanji word in one place, with its Sorani and Arabic forms. No account needed.' },
-    ],
+      dictionary: {
+        title: 'A free dictionary',
+        text: 'Every Kurmanji word in one place, with its Sorani and Arabic forms. No account needed.',
+      },
+    },
+    /** What the pigeon's letter says (`kurdish.letter` in src/site.ts), on the letters card. Empty in Kurmanji. */
+    letter: 'Hello, friend! How are you?',
     /**
      * The Kurdish legends to read in Hevalo, with their art (`kurdish.legends` in src/site.ts); `stories` says
      * what each Kurmanji title means, in the same order (empty in Kurmanji).
