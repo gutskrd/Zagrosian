@@ -13,6 +13,8 @@
  * Fingerprinted files under /_astro/ bypass the Worker (`run_worker_first` in wrangler.jsonc).
  */
 
+import { prefixedLocales } from '../src/i18n/locales';
+
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
 }
@@ -28,7 +30,7 @@ const SECURITY_TXT_DAYS = 180;
  * printed QR codes and other sites still link to. Each goes to the homepage in the same language,
  * at Hevalo, whose lessons the book followed.
  */
-const RETIRED_BOOK = /^(?:\/(ar|ckb|de|es|fa|fr|ku|nl|tr))?\/book(?:\.md|\/.*)?$/;
+const RETIRED_BOOK = new RegExp(`^(?:/(${prefixedLocales.join('|')}))?/book(?:\\.md|/.*)?$`);
 
 /** A page's canonical path: no trailing slash and no .html (/de/ and /de/index.html become /de). */
 function canonicalPath(pathname: string) {

@@ -12,6 +12,7 @@ import { fa } from './messages/fa';
 import { fr } from './messages/fr';
 import { ku } from './messages/ku';
 import { nl } from './messages/nl';
+import { sv } from './messages/sv';
 import { tr } from './messages/tr';
 
 export * from './locales';
@@ -21,7 +22,7 @@ export type { Messages };
 export const legalSlugs = ['privacy', 'terms', 'security'] as const;
 export type LegalSlug = (typeof legalSlugs)[number];
 
-const catalogues: Record<Locale, Messages> = { en, ku, ckb, nl, de, es, fr, tr, ar, fa };
+const catalogues: Record<Locale, Messages> = { en, ku, ckb, nl, de, es, fr, tr, sv, ar, fa };
 
 export const messages = (locale: Locale): Messages => catalogues[locale];
 

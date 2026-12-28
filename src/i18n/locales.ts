@@ -1,5 +1,5 @@
 /**
- * Supported locales: Hevalo's nine, in the same order, plus Persian. English is the default and
+ * Supported locales: Hevalo's nine, in the same order, plus Swedish and Persian. English is the default and
  * unprefixed (/, /privacy); every other locale is prefixed (/de, /de/privacy). `intl` is the locale
  * used for dates and numbers; the site's English is British ("29 September 2026").
  */
@@ -12,6 +12,7 @@ export const locales = [
   { code: 'es', name: 'Español', englishName: 'Spanish', dir: 'ltr', ogLocale: 'es_ES', intl: 'es' },
   { code: 'fr', name: 'Français', englishName: 'French', dir: 'ltr', ogLocale: 'fr_FR', intl: 'fr' },
   { code: 'tr', name: 'Türkçe', englishName: 'Turkish', dir: 'ltr', ogLocale: 'tr_TR', intl: 'tr' },
+  { code: 'sv', name: 'Svenska', englishName: 'Swedish', dir: 'ltr', ogLocale: 'sv_SE', intl: 'sv' },
   { code: 'ar', name: 'العربية', englishName: 'Arabic', dir: 'rtl', ogLocale: 'ar_AR', intl: 'ar' },
   { code: 'fa', name: 'فارسی', englishName: 'Persian (Farsi)', dir: 'rtl', ogLocale: 'fa_IR', intl: 'fa' },
 ] as const;

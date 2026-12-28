@@ -303,7 +303,7 @@ h3 {
   overflow-wrap: anywhere;
 }
 
-:is(h1, h2, h3):is(:lang(de), :lang(nl)) {
+:is(h1, h2, h3):is(:lang(de), :lang(nl), :lang(sv)) {
   hyphens: auto;
   hyphenate-limit-chars: 10 4 4;
 }

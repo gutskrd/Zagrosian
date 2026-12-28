@@ -138,6 +138,14 @@
   ! Content-Language
   Content-Language: tr
 
+/sv
+  ! Content-Language
+  Content-Language: sv
+
+/sv/*
+  ! Content-Language
+  Content-Language: sv
+
 /ar
   ! Content-Language
   Content-Language: ar

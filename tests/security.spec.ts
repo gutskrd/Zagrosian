@@ -47,6 +47,7 @@ test('redirects HTTP and www to https://zagrosian.com', async ({ request }) => {
   expect(await visit('https://zagrosian.com/book?ref=qr')).toEqual([301, 'https://zagrosian.com/?ref=qr#hevalo']);
   expect(await visit('https://zagrosian.com/de/book/')).toEqual([301, 'https://zagrosian.com/de#hevalo']);
   expect(await visit('https://zagrosian.com/ckb/book.md')).toEqual([301, 'https://zagrosian.com/ckb#hevalo']);
+  expect(await visit('https://zagrosian.com/sv/book')).toEqual([301, 'https://zagrosian.com/sv#hevalo']);
   expect(await visit('https://zagrosian.com/book/Reya-Kurmanci-Pirtuka-Hevalo-en-2026-12-02.pdf')).toEqual([
     301,
     'https://zagrosian.com/#hevalo',

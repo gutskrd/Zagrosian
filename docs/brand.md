@@ -75,9 +75,9 @@ The homepage's photographs are in `src/assets/photos/`, listed with their credit
 The phones on the homepage show Hevalo as a signed-in learner sees it: the learning path in front,
 the garden and the games beside it (`src/assets/hevalo/screens/<locale>/`), in the light theme.
 They are screenshots taken for the purpose, with a clean status bar and no browser around the app,
-in each of the site's ten languages (English, Kurmanji, Sorani, Dutch, German, French, Spanish,
-Turkish, Arabic and Persian). A language added later without its own screens shows the English
-ones.
+in ten of the site's languages (English, Kurmanji, Sorani, Dutch, German, French, Spanish, Turkish,
+Arabic and Persian). A language without its own screens, Swedish for now, shows the English ones,
+and its alt texts describe those.
 `node scripts/hevalo-screens.mjs` scales them to 900 px wide; for a screenshot taken in Safari it
 can also fill the status bar and Safari's bar with the page's colour.
 
