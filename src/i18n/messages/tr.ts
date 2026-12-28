@@ -58,7 +58,7 @@ export const tr: Messages = {
   },
   hevalo: {
     eyebrow: 'Ürünler',
-    category: 'Bir arkadaşla Kürtçe öğrenin',
+    category: 'Arkadaşlarla Kürtçe öğrenin',
     description:
       'Sizi oyunlara, mektuplara ve sevdiklerinizle sohbetlere götüren kısa dersler. Şimdiden tarayıcınızda ücretsiz; iPhone ve Android uygulamaları da yolda.',
     visit: 'hevalo.app’i ziyaret edin',

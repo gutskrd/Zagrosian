@@ -68,7 +68,7 @@ export const en = {
   },
   hevalo: {
     eyebrow: 'Products',
-    category: 'Learn Kurdish with a friend',
+    category: 'Learn Kurdish with friends',
     description:
       'Short lessons that lead to games, letters and conversations with the people you love. Free in your browser today; the iPhone and Android apps are on their way.',
     visit: 'Visit hevalo.app',

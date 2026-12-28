@@ -59,7 +59,7 @@ export const fr: Messages = {
   },
   hevalo: {
     eyebrow: 'Produits',
-    category: 'Apprendre le kurde avec un ami',
+    category: 'Apprendre le kurde entre amis',
     description:
       'De courtes leçons qui débouchent sur des jeux, des lettres et des conversations avec ceux que vous aimez. Gratuit et déjà disponible dans votre navigateur ; les applis iPhone et Android arrivent bientôt.',
     visit: 'Visiter hevalo.app',

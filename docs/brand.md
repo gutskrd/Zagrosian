@@ -146,7 +146,7 @@ or recolour it.
 
 ## Fonts
 
-Three families, all under the OFL and self-hosted from Fontsource, unmodified:
+Four families, all under the OFL and self-hosted from Fontsource, unmodified:
 
 - **Hanken Grotesk** (variable, weights 100 to 900) sets the interface, the text and the
   headings, in Latin and Latin Extended. Headings are 560 to 600 with tight tracking; text is 400.
@@ -154,4 +154,6 @@ Three families, all under the OFL and self-hosted from Fontsource, unmodified:
 - **Vazirmatn** sets Arabic, Sorani and Persian, with headings at 600.
 - **Newsreader**, a serif with optical sizes, sets the Kurdish phrases only: the legends' titles,
   the proverb, Hevalo's motto and the thanks in the footer.
+- **Caprasimo**, a soft, heavy slab serif, writes Hevalo's name on the homepage, as Hevalo writes
+  it, and nothing else.
 - The wordmark is not set in a font: its letters are outlines, kept in `scripts/logo.mjs`.

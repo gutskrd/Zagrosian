@@ -1,11 +1,12 @@
 /* ==========================================================================
    Fonts
-   Three families, self-hosted, each with one job. Hanken Grotesk (variable
+   Four families, self-hosted, each with one job. Hanken Grotesk (variable
    weight) sets the interface, the text and the headings. Newsreader sets
    Kurdish phrases (the motto, the proverb, the legends' titles, the footer's
    thanks), so the language Hevalo teaches has a voice of its own.
-   Vazirmatn sets Arabic, Sorani and Persian. The wordmark is a drawing, not
-   type (Wordmark.astro). Faces are only downloaded when a page uses their
+   Vazirmatn sets Arabic, Sorani and Persian. Caprasimo writes Hevalo's name,
+   as Hevalo writes it. Zagrosian's wordmark is a drawing, not type
+   (Wordmark.astro). Faces are only downloaded when a page uses their
    unicode-range: Latin pages never load Vazirmatn, and the Latin Extended
    files (ş, ğ, İ) load only where those letters appear.
    ========================================================================== */
@@ -69,6 +70,17 @@
     U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
+/* Hevalo's name: Caprasimo, a soft, heavy slab serif. The name is all it sets, so the Latin file
+   is enough. Only on the homepage, below the fold, where its single line keeps its height. */
+@font-face {
+  font-family: 'Caprasimo';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('@fontsource/caprasimo/files/caprasimo-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF;
+}
+
 /* Times New Roman (or Liberation Serif, with the same metrics) set to Newsreader's width and line. */
 @font-face {
   font-family: 'Newsreader Fallback';
@@ -123,6 +135,7 @@
   --font-display: var(--font-sans);
   /* Kurdish phrases, in every language. */
   --font-kurdish: 'Newsreader Variable', 'Newsreader Fallback', Georgia, serif;
+  --font-hevalo: 'Caprasimo', Georgia, serif;
   --text-xs: 0.8125rem;
   --text-sm: 0.9375rem;
   --text-base: 1.0625rem;

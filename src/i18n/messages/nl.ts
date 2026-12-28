@@ -58,7 +58,7 @@ export const nl: Messages = {
   },
   hevalo: {
     eyebrow: 'Producten',
-    category: 'Koerdisch leren met een vriend',
+    category: 'Koerdisch leren met vrienden',
     description:
       'Korte lessen die leiden tot spelletjes, brieven en gesprekken met de mensen van wie je houdt. Nu al gratis in je browser; de apps voor iPhone en Android komen eraan.',
     visit: 'Naar hevalo.app',

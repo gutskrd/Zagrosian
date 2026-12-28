@@ -62,7 +62,7 @@ export const ku: Messages = {
   },
   hevalo: {
     eyebrow: 'Berhem',
-    category: 'Bi hevalekî re kurdî hîn bibe',
+    category: 'Bi hevalan re kurdî hîn bibe',
     description:
       'Waneyên kurt ên ku digihîjin lîstik, name û axaftinên bi kesên ku tu ji wan hez dikî re. Îro bêpere di geroka te de; sepanên iPhone û Android di rê de ne.',
     visit: 'Serdana hevalo.app bike',

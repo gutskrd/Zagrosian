@@ -61,7 +61,7 @@ export const ar: Messages = {
   },
   hevalo: {
     eyebrow: 'المنتجات',
-    category: 'تعلّم الكردية مع صديق',
+    category: 'تعلّم الكردية مع الأصدقاء',
     description: 'دروس قصيرة تقودك إلى ألعاب ورسائل وأحاديث مع من تحب. متاح الآن مجانًا في متصفحك، وتطبيقا iPhone وAndroid قادمان قريبًا.',
     visit: 'زيارة hevalo.app',
     teaching: 'كيف يعلّم Hevalo',
