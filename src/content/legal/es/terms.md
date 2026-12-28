@@ -1,7 +1,7 @@
 ---
 title: Condiciones de uso
 description: Las condiciones que se aplican cuando usas zagrosian.com.
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 Estas condiciones se aplican al uso que hagas de zagrosian.com (el «sitio web»), gestionado por Zagrosian, una empresa individual inscrita en los Países Bajos, cuya dirección y número de la KvK figuran al pie de cada página. Al usar el sitio web, aceptas estas condiciones. Si no estás de acuerdo con ellas, te pedimos que no lo uses.
@@ -18,10 +18,6 @@ Puedes navegar por el sitio web y compartir enlaces a él con total libertad. Al
 - intentar acceder sin autorización al sitio web o a los sistemas que lo alojan, ni interrumpirlo o sobrecargarlo, salvo en el caso de investigaciones de seguridad realizadas de buena fe conforme a nuestra [política de seguridad](/es/security);
 - usar herramientas automatizadas para acceder al sitio web de forma que le suponga una carga excesiva (la indexación habitual de los motores de búsqueda está permitida);
 - presentar el sitio web, o nuestros nombres y logotipos, de forma que sugiera un respaldo o una vinculación que no existe.
-
-## El libro de Hevalo
-
-El libro de Hevalo, Rêya Kurmancî, es gratuito. Puedes leerlo en el sitio web, descargarlo, imprimirlo y dar copias a otras personas, por ejemplo a una clase, siempre que no lo modifiques y siga siendo gratuito. No puedes venderlo ni publicarlo como si fuera tuyo, ni tal cual ni en una versión modificada.
 
 ## Propiedad intelectual
 

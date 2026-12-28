@@ -40,8 +40,19 @@ test('redirects HTTP and www to https://zagrosian.com', async ({ request }) => {
   expect(await visit('https://zagrosian.com/de/')).toEqual([301, 'https://zagrosian.com/de']);
   expect(await visit('https://zagrosian.com/privacy.html')).toEqual([301, 'https://zagrosian.com/privacy']);
   expect(await visit('https://zagrosian.com/ar/index.html')).toEqual([301, 'https://zagrosian.com/ar']);
-  expect(await visit('http://zagrosian.com/book/?ref=qr')).toEqual([301, 'https://zagrosian.com/book?ref=qr']);
-  expect(await visit('https://zagrosian.com/book/rya-kurmanci-en.pdf')).toEqual([200, null]);
+  expect(await visit('http://zagrosian.com/terms/?ref=qr')).toEqual([301, 'https://zagrosian.com/terms?ref=qr']);
+
+  // Hevalo's book is retired: its page, Markdown and PDFs, in any language, go to Hevalo on the
+  // homepage in the same language, after the HTTPS upgrade as for any page.
+  expect(await visit('https://zagrosian.com/book?ref=qr')).toEqual([301, 'https://zagrosian.com/?ref=qr#hevalo']);
+  expect(await visit('https://zagrosian.com/de/book/')).toEqual([301, 'https://zagrosian.com/de#hevalo']);
+  expect(await visit('https://zagrosian.com/ckb/book.md')).toEqual([301, 'https://zagrosian.com/ckb#hevalo']);
+  expect(await visit('https://zagrosian.com/book/Reya-Kurmanci-Pirtuka-Hevalo-en-2026-12-02.pdf')).toEqual([
+    301,
+    'https://zagrosian.com/#hevalo',
+  ]);
+  expect(await visit('http://zagrosian.com/book')).toEqual([301, 'https://zagrosian.com/book']);
+  expect(await visit('https://zagrosian.com/bookshelf')).toEqual([200, null]);
 
   // Through the server: the redirect happens before any page is served.
   const www = await request.get('/', { headers: { host: 'www.zagrosian.com' }, maxRedirects: 0 });

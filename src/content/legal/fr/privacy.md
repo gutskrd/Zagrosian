@@ -1,7 +1,7 @@
 ---
 title: Politique de confidentialité
 description: Comment Zagrosian traite les données personnelles lorsque vous visitez zagrosian.com, nous contactez ou consultez nos profils sur les réseaux sociaux.
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 Cette politique explique quelles données personnelles nous traitons lorsque vous visitez zagrosian.com, nous contactez ou consultez nos profils sur les réseaux sociaux, pourquoi nous les traitons et quels sont vos droits. Nous collectons très peu de données.
@@ -31,7 +31,7 @@ Lorsque vous ouvrez une page, votre navigateur transmet automatiquement les info
 
 Notre hébergeur, Cloudflare, utilise ces informations pour diffuser le site, en assurer la disponibilité et le protéger contre les attaques et les abus, par exemple en filtrant le trafic malveillant. Nous ne conservons pas nous-mêmes de journaux de serveur. Dans notre compte Cloudflare, nous avons accès à des statistiques agrégées, comme le nombre de requêtes et les pays dont elles proviennent, qui ne permettent pas de vous identifier.
 
-Tout ce qui se trouve sur zagrosian.com, polices comprises, est servi par zagrosian.com lui-même : aucune page ne charge quoi que ce soit auprès d’une autre entreprise. Télécharger le livre de Hevalo est une requête comme une autre : nous n’enregistrons pas qui le télécharge.
+Tout ce qui se trouve sur zagrosian.com, polices comprises, est servi par zagrosian.com lui-même : aucune page ne charge quoi que ce soit auprès d’une autre entreprise.
 
 **Base juridique :** notre intérêt légitime à exploiter un site sûr et fiable (article 6, paragraphe 1, point f), du RGPD).
 

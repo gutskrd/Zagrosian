@@ -2,43 +2,16 @@
  * Plain-text versions of the site for machines: every page as Markdown in every locale (/index.md,
  * /privacy.md, /de/index.md, ...) plus /llms.txt. Homepage text comes from the same messages as the
  * HTML (src/i18n/messages); legal pages are served from their Markdown source (src/content/legal).
- * The book (/book.md, /de/book.md, ...) contains its introduction, contents and the full page-by-page
- * text of the visitor's edition, as in the HTML (src/lib/book.ts); Kurmanji and Persian, which show
- * the English edition, introduce it and link to the English text.
  */
 import { getCollection } from 'astro:content';
-import {
-  defaultLocale,
-  format,
-  legalSlugs,
-  localizePath,
-  locales,
-  messages,
-  navigation,
-  punctuation,
-  type LegalSlug,
-  type Locale,
-} from '../i18n';
-import { book as bookSite, hevalo, kurdish, site, socialProfiles } from '../site';
-import {
-  book,
-  chapterName,
-  editionDate,
-  editionFor,
-  editions,
-  pageCountText,
-  pdfFacts,
-  pdfPath,
-  pdfSize,
-  readerFor,
-  type TextBlock,
-} from './book';
+import { defaultLocale, legalSlugs, localizePath, locales, messages, navigation, punctuation, type LegalSlug, type Locale } from '../i18n';
+import { hevalo, kurdish, site, socialProfiles } from '../site';
 import { answerMarkdown, faq, faqMore } from './faq';
 
 export interface TextPage {
   locale: Locale;
-  /** `index` for the homepage, `book` for Hevalo's book, otherwise a legal page. */
-  slug: 'index' | 'book' | LegalSlug;
+  /** `index` for the homepage, otherwise a legal page. */
+  slug: 'index' | LegalSlug;
   title: string;
   description: string;
   /** Canonical URL of the HTML page. */
@@ -48,8 +21,6 @@ export interface TextPage {
   /** Last material change, where the page records one. */
   updated?: string;
   markdown: string;
-  /** Shorter version for llms-full.txt, where the full page would be too long. */
-  summary?: string;
 }
 
 const absolute = (path: string) => new URL(path, site.url).href;
@@ -84,12 +55,22 @@ ${t.hevalo.category}. ${t.hevalo.description}
 
 ${t.hevalo.inside.map((item) => `- **${item.title}.** ${item.text}`).join('\n')}
 
-- ${t.hevalo.dialectsLabel}${colon} ${t.hevalo.dialects}
 - ${t.hevalo.priceLabel}${colon} ${t.hevalo.price}
-- ${t.hevalo.website}${colon} [${hevalo.domain}](${hevalo.url})
+- ${t.hevalo.dialectsLabel}${colon} ${t.hevalo.dialects}
 - ${t.hevalo.platformsLabel}${colon} ${t.hevalo.comingSoon}
+- ${t.hevalo.languagesLabel}${colon} ${t.hevalo.languages}
+- ${t.hevalo.website}${colon} [${hevalo.domain}](${hevalo.url})
+- [${t.hevalo.teaching}](${hevalo.teaching})
 
-[${t.hevalo.readBook}](${absolute(nav.book.href)})
+#### ${t.hevalo.legends.title}
+
+${t.hevalo.legends.text}
+
+${kurdish.legends.map((legend, index) => `- *${legend.title}*${t.hevalo.legends.stories[index] ? ` (${t.hevalo.legends.stories[index]})` : ''}`).join('\n')}
+
+[${t.hevalo.legends.link}](${hevalo.stories})
+
+> *${kurdish.motto}*${t.motto ? ` (${t.motto})` : ''}
 
 ## ${t.about.eyebrow}
 
@@ -124,78 +105,6 @@ ${social.join('\n')}
 
 ${legal.join('\n')}
 `;
-}
-
-/**
- * One book page's text as Markdown: headings, speakers, and the Kurmanji lines and their
- * translation verbatim.
- */
-function blocksMarkdown(blocks: TextBlock[]): string {
-  const text = (block: TextBlock) => block.spans.map((span) => span.text).join('');
-  const out: string[] = [];
-  for (let i = 0; i < blocks.length; i++) {
-    const block = blocks[i];
-    const next = blocks[i + 1];
-    // Skip numbered badges, as on the page (BookPageText.astro).
-    if (block.kind === 'label' && /^[\d\s]+$/.test(text(block))) continue;
-    if (block.kind === 'speaker' && next?.kind === 'text') {
-      out.push(`**${text(block)}** ${text(next)}`);
-      i += 1;
-    } else if (block.kind === 'heading') out.push(`#### ${text(block)}`);
-    else if (block.kind === 'label' || block.kind === 'speaker') out.push(`*${text(block)}*`);
-    else out.push(text(block));
-  }
-  return out.join('\n\n');
-}
-
-/**
- * Book Markdown: introduction, contents and the full text of the visitor's edition, or a link to it
- * where it is another locale's (English for Kurmanji and Persian). The summary omits the text.
- */
-function bookMarkdown(locale: Locale): { markdown: string; summary: string } {
-  const t = messages(locale);
-  const { colon, comma } = punctuation(locale);
-  const page = (n: number) => absolute(`${localizePath(locale, '/book')}#page-${n}`);
-  const edition = editionFor(locale);
-  const { chapters, sections, pages: bookPages } = readerFor(locale);
-  const others = editions
-    .filter((other) => other !== edition)
-    .map((other) => `[${bookSite.languages[other.lang]}](${absolute(pdfPath(other))}) (${pdfSize(locale, other)})`);
-  const matter = (key: 'passport' | 'alphabet' | 'people' | 'answers' | 'reference' | 'words' | 'author') => {
-    const section = sections.find((item) => item.key === key)!;
-    return `- [${t.book.sections[key]}](${page(section.start)})`;
-  };
-  const chapterLines = chapters.map((chapter) => {
-    const name = chapterName(locale, chapter);
-    const title = name === chapter.titleKu ? `**${chapter.titleKu}**` : `**${chapter.titleKu}** (${name})`;
-    return `${chapter.number}. [${title}](${page(chapter.start)})${comma} ${chapter.cefr}${colon} ${chapter.parts.map((part) => part.titleKu).join(' · ')}`;
-  });
-  const intro = `# ${kurdish.book}
-
-> ${t.book.subtitle}
-
-${t.book.lead}
-
-- [${t.book.download}](${absolute(pdfPath(edition))}): ${pdfFacts(locale, edition)}
-- ${t.book.otherLanguages}${colon} ${others.join(' · ')}
-- ${format(t.book.edition, { date: editionDate(locale) })}
-- ${t.book.licence}
-- [${t.book.inHevalo}](${hevalo.url})
-
-## ${t.book.inside}
-
-${[matter('passport'), matter('alphabet'), matter('people')].join('\n')}
-
-${chapterLines.join('\n')}
-
-${[matter('answers'), matter('reference'), matter('words'), matter('author')].join('\n')}
-`;
-  if (edition.lang !== locale) {
-    const link = `[${t.book.textView} (${bookSite.languages[edition.lang]}, Kurmancî)](${absolute(markdownPath(edition.lang, 'book'))})`;
-    return { markdown: `${intro}\n${link}\n`, summary: intro };
-  }
-  const text = bookPages.map((item) => `### ${format(t.book.pageLabel, { n: String(item.n) })}\n\n${blocksMarkdown(item.blocks)}`);
-  return { markdown: `${intro}\n## ${t.book.readerTitle}\n\n${text.join('\n\n')}\n`, summary: intro };
 }
 
 /** Every page with a Markdown version, in every locale. */
@@ -235,20 +144,7 @@ export async function textPages(): Promise<TextPage[]> {
       };
     });
 
-    const bookText = bookMarkdown(locale);
-    const bookPage: TextPage = {
-      locale,
-      slug: 'book',
-      title: t.book.metaTitle,
-      description: t.book.metaDescription,
-      url: absolute(localizePath(locale, bookSite.path)),
-      markdownUrl: absolute(markdownPath(locale, 'book')),
-      updated: book.date,
-      markdown: bookText.markdown,
-      summary: bookText.summary,
-    };
-
-    return [home, bookPage, ...legalPages];
+    return [home, ...legalPages];
   });
 }
 
@@ -259,16 +155,13 @@ export async function llmsTxt(): Promise<string> {
   const pages = english.map((page) =>
     page.slug === 'index'
       ? `- [Homepage](${page.markdownUrl}): what ${site.name} does, its products, mission, common questions and contact details`
-      : page.slug === 'book'
-        ? `- [${t.nav.book}: ${kurdish.book}](${page.markdownUrl}): ${page.description} The Markdown has the whole text, page by page.`
-        : `- [${page.title}](${page.markdownUrl}): ${page.description}`,
+      : `- [${page.title}](${page.markdownUrl}): ${page.description}`,
   );
   const languages = locales.map(
     ({ code, name, englishName }) =>
       `- [${name}](${absolute(markdownPath(code, 'index'))}): ${englishName}, ${absolute(localizePath(code, '/'))}`,
   );
   const social = socialProfiles.map((profile) => `${profile.label} @${profile.handle}`).join(', ');
-  const pdf = editionFor(defaultLocale);
 
   return `# ${site.name}
 
@@ -295,7 +188,6 @@ ${languages.join('\n')}
 ## Products
 
 - [${hevalo.name}](${hevalo.url}): ${t.hevalo.description}
-- [${kurdish.book}, ${t.nav.book} (PDF, ${pdfSize(defaultLocale, pdf)}, ${pageCountText(defaultLocale, pdf.pageCount)})](${absolute(pdfPath(pdf))}): ${t.book.metaDescription}
 
 ## Optional
 
@@ -306,5 +198,5 @@ ${languages.join('\n')}
 /** /llms-full.txt: the Markdown of every English page in one file. */
 export async function llmsFullTxt(): Promise<string> {
   const english = (await textPages()).filter((page) => page.locale === defaultLocale);
-  return english.map((page) => (page.summary ?? page.markdown).trim()).join('\n\n---\n\n') + '\n';
+  return english.map((page) => page.markdown.trim()).join('\n\n---\n\n') + '\n';
 }

@@ -37,18 +37,6 @@ other. It leads the wordmark, ZAGROSIAN in capitals, and stands for the company 
   - The footer sets the letters as wide as the page's column, under the landscape, without the
     robin: the bird belongs to the top of the page only. The social images do the same.
   - The icons are the Z in white on a black tile (below).
-- **Seal** (`zagrosian-seal.webp`, drawn by [`scripts/seal.mjs`](../scripts/seal.mjs))
-  - The Z pressed into red wax, for the book's social images.
-  - A blob of wax (`#7a1620` before the light falls on it) with an uneven, rounded edge. The stamp
-    has pressed a disc into it, with a lip squeezed up around the disc. The Z stands up from the
-    disc's floor as it is, square corners and all, its hands sunk back to the floor.
-  - It is modelled as heights and lit from the upper left, with a weaker light from the lower
-    right. It throws a soft shadow down and to the right.
-  - One picture on nothing, 660 by 672 px.
-  - The seal is always drawn by the script, so it is the same seal everywhere: nothing in it is
-    random at run time.
-  - It is always this red and always lit this way: no other colours, no flat red copy of it, and
-    nothing laid over it.
 - **In use**
   - Keep clear space around the Z of at least a quarter of its height, and around the wordmark of
     half a capital (more above, for the robin).
@@ -56,9 +44,9 @@ other. It leads the wordmark, ZAGROSIAN in capitals, and stands for the company 
   - Don't set the name in a typeface in place of the wordmark, and don't move the robin to
     another letter.
 
-When the Z changes, run `node scripts/logo.mjs`, `node scripts/seal.mjs`, `node scripts/icons.mjs`,
-`node scripts/og.mjs` and `node scripts/book-share.mjs`, in that order. When only the letters or
-the robin change, `node scripts/logo.mjs` and `node scripts/og.mjs` are enough.
+When the Z changes, run `node scripts/logo.mjs`, `node scripts/icons.mjs` and `node scripts/og.mjs`,
+in that order. When only the letters or the robin change, `node scripts/logo.mjs` and
+`node scripts/og.mjs` are enough.
 
 ## Photographs
 
@@ -123,7 +111,6 @@ by `scripts/icons.mjs`.
 | `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | Black to the edges, the Z inside the maskable safe zone (`icon-512` is also `maskable`)                                           |
 | `public/og.jpg`, `public/og/<locale>.jpg`              | The footer's scene at night as a still, with the headline and the wordmark's letters; one per language, drawn by `scripts/og.mjs` |
 | `public/logo.png`                                      | The same as `icon-512.png`, for search engines (`logo` in the structured data)                                                    |
-| `public/og/book.jpg`, `public/og/book-<language>.jpg`  | The open book with the seal, drawn by `scripts/book-share.mjs`                                                                    |
 
 ## Color
 
@@ -141,8 +128,15 @@ and its product read as one:
 | `--color-button`     | `#00863b` | `#00863b` | The one solid button per view, white text 4.7:1 |
 
 The rest of the colour is what is real: the photographs, Hevalo's screens and icon, and the robin
-on the wordmark, in the warm browns and orange of its drawing. The wax seal, on the book's social
-images, is the one red thing.
+on the wordmark, in the warm browns and orange of its drawing.
+
+## Hevalo's legends
+
+The five pictures on the homepage's legends panel (`src/assets/hevalo/legends/`) are Hevalo's own
+art for its stories, as hevalo.app shows them (its `cosmetics/backgrounds/story-*.webp`), at their
+original 1280 by 720 px, re-encoded and otherwise untouched. The page crops each to the panel's
+shape around its subject (the CSS in `Hevalo.astro`). Take them from hevalo.app again when Hevalo's
+art changes; never redraw or recolour them.
 
 ## Hevalo icon
 
@@ -158,6 +152,6 @@ Three families, all under the OFL and self-hosted from Fontsource, unmodified:
   headings, in Latin and Latin Extended. Headings are 560 to 600 with tight tracking; text is 400.
   There are no spaced capitals and no monospace.
 - **Vazirmatn** sets Arabic, Sorani and Persian, with headings at 600.
-- **Newsreader**, a serif with optical sizes, sets the Kurdish phrases only: the book's title, the
-  proverb, Hevalo's motto and the thanks in the footer.
+- **Newsreader**, a serif with optical sizes, sets the Kurdish phrases only: the legends' titles,
+  the proverb, Hevalo's motto and the thanks in the footer.
 - The wordmark is not set in a font: its letters are outlines, kept in `scripts/logo.mjs`.

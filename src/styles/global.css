@@ -2,8 +2,8 @@
    Fonts
    Three families, self-hosted, each with one job. Hanken Grotesk (variable
    weight) sets the interface, the text and the headings. Newsreader sets
-   Kurdish phrases (the motto, the proverb, the footer's thanks, the book's
-   Kurmanji titles), so the language Hevalo teaches has a voice of its own.
+   Kurdish phrases (the motto, the proverb, the legends' titles, the footer's
+   thanks), so the language Hevalo teaches has a voice of its own.
    Vazirmatn sets Arabic, Sorani and Persian. The wordmark is a drawing, not
    type (Wordmark.astro). Faces are only downloaded when a page uses their
    unicode-range: Latin pages never load Vazirmatn, and the Latin Extended
@@ -114,7 +114,7 @@
   --color-on-accent: #ffffff;
   --color-solid-hover: #2c3a42;
   --color-dim: #8a979d;
-  --header-bg: rgb(255 255 255 / 0.86);
+  --header-bg: rgb(255 255 255 / 0.92);
 
   --focus-ring: var(--color-accent);
 
@@ -170,7 +170,7 @@
   --color-accent-hover: #00964a;
   --color-solid-hover: #d6dde0;
   --color-dim: #66757c;
-  --header-bg: rgb(21 28 31 / 0.84);
+  --header-bg: rgb(21 28 31 / 0.9);
 }
 
 /* The main button keeps Hevalo's green in both themes, with white text. */

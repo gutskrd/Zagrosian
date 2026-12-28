@@ -1,7 +1,7 @@
 ---
 title: Nutzungsbedingungen
 description: Die Bedingungen, die für die Nutzung von zagrosian.com gelten.
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 Diese Bedingungen gelten für Ihre Nutzung von zagrosian.com (die „Website“). Betrieben wird die Website von Zagrosian, einem in den Niederlanden eingetragenen Einzelunternehmen; Anschrift und KvK-Nummer stehen unten auf jeder Seite. Indem Sie die Website nutzen, erklären Sie sich mit diesen Bedingungen einverstanden. Wenn Sie nicht einverstanden sind, nutzen Sie die Website bitte nicht.
@@ -18,10 +18,6 @@ Sie können die Website gerne besuchen und Links zur Website teilen. Bei der Nut
 - versuchen, sich unbefugten Zugang zur Website oder zu den Systemen zu verschaffen, auf denen sie betrieben wird, oder sie stören oder überlasten, ausgenommen Sicherheitsforschung, die in gutem Glauben nach unserer [Sicherheitsrichtlinie](/de/security) erfolgt;
 - mit automatisierten Tools so auf die Website zugreifen, dass sie unangemessen belastet wird (die übliche Indexierung durch Suchmaschinen ist erlaubt);
 - die Website oder unsere Namen und Logos so darstellen, dass der Eindruck einer Empfehlung oder Verbindung entsteht, die nicht besteht.
-
-## Hevalos Buch
-
-Hevalos Buch, Rêya Kurmancî, ist kostenlos. Sie dürfen es auf der Website lesen, herunterladen, ausdrucken und Exemplare an andere weitergeben, zum Beispiel an eine Klasse, solange es unverändert und kostenlos bleibt. Sie dürfen es weder verkaufen noch das Buch oder eine veränderte Fassung davon als Ihr eigenes Werk veröffentlichen.
 
 ## Geistiges Eigentum
 

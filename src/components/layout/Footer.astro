@@ -25,7 +25,7 @@ const credited = Object.values(photos);
 // One licence covers them all; if that changes, credit each photo's licence separately.
 const [{ licence, licenceUrl }] = credited;
 const nav = navigation(locale);
-const footerLinks = [{ label: t.nav.hevalo, href: hevalo.url, external: true }, nav.book, ...nav.sections.slice(1)];
+const footerLinks = [{ label: t.nav.hevalo, href: hevalo.url, external: true }, ...nav.sections.slice(1)];
 const year = new Date().getFullYear();
 // Registration details (src/site.ts): address, KvK number and phone, alongside the email, as Dutch
 // law requires. They're visible to visitors but kept out of search, so they aren't rendered into

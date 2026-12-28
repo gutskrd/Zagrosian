@@ -1,7 +1,8 @@
 /**
  * Worker in front of the static assets (dist/). Redirects plain-HTTP requests (typed URLs, old
  * links, QR codes) to HTTPS before anything is served, gives every page one address (no trailing
- * slash, no .html), and keeps the security.txt expiry in the future without rebuilding.
+ * slash, no .html), sends retired pages on to where their visitors are best served, and keeps the
+ * security.txt expiry in the future without rebuilding.
  *
  * Without the redirect, a first visit over HTTP rendered unstyled HTML: the CSP upgrades
  * subresources to HTTPS, and their Cross-Origin-Resource-Policy then blocks them for the
@@ -21,6 +22,13 @@ const LOCAL = new Set(['localhost', '127.0.0.1', '[::1]']);
 
 /** RFC 9116 requires an expiry within a year; use 180 days from the request date. */
 const SECURITY_TXT_DAYS = 180;
+
+/**
+ * Hevalo's book, retired: its page and Markdown version in every language, and its PDFs, which
+ * printed QR codes and other sites still link to. Each goes to the homepage in the same language,
+ * at Hevalo, whose lessons the book followed.
+ */
+const RETIRED_BOOK = /^(?:\/(ar|ckb|de|es|fa|fr|ku|nl|tr))?\/book(?:\.md|\/.*)?$/;
 
 /** A page's canonical path: no trailing slash and no .html (/de/ and /de/index.html become /de). */
 function canonicalPath(pathname: string) {
@@ -59,6 +67,13 @@ export default {
         url.pathname = path;
         return redirect(url, request);
       }
+    }
+
+    const book = RETIRED_BOOK.exec(path);
+    if (book) {
+      url.pathname = book[1] ? `/${book[1]}` : '/';
+      url.hash = 'hevalo';
+      return redirect(url, request);
     }
 
     if (path !== url.pathname) {

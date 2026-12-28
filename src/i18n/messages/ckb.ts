@@ -1,14 +1,10 @@
 import type { Messages } from './en';
 
-/* Central Kurdish (Sorani). The reader is addressed as "تۆ", as in Hevalo and its book; the legal
-   pages keep the formal "ئێوە". Terms shared with Hevalo's UI (بڕۆ بۆ ناوەڕۆک، لیست، داخستن،
-   لەبەرگیرایەوە، پەڕە نەدۆزرایەوە) are kept identical. One word per concept: پەڕە (web page),
-   لاپەڕە (book page), کتێب (book), وانە (lesson), وێبگەڕ (browser), داگرتن (download), هاوڕێی نامە
-   (pen pal), تایبەتێتی (privacy), ئاسایش (security). Brand and product names stay in Latin
-   script, and so do Kurmanji titles (Rêya Kurmancî). The book's characters and places are written
-   in Sorani script, as the Sorani edition writes them: حەمۆ، خەزۆ، هەڤالۆ (Hevalo the deer, not
-   the app). The bracket keys in `book.keysHint` sit in left-to-right isolates (U+2066, U+2069) so
-   they are not mirrored in right-to-left text. */
+/* Central Kurdish (Sorani). The reader is addressed as "تۆ", as in Hevalo; the legal pages keep
+   the formal "ئێوە". Terms shared with Hevalo's UI (بڕۆ بۆ ناوەڕۆک، لیست، داخستن، لەبەرگیرایەوە،
+   پەڕە نەدۆزرایەوە) are kept identical. One word per concept: پەڕە (web page), وانە (lesson),
+   وێبگەڕ (browser), هاوڕێی نامە (pen pal), تایبەتێتی (privacy), ئاسایش (security). Brand and product
+   names stay in Latin script, and so do Kurmanji titles (Kawayê Hesinkar). */
 export const ckb: Messages = {
   meta: {
     title: 'تەکنەلۆژیا بۆ ژیانی ڕۆژانە — Zagrosian',
@@ -19,6 +15,7 @@ export const ckb: Messages = {
   common: {
     skipToContent: 'بڕۆ بۆ ناوەڕۆک',
     homeLink: 'Zagrosian، پەڕەی سەرەکی',
+    mainNav: 'لیستی سەرەکی',
     footerNav: 'بنی پەڕە',
     socialNav: 'تۆڕە کۆمەڵایەتییەکان',
     legalNav: 'یاسایی',
@@ -29,7 +26,6 @@ export const ckb: Messages = {
   nav: {
     home: 'پەڕەی سەرەکی',
     hevalo: 'Hevalo',
-    book: 'کتێبی Hevalo',
     about: 'دەربارەی ئێمە',
     faq: 'پرسیار و وەڵام',
     contact: 'پەیوەندی',
@@ -71,25 +67,44 @@ export const ckb: Messages = {
     description:
       'وانەی کورت کە دەتبەنە ناو یاری، نامە و گفتوگۆ لەگەڵ ئەو کەسانەی خۆشت دەوێن. ئەمڕۆ بەخۆڕایی لە وێبگەڕەکەتدا بەردەستە؛ ئەپەکانی iPhone و Android بەڕێوەن.',
     visit: 'سەردانی hevalo.app بکە',
-    readBook: 'کتێبی Hevalo بەخۆڕایی بخوێنەوە',
+    teaching: 'Hevalo چۆن فێر دەکات',
     website: 'ماڵپەڕ',
     comingSoon: 'بەم زووانە',
     dialectsLabel: 'زاراوەکان',
     dialects: 'سەرەتا کورمانجی، زاراوەکانی تریش لە بەرنامەدان',
     priceLabel: 'نرخ',
     price: 'فێربوون خۆڕاییە',
+    languagesLabel: 'زمانەکان',
+    languages: 'ئەپەکە بە دە زمان',
     inside: [
       {
         title: 'وانەگەلێک کە دەتگەیەننە شوێنێک',
         text: 'هەر وشەیەک فێری دەبیت جێی خۆی هەیە: یارییەک لەگەڵ هاوڕێیەک، نامەیەک بۆ هاوڕێیەکی نامە، وێستگەی داهاتووی ڕێگاکەت.',
+      },
+      {
+        title: 'یاری لەگەڵ هاوڕێیان',
+        text: 'یاریی وشە بە کوردی، بە تەنها یان ڕووبەڕووی هاوڕێکانت، لە مەزەندەکردنی وشەوە تا پێشبڕکێی تایپکردن.',
       },
       { title: 'نامە بە کۆتر', text: 'بە کوردی نامە بۆ هاوڕێکانت و هاوڕێیانی نامە بنووسە، و لەگەڵ کەسێکدا مەشق بکە کە وەڵامت دەداتەوە.' },
       {
         title: 'باخچەیەک کە لەگەڵت گەشە دەکات',
         text: 'وانەکان گوڵ، کشت و درەختی میوە لەسەر گردەکەی خۆت لە سەرووی هەورەکانەوە دەچێنن. هیچ شتێکی تێدا هەرگیز نامرێت.',
       },
-      { title: 'ئەفسانە کوردییەکان', text: 'کاوەی ئاسنگەر، شاماران، مەم و زین: چیرۆکە کۆنەکان، و وشە قورسەکانیش ڕوون کراونەتەوە.' },
+      {
+        title: 'ئەو وشانەی دەگەڕێنەوە',
+        text: 'پێداچوونەوەکان ئەوەی فێری بوویت دەگەڕێننەوە: ڕۆژێک دواتر، پاشان شەش ڕۆژ دواتر، پاشان دوای ماوەی درێژتر و درێژتر.',
+      },
+      {
+        title: 'فەرهەنگێکی بەخۆڕایی',
+        text: 'هەموو وشەیەکی کورمانجی لە یەک شوێندا، لەگەڵ شێوە سۆرانی و عەرەبییەکانی. پێویستت بە هەژمار نییە.',
+      },
     ],
+    legends: {
+      title: 'ئەفسانە کوردییەکان',
+      text: 'کاوەی ئاسنگەر، شاماران، مەم و زین: چیرۆکە کۆنەکان، و وشە قورسەکانیش ڕوون کراونەتەوە.',
+      link: 'چیرۆکەکان بکەرەوە',
+      stories: ['کاوەی ئاسنگەر', 'شاژنی مارەکان', 'مەم و زین', 'سیامەند و خەجێ', 'قەڵای دمدم'],
+    },
     platformsLabel: 'iOS و Android',
     screens: {
       path: 'ڕێڕەوی فێربوون لە Hevalo دا: بەشی یەکەم، «سڵاو»، وانەکان وەک مۆری مۆم و سندوقێکی گەنجینە لە ڕێگادا.',
@@ -181,79 +196,6 @@ export const ckb: Messages = {
     print: 'چاپکردن',
     copyLink: 'لەبەرگرتنەوەی بەستەری ئەم بەشە',
     linkCopied: 'بەستەرەکە لەبەرگیرایەوە.',
-  },
-  book: {
-    metaTitle: 'کتێبی خۆڕایی Hevalo بۆ فێربوونی کورمانجی (Rêya Kurmancî) — Zagrosian',
-    metaDescription:
-      'کتێبی وێنەداری Hevalo بۆ فێربوونی کورمانجی، لەگەڵ حەمۆ و خەزۆ و هەڤالۆ و وەرگێڕانی سۆرانی لە تەنیشت هەر دێڕێک. لاپەڕە بە لاپەڕە بیخوێنەوە، یان بەخۆڕایی وەک PDF دایبگرە.',
-    shareAlt: 'کتێبی Hevalo بە ناوی Rêya Kurmancî، لەسەر یەکەم لاپەڕەکانی کراوەتەوە',
-    subtitle: 'ڕێگای کورمانجی · کتێبی Hevalo',
-    lead: 'کتێبێکی فێربوونی کورمانجییە، و لە تەنیشت هەموو دێڕێکەوە وەرگێڕانی سۆرانی هەیە. لەگەڵ حەمۆ و خەزۆ و هەڤالۆ فێر ببە، لە یەکەم سڵاوەوە تا چیرۆک و گۆرانی: لێرە لاپەڕە بە لاپەڕە بیخوێنەوە، یان دایبگرە بۆ ئەوەی چاپی بکەیت و لای خۆت هەڵیبگریت.',
-    startReading: 'دەست بە خوێندنەوە بکە',
-    download: 'کتێبەکە دابگرە',
-    downloadShort: 'داگرتن',
-    facts: 'PDF · {language} · {size} · {pages}',
-    otherLanguages: 'زمانەکانی تر',
-    pageCount: { one: '{n} لاپەڕە', other: '{n} لاپەڕە' },
-    edition: 'چاپی {date}',
-    licence: 'بۆ فێربوون خۆڕاییە: دایبگرە، چاپی بکە و هاوبەشی پێ بکە، بەڵام بۆ فرۆشتن نییە.',
-    inHevalo: 'هەمان وانەکان، لەگەڵ یاری و هاوڕێیان، لەناو Hevalo',
-    inside: 'لەناو کتێبەکەدا',
-    readerTitle: 'خوێندنەوەی کتێبەکە',
-    slider: 'لاپەڕە',
-    contents: 'ناوەڕۆک',
-    previous: 'لاپەڕەی پێشوو',
-    next: 'لاپەڕەی دواتر',
-    zoomIn: 'گەورەکردن',
-    zoomOut: 'بچووککردنەوە',
-    fit: 'بە قەبارەی شاشە',
-    scrollView: 'خشاندن',
-    textView: 'دەق',
-    fullView: 'شاشەی تەواو',
-    keysHint:
-      'بە دوگمە تیرەکان لاپەڕەکان هەڵبدەرەوە؛ بە \u2066[\u2069 و \u2066]\u2069 بچۆ بۆ بەشی پێشوو یان دواتر؛ بە + و − گەورەی بکە یان بچووکی بکەرەوە.',
-    swipeHint: 'بۆ هەڵدانەوەی لاپەڕە، دەست لە لێوارەکان بدە یان پەنجەت ڕابکێشە',
-    zoomHint: 'بۆ گەورەکردن، دوو جار لێی بدە',
-    counterSpread: 'لاپەڕەکانی {a} و {b} لە کۆی {total}',
-    counterPage: 'لاپەڕەی {a} لە کۆی {total}',
-    counterShort: '{a} / {total}',
-    pageLabel: 'لاپەڕەی {n}',
-    chapterLabel: 'بەشی {n}: {name}',
-    status: '{where}. {chapter}.',
-    sections: {
-      cover: 'بەرگ',
-      letter: 'نامەیەک لە حەمۆوە',
-      contents: 'ناوەڕۆک',
-      passport: 'پاسپۆرتی ڕێگا',
-      alphabet: 'ئەلفوبێ',
-      people: 'خەڵکی ڕێگا',
-      answers: 'وەڵامەکان',
-      reference: 'ژمارەکان، مانگەکان و وشە بچووکەکان',
-      words: 'لیستی وشەکان',
-      author: 'دەربارەی نووسەر',
-      farewell: 'دوایین لاپەڕە',
-    },
-    chapters: [
-      'سڵاو',
-      'خێزان',
-      'ماڵ و گوند',
-      'بازاڕ',
-      'ڕۆژ و کات',
-      'شار',
-      'کەشوهەوا و نەورۆز',
-      'لەش و تەندروستی',
-      'دوێنێ',
-      'زۆزان',
-      'کار و خوێندن',
-      'چیرۆک و گۆرانی',
-    ],
-    endTitle: 'کتێبەکە لێرەدا تەواو دەبێت.',
-    endLearn: 'لەگەڵ Hevalo فێر ببە',
-    backToStart: 'گەڕانەوە بۆ بەرگ',
-    loadFailed: 'هەندێک لاپەڕە بار نەبوون.',
-    reload: 'بارکردنەوە',
-    inAppHint: 'داگرتنەکە دەست پێ ناکات؟ ئەم پەڕەیە لە وێبگەڕەکەتدا بکەرەوە.',
-    printNote: 'بۆ چاپکردنی کتێبەکە، فایلی PDF لە {url} دابگرە.',
   },
   photos: {
     credit: 'وێنە',

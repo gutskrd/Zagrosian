@@ -1,7 +1,7 @@
 ---
 title: Privacyverklaring
 description: Hoe Zagrosian omgaat met persoonsgegevens als je zagrosian.com bezoekt, contact met ons opneemt of onze profielen op sociale media bekijkt.
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 In deze verklaring lees je welke persoonsgegevens we verwerken als je zagrosian.com bezoekt, contact met ons opneemt of onze profielen op sociale media bekijkt, waarom we dat doen en welke rechten je hebt. We verzamelen heel weinig gegevens.
@@ -31,7 +31,7 @@ Als je een pagina opent, stuurt je browser automatisch de technische gegevens me
 
 Onze hostingprovider, Cloudflare, gebruikt deze gegevens om de website te leveren, beschikbaar te houden en te beschermen tegen aanvallen en misbruik, bijvoorbeeld door kwaadaardig verkeer te filteren. Zelf houden we geen serverlogs bij. In ons Cloudflare-account zien we geaggregeerde statistieken, zoals het aantal verzoeken en de landen waar ze vandaan komen. Die zijn niet tot jou te herleiden.
 
-Alles op zagrosian.com, ook de lettertypen, komt van zagrosian.com zelf: geen enkele pagina laadt iets van een ander bedrijf. Het boek van Hevalo downloaden is een verzoek als elk ander: we houden niet bij wie het downloadt.
+Alles op zagrosian.com, ook de lettertypen, komt van zagrosian.com zelf: geen enkele pagina laadt iets van een ander bedrijf.
 
 **Grondslag:** ons gerechtvaardigd belang om een veilige en betrouwbare website aan te bieden (artikel 6, lid 1, onder f, AVG).
 

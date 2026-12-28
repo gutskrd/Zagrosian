@@ -5,7 +5,7 @@
  * English, so they're identical on every page.
  */
 import { locales, messages, type Locale } from '../i18n';
-import { book as bookSite, hevalo, kurdish, site, socialProfiles } from '../site';
+import { hevalo, site, socialProfiles } from '../site';
 import { answerText, faq } from './faq';
 
 const english = messages('en');
@@ -30,7 +30,7 @@ export interface PageData {
   breadcrumb?: string | undefined;
   /** Last material change (YYYY-MM-DD). */
   dateModified?: string | undefined;
-  /** Extra nodes for the page's graph, e.g. the Book on /book. */
+  /** Extra nodes for the page's graph. */
   nodes?: Record<string, unknown>[] | undefined;
   /** @id of the page's main entity. */
   mainEntity?: string | undefined;
@@ -137,57 +137,6 @@ export function structuredData(page: PageData) {
   }
 
   return { '@context': 'https://schema.org', '@graph': graph };
-}
-
-/**
- * Hevalo's book (/book): a free Kurmanji/English e-book with its chapters and a PDF per learner
- * language (Kurmanji with English, German and so on), published by the company. Always in English,
- * like the Organization. `datePublished` is the first edition on the site (`book.published` in
- * src/site.ts); later editions set `dateModified`.
- */
-export function bookNode(edition: {
-  date: string;
-  edition: string;
-  pageCount: number;
-  levels: string;
-  cover: string;
-  pdfs: { lang: string; file: string; bytes: number }[];
-  chapters: { number: number; titleKu: string; titleEn: string; start: number; end: number }[];
-}) {
-  const id = `${site.url}${bookSite.path}#book`;
-  return {
-    '@type': 'Book',
-    '@id': id,
-    name: kurdish.book,
-    alternateName: [english.nav.book, english.book.subtitle.split(' · ')[0]],
-    url: `${site.url}${bookSite.path}`,
-    bookFormat: 'https://schema.org/EBook',
-    inLanguage: ['ku', 'en'],
-    numberOfPages: edition.pageCount,
-    isAccessibleForFree: true,
-    educationalLevel: edition.levels,
-    learningResourceType: 'Textbook',
-    datePublished: bookSite.published,
-    dateModified: edition.date,
-    bookEdition: edition.date,
-    identifier: edition.edition,
-    image: new URL(edition.cover, site.url).href,
-    publisher: { '@id': ids.organization },
-    encoding: edition.pdfs.map((pdf) => ({
-      '@type': 'MediaObject',
-      contentUrl: `${site.url}/book/${pdf.file}`,
-      encodingFormat: 'application/pdf',
-      contentSize: `${(pdf.bytes / 1e6).toFixed(1)} MB`,
-      inLanguage: ['ku', pdf.lang],
-    })),
-    hasPart: edition.chapters.map((chapter) => ({
-      '@type': 'Chapter',
-      position: chapter.number,
-      name: `${chapter.titleKu} (${chapter.titleEn})`,
-      pageStart: chapter.start,
-      pageEnd: chapter.end,
-    })),
-  };
 }
 
 /**

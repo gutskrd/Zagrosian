@@ -43,7 +43,7 @@ test('shows registration details in every footer but keeps them out of crawlable
 
   // Visitors see them in the footer on every page type, in both LTR and RTL.
   await settled(page.context());
-  for (const path of ['/', '/ar/privacy', '/book']) {
+  for (const path of ['/', '/ar/privacy', '/terms']) {
     await page.goto(path);
     const line = page.locator('[data-registration]');
     await expect(line, path).toHaveAttribute('data-registered', '');
@@ -103,47 +103,6 @@ test('favicon is the white Z on a black tile, the same in either color scheme', 
     expect(share, `the Z of the ${info.width} px icon`).toBeLessThan(0.45);
   }
   expect(sizes).toEqual([16, 32, 48, 96]);
-});
-
-test('describes the book with its PDFs, chapters and page count', () => {
-  const book = JSON.parse(readFileSync(new URL('../src/assets/book/en/book.json', import.meta.url), 'utf8')) as {
-    pageCount: number;
-    chapters: { start: number; end: number }[];
-  };
-  const editions = JSON.parse(readFileSync(new URL('../src/assets/book/editions.json', import.meta.url), 'utf8')) as {
-    lang: string;
-    file: string;
-  }[];
-  for (const file of ['book.html', 'de/book.html', 'ar/book.html']) {
-    const html = readFileSync(join(dist, file), 'utf8');
-    const json = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? '{}';
-    type Node = { '@type': string; '@id'?: string; numberOfPages?: number; encoding?: object[]; hasPart?: object[]; mainEntity?: object };
-    const graph = (JSON.parse(json) as { '@graph': Node[] })['@graph'];
-    const node = graph.find((item) => item['@type'] === 'Book');
-    expect(node, file).toBeDefined();
-    expect(node!.numberOfPages).toBe(book.pageCount);
-    expect(node!.encoding).toMatchObject(
-      editions.map((edition) => ({
-        '@type': 'MediaObject',
-        encodingFormat: 'application/pdf',
-        contentUrl: `https://zagrosian.com/book/${edition.file}`,
-        inLanguage: ['ku', edition.lang],
-      })),
-    );
-    expect(node!.hasPart).toHaveLength(book.chapters.length);
-    expect(node!.hasPart![0]).toMatchObject({
-      '@type': 'Chapter',
-      position: 1,
-      pageStart: book.chapters[0].start,
-      pageEnd: book.chapters[0].end,
-    });
-    const webPage = graph.find((item) => item['@type'] === 'WebPage')!;
-    expect(webPage.mainEntity).toEqual({ '@id': node!['@id'] });
-    // Each locale shares the cover of its own edition; structured data describes the English one.
-    const image = file === 'book.html' ? 'book.jpg' : `book-${file.split('/')[0]}.jpg`;
-    expect(html).toContain(`<meta property="og:image" content="https://zagrosian.com/og/${image}"`);
-    expect(html).toContain('<meta property="og:image:type" content="image/jpeg"');
-  }
 });
 
 for (const file of built) {

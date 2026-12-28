@@ -1,5 +1,5 @@
 /**
- * No layout shift while the homepage or the book loads (as on a first visit), nor while scrolling
+ * No layout shift while the homepage or a legal page loads (as on a first visit), nor while scrolling
  * all the way down with a mouse wheel and back up, past Hevalo's screens and the photographs, in LTR
  * and RTL (where the browser measures from the right). The document height also stays constant throughout,
  * so the reader's position never jumps on scroll reversal (Safari doesn't preserve it when content
@@ -39,8 +39,8 @@ for (const { name, ...screen } of screens) {
   test.describe(`load, ${name}`, () => {
     test.use(screen);
 
-    // The homepage, and the book page, whose reader initializes on load.
-    for (const path of ['/', '/fa', '/de', '/book', '/ar/book']) {
+    // The homepage, in a left-to-right and two right-to-left languages, and a legal page.
+    for (const path of ['/', '/fa', '/de', '/ar', '/privacy']) {
       test(path, async ({ page }) => {
         const shifts = await measureShifts(page);
         await page.goto(path, { waitUntil: 'networkidle' });

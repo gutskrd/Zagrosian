@@ -8,12 +8,11 @@
  * - Ambient score: a slow, low chord in D Phrygian (the scale of maqam Kurd) that swells and
  *   recedes, filtered wind, and an occasional soft bell, all through a small generated reverb.
  * - UI sounds: a light tick on hover/focus, a soft tap on click, an air sweep when a menu opens or
- *   closes, a rising or falling bell pair when sound is toggled, and a paper riffle for book page
- *   turns.
+ *   closes, and a rising or falling bell pair when sound is toggled.
  */
 
-/** UI sound cues; `page` is a page turn in the book reader. */
-export type Cue = 'hover' | 'tap' | 'open' | 'close' | 'on' | 'off' | 'page';
+/** UI sound cues. */
+export type Cue = 'hover' | 'tap' | 'open' | 'close' | 'on' | 'off';
 
 interface Graph {
   context: AudioContext;
@@ -284,46 +283,6 @@ function blip(g: Graph, from: number, to: number, duration: number, level: numbe
   oscillator.stop(now + duration + 0.02);
 }
 
-/**
- * Page turn: the rush of the leaf lifting and crossing, then the soft slap of it landing, from
- * filtered noise (randomized grains, so no two turns sound identical).
- */
-function riffle(g: Graph) {
-  const { context } = g;
-  const now = context.currentTime;
-  air(g, 900, 4200, 0.42, 0.05);
-  for (let i = 0; i < 4; i++) {
-    const at = now + 0.05 + i * (0.035 + Math.random() * 0.02);
-    const source = context.createBufferSource();
-    source.buffer = g.noise;
-    source.playbackRate.value = 1.6 + Math.random() * 0.6;
-    const band = context.createBiquadFilter();
-    band.type = 'highpass';
-    band.frequency.value = 2400 + Math.random() * 1600;
-    const gain = context.createGain();
-    gain.gain.setValueAtTime(0, at);
-    gain.gain.linearRampToValueAtTime(0.025 * (1 - i * 0.18), at + 0.004);
-    gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.05);
-    source.connect(band).connect(gain).connect(g.master);
-    source.start(at, Math.random() * 3);
-    source.stop(at + 0.07);
-  }
-  // Landing.
-  const land = now + 0.5;
-  const source = context.createBufferSource();
-  source.buffer = g.noise;
-  const low = context.createBiquadFilter();
-  low.type = 'lowpass';
-  low.frequency.value = 1400;
-  const gain = context.createGain();
-  gain.gain.setValueAtTime(0, land);
-  gain.gain.linearRampToValueAtTime(0.06, land + 0.006);
-  gain.gain.exponentialRampToValueAtTime(0.0001, land + 0.09);
-  source.connect(low).connect(gain).connect(g.master);
-  source.start(land, Math.random() * 3);
-  source.stop(land + 0.12);
-}
-
 let lastHover = 0;
 
 /** Plays a UI cue. */
@@ -357,9 +316,6 @@ export function cue(name: Cue) {
     case 'off':
       bell(g, 587.33, 0.05);
       bell(g, 440, 0.04, g.context.currentTime + 0.12);
-      break;
-    case 'page':
-      riffle(g);
       break;
   }
 }

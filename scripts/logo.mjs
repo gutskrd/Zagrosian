@@ -25,8 +25,7 @@
 //   flat summit of the letter.
 // - The robin is as long as a capital is high, and stands on the middle of the I.
 //
-// Usage: node scripts/logo.mjs, then node scripts/seal.mjs, node scripts/icons.mjs,
-// node scripts/og.mjs and node scripts/book-share.mjs
+// Usage: node scripts/logo.mjs, then node scripts/icons.mjs and node scripts/og.mjs
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';

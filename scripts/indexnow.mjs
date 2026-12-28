@@ -10,8 +10,8 @@
  *
  * IndexNow asks not to resubmit unchanged URLs (https://www.indexnow.org/faq), so a deploy only
  * submits pages whose `lastmod` is recent: the homepage when `site.updated` is bumped, a legal page
- * when its `updated` date changes, the book pages for a new edition. Two days, so a change pushed
- * just before midnight UTC is still caught.
+ * when its `updated` date changes. Two days, so a change pushed just before midnight UTC is still
+ * caught.
  *
  * The key is in src/site.ts and public/<key>.txt, which proves domain ownership. Google doesn't
  * support IndexNow; submit the sitemap in Search Console instead.

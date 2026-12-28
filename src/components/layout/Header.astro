@@ -1,16 +1,18 @@
 ---
 /**
- * Site header, identical at every size: the wordmark, the language picker and the menu button
- * that opens the full-screen menu (SiteMenu.astro), where navigation lives. Nothing else: sound and
- * theme are settings, so they live in the menu, as do languages on the narrowest phones.
+ * Site header: the wordmark, the homepage's sections as links on wide screens, the language picker
+ * and the menu button that opens the full-screen menu (SiteMenu.astro), which has the sections at
+ * every size. Nothing else: sound and theme are settings, so they live in the menu, as do languages
+ * on the narrowest phones.
  */
 import LanguagePicker from './LanguagePicker.astro';
 import MenuButton from './MenuButton.astro';
 import SiteMenu from './SiteMenu.astro';
 import Wordmark from '../ui/Wordmark.astro';
-import { i18n } from '../../i18n';
+import { i18n, navigation } from '../../i18n';
 
-const { t, localize } = i18n(Astro.url);
+const { locale, t, localize } = i18n(Astro.url);
+const { sections } = navigation(locale);
 ---
 
 <header class="site-header" data-site-header>
@@ -18,6 +20,18 @@ const { t, localize } = i18n(Astro.url);
     <a class="site-header__home" href={localize('/')} aria-label={t.common.homeLink}>
       <Wordmark class="site-header__wordmark" />
     </a>
+
+    <nav class="site-header__nav" aria-label={t.common.mainNav}>
+      <ul>
+        {sections.map((link) => (
+          <li>
+            <a href={link.href} data-nav-section={link.key}>
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
 
     <div class="site-header__end">
       <div class="site-header__language">
@@ -94,10 +108,56 @@ const { t, localize } = i18n(Astro.url);
     }
   }
 
+  /* --- Section links, from wide screens up --- */
+  .site-header__nav {
+    display: none;
+  }
+
+  @media (min-width: 64rem) {
+    .site-header__nav {
+      display: block;
+      margin-inline-start: auto;
+    }
+  }
+
+  .site-header__nav ul {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .site-header__nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.875rem;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-ink-soft);
+    text-decoration: none;
+    transition: color 0.18s ease;
+  }
+
+  .site-header__nav a[aria-current] {
+    color: var(--color-ink);
+  }
+
+  @media (hover: hover) {
+    .site-header__nav a:hover {
+      color: var(--color-ink);
+    }
+  }
+
   .site-header__end {
     display: flex;
     align-items: center;
     gap: 0.25rem;
+  }
+
+  @media (min-width: 64rem) {
+    .site-header__end {
+      padding-inline-start: 1rem;
+      border-inline-start: 1px solid var(--color-line);
+    }
   }
 
   /* Narrowest phones: languages are only in the menu. */

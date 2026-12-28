@@ -1,7 +1,7 @@
 ---
 title: Kullanım Koşulları
 description: zagrosian.com’u kullanırken geçerli olan koşullar.
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 Bu koşullar, Hollanda’da kayıtlı bir şahıs işletmesi olan ve adresi ile KvK numarası her sayfanın altında yer alan Zagrosian tarafından işletilen zagrosian.com’u (“web sitesi”) kullanımınız için geçerlidir. Web sitesini kullanarak bu koşulları kabul etmiş olursunuz. Kabul etmiyorsanız lütfen web sitesini kullanmayın.
@@ -18,10 +18,6 @@ Web sitesinde gezinebilir ve bağlantılarını paylaşabilirsiniz. Web sitesini
 - [güvenlik politikamız](/tr/security) kapsamında iyi niyetle yürütülen güvenlik araştırmaları dışında, web sitesine veya onu barındıran sistemlere yetkisiz erişim sağlamaya çalışmak ya da web sitesini aksatmak veya aşırı yüklemek;
 - web sitesine, üzerinde makul olmayan bir yük oluşturacak şekilde otomatik araçlarla erişmek (arama motorlarının olağan dizine eklemesi serbesttir);
 - web sitesini veya adlarımızı ve logolarımızı, var olmayan bir onay ya da bağlantı izlenimi uyandıracak şekilde sunmak.
-
-## Hevalo’nun kitabı
-
-Hevalo’nun kitabı Rêya Kurmancî ücretsizdir. Kitabı web sitesinde okuyabilir, indirebilir, yazdırabilir ve kopyalarını başkalarına, örneğin bir sınıfa verebilirsiniz; yeter ki değiştirilmemiş ve ücretsiz kalsın. Kitabı satamaz, kitabı ya da değiştirilmiş bir sürümünü kendi eserinizmiş gibi yayımlayamazsınız.
 
 ## Fikrî mülkiyet
 

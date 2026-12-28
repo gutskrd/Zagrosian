@@ -1,7 +1,7 @@
 ---
 title: Gizlilik Politikası
 description: zagrosian.com’u veya sosyal medya profillerimizi ziyaret ettiğinizde ya da bizimle iletişime geçtiğinizde Zagrosian’ın kişisel verilerinizi nasıl işlediğini açıklıyoruz.
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 Bu politika, zagrosian.com’u ziyaret ettiğinizde, bizimle iletişime geçtiğinizde veya sosyal medya profillerimizi ziyaret ettiğinizde hangi kişisel verileri işlediğimizi, bunları neden işlediğimizi ve hangi haklara sahip olduğunuzu açıklar. Çok az veri topluyoruz.
@@ -31,7 +31,7 @@ Bir sayfayı açtığınızda tarayıcınız, sayfanın sunulması için gereken
 
 Barındırma sağlayıcımız Cloudflare bu bilgileri web sitesini sunmak, erişime açık tutmak ve saldırılardan ve kötüye kullanımdan korumak (örneğin kötü amaçlı trafiği filtrelemek) için kullanır. Sunucu kayıtlarını kendimiz tutmayız. Cloudflare hesabımızda, istek sayısı ve isteklerin geldiği ülkeler gibi, kimliğinizi belirlemeye imkân vermeyen toplu istatistikleri görebiliriz.
 
-zagrosian.com’daki her şey, yazı tipleri dâhil, zagrosian.com’un kendisinden gelir: hiçbir sayfa başka bir şirketten bir şey yüklemez. Hevalo’nun kitabını indirmek de diğerlerinden farksız bir istektir: kitabı kimin indirdiğini kaydetmeyiz.
+zagrosian.com’daki her şey, yazı tipleri dâhil, zagrosian.com’un kendisinden gelir: hiçbir sayfa başka bir şirketten bir şey yüklemez.
 
 **Hukuki dayanak:** güvenli ve güvenilir bir web sitesi işletmeye yönelik meşru menfaatimiz (GDPR madde 6/1-f).
 

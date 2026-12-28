@@ -44,25 +44,23 @@ src/
   components/
     layout/         Header, footer, site and language menus, theme and sound
     home/           Homepage sections and their parts
-    book/           The book reader
     ui/             Shared primitives: buttons, logo, icons, text effects
   scripts/          Client-side code, bundled from a single entry point (main.ts)
-    book/           Book reader: page turns, zoom
     motion/         Reading progress and contents tracker on the legal pages
     sound/          Sound preference and the lazy-loaded synthesizer
     utils/          Popover fallback, math helpers
-  lib/              Build-time data: structured data, Markdown and llms.txt, FAQ, book edition
+  lib/              Build-time data: structured data, Markdown and llms.txt, FAQ, photographs
   i18n/             Locales, URL helpers and messages (one file per language)
   content/legal/    Privacy policy, terms and security policy in Markdown, per language
   styles/           Design tokens and global styles
-  assets/           Images (photographs, Hevalo's screens), fonts and the book's pages in eight
-                    languages, fingerprinted at build time
+  assets/           Images (photographs, Hevalo's screens and legend art) and fonts,
+                    fingerprinted at build time
   site.ts           Facts that don't vary by language: names, addresses, profiles, registration
-public/             Served as-is: icons, social images, robots.txt, _headers, _redirects, the book's PDFs
-worker/             HTTPS and www redirects, security.txt expiry
-scripts/            Asset generators (logo, seal, icons, footer art, social images, Hevalo's screens, book import) and IndexNow
+public/             Served as-is: icons, social images, robots.txt, _headers
+worker/             HTTPS and www redirects, retired addresses, security.txt expiry
+scripts/            Asset generators (logo, icons, footer art, social images, Hevalo's screens) and IndexNow
 tests/              Playwright specs
-docs/               Architecture, brand assets, the book, operations
+docs/               Architecture, brand assets, operations
 ```
 
 ## Editing content
@@ -137,8 +135,7 @@ npx playwright test tests/seo.spec.ts  # one file
 | `stability.spec.ts`     | No layout shift on load or while scrolling, LTR and RTL                                                           |
 | `interactions.spec.ts`  | Language menu and suggestion, site menu, theme switching, sharing                                                 |
 | `menu.spec.ts`          | Menus in every language and at six widths, including the Popover API fallback                                     |
-| `hevalo.spec.ts`        | Hevalo's links to the app and book, its screens in the phones, photo descriptions and credits                     |
-| `book.spec.ts`          | The book reader: navigation, gestures, zoom, views, RTL, no-JS and failure modes                                  |
+| `hevalo.spec.ts`        | Hevalo's links and legends, its screens in the phones, photo descriptions and credits                             |
 
 CI ([`.github/workflows/checks.yml`](.github/workflows/checks.yml)) runs lint, formatting, Knip, the
 test suite and Lighthouse on every push. Lighthouse requires 100 for accessibility, best practices
@@ -180,6 +177,5 @@ privacy policy. Report vulnerabilities as described in
   performance
 - [Brand assets](docs/brand.md): logos, icons, photographs, Hevalo's screens, fonts, and how to
   regenerate them
-- [Hevalo's book](docs/book.md): the reader and publishing a new edition
 - [Operations](docs/operations.md): Cloudflare, search engines, DNS and account security
 - [TODO](TODO.md): open decisions and work that needs people or access

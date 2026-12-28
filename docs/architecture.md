@@ -22,8 +22,7 @@ The Content-Security-Policy allows no inline code, and that shapes the build
 ## Client scripts
 
 [`src/scripts/main.ts`](../src/scripts/main.ts) is the only entry point and runs on every page.
-Each feature looks for its own elements and does nothing when they are absent. The book reader is
-a separate entry, loaded only on `/book`.
+Each feature looks for its own elements and does nothing when they are absent.
 
 The sound engine (`sound/engine`) loads only when the visitor turns sound on.
 
@@ -37,8 +36,7 @@ Motion is kept for one entrance (the hero) and for answers to what the visitor d
 menu or an answer, turning a page, switching the theme. Nothing fades or slides in as it scrolls
 into view. These rules apply throughout:
 
-- Only `transform`, `opacity` and color animate, so work stays on the compositor. The one
-  exception is a book leaf, which changes its stacking order once, while it stands on edge.
+- Only `transform`, `opacity` and color animate, so work stays on the compositor.
 - [`motion/index.ts`](../src/scripts/motion/index.ts) is a small, dependency-free runtime for the
   legal pages' reading progress and contents tracker. Its effects share one
   `requestAnimationFrame` loop: every effect reads layout first, then writes, and runs only while
@@ -66,9 +64,14 @@ The homepage is mostly still: the motion is what the page needs to read well, no
   - They stand in front of a photograph and step out of it at its foot. The layout is set by the
     phones' widths alone (custom properties on `.hero__stage`): a phone is 2.1 times as tall as
     it is wide, and a negative margin pulls the row up by 62% of the front phone's height.
-- **Hevalo** ([`Hevalo.astro`](../src/components/home/Hevalo.astro)) is a band of its own: the
-  name and icon, what it is with the way in and its book, three facts, what's inside, and its
-  motto.
+- **Hevalo** ([`Hevalo.astro`](../src/components/home/Hevalo.astro)) is a band of its own, set
+  out as a product billboard: the icon, the name and what it is, centred, with the way in and
+  Hevalo's page on the research behind its lessons; four facts; six things inside it; its five
+  legends on a night-coloured panel, with Hevalo's own art for each
+  (`src/assets/hevalo/legends`); and its motto.
+- **Header** ([`Header.astro`](../src/components/layout/Header.astro)): from 64rem up, the
+  homepage's sections are links beside the language picker and the menu button. The current
+  section is marked in the header and the menu alike (`initSectionNav` in `navigation.ts`).
 - **Photographs** ([`src/lib/photos.ts`](../src/lib/photos.ts)) are served as AVIF and WebP at
   the widths each layout needs (`astro:assets`). Their credits are one line in the homepage's
   footer (`photoCredits` on `BaseLayout`).
@@ -146,8 +149,8 @@ and Chrome 91+. Neither needs syntax lowering, but several features need a fallb
   - Each swaps in over a system font sized to its metrics (Arial for Hanken Grotesk, Times New
     Roman for Newsreader), so text doesn't move.
 - The hero's photograph and front phone load first (`fetchpriority="high"`); the other images are
-  lazy. Photographs and Hevalo's screens are served as AVIF and WebP at the widths each layout
-  needs, book pages as WebP in two sizes. Fingerprinted assets are cached for a year.
+  lazy. Photographs, Hevalo's screens and its legend art are served as AVIF and WebP at the widths
+  each layout needs. Fingerprinted assets are cached for a year.
 - A `Speculation-Rules` header prerenders same-site pages on hover in Chromium browsers.
 
 ## Accessibility
@@ -158,7 +161,7 @@ and Chrome 91+. Neither needs syntax lowering, but several features need a fallb
   - `prefers-contrast: more`;
   - `prefers-reduced-transparency`;
   - forced colors.
-- Menus and the book reader are fully keyboard operable. Menu targets are at least 44 px, and
+- Menus are fully keyboard operable. Menu targets are at least 44 px, and
   every target is at least 24 px.
 - Kurdish phrases are marked `lang="ku"`. RTL pages mirror through logical properties.
 
@@ -166,7 +169,7 @@ and Chrome 91+. Neither needs syntax lowering, but several features need a fallb
 
 - **Structured data:** every page carries a JSON-LD graph
   ([`src/lib/structured-data.ts`](../src/lib/structured-data.ts)): the website, the organization,
-  Hevalo, the page itself, the FAQ, and the book with its chapters.
+  Hevalo, the page itself and the FAQ.
 - **Markdown versions:** every page is also published as Markdown (`/index.md`, `/de/privacy.md`,
   …).
 - **llms.txt:** `/llms.txt` gives an overview, and `/llms-full.txt` holds the full English text.

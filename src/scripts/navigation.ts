@@ -55,8 +55,7 @@ export function initDeepLink() {
     return;
   }
   const target = id ? document.getElementById(id) : null;
-  // Book deep links (#page-12, #chapter-3) are handled by the reader (book/index.ts).
-  if (!target || target.closest('[data-book]')) return;
+  if (!target) return;
 
   const inputs = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
   let queued = false;
@@ -116,19 +115,22 @@ export function initMenu() {
  * viewport's middle.
  */
 export function initSectionNav() {
-  const links = new Map<string, HTMLAnchorElement>();
+  // A section can have a link in the header and another in the menu.
+  const links = new Map<string, HTMLAnchorElement[]>();
   for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-nav-section]')) {
     const id = link.dataset.navSection;
-    if (id && document.getElementById(id)) links.set(id, link);
+    if (id && document.getElementById(id)) links.set(id, [...(links.get(id) ?? []), link]);
   }
   if (links.size === 0 || !('IntersectionObserver' in window)) return;
 
   const visible = new Set<string>();
   const update = () => {
     const current = [...links.keys()].find((id) => visible.has(id));
-    for (const [id, link] of links) {
-      if (id === current) link.setAttribute('aria-current', 'true');
-      else link.removeAttribute('aria-current');
+    for (const [id, group] of links) {
+      for (const link of group) {
+        if (id === current) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      }
     }
   };
 

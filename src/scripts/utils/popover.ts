@@ -1,7 +1,7 @@
 /**
  * Popover API fallback.
  *
- * The site menu, language menu and book contents are native popovers. Browsers without the Popover
+ * The site menu and language menu are native popovers. Browsers without the Popover
  * API (Safari < 17, i.e. iPhones and iPads stuck on iOS 15/16; Chrome < 114; Firefox < 125) would
  * render every menu inline with no way to open it. This module emulates what the site needs:
  *

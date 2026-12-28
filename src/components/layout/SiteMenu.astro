@@ -22,13 +22,7 @@ import Wordmark from '../ui/Wordmark.astro';
 const { locale, t, base, localize } = i18n(Astro.url);
 const nav = navigation(locale);
 const sectionLinks = nav.sections.map((link) => ({ ...link, section: link.href.split('#')[1] }));
-// The book follows Hevalo; the link is marked current on the book page.
-const links = [
-  { label: nav.home.label, href: nav.home.href, section: undefined, current: false },
-  ...sectionLinks.slice(0, 1).map((link) => ({ ...link, current: false })),
-  { label: nav.book.label, href: nav.book.href, section: undefined, current: base === '/book' },
-  ...sectionLinks.slice(1).map((link) => ({ ...link, current: false })),
-];
+const links = [{ label: nav.home.label, href: nav.home.href, section: undefined }, ...sectionLinks];
 const year = new Date().getFullYear();
 ---
 
@@ -44,7 +38,7 @@ const year = new Date().getFullYear();
     <ul class="site-menu__links">
       {links.map((link) => (
         <li>
-          <a class="site-menu__link" href={link.href} data-nav-section={link.section} aria-current={link.current ? 'page' : undefined}>
+          <a class="site-menu__link" href={link.href} data-nav-section={link.section}>
             <span class="site-menu__mask">
               <span class="site-menu__text">{link.label}</span>
             </span>

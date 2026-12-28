@@ -41,7 +41,7 @@ export const site = {
    * Last material change to the homepage (YYYY-MM-DD), used as its sitemap `lastmod`. Bump it when
    * the homepage copy changes.
    */
-  updated: '2026-12-21',
+  updated: '2026-12-28',
   /**
    * IndexNow key (`npm run indexnow`). Public by design: public/<key>.txt proves ownership of the
    * domain.
@@ -80,34 +80,14 @@ export const registration: Registration = {
   phone: '+31 6 38066158',
 };
 
-/**
- * Hevalo's book: page path, the English edition's share image (the others' are
- * og/book-<language>.jpg, all rendered by scripts/book.mjs), the first-publication date, which later
- * editions keep (`datePublished` in structured data), and the learner languages it comes in, each
- * named in its own language, in the order of the download list. The editions themselves live in
- * src/assets/book/<language>/, with editions.json listing each language's PDF in public/book/
- * (imported by scripts/book.mjs, read by src/lib/book.ts).
- */
-export const book = {
-  path: '/book',
-  shareImage: '/og/book.jpg',
-  published: '2026-12-01',
-  languages: {
-    en: 'English',
-    de: 'Deutsch',
-    nl: 'Nederlands',
-    fr: 'Français',
-    es: 'Español',
-    tr: 'Türkçe',
-    ar: 'العربية',
-    ckb: 'کوردیی ناوەندی',
-  },
-};
-
 export const hevalo = {
   name: 'Hevalo',
   url: 'https://hevalo.app',
   domain: 'hevalo.app',
+  /** Hevalo's page on the research its lessons are built on. */
+  teaching: 'https://hevalo.app/how-hevalo-teaches',
+  /** The Kurdish stories to read in Hevalo, the legends among them. */
+  stories: 'https://hevalo.app/app/learn/stories',
   /** Hevalo's logo, for structured data. */
   logo: 'https://hevalo.app/logo.png',
 };
@@ -122,8 +102,17 @@ export const kurdish = {
   proverb: 'Dar li ser koka xwe, mirov li ser zimanê xwe şîn dibe.',
   /** Attribution for the proverb: "a saying of the forebears". */
   proverbSource: 'Gotina pêşiyan',
-  /** Title of Hevalo's book, "The Kurmanji Road" (`book.subtitle`). */
-  book: 'Rêya Kurmancî',
+  /**
+   * The legends to read in Hevalo, by their Kurmanji titles, each with the name of its art in
+   * src/assets/hevalo/legends (Hevalo's own); what each title means is in `hevalo.legends.stories`.
+   */
+  legends: [
+    { title: 'Kawayê Hesinkar', art: 'kawa' },
+    { title: 'Şahmaran', art: 'sahmaran' },
+    { title: 'Mem û Zîn', art: 'mem-u-zin' },
+    { title: 'Siyabend û Xecê', art: 'siyabend' },
+    { title: 'Kela Dimdimê', art: 'dimdim' },
+  ],
 };
 
 export const socialProfiles: SocialProfile[] = [

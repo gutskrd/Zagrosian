@@ -1,10 +1,9 @@
 import type { Messages } from './en';
 
 /* Brand and product names (Zagrosian, Hevalo, iOS) stay in Latin script, and so do Kurmanji titles
-   (Rêya Kurmancî). The book's characters and places are written in Arabic script: حمو، خيزو،
-   هيفالو (Hevalo the deer, not the app). Strings that search engines and link previews show begin
-   with an Arabic word where possible, so they keep right-to-left order where direction is guessed
-   from the first letter. */
+   (Kawayê Hesinkar). Strings that search engines and link previews show begin with an Arabic word
+   where possible, so they keep right-to-left order where direction is guessed from the first
+   letter. */
 export const ar: Messages = {
   meta: {
     title: 'Zagrosian — تقنية للحياة اليومية',
@@ -14,6 +13,7 @@ export const ar: Messages = {
   common: {
     skipToContent: 'الانتقال إلى المحتوى',
     homeLink: 'Zagrosian، الصفحة الرئيسية',
+    mainNav: 'القائمة الرئيسية',
     footerNav: 'تذييل الصفحة',
     socialNav: 'وسائل التواصل الاجتماعي',
     legalNav: 'معلومات قانونية',
@@ -24,7 +24,6 @@ export const ar: Messages = {
   nav: {
     home: 'الرئيسية',
     hevalo: 'Hevalo',
-    book: 'كتاب Hevalo',
     about: 'من نحن',
     faq: 'الأسئلة الشائعة',
     contact: 'تواصل معنا',
@@ -65,25 +64,29 @@ export const ar: Messages = {
     category: 'تعلّم الكردية مع صديق',
     description: 'دروس قصيرة تقودك إلى ألعاب ورسائل وأحاديث مع من تحب. متاح الآن مجانًا في متصفحك، وتطبيقا iPhone وAndroid قادمان قريبًا.',
     visit: 'زيارة hevalo.app',
-    readBook: 'اقرأ كتاب Hevalo مجانًا',
+    teaching: 'كيف يعلّم Hevalo',
     website: 'الموقع الإلكتروني',
     comingSoon: 'قريبًا',
     dialectsLabel: 'اللهجات',
     dialects: 'الكرمانجية أولًا، ولهجات أخرى لاحقًا',
     priceLabel: 'السعر',
     price: 'التعلّم مجاني',
+    languagesLabel: 'اللغات',
+    languages: 'التطبيق بعشر لغات',
     inside: [
-      {
-        title: 'دروس تمضي بك قُدمًا',
-        text: 'لكل كلمة تتعلّمها وجهة: لعبة مع صديق، أو رسالة إلى صديق مراسلة، أو المحطة التالية في مسارك.',
-      },
+      { title: 'دروس تمضي بك قُدمًا', text: 'لكل كلمة تتعلّمها وجهة: لعبة مع صديق، أو رسالة إلى صديق مراسلة، أو المحطة التالية في مسارك.' },
+      { title: 'ألعاب مع الأصدقاء', text: 'ألعاب كلمات بالكردية، وحدك أو وجهًا لوجه مع أصدقائك، من تخمين الكلمات إلى سباق الكتابة.' },
       { title: 'رسائل بالحمام الزاجل', text: 'اكتب بالكردية إلى أصدقائك وأصدقاء المراسلة، وتدرّب مع من يردّ على رسائلك.' },
-      {
-        title: 'حديقة تزرعها',
-        text: 'دروسك تزرع أزهارًا ومحاصيل وأشجار فاكهة على تلّة لك وحدك فوق الغيوم. ولا يموت فيها شيء أبدًا.',
-      },
-      { title: 'أساطير كردية', text: 'كاوا الحدّاد، وشاهماران، ومم وزين: الحكايات القديمة، مع شرح الكلمات الصعبة.' },
+      { title: 'حديقة تزرعها', text: 'دروسك تزرع أزهارًا ومحاصيل وأشجار فاكهة على تلّة لك وحدك فوق الغيوم. ولا يموت فيها شيء أبدًا.' },
+      { title: 'كلمات تعود إليك', text: 'تعيد إليك المراجعات ما تعلّمته: بعد يوم، ثم بعد ستة أيام، ثم بعد فترات تطول شيئًا فشيئًا.' },
+      { title: 'قاموس مجاني', text: 'كل كلمات الكرمانجية في مكان واحد، مع صيغها بالسورانية والعربية. دون الحاجة إلى حساب.' },
     ],
+    legends: {
+      title: 'أساطير كردية',
+      text: 'كاوا الحدّاد، وشاهماران، ومم وزين: الحكايات القديمة، مع شرح الكلمات الصعبة.',
+      link: 'افتح القصص',
+      stories: ['كاوا الحدّاد', 'ملكة الأفاعي', 'مم وزين', 'سيامند وخجي', 'قلعة دمدم'],
+    },
     platformsLabel: 'iOS وAndroid',
     screens: {
       path: 'مسار التعلّم في Hevalo: الفصل الأول، «مرحبًا»، ودروسه على هيئة أختام من الشمع وصندوق كنز على الطريق.',
@@ -173,82 +176,6 @@ export const ar: Messages = {
     print: 'طباعة',
     copyLink: 'نسخ رابط هذا القسم',
     linkCopied: 'تم نسخ الرابط إلى الحافظة.',
-  },
-  book: {
-    metaTitle: 'كتاب Hevalo المجاني لتعلّم الكرمانجية: Rêya Kurmancî — Zagrosian',
-    metaDescription:
-      'كتاب Hevalo المصوّر لتعلّم الكرمانجية مع حمو وخيزو وهيفالو، وبجانب كل سطر ترجمته العربية. اقرأه هنا صفحةً صفحة، أو نزّل ملف PDF مجانًا.',
-    shareAlt: 'Rêya Kurmancî، كتاب Hevalo، مفتوحًا على صفحاته الأولى',
-    subtitle: 'طريق الكرمانجية · كتاب Hevalo',
-    lead: 'كتاب تعليمي بالكرمانجية، وبجانب كل سطر ترجمته العربية. تعلّم مع حمو وخيزو وهيفالو، من أول تحية إلى الحكايات والأغاني: اقرأه هنا صفحةً صفحة، أو نزّله لتطبعه وتحتفظ به.',
-    startReading: 'ابدأ القراءة',
-    download: 'نزّل الكتاب',
-    downloadShort: 'تنزيل',
-    facts: 'PDF · {language} · {size} · {pages}',
-    otherLanguages: 'لغات أخرى',
-    pageCount: { zero: '{n} صفحة', one: 'صفحة واحدة', two: 'صفحتان', few: '{n} صفحات', many: '{n} صفحة', other: '{n} صفحة' },
-    edition: 'طبعة {date}',
-    licence: 'يمكنك تنزيله وطباعته ومشاركته مجانًا لأغراض التعلّم، لكنه ليس للبيع.',
-    inHevalo: 'الدروس نفسها في Hevalo، مع الألعاب والأصدقاء',
-    inside: 'ما في هذا الكتاب',
-    readerTitle: 'اقرأ الكتاب',
-    slider: 'الصفحة',
-    contents: 'المحتويات',
-    previous: 'الصفحة السابقة',
-    next: 'الصفحة التالية',
-    zoomIn: 'تكبير',
-    zoomOut: 'تصغير',
-    fit: 'ملاءمة الشاشة',
-    scrollView: 'تمرير',
-    textView: 'النص',
-    fullView: 'ملء الشاشة',
-    /* The bracket keys sit in left-to-right isolates (U+2066…U+2069): bare brackets are mirrored in
-       right-to-left text, so [ would show as ] and the two keys would look swapped. */
-    keysHint:
-      'اقلب الصفحات بمفاتيح الأسهم، وانتقل إلى الفصل السابق أو التالي بالمفتاحين \u2066[\u2069 و\u2066]\u2069، وكبّر أو صغّر بالمفتاحين + و−.',
-    swipeHint: 'اضغط على الحافتين أو اسحب لتقليب الصفحات',
-    zoomHint: 'اضغط مرتين للتكبير',
-    counterSpread: 'الصفحتان {a} و{b} من {total}',
-    counterPage: 'الصفحة {a} من {total}',
-    counterShort: '{a} / {total}',
-    pageLabel: 'الصفحة {n}',
-    chapterLabel: 'الفصل {n}: {name}',
-    status: '{where}. {chapter}.',
-    sections: {
-      cover: 'الغلاف',
-      letter: 'رسالة من حمو',
-      contents: 'المحتويات',
-      passport: 'جواز سفر الطريق',
-      alphabet: 'الأبجدية',
-      people: 'أهل الطريق',
-      answers: 'الأجوبة',
-      reference: 'الأعداد والأشهر والكلمات الصغيرة',
-      words: 'قائمة الكلمات',
-      author: 'عن المؤلف',
-      farewell: 'الصفحة الأخيرة',
-    },
-    /* As in the Arabic edition's own contents page. */
-    chapters: [
-      'مرحبًا',
-      'العائلة',
-      'البيت والقرية',
-      'السوق',
-      'الأيام والوقت',
-      'المدينة',
-      'الطقس ونوروز',
-      'الجسم والصحة',
-      'أمس',
-      'المراعي الصيفية',
-      'العمل والدراسة',
-      'حكايات وأغانٍ',
-    ],
-    endTitle: 'هنا ينتهي الكتاب.',
-    endLearn: 'تعلّم مع Hevalo',
-    backToStart: 'العودة إلى الغلاف',
-    loadFailed: 'تعذّر تحميل بعض الصفحات.',
-    reload: 'إعادة التحميل',
-    inAppHint: 'لم يبدأ التنزيل؟ افتح هذه الصفحة في متصفحك.',
-    printNote: 'لطباعة الكتاب، نزّل ملف PDF من {url}.',
   },
   photos: {
     credit: 'تصوير',

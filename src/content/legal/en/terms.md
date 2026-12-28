@@ -1,7 +1,7 @@
 ---
 title: Terms of Use
 description: The terms that apply when you use zagrosian.com.
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 These terms apply to your use of zagrosian.com (the "website"), which is operated by Zagrosian, a sole proprietorship registered in the Netherlands, whose address and KvK number are at the foot of every page. By using the website, you agree to these terms. If you do not agree, please do not use it.
@@ -18,10 +18,6 @@ You are welcome to browse the website and share links to it. When you use it, yo
 - try to gain unauthorised access to the website or the systems that host it, or disrupt or overload it, except for good-faith security research carried out under our [security policy](/security);
 - use automated tools to access the website in a way that places an unreasonable load on it (normal indexing by search engines is fine);
 - present the website, or our names and logos, in a way that suggests an endorsement or affiliation that does not exist.
-
-## Hevalo's book
-
-Hevalo's book, Rêya Kurmancî, is free. You may read it on the website, download it, print it and give copies to others, a class for example, as long as it stays unchanged and free. You may not sell it, or publish it, or a changed version of it, as your own.
 
 ## Intellectual property
 

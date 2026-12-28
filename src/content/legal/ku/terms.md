@@ -1,7 +1,7 @@
 ---
 title: Mercên bikaranînê
 description: Mercên ku dema hûn zagrosian.com bi kar tînin derbasdar in.
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 Ev merc ji bo bikaranîna we ya zagrosian.com (“malper”) derbasdar in. Malper ji aliyê Zagrosian ve tê birêvebirin, karsaziyeke kesane ya li Holendayê qeydkirî, ku navnîşan û hejmara wê ya KvK li binê her rûpelê ne. Bi bikaranîna malperê, hûn van mercan qebûl dikin. Heke hûn wan qebûl nakin, ji kerema xwe malperê bi kar neynin.
@@ -18,10 +18,6 @@ Hûn dikarin bi azadî li malperê bigerin û girêdanên wê parve bikin. Dema 
 - hewl nedin ku bê destûr xwe bigihînin malperê an pergalên ku mêvandariya wê dikin, an wê têk nedin an zêde bar nekin, ji bilî lêkolînên ewlehiyê yên bi niyeta baş ku li gorî [polîtîkaya me ya ewlehiyê](/ku/security) tên kirin;
 - amûrên otomatîk bi awayekî ku barekî ne maqûl dixe ser malperê bi kar neynin (îndekskirina asayî ya motorên lêgerînê bê pirsgirêk e);
 - malperê, an nav û logoyên me, bi awayekî ku piştgirî an têkiliyeke ku tune ye nîşan bide pêşkêş nekin.
-
-## Pirtûka Hevalo
-
-Pirtûka Hevalo, Rêya Kurmancî, bêpere ye. Hûn dikarin wê li ser malperê bixwînin, daxin, çap bikin û kopiyên wê bidin kesên din, wek polekê, bi şertê ku neguhertî û bêpere bimîne. Hûn nikarin wê bifiroşin, an jî wê, bi guhertin an bê guhertin, wek karê xwe biweşînin.
 
 ## Milkê fikrî
 

@@ -5,9 +5,6 @@
  *
  * Brand phrases in Kurmanji (motto, footer line) are the same in every locale; see src/site.ts.
  */
-/** Pluralized string per Intl.PluralRules category; `other` is required. */
-export type Plural = Partial<Record<Intl.LDMLPluralRule, string>> & { other: string };
-
 export const en = {
   meta: {
     title: 'Zagrosian — Technology for everyday life',
@@ -18,6 +15,8 @@ export const en = {
   common: {
     skipToContent: 'Skip to content',
     homeLink: 'Zagrosian, home',
+    /** The section links in the header, from tablets up. */
+    mainNav: 'Main menu',
     footerNav: 'Footer',
     socialNav: 'Social media',
     legalNav: 'Legal',
@@ -28,8 +27,6 @@ export const en = {
   nav: {
     home: 'Home',
     hevalo: 'Hevalo',
-    /** Book page (/book). Never just "Book", which reads as a verb. */
-    book: 'Hevalo’s book',
     about: 'About',
     faq: 'FAQ',
     contact: 'Contact',
@@ -75,31 +72,52 @@ export const en = {
     description:
       'Short lessons that lead to games, letters and conversations with the people you love. Free in your browser today; the iPhone and Android apps are on their way.',
     visit: 'Visit hevalo.app',
-    /** Link from the products section to the book page. */
-    readBook: 'Read Hevalo’s book, free',
+    /** Link to hevalo.app's page on the research its lessons are built on. */
+    teaching: 'How Hevalo teaches',
     website: 'Website',
     comingSoon: 'Coming soon',
     /**
-     * Facts under Hevalo's description: dialects, price, and native apps (shown with `comingSoon`).
-     * `website` labels the hevalo.app link in the Markdown version.
+     * Facts under Hevalo's description: price, dialects, native apps (shown with `comingSoon`) and
+     * the languages its interface comes in. `website` labels the hevalo.app link in the Markdown
+     * version.
      */
     dialectsLabel: 'Dialects',
     dialects: 'Kurmanji first, more planned',
     priceLabel: 'Price',
     price: 'Free to learn',
-    /** What's inside Hevalo, below its description: four features, as hevalo.app describes them. */
+    languagesLabel: 'Languages',
+    languages: 'The app in ten languages',
+    /** What's inside Hevalo, below its description: six features, as hevalo.app describes them. */
     inside: [
       {
         title: 'Lessons that go somewhere',
         text: 'Every word you learn has somewhere to go: a game with a friend, a letter to a pen pal, the next stop on your path.',
+      },
+      {
+        title: 'Games with friends',
+        text: 'Word games in Kurdish, alone or head-to-head with friends, from guessing words to a typing race.',
       },
       { title: 'Letters by pigeon', text: 'Write to friends and pen pals in Kurdish, and practise on someone who writes back.' },
       {
         title: 'A garden to grow',
         text: 'Lessons plant flowers, crops and fruit trees on your own hill above the clouds. Nothing in it ever dies.',
       },
-      { title: 'Kurdish legends', text: 'Kawa the blacksmith, Şahmaran, Mem û Zîn: the old stories, with the hard words explained.' },
+      {
+        title: 'Words that come back',
+        text: 'Reviews bring back what you learned: a day later, then six days later, then after longer and longer gaps.',
+      },
+      { title: 'A free dictionary', text: 'Every Kurmanji word in one place, with its Sorani and Arabic forms. No account needed.' },
     ],
+    /**
+     * The Kurdish legends to read in Hevalo, with their art (`kurdish.legends` in src/site.ts); `stories` says
+     * what each Kurmanji title means, in the same order (empty in Kurmanji).
+     */
+    legends: {
+      title: 'Kurdish legends',
+      text: 'Kawa the blacksmith, Şahmaran, Mem û Zîn: the old stories, with the hard words explained.',
+      link: 'Open the stories',
+      stories: ['Kawa the blacksmith', 'The queen of the snakes', 'Mem and Zîn', 'Siyabend and Xecê', 'The fortress of Dimdim'],
+    },
     platformsLabel: 'iOS and Android',
     /** Alt text for the three Hevalo screens in the hero's phones (src/assets/hevalo/screens). */
     screens: {
@@ -206,118 +224,6 @@ export const en = {
     print: 'Print',
     copyLink: 'Copy link to this section',
     linkCopied: 'Link copied to the clipboard.',
-  },
-  /**
-   * Book page (BookPage.astro) and reader. The book is in Kurmanji with English alongside every
-   * line, and its PDF also comes with German, Dutch, French, Spanish, Turkish, Arabic or Sorani in
-   * place of English. Its title, Rêya Kurmancî, stays in Kurmanji in every locale (`kurdish.book`
-   * in src/site.ts). Placeholders: {size} and {pages} are localized; {a}, {b}, {n} and {total} are
-   * page numbers; {where} is a counter and {chapter} a chapter or section name.
-   */
-  book: {
-    /** Max 70 characters in every locale. */
-    metaTitle: 'Rêya Kurmancî: Hevalo’s free Kurmanji book — Zagrosian',
-    /** Max 170 characters in every locale. */
-    metaDescription:
-      'Hevalo’s illustrated Kurmanji course book, with Hamo, Xezo and Hevalo and English beside every line. Read it here page by page, or download the free PDF.',
-    /** Alt text for the social image (public/og/book.jpg). */
-    shareAlt: 'Rêya Kurmancî, Hevalo’s book, open at its first pages',
-    /**
-     * Below the Kurmanji title: its meaning and whose book it is. In Kurmanji only "Pirtûka
-     * Hevalo".
-     */
-    subtitle: 'The Kurmanji Road · Hevalo’s book',
-    lead: 'A course book in Kurmanji, with English beside every line. Learn with Hamo, Xezo and Hevalo, from the first hello to stories and songs: read it here, page by page, or download it to print and keep.',
-    startReading: 'Start reading',
-    download: 'Download the book',
-    downloadShort: 'Download',
-    /**
-     * Below the download: "PDF · English · 3.4 MB · 244 pages". {language} is the edition's own name
-     * (`book.languages` in src/site.ts), which can differ from the page's language.
-     */
-    facts: 'PDF · {language} · {size} · {pages}',
-    /** Below the download: opens the list of the book in its other learner languages. */
-    otherLanguages: 'Other languages',
-    /** Page count per plural category (Intl.PluralRules); `other` is required. */
-    pageCount: { one: '{n} page', other: '{n} pages' } as Plural,
-    edition: 'Edition of {date}',
-    licence: 'Free to download, print and share for learning, but not for sale.',
-    /** Link to hevalo.app below the book: its chapters are lessons on Hevalo's path. */
-    inHevalo: 'The same lessons, with games and friends, in Hevalo',
-    inside: 'Inside the book',
-    /** Reader heading, for screen readers. */
-    readerTitle: 'Read the book',
-    /** Accessible name of the page slider. */
-    slider: 'Page',
-    contents: 'Contents',
-    previous: 'Previous page',
-    next: 'Next page',
-    zoomIn: 'Zoom in',
-    zoomOut: 'Zoom out',
-    fit: 'Fit to screen',
-    /** The whole book as one scrolling column of pages. */
-    scrollView: 'Scroll',
-    /** The whole book as continuous text. */
-    textView: 'Text',
-    fullView: 'Full view',
-    /** Shown while the book has keyboard focus. */
-    keysHint: 'Arrow keys turn the pages; [ and ] go to the previous or next chapter; + and − zoom in and out.',
-    /** Shown briefly on touch devices in place of the bottom toolbar, with `zoomHint` below it. */
-    swipeHint: 'Tap the edges or swipe to turn',
-    zoomHint: 'Double-tap to zoom',
-    counterSpread: 'Pages {a} and {b} of {total}',
-    counterPage: 'Page {a} of {total}',
-    counterShort: '{a} / {total}',
-    pageLabel: 'Page {n}',
-    chapterLabel: 'Chapter {n}: {name}',
-    /** Announced after a turn: "Pages 12 and 13 of 192. Chapter 1: Hello." */
-    status: '{where}. {chapter}.',
-    /** Parts of the book outside the chapters. */
-    sections: {
-      cover: 'Cover',
-      letter: 'A letter from Hamo',
-      contents: 'Contents',
-      passport: 'The passport of the road',
-      alphabet: 'The alphabet',
-      people: 'The people of the road',
-      answers: 'Answers',
-      reference: 'Numbers, months and little words',
-      words: 'The word list',
-      author: 'About the author',
-      farewell: 'The last page',
-    },
-    /**
-     * Chapter names, in order, for the locales that read another language's edition (Kurmanji and
-     * Persian read the English one); elsewhere the reader names chapters as its own edition does.
-     * The English ones must match the book (checked in src/lib/book.ts).
-     */
-    chapters: [
-      'Hello',
-      'Family',
-      'House and village',
-      'The market',
-      'Days and time',
-      'The city',
-      'Weather and Newroz',
-      'Body and health',
-      'Yesterday',
-      'The summer pastures',
-      'Work and school',
-      'Stories and songs',
-    ],
-    /** End card after the last page. */
-    endTitle: 'That’s the whole book.',
-    endLearn: 'Learn with Hevalo',
-    backToStart: 'Back to the cover',
-    /**
-     * Shown when a page image fails to load: offline, or a new edition was deployed mid-session.
-     */
-    loadFailed: 'Some pages could not be loaded.',
-    reload: 'Reload',
-    /** For in-app browsers, which often can't download files. */
-    inAppHint: 'Download not starting? Open this page in your browser.',
-    /** Printed in place of the reader; {url} is the PDF's URL. */
-    printNote: 'To print the book, download the PDF from {url}.',
   },
   /**
    * The homepage photographs (src/lib/photos.ts): what each shows, for screen readers, naming the

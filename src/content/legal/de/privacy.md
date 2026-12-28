@@ -1,7 +1,7 @@
 ---
 title: Datenschutzerklärung
 description: Wie Zagrosian personenbezogene Daten verarbeitet, wenn Sie zagrosian.com besuchen, uns kontaktieren oder unsere Social-Media-Profile aufrufen.
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 Diese Erklärung beschreibt, welche personenbezogenen Daten wir verarbeiten, wenn Sie zagrosian.com besuchen, uns kontaktieren oder unsere Social-Media-Profile aufrufen, zu welchem Zweck wir das tun und welche Rechte Sie haben. Wir erheben nur sehr wenige Daten.
@@ -31,7 +31,7 @@ Wenn Sie eine Seite aufrufen, übermittelt Ihr Browser automatisch die technisch
 
 Unser Hosting-Anbieter Cloudflare nutzt diese Informationen, um die Website auszuliefern, ihre Verfügbarkeit sicherzustellen und sie vor Angriffen und Missbrauch zu schützen, etwa durch das Herausfiltern schädlicher Zugriffe. Wir selbst speichern keine Server-Logs. In unserem Cloudflare-Konto sehen wir zusammengefasste Statistiken, etwa die Anzahl der Anfragen und die Länder, aus denen sie stammen. Diese lassen keinen Rückschluss auf Ihre Person zu.
 
-Alles auf zagrosian.com, auch die Schriftarten, kommt von zagrosian.com selbst: Keine Seite lädt etwas von einem anderen Unternehmen. Das Herunterladen von Hevalos Buch ist eine Anfrage wie jede andere: Wir halten nicht fest, wer es herunterlädt.
+Alles auf zagrosian.com, auch die Schriftarten, kommt von zagrosian.com selbst: Keine Seite lädt etwas von einem anderen Unternehmen.
 
 **Rechtsgrundlage:** unser berechtigtes Interesse am Betrieb einer sicheren und zuverlässigen Website (Art. 6 Abs. 1 lit. f DSGVO).
 

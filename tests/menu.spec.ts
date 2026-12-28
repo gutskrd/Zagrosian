@@ -45,7 +45,7 @@ test.describe('without the Popover API', () => {
     await expect(menu, 'and so does its close button').toBeHidden();
   });
 
-  test('language menu closes on an outside click; book contents open and close', async ({ page }) => {
+  test('language menu closes on an outside click', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/', { waitUntil: 'networkidle' });
     const languages = page.locator('#language-menu');
@@ -54,14 +54,6 @@ test.describe('without the Popover API', () => {
     await expect(languages).toBeVisible();
     await page.mouse.click(640, 600);
     await expect(languages).toBeHidden();
-
-    await page.goto('/book', { waitUntil: 'networkidle' });
-    const contents = page.locator('#book-contents');
-    await expect(contents).toBeHidden();
-    await page.locator('[popovertarget="book-contents"]').first().click();
-    await expect(contents).toBeVisible();
-    await contents.locator('[popovertargetaction="hide"]').click();
-    await expect(contents).toBeHidden();
   });
 });
 

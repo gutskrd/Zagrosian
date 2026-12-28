@@ -1,7 +1,7 @@
 ---
 title: Gebruiksvoorwaarden
 description: De voorwaarden die gelden als je zagrosian.com gebruikt.
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 Deze voorwaarden gelden voor je gebruik van zagrosian.com (de ‘website’). De website wordt beheerd door Zagrosian, een eenmanszaak die in Nederland is ingeschreven; het vestigingsadres en het KvK-nummer staan onderaan elke pagina. Door de website te gebruiken, ga je akkoord met deze voorwaarden. Ga je niet akkoord, gebruik de website dan niet.
@@ -18,10 +18,6 @@ Je bent van harte welkom om de website te bekijken en links ernaar te delen. Als
 - proberen zonder toestemming toegang te krijgen tot de website of de systemen waarop die draait, of de website verstoren of overbelasten, behalve bij beveiligingsonderzoek te goeder trouw volgens ons [beveiligingsbeleid](/nl/security);
 - geautomatiseerde hulpmiddelen gebruiken om de website te benaderen op een manier die haar onredelijk zwaar belast (gewone indexering door zoekmachines is prima);
 - de website, of onze namen en logo’s, zo presenteren dat de indruk ontstaat van een aanbeveling of band die er niet is.
-
-## Het boek van Hevalo
-
-Het boek van Hevalo, Rêya Kurmancî, is gratis. Je mag het op de website lezen, downloaden, printen en exemplaren aan anderen geven, bijvoorbeeld aan een klas, zolang het ongewijzigd en gratis blijft. Je mag het niet verkopen, en je mag het boek, of een gewijzigde versie ervan, niet als je eigen werk uitgeven.
 
 ## Intellectueel eigendom
 

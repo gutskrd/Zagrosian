@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
 description: How Zagrosian handles personal data when you visit zagrosian.com, contact us or visit our social media profiles.
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 This policy explains what personal data we process when you visit zagrosian.com, contact us or visit our social media profiles, why we process it, and what rights you have. We collect very little.
@@ -31,7 +31,7 @@ When you open a page, your browser automatically sends technical information nee
 
 Our hosting provider, Cloudflare, uses this information to deliver the website, keep it available and protect it from attacks and abuse, for example by filtering malicious traffic. We do not keep server logs ourselves. In our Cloudflare account we can see aggregated statistics, such as the number of requests and the countries they come from, which do not identify you.
 
-Everything on zagrosian.com, its fonts included, comes from zagrosian.com itself: no page loads anything from another company. Downloading Hevalo's book is a request like any other: we don't record who downloads it.
+Everything on zagrosian.com, its fonts included, comes from zagrosian.com itself: no page loads anything from another company.
 
 **Legal basis:** our legitimate interest in operating a secure and reliable website (Article 6(1)(f) GDPR).
 

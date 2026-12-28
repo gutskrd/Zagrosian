@@ -75,13 +75,12 @@ export interface SectionLink extends NavLink {
   key: 'hevalo' | 'about' | 'faq' | 'contact';
 }
 
-/** Site navigation for a locale: homepage sections, the book and the legal pages. */
+/** Site navigation for a locale: homepage sections and the legal pages. */
 export function navigation(locale: Locale) {
   const t = messages(locale);
   const link = (label: string, path: string): NavLink => ({ label, href: localizePath(locale, path) });
   return {
     home: link(t.nav.home, '/'),
-    book: link(t.nav.book, '/book'),
     sections: (['hevalo', 'about', 'faq', 'contact'] as const).map((key): SectionLink => ({ key, ...link(t.nav[key], `/#${key}`) })),
     legal: legalSlugs.map((slug) => link(t.nav[slug], `/${slug}`)),
   };

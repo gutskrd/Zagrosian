@@ -1,7 +1,7 @@
 ---
 title: Polîtîkaya nihêniyê
 description: Zagrosian çawa daneyên kesane pêvajo dike dema ku hûn serdana zagrosian.com dikin, bi me re têkilî datînin an serdana profîlên me yên medyaya civakî dikin.
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 Ev polîtîka rave dike ka em kîjan daneyên kesane pêvajo dikin dema ku hûn serdana zagrosian.com dikin, bi me re têkilî datînin an serdana profîlên me yên medyaya civakî dikin, em çima wan pêvajo dikin û mafên we çi ne. Em pir hindik dane berhev dikin.
@@ -31,7 +31,7 @@ Dema ku hûn rûpelekê vedikin, geroka we bi awayekî otomatîk agahiyên tekn�
 
 Pêşkêşkarê me yê mêvandariyê, Cloudflare, van agahiyan bi kar tîne da ku malperê pêşkêş bike, wê berdest bihêle û ji êrîş û bikaranîna xerab biparêze, bo nimûne bi parzûnkirina trafîka zirardar. Em bi xwe qeydên rajekaran (server logs) naparêzin. Di hesabê me yê li Cloudflare de em dikarin statîstîkên giştî bibînin, wekî hejmara daxwazan û welatên ku ew jê tên, ku nasnameya we eşkere nakin.
 
-Her tiştê li ser zagrosian.com, fontên wê jî tê de, ji zagrosian.com bi xwe tê: tu rûpel tiştekî ji pargîdaniyeke din bar nake. Daxistina pirtûka Hevalo jî daxwazeke wek yên din e: em qeyd nakin ka kî wê dadixe.
+Her tiştê li ser zagrosian.com, fontên wê jî tê de, ji zagrosian.com bi xwe tê: tu rûpel tiştekî ji pargîdaniyeke din bar nake.
 
 **Bingeha hiqûqî:** berjewendiya me ya rewa di xebitandina malpereke ewle û pêbawer de (xala 6(1)(f) ya GDPRê).
 
