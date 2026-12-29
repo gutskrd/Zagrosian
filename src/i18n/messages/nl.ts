@@ -204,7 +204,6 @@ export const nl: Messages = {
     others: 'Werk van anderen',
     othersText: 'Een deel van wat je hier ziet, is gemaakt door anderen. Daarvoor gelten hun eigen licenties:',
     photos: 'De foto’s op de homepage, verkleind en bijgesneden:',
-    terrain: 'De vorm van de bergen onderaan de pagina, naar hoogtegegevens van de U.S. Geological Survey.',
     fonts: 'De lettertypen {fonts}, onder de SIL Open Font License.',
     licences: 'Volledige licentieteksten',
   },

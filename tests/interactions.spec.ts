@@ -162,34 +162,3 @@ test.describe('footer', () => {
     await expect(letters).toHaveAttribute('viewBox', '0 0 10087 1000');
   });
 });
-
-test.describe('footer landscape', () => {
-  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-
-  test('drifts only while the footer is on screen', async ({ page }) => {
-    await page.goto('/', { waitUntil: 'networkidle' });
-    const meadow = page.locator('.landscape__drift--meadow');
-    await expect(meadow).toHaveCSS('animation-play-state', /^paused/);
-
-    await page.locator('[data-footer-mark]').scrollIntoViewIfNeeded();
-    await expect(meadow).toHaveCSS('animation-play-state', /^running/);
-  });
-
-  test('paints the mountains for the theme', async ({ page }) => {
-    await page.emulateMedia({ colorScheme: 'light' });
-    await page.goto('/', { waitUntil: 'networkidle' });
-    const range = page.locator('.landscape__drift--range-1');
-    await expect(range).toHaveCSS('background-image', /range-1-day/);
-
-    await page.emulateMedia({ colorScheme: 'dark' });
-    await page.goto('/', { waitUntil: 'networkidle' });
-    await expect(range).toHaveCSS('background-image', /range-1-night/);
-  });
-
-  test('stands still with reduced motion', async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/', { waitUntil: 'networkidle' });
-    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    await expect(page.locator('.landscape__drift--meadow')).toHaveCSS('animation-name', 'none');
-  });
-});

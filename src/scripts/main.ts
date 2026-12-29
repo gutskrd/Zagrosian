@@ -10,6 +10,8 @@ import { initLanguageMenu, initLanguageSuggestion } from './language';
 import { initLegalTools, initTableOfContents } from './legal';
 import { initMotion } from './motion';
 import { initCarousels } from './motion/carousel';
+import { initGlass } from './motion/glass';
+import { initHeadline } from './motion/headline';
 import { initScenes } from './motion/scenes';
 import { initDeepLink, initHeader, initMenu, initSectionNav } from './navigation';
 import { initRegistration } from './registration';
@@ -20,6 +22,7 @@ import { initTheme } from './theme';
 
 // First, so the footer's registration details are requested as early as possible.
 initRegistration();
+initHeadline();
 initHeader();
 initDeepLink();
 initMenu();
@@ -33,6 +36,7 @@ initLanguageMenu();
 initLanguageSuggestion();
 initMotion();
 initCarousels();
+initGlass();
 initScenes();
 initSound();
 

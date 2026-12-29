@@ -203,7 +203,6 @@ export const ar: Messages = {
     others: 'أعمال الآخرين',
     othersText: 'بعض ما تراه هنا من عمل آخرين، وتسري عليه تراخيصهم الخاصة:',
     photos: 'صور الصفحة الرئيسية، بعد تصغيرها واقتصاصها:',
-    terrain: 'شكل الجبال في أسفل الصفحة، استنادًا إلى بيانات ارتفاعات من U.S. Geological Survey.',
     fonts: 'خطوط {fonts}، بموجب رخصة SIL Open Font License.',
     licences: 'النصوص الكاملة للتراخيص',
   },

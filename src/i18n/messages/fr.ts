@@ -205,7 +205,6 @@ export const fr: Messages = {
     others: 'Œuvres de tiers',
     othersText: 'Une partie de ce que vous voyez ici est l’œuvre d’autres personnes. Leurs propres licences s’y appliquent :',
     photos: 'Les photographies de la page d’accueil, réduites et recadrées :',
-    terrain: 'Le relief des montagnes en bas de page, d’après des données d’altitude de l’U.S. Geological Survey.',
     fonts: 'Les polices {fonts}, sous licence SIL Open Font License.',
     licences: 'Textes complets des licences',
   },

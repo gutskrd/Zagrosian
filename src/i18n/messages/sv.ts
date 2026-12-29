@@ -203,7 +203,6 @@ export const sv: Messages = {
     others: 'Andras verk',
     othersText: 'En del av det du ser här är gjort av andra. För det gäller deras egna licenser:',
     photos: 'Fotografierna på startsidan, förminskade och beskurna:',
-    terrain: 'Bergens form längst ner på sidan, efter höjddata från U.S. Geological Survey.',
     fonts: 'Typsnitten {fonts}, under SIL Open Font License.',
     licences: 'Fullständiga licenstexter',
   },

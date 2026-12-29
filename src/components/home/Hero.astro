@@ -58,7 +58,7 @@ const phones = [
       </div>
     </div>
 
-    <div class="hero__stage" data-carousel>
+    <div class="hero__stage" data-carousel data-glass="phone">
       <div class="hero__backdrop">
         <Picture
           src={backdrop.image}
@@ -277,6 +277,38 @@ const phones = [
     --turn: 0s;
   }
 
+  /* The same phones, drawn as real ones (scripts/glass), once they can be. */
+  .hero__phones :global(.glass) {
+    position: absolute;
+    inset: -3rem calc(50% - var(--front) * 1.9) -5rem;
+    z-index: 4;
+    width: calc(var(--front) * 3.8);
+    height: calc(100% + 8rem);
+    max-width: none;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .hero__stage[data-glass-on] :global(.glass) {
+    opacity: 1;
+  }
+
+  .hero__stage[data-glass-on] .hero__phone > :global(.phone) {
+    opacity: 0;
+    transition: opacity 0.2s 0.4s ease;
+  }
+
+  @media print {
+    .hero__phones :global(.glass) {
+      display: none;
+    }
+
+    .hero__stage[data-glass-on] .hero__phone > :global(.phone) {
+      opacity: 1;
+    }
+  }
+
   .hero__stage :global(.hero__controls) {
     margin-top: clamp(1.5rem, 1.25rem + 1vw, 2.25rem);
   }
@@ -301,6 +333,26 @@ const phones = [
 
     .hero__line:nth-child(n + 2) {
       animation-delay: 0.28s;
+    }
+
+    /* Letter by letter (scripts/motion/headline.ts): the wipe makes way, for good. */
+    .hero__title[data-letters] .hero__line {
+      mask-image: none;
+      animation: none;
+    }
+
+    .hero__title :global(:is(.hero__word, .hero__letter)) {
+      display: inline-block;
+      white-space: pre;
+    }
+
+    .hero__title :global(.hero__letter) {
+      animation: hero-letter 0.8s calc(0.05s + var(--at) * 0.032s) cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    }
+
+    /* Words, in Arabic script: fewer, so further apart. */
+    :global([dir='rtl']) .hero__title :global(.hero__letter) {
+      animation-delay: calc(0.05s + var(--at) * 0.14s);
     }
 
     .hero__aside {
@@ -346,6 +398,14 @@ const phones = [
   @keyframes hero-write {
     from {
       --written: 0%;
+    }
+  }
+
+  @keyframes hero-letter {
+    from {
+      opacity: 0;
+      translate: 0 0.42em;
+      filter: blur(0.14em);
     }
   }
 

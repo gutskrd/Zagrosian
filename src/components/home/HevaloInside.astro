@@ -1,8 +1,8 @@
 ---
 /**
  * What's inside Hevalo: six cards, each with a picture of what it says. The garden grows (Hevalo's
- * own garden, in three stages), a word is guessed in Peyvok, the pigeon brings a letter to the
- * window, and a word comes back after longer and longer gaps. Each scene plays once, when it comes
+ * own garden, in three stages), a word is guessed in Peyvok, the pigeon comes over the hills with a
+ * letter and lands on the windowsill, and a word comes back after longer and longer gaps. Each scene plays once, when it comes
  * into view (motion/scenes.ts); the markup is the scene as it ends, so without JavaScript or with
  * reduced motion everything is there, and still. The pictures say nothing the text doesn't, so
  * screen readers get the text.
@@ -570,23 +570,23 @@ const own = 'ÇÊÎŞÛ';
       animation: peyvok-won 0.7s 5.9s ease-in-out;
     }
 
-    /* The pigeon flies in, lands, and gives its letter. */
+    /* The pigeon comes from outside, through the window, lands, and gives its letter. */
     .letters:is([data-scene='waiting'], [data-scene='playing']) .letters__flight {
-      animation: pigeon-across 2s 0.3s cubic-bezier(0.25, 0.4, 0.35, 1) both;
+      animation: pigeon-come 3s 0.3s linear both;
     }
 
     .letters:is([data-scene='waiting'], [data-scene='playing']) .letters__pigeon {
-      animation: pigeon-down 2s 0.3s cubic-bezier(0.45, 0.05, 0.4, 1) both;
+      animation: pigeon-beat 0.2s 0.3s ease-in-out 15;
     }
 
     .letters:is([data-scene='waiting'], [data-scene='playing']) .letters__pigeon :global(img) {
       animation:
-        pigeon-flap 0.2s 0.3s steps(1) 10,
-        pigeon-landed 0.7s 2.3s steps(1);
+        pigeon-flap 0.2s 0.3s steps(1) 15,
+        pigeon-landed 0.7s 3.3s steps(1);
     }
 
     .letters:is([data-scene='waiting'], [data-scene='playing']) .letters__note {
-      animation: letter-open 0.9s 2.9s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+      animation: letter-open 0.9s 3.9s cubic-bezier(0.22, 1.2, 0.36, 1) both;
     }
 
     /* The word hops from day to day. */
@@ -728,15 +728,101 @@ const own = 'ÇÊÎŞÛ';
     }
   }
 
-  @keyframes pigeon-across {
-    from {
-      translate: 230% 0;
+  /* From a speck over the hills to the sill: as it nears, it grows as things do (one over the distance),
+     and brakes to land. All the way it is inside the window, until it is on this side of it. */
+  @keyframes pigeon-come {
+    0% {
+      translate: 66.5% -62.7%;
+      scale: 0.05;
+      opacity: 0;
+    }
+
+    6.25% {
+      translate: 66% -64.1%;
+      scale: 0.056;
+      opacity: 1;
+    }
+
+    12.5% {
+      translate: 65.5% -65.5%;
+      scale: 0.064;
+    }
+
+    18.75% {
+      translate: 64.8% -66.7%;
+      scale: 0.074;
+    }
+
+    25% {
+      translate: 64% -67.7%;
+      scale: 0.086;
+    }
+
+    31.25% {
+      translate: 63% -68.4%;
+      scale: 0.1;
+    }
+
+    37.5% {
+      translate: 61.7% -68.4%;
+      scale: 0.119;
+    }
+
+    43.75% {
+      translate: 60% -67.8%;
+      scale: 0.143;
+    }
+
+    50% {
+      translate: 57.8% -66.1%;
+      scale: 0.174;
+    }
+
+    56.25% {
+      translate: 54.9% -63.2%;
+      scale: 0.216;
+    }
+
+    62.5% {
+      translate: 50.9% -58.6%;
+      scale: 0.272;
+    }
+
+    68.75% {
+      translate: 45.5% -51.9%;
+      scale: 0.35;
+    }
+
+    75% {
+      translate: 38% -42.5%;
+      scale: 0.457;
+    }
+
+    81.25% {
+      translate: 28% -30.3%;
+      scale: 0.6;
+    }
+
+    87.5% {
+      translate: 16% -16.5%;
+      scale: 0.771;
+    }
+
+    93.75% {
+      translate: 4.8% -4.6%;
+      scale: 0.931;
+    }
+
+    100% {
+      translate: 0% -0%;
+      scale: 1;
     }
   }
 
-  @keyframes pigeon-down {
-    from {
-      translate: 0 -190%;
+  /* Every beat of its wings lifts it a little. */
+  @keyframes pigeon-beat {
+    50% {
+      translate: 0 -4%;
     }
   }
 

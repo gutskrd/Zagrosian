@@ -209,7 +209,6 @@ export const ku: Messages = {
     others: 'Berhemên kesên din',
     othersText: 'Hin tiştên ku li vir têne dîtin berhemên kesên din in. Lîsansên wan bi xwe ji bo wan derbas dibin:',
     photos: 'Wêneyên li ser rûpela destpêkê, biçûkkirî û birî:',
-    terrain: 'Şiklê çiyayên li binê rûpelê, li gorî daneyên bilindahiyê yên U.S. Geological Survey.',
     fonts: 'Tîpên {fonts}, di bin SIL Open Font License de.',
     licences: 'Metnên tevahî yên lîsansan',
   },

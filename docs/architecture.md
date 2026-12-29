@@ -79,15 +79,17 @@ in seven sizes (`--text-*`); both are in [`global.css`](../src/styles/global.css
 `layout.spec.ts` holds the pages to them.
 
 - **Hero** ([`Hero.astro`](../src/components/home/Hero.astro))
-  - The headline is written across once, line by line (a mask, from the side the language starts
-    on), while Hevalo's three phones come up as one and part. The entrance waits for the fonts (see
+  - The headline comes in once, letter by letter, or word by word in Arabic script, whose letters
+    join ([`motion/headline.ts`](../src/scripts/motion/headline.ts)), while Hevalo's three phones
+    come up as one and part. The letters are apart only while they move: before and after, the
+    headline is one text. Should the script come late, a mask wipes the lines in instead. The
+    entrance waits for the fonts (see
     `theme-init.js` above), and is skipped when arriving from another page of the site.
   - The phones stand in a ring that turns in space (`perspective`), each coming to the front in its
     turn, from its side to its face; the one that goes round passes behind the others. On a narrow
-    screen the two at the sides run off its edges.
+    screen the two at the sides run off its edges. Then glass takes over (below).
   - A phone's metal edge is its own outline behind it, moved aside as far as it is turned, and a
-    band of light crosses its glass on the way: two layers each, moved by `transform` alone, so the
-    turn stays smooth where a WebGL scene would cost a download and a battery.
+    band of light crosses its glass on the way: two layers each, moved by `transform` alone.
   - The phones are CSS frames ([`Phone.astro`](../src/components/ui/Phone.astro)) around
     Hevalo's real screens: the learning path, the games and the garden, in the page's language
     where there are screens in it and in English otherwise (see
@@ -100,13 +102,28 @@ in seven sizes (`--text-*`); both are in [`global.css`](../src/styles/global.css
   Hevalo's page on the research behind its lessons; four facts; and its motto at the end.
   - [`HevaloInside.astro`](../src/components/home/HevaloInside.astro): six cards, each showing what
     it says. Four are scenes: the garden grows in three stages, _heval_ is guessed in Peyvok, the
-    pigeon brings a letter to the window, and the same word comes back after longer and longer gaps.
+    pigeon comes over the hills and lands on the windowsill with a letter, and the same word comes back after longer and longer gaps.
     The pictures are hidden from screen readers, except the letter's text.
   - [`HevaloLegends.astro`](../src/components/home/HevaloLegends.astro): the five legends as posters
-    in a ring. The section comes up the page as a card at dusk, as wide as the cards above it, and
+    in a ring, seen from outside. The section comes up the page as a card at dusk, as wide as the cards above it, and
     scrolling makes it night: the card opens to the edges of the screen (`clip-path`, so nothing
     around it moves) while the dusk over its sky fades. With reduced motion, or where scrolling can't
     drive it, it is a card at night. Without JavaScript the posters stand beside each other.
+- **Glass** ([`scripts/glass/`](../src/scripts/glass/index.ts)): the phones and the posters, drawn
+  again in WebGL 2 as solid things, over the page's own.
+  - The CSS stays in charge. Each frame reads where the CSS has every slide (its `translate`,
+    `rotate`, `scale` and `opacity`, and the track's `perspective`) and draws a slab there, so the
+    two match to the pixel, and turns, swipes, clicks and screen readers work on the HTML as before.
+  - One shape ([`slab.ts`](../src/scripts/glass/slab.ts)), two materials
+    ([`shaders.ts`](../src/scripts/glass/shaders.ts)): a phone, with a metal frame and a screen under
+    glass; and a block of glass with a picture on its back, where the ray from the eye bends as it
+    enters (a little differently for red, green and blue), bounces off the sides from within and ends
+    on the picture. Both reflect a sky and three lamps, which move with the pointer and the scroll.
+  - No library: it is a few kilobytes, fetched after the page has loaded and only when a carousel is
+    near ([`motion/glass.ts`](../src/scripts/motion/glass.ts)). It draws only while something moves.
+  - Never with reduced motion, forced colours or data saving, nor without a graphics chip. A device
+    that can't keep up gets it less sharp and then not at all. If the graphics are lost, the canvas
+    goes and the HTML shows again.
 - **Header** ([`Header.astro`](../src/components/layout/Header.astro)): from 64rem up, the
   homepage's sections are links beside the language picker and the menu button. The current
   section is marked in the header and the menu alike (`initSectionNav` in `navigation.ts`).
@@ -129,30 +146,9 @@ footer's line: `noindex` in its markup and headers, and not in the sitemap or th
   - Autoplay rules allow audio only after a user gesture. Chrome and Edge carry activation across
     same-site navigations, so the score resumes on load there. Other browsers resume on the first
     interaction.
-- **Footer landscape** ([`FooterLandscape.astro`](../src/components/layout/FooterLandscape.astro))
-  - The Zagros pass slowly by: six ranges of real mountains painted in tones, snow on the high
-    ground and a sea of fog in the valleys, under thin, wind-drawn cloud, behind a meadow (the same
-    under a full moon in the dark theme).
-  - Drawn by [`scripts/footer-landscape.mjs`](../scripts/footer-landscape.mjs) into
-    `src/assets/landscape/`. The mountains are the ranges north and east of Choman, painted from
-    SRTM elevation data ([`terrain.mjs`](../scripts/footer-landscape/terrain.mjs)): for each
-    column of the view a ray is marched out through a band of distance, and every pixel's patch of
-    ground is lit by the sun (its slope, the ridges between it and the sun, the open sky), given
-    its cover (grass, oak trees, limestone in beds, snow lying in the gullies) and seen through the
-    haze. The light sets each pixel between the range's shade and light, in tones from pale
-    blue-grey far off to deep slate near, as a painter of mountains keeps them. Below the data's resolution, erosion-like relief is added. The mountains are drawn twice
-    as high for their width, as painters draw them; a tile spans 160 degrees, the ground at its two
-    ends blended so it repeats. Each range is painted as if everything nearer were a valley floor,
-    and the bands part along valleys, so no mountain is split between two layers.
-  - The clouds are long wisps drawn out by the wind, soft at every edge, and the sea of fog a soft,
-    slowly heaving surface, solid below it
-    ([`scenery.mjs`](../scripts/footer-landscape/scenery.mjs)).
-  - The ranges and clouds are pictures (WebP), one set for each theme, of which only the theme's
-    loads; the meadow is a shape used as a CSS mask over colours set per theme. All are cached across pages rather than inlined. Each layer is drawn twice side by side
-    and slid left by a tile forever on the compositor, nearer ranges faster; the sun and the moon
-    stay put, as far-off things do.
-  - Everything pauses while the footer is off screen, and stands still with reduced motion.
-    Hidden in forced colors and print.
+- **Footer** ([`Footer.astro`](../src/components/layout/Footer.astro)): the name, as wide as the
+  column, stands up letter by letter as the page's end scrolls into view. Without scroll-driven
+  animations, or with reduced motion, it simply stands there.
 
 ## Browser support
 

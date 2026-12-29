@@ -206,7 +206,6 @@ export const fa: Messages = {
     others: 'آثار دیگران',
     othersText: 'بخشی از آنچه اینجا می‌بینید کار دیگران است و مجوزهای خودشان بر آن حاکم است:',
     photos: 'عکس‌های صفحهٔ اصلی، کوچک‌شده و برش‌خورده:',
-    terrain: 'شکل کوه‌های پایین صفحه، بر پایهٔ داده‌های ارتفاعی U.S. Geological Survey.',
     fonts: 'قلم‌های {fonts}، با مجوز SIL Open Font License.',
     licences: 'متن کامل مجوزها',
   },

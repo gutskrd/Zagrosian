@@ -204,7 +204,6 @@ export const de: Messages = {
     others: 'Werke anderer',
     othersText: 'Einiges von dem, was Sie hier sehen, stammt von anderen. Dafür gelten deren eigene Lizenzen:',
     photos: 'Die Fotos auf der Startseite, verkleinert und zugeschnitten:',
-    terrain: 'Die Form der Berge am Seitenende, nach Höhendaten des U.S. Geological Survey.',
     fonts: 'Die Schriften {fonts}, unter der SIL Open Font License.',
     licences: 'Vollständige Lizenztexte',
   },

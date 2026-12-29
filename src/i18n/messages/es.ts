@@ -204,7 +204,6 @@ export const es: Messages = {
     others: 'Obras de terceros',
     othersText: 'Parte de lo que ves aquí es obra de otras personas y se rige por sus propias licencias:',
     photos: 'Las fotografías de la página de inicio, reducidas y recortadas:',
-    terrain: 'La forma de las montañas del pie de página, a partir de datos de elevación del U.S. Geological Survey.',
     fonts: 'Las tipografías {fonts}, con la licencia SIL Open Font License.',
     licences: 'Textos completos de las licencias',
   },

@@ -204,7 +204,6 @@ export const tr: Messages = {
     others: 'Başkalarının eserleri',
     othersText: 'Burada gördüklerinizin bir kısmı başkalarının eseridir. Bunlar için kendi lisansları geçerlidir:',
     photos: 'Ana sayfadaki fotoğraflar, küçültülmüş ve kırpılmış olarak:',
-    terrain: 'Sayfanın altındaki dağların biçimi, U.S. Geological Survey’in yükseklik verilerine dayanır.',
     fonts: '{fonts} yazı tipleri, SIL Open Font License ile lisanslıdır.',
     licences: 'Lisansların tam metinleri',
   },

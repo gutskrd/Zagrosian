@@ -27,7 +27,7 @@ const legends = kurdish.legends.map((legend, index) => {
 });
 ---
 
-<div class="legends" data-carousel>
+<div class="legends" data-carousel data-glass="block">
   <div class="legends__head">
     <h3 id="legends-title">{t.hevalo.legends.title}</h3>
     <p>{t.hevalo.legends.text}</p>
@@ -167,51 +167,72 @@ const legends = kurdish.legends.map((legend, index) => {
     color: var(--color-ink-soft);
   }
 
-  /* --- The posters: all on one spot, each moved from there by its place in the ring --- */
+  /* --- The posters stand in a ring, seen from outside. All are on one spot, and each is moved, set
+     back and turned from there by its place: 30 degrees further round than the one before it, on a
+     circle about two posters in radius (the sums below stand in for its sine and cosine). --- */
   .legends__list {
-    --poster: 76%;
+    --poster: 74vw;
+    --angle: 30deg;
+    --reach: 113%;
     --turn: 0.95s cubic-bezier(0.32, 0.72, 0, 1);
+    position: relative;
     display: grid;
     grid-template-columns: var(--poster);
     justify-content: center;
     width: 100%;
     margin-block: clamp(2rem, 1.5rem + 2vw, 3.25rem) 1.5rem;
+    perspective: 62rem;
     touch-action: pan-y pinch-zoom;
   }
 
   .legends__item {
     --p: calc(var(--pos) + var(--drag, 0));
-    /* 0 in front, 1 at the sides; the two beyond those are out of sight. */
+    /* 0 in front, 1 at the sides, 2 beyond. */
     --away: max(var(--p), -1 * var(--p));
     position: relative;
     grid-area: 1 / 1;
     overflow: hidden;
     border-radius: clamp(1rem, 0.75rem + 0.8vw, 1.5rem);
     aspect-ratio: 3 / 4;
-    translate: calc(var(--p) * (100% + 0.75rem) * var(--direction)) 0;
-    opacity: calc(1 - var(--away) * 0.5);
+    translate: calc(var(--p) * var(--direction) * (var(--reach) - var(--away) * 14%)) 0
+      calc(var(--away) * var(--poster) * (-0.04 - var(--away) * 0.27));
+    rotate: y calc(var(--p) * var(--angle) * var(--direction));
     transition:
       translate var(--turn),
-      opacity var(--turn);
+      rotate var(--turn);
+  }
+
+  /* Further back, deeper in the night. */
+  .legends__item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--night);
+    opacity: calc(var(--away) * 0.42);
+    transition: opacity var(--turn);
+    pointer-events: none;
   }
 
   @media (min-width: 40rem) {
     .legends__list {
-      --poster: min(46rem, 68%);
+      --poster: min(38rem, 56vw);
+      --reach: 121%;
+      perspective: 90rem;
     }
 
     .legends__item {
       aspect-ratio: 16 / 10;
-      translate: calc(var(--p) * (100% + 1.25rem) * var(--direction)) 0;
     }
   }
 
   .legends__item[data-pos='0'] {
     --pos: 0;
+    z-index: 3;
   }
 
   .legends__item[data-pos='1'] {
     --pos: 1;
+    z-index: 2;
   }
 
   .legends__item[data-pos='2'] {
@@ -220,6 +241,7 @@ const legends = kurdish.legends.map((legend, index) => {
 
   .legends__item[data-pos='-1'] {
     --pos: -1;
+    z-index: 2;
   }
 
   .legends__item[data-pos='-2'] {
@@ -230,10 +252,64 @@ const legends = kurdish.legends.map((legend, index) => {
     cursor: pointer;
   }
 
-  /* From one end of the row to the other, out of sight. */
-  .legends__item[data-wrap],
-  .legends[data-dragging] .legends__item {
+  /* From one end of the ring to the other: it goes out where it was and comes up where it will be. */
+  .legends__item[data-wrap] {
     transition: none;
+    animation: legends-round 0.95s ease both;
+  }
+
+  .legends[data-dragging] .legends__list {
+    --turn: 0s;
+  }
+
+  @keyframes legends-round {
+    from {
+      --p: calc(var(--pos) * -1);
+      opacity: 1;
+    }
+
+    45% {
+      --p: calc(var(--pos) * -1);
+      opacity: 0;
+    }
+
+    45.01% {
+      --p: var(--pos);
+      opacity: 0;
+    }
+  }
+
+  /* The same posters as blocks of glass (scripts/glass), once they can be: what stays of these is
+     the caption, over the glass. */
+  .legends__list :global(.glass) {
+    position: absolute;
+    inset: -3rem 0;
+    width: 100%;
+    height: calc(100% + 6rem);
+    max-width: none;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .legends[data-glass-on] :global(.glass) {
+    opacity: 1;
+  }
+
+  .legends[data-glass-on] .legends__item :global(.legends__art),
+  .legends[data-glass-on] .legends__item::after {
+    opacity: 0;
+    transition: opacity 0.2s 0.4s ease;
+  }
+
+  .legends[data-glass-on] .legends__caption {
+    background: none;
+  }
+
+  @media print {
+    .legends__list :global(.glass) {
+      display: none;
+    }
   }
 
   .legends__item :global(.legends__art) {
@@ -266,11 +342,6 @@ const legends = kurdish.legends.map((legend, index) => {
     transition: opacity var(--turn);
   }
 
-  .legends__item[data-wrap] .legends__caption,
-  .legends[data-dragging] .legends__caption {
-    transition: none;
-  }
-
   .legends__title {
     font-size: var(--text-title);
     line-height: 1.1;
@@ -299,7 +370,11 @@ const legends = kurdish.legends.map((legend, index) => {
     grid-area: auto;
     aspect-ratio: 3 / 4;
     translate: none;
-    opacity: 1;
+    rotate: none;
+  }
+
+  :global(:root:not([data-theme])) .legends__item::after {
+    display: none;
   }
 
   :global(:root:not([data-theme])) .legends__caption {

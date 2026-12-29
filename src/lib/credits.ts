@@ -14,8 +14,3 @@ export const fonts = [
   { name: 'Vazirmatn', licence: vazirmatn },
   { name: 'Caprasimo', licence: caprasimo },
 ];
-
-/** The heights behind the footer's mountains (scripts/footer-landscape/terrain.mjs). */
-export const terrain = `The mountains in the footer are drawn from the Terrain Tiles by Mapzen (Tilezen), as served by the
-AWS Open Data programme. SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey.
-https://github.com/tilezen/joerd/blob/master/docs/attribution.md`;

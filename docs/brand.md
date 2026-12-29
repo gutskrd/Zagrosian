@@ -34,8 +34,8 @@ other. It leads the wordmark, ZAGROSIAN in capitals, and stands for the company 
     ([`Wordmark.astro`](../src/components/ui/Wordmark.astro)), its capitals 1.25rem high, in the
     text colour.
   - While the footer's large name is on screen, the header keeps only the Z.
-  - The footer sets the letters as wide as the page's column, under the landscape, without the
-    robin: the bird belongs to the top of the page only.
+  - The footer sets the letters as wide as the page's column, without the robin: the bird belongs
+    to the top of the page only.
   - The share image is the wordmark with the robin, as in the header, alone on white (below).
   - The icons are the Z in white on a black tile (below).
 - **In use**
@@ -91,14 +91,6 @@ can also fill the status bar and Safari's bar with the page's colour.
 The frame ([`Phone.astro`](../src/components/ui/Phone.astro)) is drawn in CSS: a plain rounded body,
 a thin bezel, a camera island and, when it is turned, a metal edge and light on the glass, scaled
 with the phone and following no brand of phone.
-
-## Footer landscape
-
-The mountains, clouds and meadow in `src/assets/landscape/` are drawn in code. The mountains are the real ranges
-north and east of Choman, from NASA's SRTM elevation data (public domain), as served in the
-Terrarium tiles of the AWS Open Data terrain dataset. The first run downloads about 30 MB of tiles
-into `node_modules/.cache/zagros-terrain/`. Regenerate everything, and `landscape.css` with
-positions and speeds, with `node scripts/footer-landscape.mjs` (it takes a few minutes).
 
 ## Icons and the share image
 

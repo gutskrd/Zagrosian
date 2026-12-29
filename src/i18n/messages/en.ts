@@ -239,7 +239,6 @@ export const en = {
     others: 'Work by others',
     othersText: 'Some of what you see here is the work of others. Their own licences apply to it:',
     photos: 'The photographs on the homepage, scaled down and cropped:',
-    terrain: 'The shape of the mountains at the foot of the page, from elevation data courtesy of the U.S. Geological Survey.',
     fonts: 'The fonts {fonts}, under the SIL Open Font License.',
     licences: 'Full licence texts',
   },

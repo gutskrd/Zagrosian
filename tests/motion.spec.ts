@@ -236,6 +236,155 @@ for (const [path, out] of [
   });
 }
 
+test('the pigeon comes from outside: over the hills and through the window, not over the wall', async ({ page }) => {
+  await page.goto('/');
+  const scene = page.locator('.letters');
+  await scene.evaluate((element) => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await expect(scene).toHaveAttribute('data-scene', 'playing');
+  const flight = await scene.evaluate((element) => {
+    const bird = element.querySelector('.letters__flight');
+    const picture = element.querySelector('.letters__window')?.getBoundingClientRect();
+    const come = bird?.getAnimations()[0];
+    if (!bird || !picture || !come) throw new Error('no pigeon');
+    come.pause();
+    // The opening of the window in the picture, which fills its frame and is square.
+    const side = Math.max(picture.width, picture.height);
+    const [x, y] = [picture.left + (picture.width - side) / 2, picture.top + (picture.height - side) / 2];
+    const opening = { left: x + 0.223 * side, right: x + 0.789 * side, top: y + 0.191 * side, bottom: y + 0.733 * side };
+    const { delay = 0, duration } = come.effect?.getComputedTiming() ?? {};
+    return Array.from({ length: 21 }, (_, step) => {
+      come.currentTime = delay + (Number(duration) * step) / 20.001;
+      const box = bird.getBoundingClientRect();
+      const inside = box.left > opening.left && box.right < opening.right && box.top > opening.top && box.bottom < opening.bottom;
+      return { size: box.width / side, inside };
+    });
+  });
+  expect(flight[0]?.size).toBeLessThan(0.03);
+  flight.reduce((before, now) => {
+    expect(now.size).toBeGreaterThan(before.size);
+    return now;
+  });
+  // Outside until it is at the sill; only then, landing, is it on this side of the frame.
+  for (const { size, inside } of flight) if (size < 0.29) expect(inside, `at ${size.toFixed(2)} of the window`).toBe(true);
+});
+
+test('the footer’s name stands up letter by letter, and is up when the page ends', async ({ page }) => {
+  await page.goto('/');
+  const letters = page.locator('[data-footer-mark] path');
+  await expect(letters).toHaveCount(9);
+  const down = () =>
+    letters.evaluateAll((all) => all.map((letter) => Number(/ (-?[\d.]+)px/.exec(getComputedStyle(letter).translate)?.[1] ?? 0)));
+  // Just coming in: the first letters are ahead of the last.
+  await expect
+    .poll(async () => {
+      await page.locator('[data-footer-mark]').evaluate((mark) => {
+        const { bottom } = mark.getBoundingClientRect();
+        scrollTo({ top: scrollY + bottom - innerHeight + 24, behavior: 'instant' });
+      });
+      const [first = 0, last = 0] = [(await down()).at(0), (await down()).at(-1)];
+      return last - first;
+    })
+    .toBeGreaterThan(100);
+  await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+  await expect.poll(down).toEqual(Array<number>(9).fill(0));
+});
+
+test('the headline comes in letter by letter and is one text again after', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'commit' });
+  const headline = page.locator('.hero__title');
+  await expect(headline).toHaveAttribute('data-letters', '');
+  await expect(headline.locator('.hero__letter')).toHaveCount(0);
+  await expect(headline).not.toHaveAttribute('aria-label');
+  await expect(headline.locator('[aria-hidden]')).toHaveCount(0);
+  await expect(page.getByRole('heading', { level: 1, name: 'Technology for everyday life.' })).toBeVisible();
+});
+
+test('the headline keeps its name while its letters are apart, and whole words in Arabic script', async ({ page }) => {
+  await page.addInitScript(() => {
+    new MutationObserver((_, observer) => {
+      if (!document.querySelector('.hero__letter')) return;
+      observer.disconnect();
+      for (const animation of document.getAnimations()) if (animation.timeline === document.timeline) animation.pause();
+    }).observe(document, { subtree: true, childList: true });
+  });
+  await page.goto('/');
+  await expect(page.locator('.hero__letter')).toHaveCount(26);
+  await expect(page.getByRole('heading', { level: 1, name: 'Technology for everyday life.' })).toHaveCount(1);
+  await page.goto('/ar');
+  const words = (await page.locator('.hero__title').getAttribute('aria-label'))?.split(' ') ?? [];
+  await expect(page.locator('.hero__letter')).toHaveText(words);
+});
+
+test.describe('glass', () => {
+  /** The test browser draws with the processor, which the site declines: this has it pass for a graphics chip that keeps up. */
+  const withGraphics = (page: Page) =>
+    page.addInitScript(() => {
+      const counts = window as unknown as { drawn: number };
+      counts.drawn = 0;
+      type Of<Arguments extends unknown[], Result> = (this: WebGL2RenderingContext, ...of: Arguments) => Result;
+      const own = Object.getOwnPropertyDescriptors(WebGL2RenderingContext.prototype);
+      const getParameter = own.getParameter.value as Of<[number], unknown>;
+      const drawElements = own.drawElements.value as Of<[number, number, number, number], void>;
+      WebGL2RenderingContext.prototype.getParameter = function (name: number) {
+        return name === 37446 || name === 7937 ? 'Graphics' : getParameter.call(this, name);
+      };
+      WebGL2RenderingContext.prototype.drawElements = function (...of) {
+        counts.drawn++;
+        drawElements.apply(this, of);
+      };
+      const next = window.requestAnimationFrame.bind(window);
+      let time = 0;
+      window.requestAnimationFrame = (callback) => next(() => callback((time += 16)));
+    });
+  const drawn = (page: Page) => page.evaluate(() => (window as unknown as { drawn: number }).drawn);
+
+  for (const { name, selector } of carousels) {
+    test(`${name}: drawn as glass over the page's own, which stays for clicks and screen readers`, async ({ page }) => {
+      await withGraphics(page);
+      const root = await open(page, selector);
+      await expect(root).toHaveAttribute('data-glass-on', '', { timeout: 15_000 });
+      const canvas = root.locator('canvas.glass');
+      await expect(canvas).toHaveAttribute('aria-hidden', 'true');
+      await expect(canvas).toHaveCSS('pointer-events', 'none');
+      await expect(canvas).toHaveCSS('opacity', '1');
+      if (selector === '.hero__stage') await expect(root.getByRole('img')).toHaveCount(4);
+
+      await root.locator('[data-carousel-toggle]').click();
+      const before = await drawn(page);
+      await root.locator('[data-carousel-mark]').nth(2).click();
+      expect(await inFront(root)).toBe(2);
+      await expect.poll(() => drawn(page)).toBeGreaterThan(before);
+    });
+  }
+
+  test('gives way to the page when the graphics are lost', async ({ page }) => {
+    await withGraphics(page);
+    const root = await open(page, '.hero__stage');
+    await expect(root).toHaveAttribute('data-glass-on', '', { timeout: 15_000 });
+    await root
+      .locator('canvas.glass')
+      .evaluate((canvas: HTMLCanvasElement) => canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext());
+    await expect(root.locator('canvas.glass')).toHaveCount(0);
+    await expect(root).not.toHaveAttribute('data-glass-on');
+    await expect(root.locator('.phone').first()).toHaveCSS('opacity', '1');
+  });
+
+  test('is not even fetched with reduced motion, and not used without a graphics chip', async ({ page }) => {
+    const fetched: string[] = [];
+    page.on('request', (request) => {
+      if (/glass/.test(request.url())) fetched.push(request.url());
+    });
+    await open(page, '.hero__stage');
+    await expect.poll(() => fetched.length, { timeout: 15_000 }).toBeGreaterThan(0);
+    await expect(page.locator('canvas.glass')).toHaveCount(0);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    fetched.length = 0;
+    await open(page, '.hero__stage');
+    await page.waitForLoadState('networkidle');
+    expect(fetched).toEqual([]);
+  });
+});
+
 test('the scenes wait until they are seen, then play once', async ({ page }) => {
   await page.goto('/');
   const scenes = page.locator('[data-scene]');

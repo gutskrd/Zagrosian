@@ -1,7 +1,7 @@
 ---
 /**
- * The page's close: the Zagros above the company's name, set solid and
- * as wide as the column, then one grid of links (pages, profiles, legal) beside a thank-you in
+ * The page's close: the company's name, set solid and as wide as the column, which stands up letter
+ * by letter as it scrolls into view, then one grid of links (pages, profiles, legal) beside a thank-you in
  * Kurmanji, then the legal line with the theme switch and a way back to the top.
  */
 import { i18n, navigation, punctuation } from '../../i18n';
@@ -10,7 +10,6 @@ import { hevalo, kurdish, registration, site, socialProfiles } from '../../site'
 import Letters from '../../assets/brand/zagrosian-wordmark.svg';
 import Arrow from '../ui/Arrow.astro';
 import SocialIcon from '../ui/SocialIcon.astro';
-import FooterLandscape from './FooterLandscape.astro';
 import ThemeSwitch from './ThemeSwitch.astro';
 
 interface Props {
@@ -34,17 +33,14 @@ const year = new Date().getFullYear();
 const { address, kvk, vat, phone } = registration;
 const registered = !!(address || kvk || vat || phone);
 // The wordmark's letters without the room above them, where the robin stands in the header: down
-// here the name is set large and alone, under the landscape.
+// here the name is set large and alone.
 const lettersBox = '0 0 10087 1000';
 ---
 
 <footer class="site-footer">
   <div class="container">
-    <div class="site-footer__stage">
-      <FooterLandscape />
-      <div class="site-footer__mark" aria-hidden="true" data-footer-mark dir="ltr">
-        <Letters class="site-footer__letters" viewBox={lettersBox} focusable="false" />
-      </div>
+    <div class="site-footer__mark" aria-hidden="true" data-footer-mark dir="ltr">
+      <Letters class="site-footer__letters" viewBox={lettersBox} focusable="false" />
     </div>
 
     <div class="site-footer__grid">
@@ -154,16 +150,7 @@ const lettersBox = '0 0 10087 1000';
     font-size: var(--text-sm);
   }
 
-  /* The wordmark spans the full content width at every breakpoint, in front of the landscape
-     (FooterLandscape.astro), which takes the room above it. */
-  .site-footer__stage {
-    position: relative;
-    isolation: isolate;
-    container-type: inline-size;
-    /* Room above the letters for the scene, proportional to the wordmark. */
-    margin-top: max(12.25rem, calc(27.25 * var(--cq)));
-  }
-
+  /* The wordmark spans the full content width at every breakpoint. */
   .site-footer__mark {
     user-select: none;
   }
@@ -173,6 +160,69 @@ const lettersBox = '0 0 10087 1000';
     width: 100%;
     height: auto;
     color: var(--color-ink);
+  }
+
+  /* Each letter comes up from below the line they stand on, a moment after the one before it,
+     following the scroll. The end of the page is far enough below for all of them to arrive. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .site-footer__mark {
+        view-timeline-name: --footer-mark;
+      }
+
+      .site-footer__mark :global(path) {
+        /* Longhand: the minifier would fold the timeline into the shorthand, which browsers reject. */
+        animation-name: footer-stand;
+        animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+        animation-fill-mode: both;
+        animation-timeline: --footer-mark;
+        animation-range-start: entry calc(var(--letter) * 0.875rem);
+        animation-range-end: entry calc(100% + 6rem + var(--letter) * 0.875rem);
+      }
+    }
+  }
+
+  .site-footer__mark :global(path) {
+    --letter: 0;
+  }
+
+  .site-footer__mark :global(g path:nth-child(1)) {
+    --letter: 1;
+  }
+
+  .site-footer__mark :global(g path:nth-child(2)) {
+    --letter: 2;
+  }
+
+  .site-footer__mark :global(g path:nth-child(3)) {
+    --letter: 3;
+  }
+
+  .site-footer__mark :global(g path:nth-child(4)) {
+    --letter: 4;
+  }
+
+  .site-footer__mark :global(g path:nth-child(5)) {
+    --letter: 5;
+  }
+
+  .site-footer__mark :global(g path:nth-child(6)) {
+    --letter: 6;
+  }
+
+  .site-footer__mark :global(g path:nth-child(7)) {
+    --letter: 7;
+  }
+
+  .site-footer__mark :global(g path:nth-child(8)) {
+    --letter: 8;
+  }
+
+  /* In the drawing's own units, in which a capital is 1000 high. */
+  @keyframes footer-stand {
+    from {
+      translate: 0 1040px;
+    }
   }
 
   /* --- Links, beside the thank-you --- */

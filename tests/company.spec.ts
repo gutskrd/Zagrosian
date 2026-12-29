@@ -36,12 +36,11 @@ test('stays out of search, and out of the sitemap', async ({ request }) => {
   expect(await (await request.get('/llms.txt')).text()).not.toContain('/company');
 });
 
-test('keeps the licence texts with the fonts, and credits the photographs and the terrain', async ({ request }) => {
+test('keeps the licence texts with the fonts, and credits the photographs', async ({ request }) => {
   const response = await request.get('/licences.txt');
   expect(response.headers()['content-type']).toBe('text/plain; charset=utf-8');
   const text = await response.text();
   for (const font of ['Hanken Grotesk', 'Newsreader', 'Vazirmatn', 'Caprasimo']) expect(text).toContain(`${font} Project Authors`);
   expect(text.match(/SIL OPEN FONT LICENSE Version 1\.1/g)).toHaveLength(4);
   expect(text.match(/creativecommons\.org\/licenses\/by-sa\/4\.0/g)).toHaveLength(3);
-  expect(text).toContain('courtesy of the U.S. Geological Survey');
 });
