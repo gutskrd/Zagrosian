@@ -80,7 +80,7 @@ const more = faqMore(locale);
   }
 
   .faq__question {
-    font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+    font-size: var(--text-lead);
     font-weight: 560;
     line-height: 1.35;
     letter-spacing: -0.015em;
@@ -189,7 +189,7 @@ const more = faqMore(locale);
   @media (min-width: 64rem) {
     .faq__grid {
       grid-template-columns: repeat(12, minmax(0, 1fr));
-      column-gap: 2rem;
+      column-gap: var(--column-gap);
       align-items: start;
     }
 

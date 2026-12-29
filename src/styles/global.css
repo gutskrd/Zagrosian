@@ -136,17 +136,22 @@
   /* Kurdish phrases, in every language. */
   --font-kurdish: 'Newsreader Variable', 'Newsreader Fallback', Georgia, serif;
   --font-hevalo: 'Caprasimo', Georgia, serif;
-  --text-xs: 0.8125rem;
-  --text-sm: 0.9375rem;
+  /* Seven sizes, and no others: small print; text; leads and questions; cards; titles and Kurdish
+     phrases; sections; the page's headline. (Hevalo's name and the letters in the cards' pictures
+     are drawings.) */
+  --text-sm: 0.875rem;
   --text-base: 1.0625rem;
   --text-lead: clamp(1.1875rem, 1.06rem + 0.5vw, 1.4375rem);
-  --text-h3: 1.1875rem;
+  --text-card: clamp(1.5rem, 1.35rem + 0.6vw, 1.875rem);
+  --text-title: clamp(1.75rem, 1.35rem + 1.3vw, 2.5rem);
   --text-h2: clamp(2.25rem, 1.45rem + 3.2vw, 4.25rem);
   --text-display: clamp(3rem, 1.1rem + 6.4vw, 7rem);
 
   /* Layout */
   --container: 86rem;
   --gutter: clamp(1.25rem, 0.75rem + 2.5vw, 3rem);
+  /* From 64rem up, every section stands on the same twelve columns, this far apart. */
+  --column-gap: 1.25rem;
   /* 1% of the content width, i.e. what `cqi` resolves to in a content-width container. Fallback for
      browsers without container query units (Safari < 16), declared before each `cqi` value. */
   --cq: calc(min(100vw - 2 * var(--gutter), var(--container)) / 100);

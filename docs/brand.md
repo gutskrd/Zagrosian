@@ -89,7 +89,8 @@ can also fill the status bar and Safari's bar with the page's colour.
   script once per language.
 
 The frame ([`Phone.astro`](../src/components/ui/Phone.astro)) is drawn in CSS: a plain rounded body,
-a thin bezel and a camera island, scaled with the phone and following no brand of phone.
+a thin bezel, a camera island and, when it is turned, a metal edge and light on the glass, scaled
+with the phone and following no brand of phone.
 
 ## Footer landscape
 
@@ -175,3 +176,6 @@ Four families, all under the OFL and self-hosted from Fontsource, unmodified:
 - **Caprasimo**, a soft, heavy slab serif, writes Hevalo's name on the homepage, as Hevalo writes
   it, and nothing else.
 - The wordmark is not set in a font: its letters are outlines, kept in `scripts/logo.mjs`.
+
+Text comes in seven sizes, and no others: small print, text, leads, cards, titles, sections and the
+page's headline (`--text-sm` to `--text-display` in `global.css`).

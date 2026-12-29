@@ -1,8 +1,12 @@
 ---
 /**
- * A phone with a real screen in it: a plain, flat frame (rounded body, thin bezel, the camera
- * island) around a screenshot taken at a phone's size (390 × 844). The frame is drawn in CSS, so it
- * scales with the screen and follows no particular brand of phone.
+ * A phone with a real screen in it: a plain frame (rounded body, thin bezel, the camera island)
+ * around a screenshot taken at a phone's size (390 × 844). The frame is drawn in CSS, so it scales
+ * with the screen and follows no particular brand of phone.
+ *
+ * One that `turns` has depth: whoever places it rotates it and says how far with `--p` (0 facing you,
+ * 1 and -1 turned to either side). Its metal edge then comes into view on the side turned towards
+ * you, and light crosses its glass on the way.
  */
 import type { ImageMetadata } from 'astro';
 import { Picture } from 'astro:assets';
@@ -13,13 +17,15 @@ interface Props {
   /** The `sizes` attribute: how wide the screen is shown, per layout. */
   sizes: string;
   priority?: boolean;
+  turns?: boolean;
   class?: string;
 }
 
-const { image, alt, sizes, priority = false, class: className } = Astro.props;
+const { image, alt, sizes, priority = false, turns = false, class: className } = Astro.props;
 ---
 
 <figure class:list={['phone', className]}>
+  {turns && <span class="phone__edge" aria-hidden="true" />}
   <div class="phone__body">
     <Picture
       class="phone__screen"
@@ -32,11 +38,14 @@ const { image, alt, sizes, priority = false, class: className } = Astro.props;
       fetchpriority={priority ? 'high' : 'auto'}
       decoding="async"
     />
+    {turns && <span class="phone__glass" aria-hidden="true" />}
   </div>
 </figure>
 
 <style>
   .phone {
+    --turned: max(var(--p), -1 * var(--p));
+    position: relative;
     margin: 0;
     /* The bezel scales with the phone's width. */
     container-type: inline-size;
@@ -52,6 +61,43 @@ const { image, alt, sizes, priority = false, class: className } = Astro.props;
       0 0 0 1px rgb(255 255 255 / 0.07),
       0 2.5rem 5rem -2.5rem rgb(0 0 0 / 0.65),
       0 1rem 2rem -1rem rgb(0 0 0 / 0.35);
+  }
+
+  /* The edge: the phone's own outline behind it, moved aside as far as it is turned. (The two
+     together are exactly the shape a thick phone has from there.) */
+  .phone__edge {
+    position: absolute;
+    inset: 0;
+    border-radius: 15cqi;
+    background: linear-gradient(#aeb5b9, #6d757a 12%, #555c61 55%, #83898d 88%, #4a5054);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25);
+    translate: calc(var(--p) * 3.4cqi * var(--direction)) 0;
+    transition: translate var(--turn);
+  }
+
+  /* The glass: a band of light, lying across a phone that is turned and gone from one that isn't. */
+  .phone__glass {
+    position: absolute;
+    inset: 3.2cqi;
+    overflow: hidden;
+    border-radius: 12cqi;
+    pointer-events: none;
+  }
+
+  .phone__glass::before {
+    content: '';
+    position: absolute;
+    inset: -10% -60%;
+    background: linear-gradient(
+      105deg,
+      transparent 32%,
+      rgb(255 255 255 / 0.1) 38%,
+      rgb(255 255 255 / 0.34) 49%,
+      rgb(255 255 255 / 0.16) 53%,
+      transparent 53.4%
+    );
+    translate: calc(75% - var(--turned) * 82%) 0;
+    transition: translate var(--turn);
   }
 
   /* The camera island, over the top of the screen. */

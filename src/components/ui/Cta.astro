@@ -1,8 +1,9 @@
 ---
 /**
  * Call-to-action link: a pill in Hevalo's green for the main action on a screen, an outlined pill or
- * a plain underlined link for the others. Hover and press answer quietly (a deeper shade, a firmer
- * underline, a slight press); nothing slides, rolls or pours.
+ * a plain underlined link for the others. They answer when pointed at, reached with the keyboard or
+ * pressed: a deeper shade or a firmer underline, a press that gives, and an arrow that leaves the way
+ * it points while the next one takes its place.
  *
  * `arrow` is for information, not decoration: `up-right` marks a link that leaves the site.
  */
@@ -22,7 +23,12 @@ const { label, variant = 'solid', arrow, class: className, ...attrs } = Astro.pr
 
 <a class:list={['cta', `cta--${variant}`, className]} {...attrs}>
   <span>{label}</span>
-  {arrow && <Arrow direction={arrow} class="cta__arrow" />}
+  {arrow && (
+    <span class="cta__arrows">
+      <Arrow direction={arrow} class="cta__arrow" />
+      <Arrow direction={arrow} class="cta__arrow" />
+    </span>
+  )}
 </a>
 
 <style>
@@ -35,7 +41,7 @@ const { label, variant = 'solid', arrow, class: className, ...attrs } = Astro.pr
     padding: 0 1.5rem;
     border: 1px solid transparent;
     border-radius: 999px;
-    font-size: 1rem;
+    font-size: var(--text-base);
     font-weight: 600;
     line-height: 1.2;
     letter-spacing: -0.005em;
@@ -46,11 +52,12 @@ const { label, variant = 'solid', arrow, class: className, ...attrs } = Astro.pr
       border-color 0.18s ease,
       color 0.18s ease,
       text-decoration-color 0.18s ease,
-      scale 0.12s ease;
+      scale 0.35s var(--ease-spring);
   }
 
   .cta:active {
-    scale: 0.98;
+    scale: 0.96;
+    transition-duration: 0.18s, 0.18s, 0.18s, 0.18s, 0.1s;
   }
 
   .cta--solid {
@@ -75,10 +82,32 @@ const { label, variant = 'solid', arrow, class: className, ...attrs } = Astro.pr
     text-underline-offset: 0.28em;
   }
 
-  .cta :global(.cta__arrow) {
+  /* Two arrows on one spot, in a window their own size: one in view, the next waiting below it. */
+  .cta__arrows {
+    --away: 130%;
+    display: grid;
+    overflow: hidden;
+    overflow: clip;
+    opacity: 0.8;
+  }
+
+  .cta__arrows :global(.cta__arrow) {
+    grid-area: 1 / 1;
     width: 0.9em;
     height: 0.9em;
-    opacity: 0.8;
+    transition: translate 0.45s var(--ease-out);
+  }
+
+  .cta:is(:focus-visible, :active) .cta__arrows :global(.cta__arrow:first-child) {
+    translate: calc(var(--away) * var(--direction)) calc(-1 * var(--away));
+  }
+
+  .cta__arrows :global(.cta__arrow:last-child) {
+    translate: calc(-1 * var(--away) * var(--direction)) var(--away);
+  }
+
+  .cta:is(:focus-visible, :active) .cta__arrows :global(.cta__arrow:last-child) {
+    translate: 0 0;
   }
 
   @media (hover: hover) {
@@ -93,6 +122,14 @@ const { label, variant = 'solid', arrow, class: className, ...attrs } = Astro.pr
 
     .cta--link:hover {
       text-decoration-color: currentColor;
+    }
+
+    .cta:hover .cta__arrows :global(.cta__arrow:first-child) {
+      translate: calc(var(--away) * var(--direction)) calc(-1 * var(--away));
+    }
+
+    .cta:hover .cta__arrows :global(.cta__arrow:last-child) {
+      translate: 0 0;
     }
   }
 

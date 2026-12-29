@@ -2,8 +2,8 @@
  * What moves on the homepage, and what stops it. The two carousels (Hevalo's phones and its legends)
  * turn by themselves while they're on screen, can be paused (WCAG 2.2.2), and stop for good once
  * someone takes over with a mark, a neighbouring slide or a swipe. The scenes on Hevalo's cards wait
- * until they're seen and play once. With reduced motion nothing moves by itself, and without
- * JavaScript everything is there.
+ * until they're seen and play once. Night falls on the legends with the scroll, and buttons answer.
+ * With reduced motion nothing moves by itself, and without JavaScript everything is there.
  */
 import { type Locator, type Page, expect, test } from '@playwright/test';
 import { settled } from './support';
@@ -141,6 +141,100 @@ test('the photographs drift in their frames and Hevalo’s name grows as the pag
     expect(await at(0.4), `${selector} further up`).not.toBe(low);
   }
 });
+
+for (const [path, start] of [
+  ['/', 1],
+  ['/ar', -1],
+] as const) {
+  test(`the phones at the sides are turned to face the middle, ${path}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const root = await open(page, '.hero__stage', path);
+    const turned = () =>
+      root.locator('[data-carousel-slide]').evaluateAll((slides) =>
+        slides.map((slide) => {
+          const edge = slide.querySelector('.phone__edge')?.getBoundingClientRect();
+          const face = slide.querySelector('.phone__body')?.getBoundingClientRect();
+          const middle = innerWidth / 2;
+          if (!edge || !face) throw new Error('no phone');
+          return {
+            angle: getComputedStyle(slide).rotate,
+            // Its side is seen on the outside.
+            outside:
+              Math.sign(edge.left + edge.width / 2 - (face.left + face.width / 2)) === Math.sign(face.left + face.width / 2 - middle),
+          };
+        }),
+      );
+    const [front, next, previous] = await turned();
+    expect(front?.angle).toBe('y 0deg');
+    expect(next).toEqual({ angle: `y ${-30 * start}deg`, outside: true });
+    expect(previous).toEqual({ angle: `y ${30 * start}deg`, outside: true });
+    await root.locator('[data-carousel-mark]').nth(1).click();
+    expect((await turned()).map(({ angle }) => angle)).toEqual([`y ${30 * start}deg`, 'y 0deg', `y ${-30 * start}deg`]);
+  });
+}
+
+/** The legends, `share` of the way through their pass up the screen: do they reach its edge, and how much dusk is left? */
+const legendsAt = (page: Page, share: number) =>
+  page.locator('.legends').evaluate(async (element, place) => {
+    const box = element.getBoundingClientRect();
+    scrollTo({ top: scrollY + box.top - innerHeight + place * (box.height + innerHeight), behavior: 'instant' });
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    const { top, bottom } = element.getBoundingClientRect();
+    const height = (Math.max(top, 80) + Math.min(bottom, innerHeight)) / 2;
+    const shows = (x: number) => element.contains(document.elementFromPoint(x, height));
+    const card = document.querySelector('.hevalo__facts')?.getBoundingClientRect().left ?? 0;
+    const dusk = getComputedStyle(element, '::before');
+    return {
+      atEdge: shows(2),
+      asWideAsCards: shows(card + 2) && !shows(card - 2),
+      dusk: dusk.content === 'none' ? 0 : Number(dusk.opacity),
+    };
+  }, share);
+
+test('night falls on the legends as the page scrolls: a card at dusk opens to the edges of the screen', async ({ page }) => {
+  await page.goto('/');
+  expect(await legendsAt(page, 0.05)).toEqual({ atEdge: false, asWideAsCards: true, dusk: 1 });
+  const { dusk } = await legendsAt(page, 0.3);
+  expect(dusk).toBeGreaterThan(0);
+  expect(dusk).toBeLessThan(1);
+  expect(await legendsAt(page, 0.6)).toEqual({ atEdge: true, asWideAsCards: false, dusk: 0 });
+});
+
+test('with reduced motion it is night from the start, on a card as wide as the others', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  for (const share of [0.05, 0.6]) {
+    expect(await legendsAt(page, share)).toEqual({ atEdge: false, asWideAsCards: true, dusk: 0 });
+  }
+});
+
+for (const [path, out] of [
+  ['/', 1],
+  ['/fa', -1],
+] as const) {
+  test(`a button's arrow leaves the way it points and the next one takes its place, ${path}`, async ({ page }) => {
+    await page.goto(path);
+    const button = page.locator('.hero .cta').first();
+    const arrows = () =>
+      button.locator('.cta__arrow').evaluateAll((all) =>
+        all.map((arrow) => {
+          const [x = '0', y = '0'] = getComputedStyle(arrow).translate.replace('none', '0 0').split(' ');
+          return [Math.sign(parseFloat(x)), Math.sign(parseFloat(y))].map((sign) => sign + 0);
+        }),
+      );
+    expect(await arrows()).toEqual([
+      [0, 0],
+      [-out, 1],
+    ]);
+    await button.hover();
+    await expect.poll(arrows).toEqual([
+      [out, -1],
+      [0, 0],
+    ]);
+    await page.mouse.move(0, 0);
+    await expect.poll(async () => (await arrows())[0]).toEqual([0, 0]);
+  });
+}
 
 test('the scenes wait until they are seen, then play once', async ({ page }) => {
   await page.goto('/');

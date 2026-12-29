@@ -5,8 +5,9 @@
  * the photograph at its foot: the learning path, the games and the garden, as a signed-in learner
  * sees them (scripts/hevalo-screens.mjs). Languages without their own screens show the English ones.
  *
- * The phones stand in a ring that turns, so each comes to the front in its turn (motion/carousel.ts,
- * with a button to pause it). The photographs are credited in the footer.
+ * The phones stand in a ring that turns in space, so each comes to the front in its turn, from its
+ * side to its face (motion/carousel.ts, with a button to pause it). The photographs are credited in
+ * the footer.
  */
 import type { ImageMetadata } from 'astro';
 import { Picture } from 'astro:assets';
@@ -78,6 +79,7 @@ const phones = [
               alt={phone.alt}
               sizes="(min-width: 64rem) 18rem, (min-width: 40rem) 30vw, 56vw"
               priority={phone.pos === 0}
+              turns
             />
           </div>
         ))}
@@ -103,8 +105,17 @@ const phones = [
 
   @media (min-width: 64rem) {
     .hero__intro {
-      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--column-gap);
       align-items: end;
+    }
+
+    .hero__title {
+      grid-column: 1 / span 7;
+    }
+
+    .hero__aside {
+      grid-column: 8 / -1;
     }
   }
 
@@ -148,6 +159,7 @@ const phones = [
     --front: 56%;
     --step: 94%;
     --side: 0.84;
+    --angle: 30deg;
     --turn: 0.95s cubic-bezier(0.32, 0.72, 0, 1);
     --carousel-pace: 4.5s;
     margin-top: clamp(2.25rem, 1.75rem + 2vw, 3.5rem);
@@ -212,8 +224,10 @@ const phones = [
 
   /* Pulled up into the photograph by 62% of the front phone's height (percentages here, like the
      phones' width, are of the stage's width). All three stand on the same spot, and each is moved
-     from there by its place in the ring: 0 in front, 1 and -1 at the sides. */
+     from there by its place in the ring: 0 in front, 1 and -1 at the sides, turned to face the
+     middle. */
   .hero__phones {
+    perspective: max(60rem, 110cqi);
     position: relative;
     display: grid;
     grid-template-columns: var(--front);
@@ -229,9 +243,11 @@ const phones = [
     z-index: 2;
     transform-origin: 50% 0;
     translate: calc(var(--p) * var(--step) * var(--direction)) calc(var(--away) * 12%);
+    rotate: y calc(var(--p) * -1 * var(--angle) * var(--direction));
     scale: calc(1 - var(--away) * (1 - var(--side)));
     transition:
       translate var(--turn),
+      rotate var(--turn),
       scale var(--turn);
   }
 
@@ -257,8 +273,8 @@ const phones = [
     z-index: 1;
   }
 
-  .hero__stage[data-dragging] .hero__phone {
-    transition: none;
+  .hero__stage[data-dragging] {
+    --turn: 0s;
   }
 
   .hero__stage :global(.hero__controls) {

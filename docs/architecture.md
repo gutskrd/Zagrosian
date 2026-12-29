@@ -36,8 +36,8 @@ Motion shows the product or answers the visitor: Hevalo's phones and legends tur
 what they say, and the menu, an answer or the theme opens when asked. No text or section fades or
 slides in as it scrolls into view. These rules apply throughout:
 
-- Only `transform`, `opacity`, masks and color animate (and the width of a carousel's 8 px mark), so
-  work stays off layout.
+- Only `transform`, `opacity`, masks, clips and color animate (and the width of a carousel's 8 px
+  mark), so work stays off layout.
 - Whatever moves by itself for more than five seconds has a pause button, and waits while it is off
   screen or the tab is in the background.
 - [`motion/index.ts`](../src/scripts/motion/index.ts) is a small, dependency-free runtime for the
@@ -47,8 +47,10 @@ slides in as it scrolls into view. These rules apply throughout:
 - Where CSS scroll-driven animations are supported (`animation-timeline`), the CSS version runs
   instead of the script. These are written as longhand properties, because the minifier would
   otherwise fold the timeline into the `animation` shorthand, which browsers reject. The
-  photographs' slow drift in their frames, and Hevalo's icon and name growing into place, are such
-  animations too, and stand still where they aren't supported.
+  photographs' slow drift in their frames, Hevalo's icon and name growing into place, and night
+  falling on the legends are such animations too, and stand still where they aren't supported.
+- Links answer ([`Cta.astro`](../src/components/ui/Cta.astro)): when pointed at, focused or pressed,
+  the arrow leaves the way it points and the next one takes its place, and a press gives a little.
 - Moving between pages is a short cross-fade (a same-site view transition).
 - Nothing changes size while scrolling, so the page never shifts under the reader. On mobile,
   layout uses `svh` and `clientHeight` rather than the dynamic toolbar height.
@@ -72,13 +74,21 @@ CSS:
 
 ### The homepage
 
+From 64rem up, every section stands on the same twelve columns, `--column-gap` apart, and text comes
+in seven sizes (`--text-*`); both are in [`global.css`](../src/styles/global.css) and
+`layout.spec.ts` holds the pages to them.
+
 - **Hero** ([`Hero.astro`](../src/components/home/Hero.astro))
   - The headline is written across once, line by line (a mask, from the side the language starts
     on), while Hevalo's three phones come up as one and part. The entrance waits for the fonts (see
     `theme-init.js` above), and is skipped when arriving from another page of the site.
-  - The phones stand in a ring that turns, each coming to the front in its turn; the one that goes
-    round passes behind the others. On a narrow screen the two at the sides run off its edges.
-  - The phones are flat CSS frames ([`Phone.astro`](../src/components/ui/Phone.astro)) around
+  - The phones stand in a ring that turns in space (`perspective`), each coming to the front in its
+    turn, from its side to its face; the one that goes round passes behind the others. On a narrow
+    screen the two at the sides run off its edges.
+  - A phone's metal edge is its own outline behind it, moved aside as far as it is turned, and a
+    band of light crosses its glass on the way: two layers each, moved by `transform` alone, so the
+    turn stays smooth where a WebGL scene would cost a download and a battery.
+  - The phones are CSS frames ([`Phone.astro`](../src/components/ui/Phone.astro)) around
     Hevalo's real screens: the learning path, the games and the garden, in the page's language
     where there are screens in it and in English otherwise (see
     [brand.md](brand.md#hevalos-screens)).
@@ -93,7 +103,10 @@ CSS:
     pigeon brings a letter to the window, and the same word comes back after longer and longer gaps.
     The pictures are hidden from screen readers, except the letter's text.
   - [`HevaloLegends.astro`](../src/components/home/HevaloLegends.astro): the five legends as posters
-    in a ring, on a night-coloured panel. Without JavaScript they stand beside each other.
+    in a ring. The section comes up the page as a card at dusk, as wide as the cards above it, and
+    scrolling makes it night: the card opens to the edges of the screen (`clip-path`, so nothing
+    around it moves) while the dusk over its sky fades. With reduced motion, or where scrolling can't
+    drive it, it is a card at night. Without JavaScript the posters stand beside each other.
 - **Header** ([`Header.astro`](../src/components/layout/Header.astro)): from 64rem up, the
   homepage's sections are links beside the language picker and the menu button. The current
   section is marked in the header and the menu alike (`initSectionNav` in `navigation.ts`).
