@@ -157,8 +157,7 @@ export const sv: Messages = {
       },
       {
         question: 'Var kommer namnet Zagrosian ifrån?',
-        answer:
-          'Från Zagros, bergen som kurder har kallat sitt hem i tusentals år. Hästen längst ner på den här sidan galopperar fortfarande genom dem.',
+        answer: 'Från Zagros, bergen som kurder har kallat sitt hem i tusentals år.',
       },
       {
         question: 'Samlar zagrosian.com in personuppgifter?',

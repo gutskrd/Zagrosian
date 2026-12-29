@@ -154,7 +154,7 @@ export const tr: Messages = {
       },
       {
         question: 'Zagrosian adı nereden geliyor?',
-        answer: 'Kürtlerin binlerce yıldır yurt bildiği Zagros Dağları’ndan. Bu sayfanın en altındaki at hâlâ o dağlarda dörtnala koşuyor.',
+        answer: 'Kürtlerin binlerce yıldır yurt bildiği Zagros Dağları’ndan.',
       },
       {
         question: 'zagrosian.com kişisel veri topluyor mu?',

@@ -55,6 +55,10 @@ test('redirects HTTP and www to https://zagrosian.com', async ({ request }) => {
   expect(await visit('http://zagrosian.com/book')).toEqual([301, 'https://zagrosian.com/book']);
   expect(await visit('https://zagrosian.com/bookshelf')).toEqual([200, null]);
 
+  // The former share images go to the current one.
+  expect(await visit('https://zagrosian.com/og.jpg')).toEqual([301, 'https://zagrosian.com/share.png']);
+  expect(await visit('https://zagrosian.com/og/ckb.jpg')).toEqual([301, 'https://zagrosian.com/share.png']);
+
   // Through the server: the redirect happens before any page is served.
   const www = await request.get('/', { headers: { host: 'www.zagrosian.com' }, maxRedirects: 0 });
   expect(www.status()).toBe(301);

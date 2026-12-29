@@ -25,7 +25,7 @@ function rugged(rand, tile, amplitude) {
 }
 
 /**
- * The ground the horse runs on: nearly level, with tufts of grass along its edge, each a few thin
+ * The ground in front: nearly level, with tufts of grass along its edge, each a few thin
  * blades of different heights, leaning apart. None crosses the tile's edges.
  */
 export function meadow({ seed, tile, base }) {

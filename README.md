@@ -56,9 +56,9 @@ src/
   assets/           Images (photographs, Hevalo's screens and legend art) and fonts,
                     fingerprinted at build time
   site.ts           Facts that don't vary by language: names, addresses, profiles, registration
-public/             Served as-is: icons, social images, robots.txt, _headers
+public/             Served as-is: icons, the share image, robots.txt, _headers
 worker/             HTTPS and www redirects, retired addresses, security.txt expiry
-scripts/            Asset generators (logo, icons, footer art, social images, Hevalo's screens) and IndexNow
+scripts/            Asset generators (logo, icons, footer art, share image, Hevalo's screens) and IndexNow
 tests/              Playwright specs
 docs/               Architecture, brand assets, operations
 ```
@@ -111,7 +111,6 @@ To add a language:
 2. Add a message file and import it in `src/i18n/index.ts`.
 3. Add its legal pages under `src/content/legal/<code>/`.
 4. Add its `Content-Language` rules to `public/_headers`.
-5. Render its social image, `public/og/<code>.jpg`, with `node scripts/og.mjs`.
 
 The build fails if the message file or any legal page is missing.
 

@@ -35,7 +35,8 @@ other. It leads the wordmark, ZAGROSIAN in capitals, and stands for the company 
     text colour.
   - While the footer's large name is on screen, the header keeps only the Z.
   - The footer sets the letters as wide as the page's column, under the landscape, without the
-    robin: the bird belongs to the top of the page only. The social images do the same.
+    robin: the bird belongs to the top of the page only.
+  - The share image is the wordmark with the robin, as in the header, alone on white (below).
   - The icons are the Z in white on a black tile (below).
 - **In use**
   - Keep clear space around the Z of at least a quarter of its height, and around the wordmark of
@@ -92,26 +93,24 @@ a thin bezel and a camera island, scaled with the phone and following no brand o
 
 ## Footer landscape
 
-The mountains, clouds and meadow in `src/assets/landscape/` are drawn in code; the galloping horse
-is made from the animation `horse.gif` beside them, with frames drawn in between its poses (its
-joints are marked in `scripts/footer-landscape/horse-legs.json`). The mountains are the real ranges
+The mountains, clouds and meadow in `src/assets/landscape/` are drawn in code. The mountains are the real ranges
 north and east of Choman, from NASA's SRTM elevation data (public domain), as served in the
 Terrarium tiles of the AWS Open Data terrain dataset. The first run downloads about 30 MB of tiles
 into `node_modules/.cache/zagros-terrain/`. Regenerate everything, and `landscape.css` with
 positions and speeds, with `node scripts/footer-landscape.mjs` (it takes a few minutes).
 
-## Icons and social images
+## Icons and the share image
 
 The icons, `logo.png` included, are the Z in white (`#ffffff`) on a black tile (`#0a0a0a`), drawn
 by `scripts/icons.mjs`.
 
-| File                                                   | Notes                                                                                                                             |
-| ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
-| `public/favicon.ico`                                   | 16, 32 and 48 px: the tile with rounded corners on nothing, the Z a little larger in the smallest sizes                           |
-| `public/favicon-96.png`                                | The same picture for dense screens                                                                                                |
-| `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | Black to the edges, the Z inside the maskable safe zone (`icon-512` is also `maskable`)                                           |
-| `public/og.jpg`, `public/og/<locale>.jpg`              | The footer's scene at night as a still, with the headline and the wordmark's letters; one per language, drawn by `scripts/og.mjs` |
-| `public/logo.png`                                      | The same as `icon-512.png`, for search engines (`logo` in the structured data)                                                    |
+| File                                                   | Notes                                                                                                                                                                                                                          |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `public/favicon.ico`                                   | 16, 32 and 48 px: the tile with rounded corners on nothing, the Z a little larger in the smallest sizes                                                                                                                        |
+| `public/favicon-96.png`                                | The same picture for dense screens                                                                                                                                                                                             |
+| `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | Black to the edges, the Z inside the maskable safe zone (`icon-512` is also `maskable`)                                                                                                                                        |
+| `public/share.png`                                     | What apps show with a link to any page, in every language: the wordmark with the robin on white, drawn by `scripts/og.mjs`. Apps keep it for weeks under its address, so a new picture gets a new name (the script says where) |
+| `public/logo.png`                                      | The same as `icon-512.png`, for search engines (`logo` in the structured data)                                                                                                                                                 |
 
 ## Color
 

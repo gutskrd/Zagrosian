@@ -1,16 +1,15 @@
 ---
 /**
- * The footer's landscape, above the wordmark: a horse gallops through the Zagros. The mountains
+ * The footer's landscape, above the wordmark: the Zagros, slowly passing by. The mountains
  * are the real ones north and east of Choman, painted in tones from their elevation data in six
  * ranges by distance, snow on the high ground and a sea of fog in the valleys; at night, under the
  * moon.
  * Drawn by scripts/footer-landscape.mjs.
  *
  * Each layer is a seamless tile, drawn twice side by side and slid left by a tile forever, the
- * nearer ranges faster and the meadow at the pace of the horse's stride. The ranges and the clouds
- * are pictures, one for each theme; the meadow and the horse (a grid of silhouettes) are shapes
- * used as masks over colours set here, and everything moves on the compositor. It all stops while
- * the footer is off screen, and stands still with reduced motion.
+ * nearer ones faster. The ranges and the clouds are pictures, one for each theme; the meadow is a
+ * shape used as a mask over colours set here, and everything moves on the compositor. It all stops
+ * while the footer is off screen, and stands still with reduced motion.
  */
 import '../../assets/landscape/landscape.css';
 
@@ -25,12 +24,6 @@ const layers = ['clouds', 'range-1', 'range-2', 'range-3', 'range-4', 'sea', 'ra
   {layers.map((layer) => (
     <div class={`landscape__drift landscape__picture landscape__drift--${layer}`} />
   ))}
-  <div class="landscape__horse">
-    <div class="landscape__gallop"></div>
-  </div>
-  <div class="landscape__breath">
-    <div class="landscape__puffs"></div>
-  </div>
   <div class="landscape__drift landscape__drift--meadow">
     <div class="landscape__ground"></div>
   </div>
@@ -53,8 +46,7 @@ const layers = ['clouds', 'range-1', 'range-2', 'range-3', 'range-4', 'sea', 'ra
     overflow: hidden;
     pointer-events: none;
     user-select: none;
-    /* A picture, not text: laid out left to right in every language, so the grids of frames line
-       up with their windows in Arabic and Persian too. */
+    /* A picture, not text: laid out left to right in every language. */
     direction: ltr;
     /* One unit of the drawing (landscape.css), which is --scene-height units tall. */
     --unit: calc(var(--height) / var(--scene-height));
@@ -69,12 +61,10 @@ const layers = ['clouds', 'range-1', 'range-2', 'range-3', 'range-4', 'sea', 'ra
     mask-composite: intersect;
 
     /* A clear day, in tones: a quiet blue-grey sky, paling toward the mountains, and mist in the
-       valleys the colour of the page; the horse in the colour of the text. */
+       valleys the colour of the page. */
     --sky-top: #c3d2e4;
     --sky-low: #eaf0f6;
     --mist: #f8f9fa;
-    --horse: #16110d;
-    --breath: #fff;
   }
 
   @supports (width: 1cqi) {
@@ -86,15 +76,13 @@ const layers = ['clouds', 'range-1', 'range-2', 'range-3', 'range-4', 'sea', 'ra
 
   :global(:root[data-theme='dark']) .landscape {
     /* Night: a full moon over the snow, the sky deep blue-grey, lighter toward the mountains, and
-       mist the colour of the page; the horse pale against them. */
+       mist the colour of the page. */
     --sky-top: #0a0e11;
     --sky-low: #1b2328;
     --mist: #151c1f;
     --moon-core: #f3ede2;
     --moon-glow: rgb(208 212 240 / 0.3);
     --moon-halo: rgb(150 156 210 / 0.12);
-    --horse: #efe6da;
-    --breath: #d4d9e8;
   }
 
   .landscape > * {
@@ -163,53 +151,13 @@ const layers = ['clouds', 'range-1', 'range-2', 'range-3', 'range-4', 'sea', 'ra
     );
   }
 
-  /* The horse, galloping on the spot in the middle of the screen: a grid of frames behind a window
-     one frame in size, stepped through once per stride (landscape.css). */
-  .landscape__horse {
-    left: calc(50% + var(--horse-x) * var(--unit));
-    top: calc(var(--horse-y) * var(--unit));
-    width: calc(var(--horse-width) * var(--unit));
-    height: calc(var(--horse-height) * var(--unit));
-    overflow: hidden;
-  }
-
-  /* Its breath, puffing from its nostrils once a stride: a grid of frames like the gallop's, in a
-     window of its own ahead of the horse, stepped through with it. */
-  .landscape__breath {
-    left: calc(50% + var(--breath-x) * var(--unit));
-    top: calc(var(--breath-y) * var(--unit));
-    width: calc(var(--breath-width) * var(--unit));
-    height: calc(var(--breath-height) * var(--unit));
-    overflow: hidden;
-  }
-
-  .landscape__gallop,
-  .landscape__puffs {
-    width: calc(var(--horse-columns) * 100%);
-    height: calc(var(--horse-rows) * 100%);
-    background: var(--horse);
-    -webkit-mask-size: 100% 100%;
-    mask-size: 100% 100%;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-  }
-
-  .landscape__puffs {
-    background: var(--breath);
-  }
-
   @media (prefers-reduced-motion: no-preference) {
     .landscape__drift {
       animation: landscape-drift linear infinite;
-      animation-duration: calc(var(--strides-per-tile) * var(--stride) / var(--speed));
+      animation-duration: calc(var(--tile-time) / var(--speed));
     }
 
-    .landscape__gallop,
-    .landscape__puffs {
-      animation: landscape-gallop var(--stride) step-end infinite;
-    }
-
-    :global(:root:not([data-footer-visible])) :is(.landscape__drift, .landscape__gallop, .landscape__puffs) {
+    :global(:root:not([data-footer-visible])) .landscape__drift {
       animation-play-state: paused;
     }
   }

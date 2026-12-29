@@ -166,18 +166,12 @@ test.describe('footer', () => {
 test.describe('footer landscape', () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 
-  test('gallops only while the footer is on screen', async ({ page }) => {
+  test('drifts only while the footer is on screen', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
-    const horse = page.locator('.landscape__gallop');
-    const breath = page.locator('.landscape__puffs');
     const meadow = page.locator('.landscape__drift--meadow');
-    await expect(horse).toHaveCSS('animation-play-state', 'paused');
-    await expect(breath).toHaveCSS('animation-play-state', 'paused');
     await expect(meadow).toHaveCSS('animation-play-state', /^paused/);
 
     await page.locator('[data-footer-mark]').scrollIntoViewIfNeeded();
-    await expect(horse).toHaveCSS('animation-play-state', 'running');
-    await expect(breath).toHaveCSS('animation-play-state', 'running');
     await expect(meadow).toHaveCSS('animation-play-state', /^running/);
   });
 
@@ -192,24 +186,10 @@ test.describe('footer landscape', () => {
     await expect(range).toHaveCSS('background-image', /range-1-night/);
   });
 
-  test('lines its frames up with their windows in right-to-left languages', async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/ar', { waitUntil: 'networkidle' });
-    for (const [window, frames] of [
-      ['.landscape__horse', '.landscape__gallop'],
-      ['.landscape__breath', '.landscape__puffs'],
-    ]) {
-      const [a, b] = await Promise.all([page.locator(window).boundingBox(), page.locator(frames).boundingBox()]);
-      expect(Math.abs((a?.x ?? 0) - (b?.x ?? 1))).toBeLessThan(1);
-    }
-  });
-
   test('stands still with reduced motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/', { waitUntil: 'networkidle' });
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    await expect(page.locator('.landscape__gallop')).toHaveCSS('animation-name', 'none');
-    await expect(page.locator('.landscape__puffs')).toHaveCSS('animation-name', 'none');
     await expect(page.locator('.landscape__drift--meadow')).toHaveCSS('animation-name', 'none');
   });
 });

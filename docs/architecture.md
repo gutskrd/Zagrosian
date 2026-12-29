@@ -117,9 +117,9 @@ footer's line: `noindex` in its markup and headers, and not in the sitemap or th
     same-site navigations, so the score resumes on load there. Other browsers resume on the first
     interaction.
 - **Footer landscape** ([`FooterLandscape.astro`](../src/components/layout/FooterLandscape.astro))
-  - A horse gallops through the Zagros, past six ranges of real mountains painted in tones, snow on
-    the high ground and a sea of fog in the valleys, under thin, wind-drawn cloud (the same under a
-    full moon in the dark theme). Its breath puffs from its nostrils once a stride.
+  - The Zagros pass slowly by: six ranges of real mountains painted in tones, snow on the high
+    ground and a sea of fog in the valleys, under thin, wind-drawn cloud, behind a meadow (the same
+    under a full moon in the dark theme).
   - Drawn by [`scripts/footer-landscape.mjs`](../scripts/footer-landscape.mjs) into
     `src/assets/landscape/`. The mountains are the ranges north and east of Choman, painted from
     SRTM elevation data ([`terrain.mjs`](../scripts/footer-landscape/terrain.mjs)): for each
@@ -134,21 +134,10 @@ footer's line: `noindex` in its markup and headers, and not in the sitemap or th
   - The clouds are long wisps drawn out by the wind, soft at every edge, and the sea of fog a soft,
     slowly heaving surface, solid below it
     ([`scenery.mjs`](../scripts/footer-landscape/scenery.mjs)).
-  - The horse is a gallop animation ([`horse.gif`](../src/assets/landscape/horse.gif)) of nine
-    poses, drawn on twos. Four more are drawn between each pose and the next, so it moves at 60
-    frames a second, a frame to each refresh of most screens: each pose is cut into body, mane, tail
-    and legs, their bones move on splines through the poses, every part is warped along its own
-    bones (Beier and Neely's field morphing) from the poses either side, and the two are blended as
-    distance fields, which keeps outlines crisp. The joints are marked in
-    [`horse-legs.json`](../scripts/footer-landscape/horse-legs.json). The breath is soft smoke
-    drawn frame by frame on a grid of its own.
   - The ranges and clouds are pictures (WebP), one set for each theme, of which only the theme's
-    loads; the meadow, the horse and its breath are shapes used as CSS masks over colours set per
-    theme. All are cached across pages rather than inlined. Each layer is drawn twice side by side
+    loads; the meadow is a shape used as a CSS mask over colours set per theme. All are cached across pages rather than inlined. Each layer is drawn twice side by side
     and slid left by a tile forever on the compositor, nearer ranges faster; the sun and the moon
-    stay put, as far-off things do. The meadow moves at the pace of the horse's stride, so its
-    hooves don't slide. The horse steps through its 45 frames, and its breath with it, once per
-    stride.
+    stay put, as far-off things do.
   - Everything pauses while the footer is off screen, and stands still with reduced motion.
     Hidden in forced colors and print.
 

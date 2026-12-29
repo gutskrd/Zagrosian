@@ -154,8 +154,7 @@ export const es: Messages = {
       },
       {
         question: '¿De dónde viene el nombre Zagrosian?',
-        answer:
-          'De los montes Zagros, hogar de los kurdos desde hace miles de años. El caballo que verás al final de esta página sigue galopando por ellos.',
+        answer: 'De los montes Zagros, hogar de los kurdos desde hace miles de años.',
       },
       {
         question: '¿Recoge zagrosian.com datos personales?',

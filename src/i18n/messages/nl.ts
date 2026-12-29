@@ -154,8 +154,7 @@ export const nl: Messages = {
       },
       {
         question: 'Waar komt de naam Zagrosian vandaan?',
-        answer:
-          'Van het Zagrosgebergte, al duizenden jaren het thuis van de Koerden. Het paard onderaan deze pagina galoppeert er nog steeds doorheen.',
+        answer: 'Van het Zagrosgebergte, al duizenden jaren het thuis van de Koerden.',
       },
       {
         question: 'Verzamelt zagrosian.com persoonsgegevens?',

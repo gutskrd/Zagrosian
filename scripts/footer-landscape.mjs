@@ -1,18 +1,16 @@
 // Draws the footer's landscape (FooterLandscape.astro) into src/assets/landscape/.
 //
-// A horse gallops through the Zagros on a spring day. The mountains are real: the high ranges
+// The Zagros on a spring day. The mountains are real: the high ranges
 // north and east of Choman, in Kurdistan, seen from above the valley and painted in tones from
 // their elevation data in six layers by distance (scripts/footer-landscape/terrain.mjs), by day and
 // again under a full moon, with a sea of fog in the valleys. The view repeats every tile, so the
 // page can slide each layer left by a tile forever, the nearer layers faster. Thin cloud drifts
-// above them, and the horse (scripts/footer-landscape/horse.mjs, from the animation in
-// src/assets/landscape/horse.gif), its breath puffing ahead of it, gallops over a meadow that
-// moves at the pace of its stride.
+// above them, and a meadow passes in front.
 //
-// The mountains and the clouds are pictures, one for each theme. The meadow, the horse and its
-// breath are shapes only (grids of frames for the horse and its breath), used as CSS masks over
-// colours the component sets for each theme. landscape.css carries what the stylesheet needs to place them: the files, where
-// things are and how fast they move.
+// The mountains and the clouds are pictures, one for each theme. The meadow is a
+// shape only, used as a CSS mask over colours the component sets for each theme. landscape.css
+// carries what the stylesheet needs to place them: the files, where things are and how fast they
+// move.
 //
 // Usage: node scripts/footer-landscape.mjs (after `npm install`; the first run downloads about 30
 // MB of elevation tiles, and drawing takes a few minutes)
@@ -20,7 +18,6 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { compact } from './footer-landscape/geometry.mjs';
-import { gallop } from './footer-landscape/horse.mjs';
 import { fogSea, grass, meadow, silhouette, wisps } from './footer-landscape/scenery.mjs';
 import { paint, terrain, valleys } from './footer-landscape/terrain.mjs';
 
@@ -41,7 +38,7 @@ const SECTOR = { start: 8, span: (TILE * RELIEF) / DEGREE, overlap: 18 };
     day in spring, the high ground still under snow. */
 const SUN = { right: 70, up: 26 };
 const SNOWLINE = 2150;
-/** The ranges, far to near: bands of distance (m), and how fast each passes, the meadow being 1. */
+/** The ranges, far to near: bands of distance (m), and how fast each passes: at 1, a tile takes TILE_TIME. */
 const RANGES = [
   { band: [45000, 85000], speed: 0.016 },
   { band: [26000, 45000], speed: 0.024 },
@@ -98,11 +95,10 @@ const MIST = { day: TONES.day.common.mist, night: TONES.night.common.mist };
 
 /** Elevations the panorama spans, in degrees. */
 const ANGLES = [13.5, -4];
-/** Where the horse's hooves touch the meadow; where the horse is (x from the middle of the screen),
-    its size (view units to a pixel of its animation), and the pose its gallop starts from: legs
-    reaching out front and back, the still frame with reduced motion. */
+/** The meadow's level, how fast it passes, and how long a tile takes at a speed of 1 (seconds). */
 const GROUND = 300;
-const HORSE = { x: 20, scale: 0.46, first: 4 };
+const MEADOW_SPEED = 0.14;
+const TILE_TIME = 3.74;
 
 /** Where the scene fades out behind the letters (FooterLandscape.astro): nothing below shows. */
 const FLOOR = 366;
@@ -220,15 +216,6 @@ console.log('Painting the clouds…');
 await clouds('clouds', wisps({ seed: CLOUDS.seed, tile: TILE, bands: CLOUDS.bands }), [CLOUDS.from, CLOUDS.to]);
 await clouds('sea', fogSea({ seed: SEA.seed, tile: TILE, top: SEA.top }), [SEA.from, FLOOR], { fade: SEA.top + 30 });
 
-console.log('Drawing the horse…');
-const horse = await gallop(fileURLToPath(new URL('../src/assets/landscape/horse.gif', import.meta.url)), { first: HORSE.first });
-writeFileSync(out('horse.webp'), horse.image);
-sizes['horse.webp'] = horse.image.length;
-writeFileSync(out('breath.webp'), horse.breath.image);
-sizes['breath.webp'] = horse.breath.image.length;
-const [hw, hh] = horse.size.map((v) => round(v * HORSE.scale));
-const breath = horse.breath.box.map((v) => v * HORSE.scale);
-
 // What the stylesheet needs, in view units (the scene is HEIGHT tall).
 const masks = (layer, tones) =>
   tones
@@ -266,43 +253,14 @@ const css = [
   --scene-height: ${HEIGHT};
   --tile: ${TILE};
   --horizon: ${HORIZON};
-  --horse-x: ${round(HORSE.x - hw / 2)};
-  --horse-y: ${round(GROUND - horse.ground * HORSE.scale)};
-  --horse-width: ${hw};
-  --horse-height: ${hh};
-  --breath-x: ${round(HORSE.x - hw / 2 + breath[0])};
-  --breath-y: ${round(GROUND - horse.ground * HORSE.scale + breath[1])};
-  --breath-width: ${round(breath[2])};
-  --breath-height: ${round(breath[3])};
-  --horse-columns: ${horse.columns};
-  --horse-rows: ${horse.rows};
-  --stride: ${round(horse.frames * horse.seconds)}s;
-  /* A tile passes under the horse in this many strides. */
-  --strides-per-tile: ${round(TILE / (horse.stride * HORSE.scale))};
+  /* How long a tile takes to pass at a speed of 1. */
+  --tile-time: ${TILE_TIME}s;
 }
 `,
   picture('clouds', CLOUDS.speed),
   ...RANGES.map(({ speed }, k) => picture(`range-${k + 1}`, speed)),
   picture('sea', SEA.speed),
-  layer('meadow', 1, tops.meadow, [['ground', 'meadow']]),
-  `.landscape__gallop {
-  -webkit-mask-image: url('./horse.webp');
-  mask-image: url('./horse.webp');
-}
-
-.landscape__puffs {
-  -webkit-mask-image: url('./breath.webp');
-  mask-image: url('./breath.webp');
-}
-
-/* The gallop: a frame of the grid at a time, once per stride. */
-@keyframes landscape-gallop {
-${Array.from({ length: horse.frames }, (_, f) => {
-  const [x, y] = [((f % horse.columns) * 100) / horse.columns, (Math.floor(f / horse.columns) * 100) / horse.rows];
-  return `  ${round((f * 100) / horse.frames)}% {\n    transform: translate(${-round(x)}%, ${-round(y)}%);\n  }`;
-}).join('\n')}
-}
-`,
+  layer('meadow', MEADOW_SPEED, tops.meadow, [['ground', 'meadow']]),
 ].join('\n');
 writeFileSync(out('landscape.css'), css);
 for (const [name, size] of Object.entries(sizes))

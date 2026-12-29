@@ -154,8 +154,7 @@ export const de: Messages = {
       },
       {
         question: 'Woher kommt der Name Zagrosian?',
-        answer:
-          'Vom Zagros, dem Gebirge, das seit Jahrtausenden die Heimat der Kurden ist. Das Pferd unten auf dieser Seite galoppiert noch immer durch diese Berge.',
+        answer: 'Vom Zagros, dem Gebirge, das seit Jahrtausenden die Heimat der Kurden ist.',
       },
       {
         question: 'Sammelt zagrosian.com personenbezogene Daten?',

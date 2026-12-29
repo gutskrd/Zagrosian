@@ -155,7 +155,7 @@ export const fr: Messages = {
       },
       {
         question: 'D’où vient le nom Zagrosian ?',
-        answer: 'Du Zagros, les montagnes où vivent les Kurdes depuis des millénaires. Le cheval, en bas de cette page, y galope toujours.',
+        answer: 'Du Zagros, les montagnes où vivent les Kurdes depuis des millénaires.',
       },
       {
         question: 'zagrosian.com collecte-t-il des données personnelles ?',

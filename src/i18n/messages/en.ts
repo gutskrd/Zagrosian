@@ -190,8 +190,7 @@ export const en = {
       },
       {
         question: 'Where does the name Zagrosian come from?',
-        answer:
-          'From the Zagros, the mountains Kurds have called home for thousands of years. The horse at the bottom of this page is still galloping through them.',
+        answer: 'From the Zagros, the mountains Kurds have called home for thousands of years.',
       },
       {
         question: 'Does zagrosian.com collect personal data?',

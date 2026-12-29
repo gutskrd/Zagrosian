@@ -32,6 +32,12 @@ const SECURITY_TXT_DAYS = 180;
  */
 const RETIRED_BOOK = new RegExp(`^(?:/(${prefixedLocales.join('|')}))?/book(?:\\.md|/.*)?$`);
 
+/**
+ * The share images of before December 2026, one per language, whose addresses apps and networks may
+ * still hold: they go to the one there is now (scripts/og.mjs).
+ */
+const RETIRED_SHARE_IMAGE = /^\/og(?:\/[a-z]+)?\.jpg$/;
+
 /** A page's canonical path: no trailing slash and no .html (/de/ and /de/index.html become /de). */
 function canonicalPath(pathname: string) {
   const path = pathname.replace(/(?:\/index)?\.html$/, '').replace(/\/+$/, '');
@@ -75,6 +81,11 @@ export default {
     if (book) {
       url.pathname = book[1] ? `/${book[1]}` : '/';
       url.hash = 'hevalo';
+      return redirect(url, request);
+    }
+
+    if (RETIRED_SHARE_IMAGE.test(path)) {
+      url.pathname = '/share.png';
       return redirect(url, request);
     }
 

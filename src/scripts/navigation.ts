@@ -7,7 +7,7 @@ import { isOpen } from './utils/popover';
 /**
  * Adds a hairline under the sticky header once the page has scrolled, and marks when the footer's
  * wordmark is on screen (`data-footer-visible` on <html>): the header then keeps only the logo,
- * the Z of its own wordmark (Header.astro), and the horse in the footer's landscape gallops
+ * the Z of its own wordmark (Header.astro), and the footer's landscape drifts
  * (FooterLandscape.astro).
  */
 export function initHeader() {

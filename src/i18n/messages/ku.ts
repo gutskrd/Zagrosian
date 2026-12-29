@@ -159,7 +159,7 @@ export const ku: Messages = {
       },
       {
         question: 'Navê Zagrosian ji ku tê?',
-        answer: 'Ji Zagrosê tê, ji wan çiyayên ku bi hezaran sal in mala kurdan in. Hespê li binê vê rûpelê hîn jî di nav wan de dibeze.',
+        answer: 'Ji Zagrosê tê, ji wan çiyayên ku bi hezaran sal in mala kurdan in.',
       },
       {
         question: 'Gelo zagrosian.com daneyên kesane berhev dike?',

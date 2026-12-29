@@ -128,9 +128,10 @@ for (const file of built) {
       }, 'structured data').not.toThrow();
     }
 
-    // The social image is a file the site serves.
+    // The share image is a file the site serves: the same on every page.
     const image = html.match(/<meta property="og:image" content="https:\/\/zagrosian\.com(\/[^"]+)"/)?.[1] ?? '';
-    expect(existsSync(join(dist, image)), `social image ${image}`).toBe(true);
+    expect(image).toBe('/share.png');
+    expect(existsSync(join(dist, image)), `share image ${image}`).toBe(true);
 
     if (unlisted) {
       expect(robots, 'never indexed').toContain('noindex');
