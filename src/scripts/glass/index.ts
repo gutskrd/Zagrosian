@@ -50,7 +50,10 @@ const looks: Record<Kind, Look> = {
 
 type Uniforms = (name: string) => WebGLUniformLocation | null;
 
-function program(gl: WebGL2RenderingContext, vertex: string, fragment: string): [WebGLProgram, Uniforms] {
+/** Everything is made ready a piece at a time, so that the page never waits for it. */
+const breath = () => new Promise((resolve) => requestAnimationFrame(resolve));
+
+async function program(gl: WebGL2RenderingContext, vertex: string, fragment: string): Promise<[WebGLProgram, Uniforms]> {
   const made = gl.createProgram();
   for (const [type, source] of [
     [gl.VERTEX_SHADER, vertex],
@@ -63,6 +66,10 @@ function program(gl: WebGL2RenderingContext, vertex: string, fragment: string): 
     gl.attachShader(made, shader);
   }
   gl.linkProgram(made);
+  // Compiled beside the page where the browser can: asking how it went before it's done would wait.
+  const beside = gl.getExtension('KHR_parallel_shader_compile') as { COMPLETION_STATUS_KHR: number } | null;
+  do await breath();
+  while (beside && !gl.isContextLost() && !gl.getProgramParameter(made, beside.COMPLETION_STATUS_KHR));
   if (!gl.getProgramParameter(made, gl.LINK_STATUS)) {
     throw new Error(
       gl
@@ -138,11 +145,13 @@ async function start(root: HTMLElement) {
   if (SOFTWARE.test(String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)))) return;
 
   const pictures = await Promise.all((images as HTMLImageElement[]).map(loaded));
-  const [body, bodyUniform] = program(gl, slabVertex, look.fragment);
-  const [shade, shadeUniform] = program(gl, shadowVertex, shadowFragment);
+  const [body, bodyUniform] = await program(gl, slabVertex, look.fragment);
+  const [shade, shadeUniform] = await program(gl, shadowVertex, shadowFragment);
 
   const sharp = gl.getExtension('EXT_texture_filter_anisotropic');
-  const textures = pictures.map((picture) => {
+  const textures: WebGLTexture[] = [];
+  for (const picture of pictures) {
+    await breath();
     const texture = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, texture);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8, gl.RGBA, gl.UNSIGNED_BYTE, picture);
@@ -151,8 +160,8 @@ async function start(root: HTMLElement) {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     if (sharp) gl.texParameterf(gl.TEXTURE_2D, sharp.TEXTURE_MAX_ANISOTROPY_EXT, 8);
-    return texture;
-  });
+    textures.push(texture);
+  }
   const sizes = pictures.map(({ width, height }) => width / height);
   for (const picture of pictures) picture.close();
   /** Where in each picture `object-position` puts the part shown. */
