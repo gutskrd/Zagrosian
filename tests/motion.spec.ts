@@ -316,7 +316,10 @@ test('the headline keeps its name while its letters are apart, and whole words i
 });
 
 test.describe('glass', () => {
-  /** The test browser draws with the processor, which the site declines: this has it pass for a graphics chip that keeps up. */
+  /**
+   * The test browser draws with the processor, which the site declines, by asking for a real graphics
+   * chip and by name. This has it pass for one that keeps up.
+   */
   const withGraphics = (page: Page) =>
     page.addInitScript(() => {
       const counts = window as unknown as { drawn: number };
@@ -332,6 +335,14 @@ test.describe('glass', () => {
         counts.drawn++;
         drawElements.apply(this, of);
       };
+      const getContext = Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype, 'getContext')?.value as (
+        this: HTMLCanvasElement,
+        type: string,
+        options?: WebGLContextAttributes,
+      ) => unknown;
+      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, options?: WebGLContextAttributes) {
+        return getContext.call(this, type, { ...options, failIfMajorPerformanceCaveat: false });
+      } as typeof HTMLCanvasElement.prototype.getContext;
       const next = window.requestAnimationFrame.bind(window);
       let time = 0;
       window.requestAnimationFrame = (callback) => next(() => callback((time += 16)));
