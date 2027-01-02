@@ -20,7 +20,7 @@ test('Hevalo’s section leads to the app, how it teaches and its stories', asyn
 
   const legends = section.locator('.legends__item');
   await expect(legends).toHaveCount(kurdish.legends.length);
-  await expect(legends.first().locator('[lang="ku"]')).toHaveText('Kawayê Hesinkar');
+  await expect(legends.first().locator('.legends__title[lang="ku"]')).toHaveText('Kawayê Hesinkar');
   await expect(legends.first()).toContainText('Kawa the blacksmith');
   for (const art of await legends.locator('img').all()) await expect(art, 'far down the page').toHaveAttribute('loading', 'lazy');
 

@@ -58,7 +58,7 @@ const phones = [
       </div>
     </div>
 
-    <div class="hero__stage" data-carousel data-glass="phone">
+    <div class="hero__stage" data-carousel data-solid="phone">
       <div class="hero__backdrop">
         <Picture
           src={backdrop.image}
@@ -277,8 +277,8 @@ const phones = [
     --turn: 0s;
   }
 
-  /* The same phones, drawn as real ones (scripts/glass), once they can be. */
-  .hero__phones :global(.glass) {
+  /* The same phones, drawn as real ones (scripts/solid), once they can be. */
+  .hero__phones :global(.solid) {
     position: absolute;
     inset: -3rem calc(50% - var(--front) * 1.9) -5rem;
     z-index: 4;
@@ -290,21 +290,21 @@ const phones = [
     transition: opacity 0.4s ease;
   }
 
-  .hero__stage[data-glass-on] :global(.glass) {
+  .hero__stage[data-solid-on] :global(.solid) {
     opacity: 1;
   }
 
-  .hero__stage[data-glass-on] .hero__phone > :global(.phone) {
+  .hero__stage[data-solid-on] .hero__phone > :global(.phone) {
     opacity: 0;
     transition: opacity 0.2s 0.4s ease;
   }
 
   @media print {
-    .hero__phones :global(.glass) {
+    .hero__phones :global(.solid) {
       display: none;
     }
 
-    .hero__stage[data-glass-on] .hero__phone > :global(.phone) {
+    .hero__stage[data-solid-on] .hero__phone > :global(.phone) {
       opacity: 1;
     }
   }

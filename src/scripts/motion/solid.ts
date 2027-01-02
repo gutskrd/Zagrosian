@@ -1,5 +1,5 @@
 /**
- * Fetches the glass (../glass) for the carousels marked `data-glass`, once the page is ready and
+ * Fetches the 3D drawing (../solid) for the carousels marked `data-solid`, once the page is ready and
  * they are near: not with reduced motion, forced colours or data saving, nor without WebGL 2. The
  * page is complete without it.
  */
@@ -14,8 +14,8 @@ async function settled(root: HTMLElement) {
   await Promise.allSettled(moving.map(({ finished }) => finished));
 }
 
-export function initGlass() {
-  const roots = document.querySelectorAll<HTMLElement>('[data-glass]');
+export function initSolids() {
+  const roots = document.querySelectorAll<HTMLElement>('[data-solid]');
   if (roots.length === 0 || prefersReducedMotion() || matchMedia('(forced-colors: active)').matches) return;
   if ((navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
   if (!('WebGL2RenderingContext' in window) || !('IntersectionObserver' in window)) return;
@@ -27,8 +27,8 @@ export function initGlass() {
         near.unobserve(target);
         const root = target as HTMLElement;
         void settled(root)
-          .then(() => import('../glass'))
-          .then(({ startGlass }) => startGlass(root))
+          .then(() => import('../solid'))
+          .then(({ startSolid }) => startSolid(root))
           // Not fetched (offline, say): the page stays as it is.
           .catch(() => undefined);
       }

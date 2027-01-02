@@ -1,9 +1,9 @@
 ---
 /**
- * Night falls on Kurdish legends: the five stories Hevalo has to read, as posters in a ring that
- * turns, each with its Kurmanji title and what that means (motion/carousel.ts, with a button to
- * pause it). The art is Hevalo's own, as its stories show it. Without JavaScript the posters stand
- * beside each other.
+ * Night falls on Kurdish legends: the five stories Hevalo has to read, as books in a ring that
+ * turns (motion/carousel.ts, with a button to pause it). Each is bound in cloth of its own colour,
+ * with Hevalo's art for the story as a plate on the cover, its Kurmanji title in gold there and down
+ * the spine, and what that means under it. Without JavaScript the books lie beside each other.
  *
  * It comes up the page as a card at dusk, and scrolling makes it night: the card opens to the edges
  * of the screen while its sky darkens. Where scrolling can't drive that, it stays a card, at night.
@@ -27,29 +27,39 @@ const legends = kurdish.legends.map((legend, index) => {
 });
 ---
 
-<div class="legends" data-carousel data-glass="block">
+<div class="legends" data-carousel data-solid="book">
   <div class="legends__head">
     <h3 id="legends-title">{t.hevalo.legends.title}</h3>
     <p>{t.hevalo.legends.text}</p>
   </div>
   <ul class="legends__list" data-carousel-track>
     {legends.map((legend) => (
-      <li class="legends__item" data-carousel-slide data-pos={legend.pos}>
-        <Picture
-          class={`legends__art legends__art--${legend.art}`}
-          src={legend.image}
-          formats={['avif', 'webp']}
-          widths={[640, 960, 1280]}
-          sizes="(min-width: 64rem) 46rem, (min-width: 40rem) 34rem, 140vw"
-          loading="lazy"
-          draggable="false"
-          alt=""
-        />
-        <div class="legends__caption">
-          <p class="legends__title kurdish" lang="ku" dir="ltr">
-            {legend.title}
-          </p>
-          {legend.meaning && <p class="legends__meaning">{legend.meaning}</p>}
+      <li class={`legends__item legends__item--${legend.art}`} data-carousel-slide data-pos={legend.pos}>
+        <div class="legends__spine kurdish" lang="ku" dir="ltr" aria-hidden="true" data-spine data-title={legend.title} />
+        <div class="legends__pages" aria-hidden="true" />
+        <div class="legends__cover">
+          <div class="legends__plate" data-plate>
+            <Picture
+              class="legends__art"
+              src={legend.image}
+              formats={['avif', 'webp']}
+              widths={[640, 960, 1280]}
+              sizes="(min-width: 40rem) 36rem, 110vw"
+              loading="lazy"
+              draggable="false"
+              alt=""
+            />
+          </div>
+          <div class="legends__caption">
+            <p class="legends__title kurdish" lang="ku" dir="ltr" data-foil>
+              {legend.title}
+            </p>
+            {legend.meaning && (
+              <p class="legends__meaning" data-print>
+                {legend.meaning}
+              </p>
+            )}
+          </div>
         </div>
       </li>
     ))}
@@ -131,7 +141,7 @@ const legends = kurdish.legends.map((legend, index) => {
         z-index: -1;
         background: var(--dusk);
         animation-name: legends-dusk;
-        animation-range: cover 14% cover 54%;
+        animation-range: cover 12% cover 48%;
       }
     }
   }
@@ -167,62 +177,166 @@ const legends = kurdish.legends.map((legend, index) => {
     color: var(--color-ink-soft);
   }
 
-  /* --- The posters stand in a ring, seen from outside. All are on one spot, and each is moved, set
-     back and turned from there by its place: 30 degrees further round than the one before it, on a
-     circle about two posters in radius (the sums below stand in for its sine and cosine). --- */
+  /* --- The books stand in a ring, seen from outside. All are on one spot, and each is moved, set
+     back and turned from there by its place: 30 degrees further round than the one before it (the
+     sums below stand in for the circle's sine and cosine). --- */
   .legends__list {
-    --poster: 74vw;
+    --book: 62vw;
+    --thick: calc(var(--book) * 0.14);
     --angle: 30deg;
-    --reach: 113%;
+    --reach: 126%;
+    --gold: #e3c27a;
     --turn: 0.95s cubic-bezier(0.32, 0.72, 0, 1);
     position: relative;
     display: grid;
-    grid-template-columns: var(--poster);
+    grid-template-columns: var(--book);
     justify-content: center;
     width: 100%;
-    margin-block: clamp(2rem, 1.5rem + 2vw, 3.25rem) 1.5rem;
+    margin-block: clamp(2rem, 1.5rem + 2vw, 3.25rem) 1.75rem;
     perspective: 62rem;
     touch-action: pan-y pinch-zoom;
   }
 
+  @media (min-width: 40rem) {
+    .legends__list {
+      --book: 19rem;
+      --reach: 142%;
+      perspective: 84rem;
+    }
+  }
+
   .legends__item {
-    --p: calc(var(--pos) + var(--drag, 0));
+    --p: calc(var(--pos) + var(--drag, 0) + var(--round));
     /* 0 in front, 1 at the sides, 2 beyond. */
     --away: max(var(--p), -1 * var(--p));
+    /* Further back, deeper in the night. */
+    --light: calc(1 - var(--away) * 0.14);
     position: relative;
     grid-area: 1 / 1;
-    overflow: hidden;
-    border-radius: clamp(1rem, 0.75rem + 0.8vw, 1.5rem);
-    aspect-ratio: 3 / 4;
-    translate: calc(var(--p) * var(--direction) * (var(--reach) - var(--away) * 14%)) 0
-      calc(var(--away) * var(--poster) * (-0.04 - var(--away) * 0.27));
+    aspect-ratio: 5 / 7;
+    transform-style: preserve-3d;
+    translate: calc(var(--p) * var(--direction) * (var(--reach) - var(--away) * 16%)) 0
+      calc(var(--away) * var(--book) * (-0.06 - var(--away) * 0.3));
     rotate: y calc(var(--p) * var(--angle) * var(--direction));
     transition:
       translate var(--turn),
       rotate var(--turn);
   }
 
-  /* Further back, deeper in the night. */
-  .legends__item::after {
+  /* The cloth each story is bound in. */
+  .legends__item--kawa {
+    --cloth: #27346e;
+  }
+
+  .legends__item--sahmaran {
+    --cloth: #1c5340;
+  }
+
+  .legends__item--mem-u-zin {
+    --cloth: #5d2b52;
+  }
+
+  .legends__item--siyabend {
+    --cloth: #1d566c;
+  }
+
+  .legends__item--dimdim {
+    --cloth: #70362a;
+  }
+
+  /* --- A book: its front, the spine on the left and the pages on the right, going back from it --- */
+  .legends__cover,
+  .legends__spine,
+  .legends__pages {
+    position: absolute;
+    backface-visibility: hidden;
+    opacity: var(--seen);
+    filter: brightness(var(--light));
+    transition: filter var(--turn);
+  }
+
+  .legends__cover,
+  .legends__spine {
+    background: var(--cloth);
+  }
+
+  /* More room on the left, where the cover hinges. */
+  .legends__cover {
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 9% 9% 7% 15%;
+    border-radius: 0.125rem 0.25rem 0.25rem 0.125rem;
+  }
+
+  /* The groove the cover hinges on. */
+  .legends__cover::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: var(--night);
-    opacity: calc(var(--away) * 0.42);
-    transition: opacity var(--turn);
+    background: linear-gradient(
+      90deg,
+      rgb(0 0 0 / 0.28),
+      rgb(255 255 255 / 0.08) 2.5%,
+      rgb(0 0 0 / 0.04) 5%,
+      rgb(0 0 0 / 0.34) 7.6%,
+      rgb(255 255 255 / 0.1) 9.6%,
+      transparent 12%
+    );
     pointer-events: none;
   }
 
-  @media (min-width: 40rem) {
-    .legends__list {
-      --poster: min(38rem, 56vw);
-      --reach: 121%;
-      perspective: 90rem;
-    }
+  .legends__plate {
+    flex: 1;
+    min-height: 0;
+    outline: 1.5px solid var(--gold);
+    outline-offset: 0.3125rem;
+  }
 
-    .legends__item {
-      aspect-ratio: 16 / 10;
-    }
+  .legends__plate :global(picture) {
+    display: block;
+    height: 100%;
+  }
+
+  .legends__spine {
+    top: 0;
+    right: 100%;
+    bottom: 0;
+    display: grid;
+    place-items: center;
+    width: var(--thick);
+    transform-origin: 100% 50%;
+    rotate: y -90deg;
+    font-size: var(--text-lead);
+    line-height: 1;
+    color: var(--gold);
+  }
+
+  .legends__spine::before {
+    content: attr(data-title);
+    writing-mode: vertical-rl;
+  }
+
+  /* Two gold bands at its head, and two at its foot. */
+  .legends__spine::after {
+    content: '';
+    position: absolute;
+    inset: 5.5% 0;
+    border-block: 0.3125rem double var(--gold);
+  }
+
+  /* A little smaller than the cover. They start right at its edge, not inside it: where the two
+     planes would cross, Chrome has to cut the cover in two, and leaves out the part of it that runs
+     off the screen. */
+  .legends__pages {
+    inset-block: 2.2%;
+    left: 100%;
+    width: var(--thick);
+    transform-origin: 0 50%;
+    rotate: y 90deg;
+    background:
+      linear-gradient(90deg, rgb(60 45 20 / 0.55), transparent 18% 82%, rgb(60 45 20 / 0.55)),
+      repeating-linear-gradient(90deg, #e9dfc6 0 1px, #cfc3a4 1px 2px);
   }
 
   .legends__item[data-pos='0'] {
@@ -252,38 +366,55 @@ const legends = kurdish.legends.map((legend, index) => {
     cursor: pointer;
   }
 
-  /* From one end of the ring to the other: it goes out where it was and comes up where it will be. */
+  /* From one end of the ring to the other, round the back: it goes on the way it was going and out of
+     sight, and comes up from behind the other end. */
   .legends__item[data-wrap] {
     transition: none;
-    animation: legends-round 0.95s ease both;
+    animation: legends-round 0.95s both;
   }
 
   .legends[data-dragging] .legends__list {
     --turn: 0s;
   }
 
+  /* How far a book is from its place, in places. It is at 2 or -2 now, and was at the other. */
+  @property --round {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+  }
+
+  /* How much of a book is seen. Its sides fade, not the book: faded as a whole it would be flat. */
+  @property --seen {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 1;
+  }
+
   @keyframes legends-round {
     from {
-      --p: calc(var(--pos) * -1);
-      opacity: 1;
+      --round: calc(var(--pos) * -2);
+      --seen: 1;
+      animation-timing-function: cubic-bezier(0.3, 0.6, 0.5, 1);
     }
 
-    45% {
-      --p: calc(var(--pos) * -1);
-      opacity: 0;
+    42% {
+      --round: calc(var(--pos) * -2.6);
+      --seen: 0;
     }
 
-    45.01% {
-      --p: var(--pos);
-      opacity: 0;
+    42.01% {
+      --round: calc(var(--pos) * 0.6);
+      --seen: 0;
+      animation-timing-function: cubic-bezier(0.3, 0.3, 0, 1);
     }
   }
 
-  /* The same posters as blocks of glass (scripts/glass), once they can be: what stays of these is
-     the caption, over the glass. */
-  .legends__list :global(.glass) {
+  /* The same books, drawn as solid ones (scripts/solid), once they can be. */
+  .legends__list :global(.solid) {
     position: absolute;
     inset: -3rem 0;
+    z-index: 4;
     width: 100%;
     height: calc(100% + 6rem);
     max-width: none;
@@ -292,27 +423,26 @@ const legends = kurdish.legends.map((legend, index) => {
     transition: opacity 0.4s ease;
   }
 
-  .legends[data-glass-on] :global(.glass) {
+  .legends[data-solid-on] :global(.solid) {
     opacity: 1;
   }
 
-  .legends[data-glass-on] .legends__item :global(.legends__art),
-  .legends[data-glass-on] .legends__item::after {
+  .legends[data-solid-on] :is(.legends__cover, .legends__spine, .legends__pages) {
     opacity: 0;
     transition: opacity 0.2s 0.4s ease;
   }
 
-  .legends[data-glass-on] .legends__caption {
-    background: none;
-  }
-
   @media print {
-    .legends__list :global(.glass) {
+    .legends__list :global(.solid) {
       display: none;
+    }
+
+    .legends[data-solid-on] :is(.legends__cover, .legends__spine, .legends__pages) {
+      opacity: 1;
     }
   }
 
-  .legends__item :global(.legends__art) {
+  .legends__plate :global(.legends__art) {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -320,65 +450,69 @@ const legends = kurdish.legends.map((legend, index) => {
   }
 
   /* Each picture framed on its story's subject. */
-  .legends__item :global(.legends__art--kawa) {
-    object-position: 66% 50%;
+  .legends__item--kawa :global(.legends__art) {
+    object-position: 68% 50%;
   }
 
-  .legends__item :global(.legends__art--siyabend) {
-    object-position: 72% 50%;
+  .legends__item--siyabend :global(.legends__art) {
+    object-position: 78% 50%;
   }
 
-  .legends__item :global(.legends__art--dimdim) {
-    object-position: 62% 50%;
+  .legends__item--dimdim :global(.legends__art) {
+    object-position: 68% 50%;
   }
 
-  /* The caption belongs to the poster in front, and comes and goes with it. */
+  .legends__item--mem-u-zin :global(.legends__art) {
+    object-position: 56% 50%;
+  }
+
+  /* Lines break where there is no more room, as they do on the drawn cover (solid/jacket.ts). */
+  .legends__caption,
+  .legends__caption p {
+    text-wrap: wrap;
+  }
+
   .legends__caption {
-    position: absolute;
-    inset: auto 0 0;
-    padding: 6rem 1.5rem 1.625rem;
-    background: linear-gradient(to top, rgb(6 10 12 / 0.82), rgb(6 10 12 / 0.5) 45%, transparent);
-    opacity: calc(1 - var(--away));
-    transition: opacity var(--turn);
+    position: relative;
+    padding-top: 1.125rem;
   }
 
   .legends__title {
-    font-size: var(--text-title);
-    line-height: 1.1;
-    letter-spacing: -0.015em;
+    font-size: var(--text-card);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--gold);
   }
 
   .legends__meaning {
-    margin-top: 0.375rem;
-    font-size: var(--text-base);
-    line-height: 1.4;
-    color: #dbe2e5;
+    margin-top: 0.25rem;
+    font-size: var(--text-sm);
+    line-height: 1.35;
+    color: #f1e9d8;
   }
 
   .legends :global(.legends__link) {
     margin-top: 1rem;
   }
 
-  /* Without JavaScript nothing turns: the posters stand beside each other. */
+  /* Without JavaScript nothing turns: the books lie beside each other. */
   :global(:root:not([data-theme])) .legends__list {
-    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-    gap: 0.75rem;
+    --book: 11rem;
+    grid-template-columns: repeat(auto-fit, minmax(0, var(--book)));
+    gap: 1rem;
     padding-inline: 1rem;
   }
 
   :global(:root:not([data-theme])) .legends__item {
+    --light: 1;
     grid-area: auto;
-    aspect-ratio: 3 / 4;
     translate: none;
     rotate: none;
+    transform-style: flat;
   }
 
-  :global(:root:not([data-theme])) .legends__item::after {
+  :global(:root:not([data-theme])) .legends__item :is(.legends__spine, .legends__pages) {
     display: none;
-  }
-
-  :global(:root:not([data-theme])) .legends__caption {
-    opacity: 1;
   }
 
   :global(:root:not([data-theme])) .legends__title {

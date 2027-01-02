@@ -1,5 +1,5 @@
 /**
- * Carousels: Hevalo's phones in the hero and the posters of its legends. The slides stand in a ring;
+ * Carousels: Hevalo's phones in the hero and the books of its legends. The slides stand in a ring;
  * this file only says where each one is (`data-pos`: 0 in front, -1 and 1 beside it, and so on), and
  * the component's CSS decides what that looks like and moves them.
  *

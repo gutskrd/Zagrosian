@@ -1,22 +1,25 @@
 /**
- * How the glass looks. Light is worked out in linear colour and written back as sRGB, so a picture
+ * How things look. Light is worked out in linear colour and written back as sRGB, so a picture
  * seen straight on, with nothing reflected in it, is the picture as it is.
  */
 
-export const slabVertex = /* glsl */ `#version 300 es
+export const vertex = /* glsl */ `#version 300 es
 layout(location = 0) in vec3 position;
 layout(location = 1) in vec3 normal;
-uniform mat3 rotation;   // the slab's own turning, y up
-uniform vec3 centre;     // of the slab, from the point the eye looks at
+layout(location = 2) in vec3 paint;
+uniform mat3 rotation;   // the thing's own turning, y up
+uniform vec3 centre;     // of its front, from the point the eye looks at
 uniform float size;
 uniform vec4 view;       // where that point is on the canvas (x, y) and the canvas's size, in px
 uniform float distance_; // from the eye to the page
 out vec3 at;
 out vec3 facing;
 out vec3 world;
+out vec3 on;
 void main() {
   at = position;
   facing = normal;
+  on = paint;
   world = rotation * position * size + centre;
   float w = (distance_ - world.z) / distance_;
   vec2 onCanvas = vec2(world.x + view.x * w, -world.y + view.y * w);
@@ -24,7 +27,7 @@ void main() {
   gl_Position = vec4((onCanvas / view.zw * 2.0 - w) * vec2(1.0, -1.0), 1.2667 * w - 0.9067, w);
 }`;
 
-/** What the glass reflects: a sky, the ground, and three windows of light. */
+/** What is reflected: a sky, the ground, and three windows of light. */
 const surroundings = /* glsl */ `
 uniform vec2 light;  // the light moves with the pointer and the scroll
 uniform float night;
@@ -112,54 +115,60 @@ void main() {
 }`;
 
 /**
- * A block of glass with a picture on its back. The eye's ray bends as it enters (a little differently
- * for red, green and blue), bounces off the sides from within, and ends on the picture.
+ * A cloth-bound book (book.ts) in its jacket (jacket.ts): the cloth has a weave, the plate a little
+ * gloss, and the gold catches the lamps as the book turns. Lit from the upper left, so that a cover
+ * seen straight on has its own colours.
  */
-export const blockFragment = /* glsl */ `${head}
-uniform vec4 crop;  // the part of the picture shown: from (x, y), and its size
+export const bookFragment = /* glsl */ `${head}
+in vec3 on;  // where in the jacket, and which part of the book
 
-vec2 fold(vec2 p, vec2 half_, out float bounces) {
-  vec2 q = (p + half_) / (2.0 * half_);
-  vec2 cell = floor(q);
-  bounces = abs(cell.x) + abs(cell.y);
-  vec2 f = q - cell;
-  return mix(f, 1.0 - f, mod(abs(cell), 2.0));
-}
-
-vec3 through(vec3 from, vec3 ray, vec3 n, float index, vec3 channel) {
-  vec3 t = refract(ray, n, 1.0 / index);
-  t.z = -max(abs(t.z), 0.12);
-  float far_ = (from.z + shape.z) / -t.z;
-  float bounces;
-  vec2 uv = fold(from.xy + t.xy * far_, shape.xy * 0.5, bounces);
-  vec3 c = texture(picture, crop.xy + vec2(uv.x, 1.0 - uv.y) * crop.zw).rgb;
-  return c * channel * pow(0.72, bounces) * exp(-far_ / shape.x * vec3(0.5, 0.22, 0.3));
-}
+float chance(float n) { return fract(sin(n * 91.345) * 47453.5453); }
 
 void main() {
-  vec3 m = normalize(facing);
-  vec3 n = normalize(rotation * m);
+  vec3 n = normalize(rotation * normalize(facing));
   vec3 v = normalize(vec3(0.0, 0.0, distance_) - world);
-  vec3 ray = transpose(rotation) * -v;
+  vec3 r = reflect(-v, n);
+  float w = shape.x;
+  vec3 lamp = normalize(vec3(-0.45 + light.x, 0.5 - light.y, 0.95));
+  float lit = min(0.4 + 0.6 * max(dot(n, lamp), 0.0) / lamp.z, 1.25);
+  vec3 c;
 
-  vec3 c = through(at, ray, m, 1.46, vec3(1.0, 0.0, 0.0))
-         + through(at, ray, m, 1.50, vec3(0.0, 1.0, 0.0))
-         + through(at, ray, m, 1.55, vec3(0.0, 0.0, 1.0));
+  if (on.z < 0.5) {
+    vec4 p = texture(picture, on.xy, -0.5);
+    float gold = 1.0 - smoothstep(0.52, 0.7, p.a);
+    float print = smoothstep(0.8, 0.97, p.a);
+    float cloth = (1.0 - gold) * (1.0 - print);
+    c = p.rgb;
+    // The weave, as far as the screen can show it.
+    vec2 thread = vec2(on.x * w * 1.14, at.y) * 2.4;
+    float seen = 1.0 - smoothstep(0.5, 1.6, max(fwidth(thread.x), fwidth(thread.y)));
+    c *= 1.0 + cloth * (0.22 * seen * sin(thread.x) * sin(thread.y) + 0.05 * (chance(floor(at.y * 0.9)) - 0.5));
+    c *= lit;
+    c += around(r, 0.14) * fresnel(dot(n, v)) * (0.9 * print + 0.25 * cloth);
+    c = mix(c, vec3(0.80, 0.56, 0.22) * (0.95 * lit) + around(r, 0.2) * vec3(1.0, 0.75, 0.38) * 0.55, gold);
+    // The hinge's groove lies in its own shade.
+    float groove = (at.x + 0.5 * w) / w - 0.077;
+    c *= 1.0 - 0.34 * exp(-groove * groove / 0.00022) * step(0.3, facing.z);
+  } else if (on.z < 1.5) {
+    // The pages' edges: single ones where the screen can show them, and the sections they are sewn
+    // in; then the shade of the cover over them.
+    float across = -at.z / shape.z;
+    float page = across * 64.0;
+    float seen = 1.0 - smoothstep(0.5, 1.4, fwidth(page));
+    float section = abs(fract(across * 9.0) - 0.5) * 2.0;
+    c = vec3(0.90, 0.82, 0.64) * (1.0 - 0.30 * chance(floor(page)) * seen) * (1.0 - 0.16 * smoothstep(0.75, 1.0, section));
+    c *= 0.58 + 0.42 * lit;
+    c *= mix(0.35, 1.0, smoothstep(0.04, 0.24, across) * smoothstep(0.96, 0.8, across));
+  } else {
+    c = vec3(0.30, 0.26, 0.19) * lit;
+  }
 
-  // The shade under the caption, on the picture itself.
-  float low = clamp((at.y / shape.y + 0.5) / 0.5, 0.0, 1.0);
-  c *= mix(1.0, mix(0.10, 1.0, smoothstep(0.0, 1.0, low)), max(shown, 0.0));
-
-  float f = fresnel(dot(n, v));
-  c = c * (1.0 - f) + around(reflect(-v, n), 0.03) * f * 1.4;
-  // Light caught in the rounded edge.
-  c += around(n, 0.35) * 0.3 * (1.0 - facing.z * facing.z) * step(0.0, facing.z);
   // Further back, deeper in the night.
-  c = mix(c, vec3(0.006, 0.010, 0.013), (1.0 - shown) * 0.42);
+  c = mix(c, vec3(0.006, 0.010, 0.013), (1.0 - shown) * 0.3);
   colour = vec4(encode(c) * alpha, alpha);
 }`;
 
-/** The shadow on the page behind a slab. */
+/** The shadow on the page behind a phone. */
 export const shadowVertex = /* glsl */ `#version 300 es
 uniform mat3 rotation;
 uniform vec3 centre;

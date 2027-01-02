@@ -6,6 +6,7 @@
  * With reduced motion nothing moves by itself, and without JavaScript everything is there.
  */
 import { type Locator, type Page, expect, test } from '@playwright/test';
+import { kurdish } from '../src/site';
 import { settled } from './support';
 
 test.beforeEach(async ({ context, javaScriptEnabled }) => {
@@ -89,7 +90,7 @@ for (const [path, next] of [
   test.describe(`swiping, ${path}`, () => {
     test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
-    test('a swipe forward brings the next poster, a small one springs back', async ({ page }) => {
+    test('a swipe forward brings the next book, a small one springs back', async ({ page }) => {
       const root = await open(page, '.legends', path);
       const track = root.locator('[data-carousel-track]');
       const box = await track.boundingBox();
@@ -198,6 +199,42 @@ test('night falls on the legends as the page scrolls: a card at dusk opens to th
   expect(dusk).toBeGreaterThan(0);
   expect(dusk).toBeLessThan(1);
   expect(await legendsAt(page, 0.6)).toEqual({ atEdge: true, asWideAsCards: false, dusk: 0 });
+});
+
+test('the legends are books: a title on the cover and the same down the spine, and pages at the other side', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const books = await page.locator('.legends__item').evaluateAll((all) =>
+    all.map((book) => {
+      const part = (name: string) => {
+        const element = book.querySelector<HTMLElement>(`.legends__${name}`);
+        if (!element) throw new Error(`no ${name}`);
+        return element;
+      };
+      const seen = (name: string) => part(name).getBoundingClientRect();
+      return {
+        pos: Number((book as HTMLElement).dataset.pos),
+        title: part('title').textContent.trim(),
+        spineTitle: part('spine').dataset.title,
+        cloth: getComputedStyle(part('cover')).backgroundColor,
+        spineCloth: getComputedStyle(part('spine')).backgroundColor,
+        // The pages start at the cover's edge: crossing it, Chrome leaves part of the cover out.
+        pagesAtEdge: part('pages').offsetLeft === part('cover').offsetWidth,
+        showsSpine: seen('spine').left < seen('cover').left - 4,
+        showsPages: seen('pages').right > seen('cover').right + 4,
+      };
+    }),
+  );
+  expect(new Set(books.map(({ cloth }) => cloth)).size).toBe(books.length);
+  for (const { title, pos, ...book } of books) {
+    expect(book.spineTitle, title).toBe(title);
+    expect(book.spineCloth, title).toBe(book.cloth);
+    expect(book.pagesAtEdge, title).toBe(true);
+    // Seen from outside the ring: those on the right show their spines, those on the left their pages.
+    if (pos > 0) expect(book.showsSpine, title).toBe(true);
+    if (pos < 0) expect(book.showsPages, title).toBe(true);
+  }
 });
 
 test('with reduced motion it is night from the start, on a card as wide as the others', async ({ page }) => {
@@ -315,7 +352,7 @@ test('the headline keeps its name while its letters are apart, and whole words i
   await expect(page.locator('.hero__letter')).toHaveText(words);
 });
 
-test.describe('glass', () => {
+test.describe('solid things', () => {
   /**
    * The test browser draws with the processor, which the site declines, by asking for a real graphics
    * chip and by name. This has it pass for one that keeps up.
@@ -350,15 +387,16 @@ test.describe('glass', () => {
   const drawn = (page: Page) => page.evaluate(() => (window as unknown as { drawn: number }).drawn);
 
   for (const { name, selector } of carousels) {
-    test(`${name}: drawn as glass over the page's own, which stays for clicks and screen readers`, async ({ page }) => {
+    test(`${name}: drawn solid over the page's own, which stays for clicks and screen readers`, async ({ page }) => {
       await withGraphics(page);
       const root = await open(page, selector);
-      await expect(root).toHaveAttribute('data-glass-on', '', { timeout: 15_000 });
-      const canvas = root.locator('canvas.glass');
+      await expect(root).toHaveAttribute('data-solid-on', '', { timeout: 15_000 });
+      const canvas = root.locator('canvas.solid');
       await expect(canvas).toHaveAttribute('aria-hidden', 'true');
       await expect(canvas).toHaveCSS('pointer-events', 'none');
       await expect(canvas).toHaveCSS('opacity', '1');
       if (selector === '.hero__stage') await expect(root.getByRole('img')).toHaveCount(4);
+      else await expect(root.getByRole('listitem')).toHaveText(kurdish.legends.map(({ title }) => new RegExp(title)));
 
       await root.locator('[data-carousel-toggle]').click();
       const before = await drawn(page);
@@ -371,23 +409,23 @@ test.describe('glass', () => {
   test('gives way to the page when the graphics are lost', async ({ page }) => {
     await withGraphics(page);
     const root = await open(page, '.hero__stage');
-    await expect(root).toHaveAttribute('data-glass-on', '', { timeout: 15_000 });
+    await expect(root).toHaveAttribute('data-solid-on', '', { timeout: 15_000 });
     await root
-      .locator('canvas.glass')
+      .locator('canvas.solid')
       .evaluate((canvas: HTMLCanvasElement) => canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext());
-    await expect(root.locator('canvas.glass')).toHaveCount(0);
-    await expect(root).not.toHaveAttribute('data-glass-on');
+    await expect(root.locator('canvas.solid')).toHaveCount(0);
+    await expect(root).not.toHaveAttribute('data-solid-on');
     await expect(root.locator('.phone').first()).toHaveCSS('opacity', '1');
   });
 
   test('is not even fetched with reduced motion, and not used without a graphics chip', async ({ page }) => {
     const fetched: string[] = [];
     page.on('request', (request) => {
-      if (/glass/.test(request.url())) fetched.push(request.url());
+      if (/solid/.test(request.url())) fetched.push(request.url());
     });
     await open(page, '.hero__stage');
     await expect.poll(() => fetched.length, { timeout: 15_000 }).toBeGreaterThan(0);
-    await expect(page.locator('canvas.glass')).toHaveCount(0);
+    await expect(page.locator('canvas.solid')).toHaveCount(0);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     fetched.length = 0;
     await open(page, '.hero__stage');
@@ -410,15 +448,15 @@ test('the scenes wait until they are seen, then play once', async ({ page }) => 
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
-  test('every poster is in view with its title, and nothing waits to play', async ({ page }) => {
+  test('every book is in view with its title, and nothing waits to play', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.controls').first()).toBeHidden();
     const width = page.viewportSize()?.width ?? 0;
-    for (const poster of await page.locator('.legends__item').all()) {
-      const box = await poster.boundingBox();
+    for (const book of await page.locator('.legends__item').all()) {
+      const box = await book.boundingBox();
       expect(box?.x).toBeGreaterThanOrEqual(0);
       expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(width);
-      await expect(poster.locator('.legends__caption')).toHaveCSS('opacity', '1');
+      await expect(book.locator('.legends__caption')).toHaveCSS('opacity', '1');
     }
     await expect(page.locator('.letters__note')).toHaveCSS('opacity', '1');
     for (const scene of await page.locator('[data-scene]').all()) await expect(scene).toHaveAttribute('data-scene', '');

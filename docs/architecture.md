@@ -87,7 +87,7 @@ in seven sizes (`--text-*`); both are in [`global.css`](../src/styles/global.css
     `theme-init.js` above), and is skipped when arriving from another page of the site.
   - The phones stand in a ring that turns in space (`perspective`), each coming to the front in its
     turn, from its side to its face; the one that goes round passes behind the others. On a narrow
-    screen the two at the sides run off its edges. Then glass takes over (below).
+    screen the two at the sides run off its edges. Then the solid ones take over (below).
   - A phone's metal edge is its own outline behind it, moved aside as far as it is turned, and a
     band of light crosses its glass on the way: two layers each, moved by `transform` alone.
   - The phones are CSS frames ([`Phone.astro`](../src/components/ui/Phone.astro)) around
@@ -104,23 +104,27 @@ in seven sizes (`--text-*`); both are in [`global.css`](../src/styles/global.css
     it says. Four are scenes: the garden grows in three stages, _heval_ is guessed in Peyvok, the
     pigeon comes over the hills and lands on the windowsill with a letter, and the same word comes back after longer and longer gaps.
     The pictures are hidden from screen readers, except the letter's text.
-  - [`HevaloLegends.astro`](../src/components/home/HevaloLegends.astro): the five legends as posters
-    in a ring, seen from outside. The section comes up the page as a card at dusk, as wide as the cards above it, and
-    scrolling makes it night: the card opens to the edges of the screen (`clip-path`, so nothing
-    around it moves) while the dusk over its sky fades. With reduced motion, or where scrolling can't
-    drive it, it is a card at night. Without JavaScript the posters stand beside each other.
-- **Glass** ([`scripts/glass/`](../src/scripts/glass/index.ts)): the phones and the posters, drawn
-  again in WebGL 2 as solid things, over the page's own.
+  - [`HevaloLegends.astro`](../src/components/home/HevaloLegends.astro): the five legends as books in
+    a ring, seen from outside, so those to the right show their spines and those to the left their
+    pages. Each is bound in cloth of its own colour (`--cloth`), with its art as a plate on the
+    cover and its Kurmanji title in gold there and down the spine.
+  - The section comes up the page as a card at dusk, as wide as the cards above it, and scrolling
+    makes it night: the card opens to the edges of the screen (`clip-path`, so nothing around it
+    moves) while the dusk over its sky fades. With reduced motion, or where scrolling can't drive it,
+    it is a card at night. Without JavaScript the books lie beside each other.
+- **Solid things** ([`scripts/solid/`](../src/scripts/solid/index.ts)): the phones and the books,
+  drawn again in WebGL 2 as things with a body, over the page's own.
   - The CSS stays in charge. Each frame reads where the CSS has every slide (its `translate`,
-    `rotate`, `scale` and `opacity`, and the track's `perspective`) and draws a slab there, so the
+    `rotate` and `scale`, how much of it is seen, and the track's `perspective`) and draws it there, so the
     two match to the pixel, and turns, swipes, clicks and screen readers work on the HTML as before.
-  - One shape ([`slab.ts`](../src/scripts/glass/slab.ts)), two materials
-    ([`shaders.ts`](../src/scripts/glass/shaders.ts)): a phone, with a metal frame and a screen under
-    glass; and a block of glass with a picture on its back, where the ray from the eye bends as it
-    enters (a little differently for red, green and blue), bounces off the sides from within and ends
-    on the picture. Both reflect a sky and three lamps, which move with the pointer and the scroll.
+  - A phone ([`slab.ts`](../src/scripts/solid/slab.ts)) has a metal frame and a screen under glass.
+    A book ([`book.ts`](../src/scripts/solid/book.ts)) has a hard cover in one piece, with a rounded
+    spine and the grooves it hinges on, and a block of pages. What is on its cloth
+    ([`jacket.ts`](../src/scripts/solid/jacket.ts)) is drawn once from the page itself: the plate, the
+    titles and the gold, where the page has them, in its fonts and language. The materials are in
+    [`shaders.ts`](../src/scripts/solid/shaders.ts); the lamps move with the pointer and the scroll.
   - No library: it is a few kilobytes, fetched after the page has loaded and only when a carousel is
-    near ([`motion/glass.ts`](../src/scripts/motion/glass.ts)). It draws only while something moves.
+    near ([`motion/solid.ts`](../src/scripts/motion/solid.ts)). It draws only while something moves.
   - Never with reduced motion, forced colours or data saving, nor without a graphics chip. A device
     that can't keep up gets it less sharp and then not at all. If the graphics are lost, the canvas
     goes and the HTML shows again.
