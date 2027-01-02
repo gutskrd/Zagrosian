@@ -188,17 +188,18 @@ const legendsAt = (page: Page, share: number) =>
     return {
       atEdge: shows(2),
       asWideAsCards: shows(card + 2) && !shows(card - 2),
+      round: / round [1-9]/.test(getComputedStyle(element).clipPath),
       dusk: dusk.content === 'none' ? 0 : Number(dusk.opacity),
     };
   }, share);
 
 test('night falls on the legends as the page scrolls: a card at dusk opens to the edges of the screen', async ({ page }) => {
   await page.goto('/');
-  expect(await legendsAt(page, 0.05)).toEqual({ atEdge: false, asWideAsCards: true, dusk: 1 });
+  expect(await legendsAt(page, 0.05)).toEqual({ atEdge: false, asWideAsCards: true, round: true, dusk: 1 });
   const { dusk } = await legendsAt(page, 0.3);
   expect(dusk).toBeGreaterThan(0);
   expect(dusk).toBeLessThan(1);
-  expect(await legendsAt(page, 0.6)).toEqual({ atEdge: true, asWideAsCards: false, dusk: 0 });
+  expect(await legendsAt(page, 0.6)).toEqual({ atEdge: true, asWideAsCards: false, round: false, dusk: 0 });
 });
 
 test('the legends are books: a title on the cover and the same down the spine, and pages at the other side', async ({ page }) => {
@@ -241,7 +242,7 @@ test('with reduced motion it is night from the start, on a card as wide as the o
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   for (const share of [0.05, 0.6]) {
-    expect(await legendsAt(page, share)).toEqual({ atEdge: false, asWideAsCards: true, dusk: 0 });
+    expect(await legendsAt(page, share)).toEqual({ atEdge: false, asWideAsCards: true, round: true, dusk: 0 });
   }
 });
 
